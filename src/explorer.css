@@ -197,6 +197,8 @@ button { font-family:inherit; cursor:pointer; }
 .flag.on .flag-label { font-weight:500; }
 .flag-sec { font-family:var(--font-mono); font-size:10px; color:var(--ink-faint); }
 .cat-flag { cursor:default; }
+.flag-basis { margin:6px 0 0; padding:0 9px; max-width:62ch; font-size:.86em; line-height:1.5; color:var(--ink-soft); }
+.flag-basis span { color:var(--ink-faint); }
 .detail .wikt { border-top:1px solid var(--line); padding-top:20px; }
 .sec-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
 .sec-head h4 { font-family:var(--font-serif); font-size:19px; font-weight:600; margin:0; }

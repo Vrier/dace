@@ -2,7 +2,7 @@
 //
 // Sources of truth
 //   data/predicates.csv        one row per predicate: classes, features (0, 1, 5 = marginal,
-//                              blank = not judged yet), factivity, veridicality, notes.
+//                              blank = not judged yet), factivity, veridicality, ordering, notes.
 //                              Edited by hand; judged values come from consolidation.
 //   data/ahg_senses.csv        per-sense AHG memberships for multi-sense predicates
 //                              (predicates.csv holds only the primary sense).
@@ -11,8 +11,10 @@
 //   data/glosses.csv           one-line sense glosses (verb, gloss): shown on Judge cards
 //                              so a polysemous predicate is judged in its clause-embedding
 //                              sense (stand = tolerate, not posture). Optional per verb.
-//   data/modal_scope.csv       which predicates the modal features are asked of (§28):
+//   data/modal_scope.csv       which predicates the modal features are asked of (§§28–35):
 //                              verb, epistemic, deontic (0/1). Everything else is n/a.
+//   data/ordering_basis.csv    the reason for each `ordering` value (§37), who coded it
+//                              and whether the editor has checked it.
 //   data/gold_candidates.csv   anchor cells: spread through every judge's queue and
 //                              rated first by the LLM judges, on the way to gold.csv.
 //   data/frames.lock.json      version of every test-sentence template (scripts/lib/frames.mjs).
@@ -41,7 +43,7 @@ export const CELL_CODE = { adjudicated: 'a', consensus: 'k', provisional: 'p', c
 export const SENSES = { oe: 'object-experiencer sense', se: 'subject-experiencer sense', impl: 'implicative sense', ev: 'evidential sense' };
 
 export const META_COLS = ['verb', 'semantic_class', 'ahg_class', 'ahg_rofi', 'ahg_factive',
-  'ahg_alt_classes', 'ahg_subclass', 'factivity', 'veridicality', 'notes'];
+  'ahg_alt_classes', 'ahg_subclass', 'factivity', 'veridicality', 'ordering', 'notes'];
 
 const read = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8').replace(/\r\n?/g, '\n');
 
@@ -91,6 +93,9 @@ export function buildData(root) {
   const scopeRows = parseCSV(read(root, 'data/modal_scope.csv')).records;
   const scopeOf = new Map(scopeRows.map((s) => [s.verb, (s.epistemic === '1' ? 'e' : '') + (s.deontic === '1' ? 'd' : '')]));
 
+  const basisRows = parseCSV(read(root, 'data/ordering_basis.csv')).records;
+  const basisOf = new Map(basisRows.map((b) => [b.verb, b]));
+
   const predicates = records.map((r) => {
     const sense = (r.verb.match(/\.([a-z]+)$/) || [])[1] || '';
     const display = r.verb.replace(/\.[a-z]+$/, '').replace(/_/g, ' ');
@@ -115,6 +120,8 @@ export function buildData(root) {
     for (const k of binaryCols) p[k] = r[k] === '' ? null : Number(r[k]);  // null: not judged yet
     p.factivity = r.factivity;
     p.veridicality = r.veridicality;
+    p.ordering = r.ordering;  // '' = not coded yet
+    if (r.ordering) { const b = basisOf.get(r.verb) || {}; p.ordering_basis = b.basis || ''; p.ordering_checked = !!b.checked; }
     p.notes = r.notes;
     p.notesClean = cleanNotes(r.notes);
     return p;
@@ -168,7 +175,7 @@ export function buildData(root) {
   const anchorRows = fs.existsSync(path.join(root, 'data/gold_candidates.csv')) ? parseCSV(read(root, 'data/gold_candidates.csv')).records : [];
   const anchors = { clear: [], middling: [] };
   for (const a of anchorRows) anchors[a.llm === 'marginal' ? 'middling' : 'clear'].push(a.verb + '|' + a.feature);
-  return { header, records, binaryCols, shownCols, predicates, baked, stats, lex, frameV, goldRows, gold, anchorRows, anchors, scopeRows };
+  return { header, records, binaryCols, shownCols, predicates, baked, stats, lex, frameV, goldRows, gold, anchorRows, anchors, scopeRows, basisRows };
 }
 
 /** data.js — one predicate per line so diffs of judged data stay reviewable. */

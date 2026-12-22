@@ -106,12 +106,27 @@ function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatur
   );
 }
 
+// a property with a value in words (factivity, ordering …): the name opens its section
+function CatRow({ fk, children }) {
+  const f = DACE_FEATURES[fk];
+  const t = useTip();
+  return (
+    <div className="flag cat-flag">
+      <a className="flag-doc" href={f.url} target="_blank" rel="noopener"
+         onMouseEnter={(e) => t && t.show(e, <FeatureTipCard fk={fk} />)} onMouseLeave={() => t && t.hide()}>
+        <span className="flag-label">{f.label}</span>
+      </a>
+      {children}
+    </div>
+  );
+}
+
 function DetailBody({ p, accent, onFeatureClick }) {
   // group features by Part
   const groups = DACE_GROUPS.map((g) => ({
     g,
     keys: window.DACE_SHOWN_COLS.filter((k) => DACE_FEATURES[k] && DACE_FEATURES[k].group === g.key),
-  })).filter((x) => x.keys.length);
+  })).filter((x) => x.keys.length || (x.g.key === "F" && p.ordering));
   const profile = window.daceModalProfile(p);
   const customEx = window.DACE_CUSTOM_SENTENCES && window.DACE_CUSTOM_SENTENCES[p.verb];
   const example = customEx || (window.daceDefaultExample ? window.daceDefaultExample(p.verb, p.display, p.levin_class) : "");
@@ -150,24 +165,21 @@ function DetailBody({ p, accent, onFeatureClick }) {
             <div className="flag-grid">
               {keys.map((k) => <FlagRow key={k} fk={k} on={p[k] === 1} value={p[k]} p={p} accent={accent} verb={p.verb} display={p.display} levinClass={p.levin_class} onFeatureClick={onFeatureClick} />)}
               {g.key === "F" && profile && (
-                <div className="flag cat-flag">
-                  <span className="flag-label">Modal profile</span>
-                  <span className="cat-tag neu" title={DACE_MODAL_PROFILES[profile].def}>{DACE_MODAL_PROFILES[profile].label}</span>
-                </div>
+                <CatRow fk="modal_profile"><span className="cat-tag neu" title={DACE_MODAL_PROFILES[profile].def}>{DACE_MODAL_PROFILES[profile].label}</span></CatRow>
+              )}
+              {g.key === "F" && p.ordering && (
+                <CatRow fk="ordering"><CatTag kind="ordering" value={p.ordering} /></CatRow>
               )}
               {g.key === "D" && (
                 <React.Fragment>
-                  <div className="flag cat-flag">
-                    <span className="flag-label">Factivity</span>
-                    <CatTag kind="factivity" value={p.factivity} />
-                  </div>
-                  <div className="flag cat-flag">
-                    <span className="flag-label">Veridicality</span>
-                    <CatTag kind="veridicality" value={p.veridicality} />
-                  </div>
+                  <CatRow fk="factivity"><CatTag kind="factivity" value={p.factivity} /></CatRow>
+                  <CatRow fk="veridicality"><CatTag kind="veridicality" value={p.veridicality} /></CatRow>
                 </React.Fragment>
               )}
             </div>
+            {g.key === "F" && p.ordering_basis && (
+              <p className="flag-basis"><b>Why {p.ordering === "none" ? "no ordering" : p.ordering}:</b> {p.ordering_basis}{!p.ordering_checked && <span> First-pass value, not yet checked by the editor.</span>}</p>
+            )}
           </div>
         ))}
       </div>

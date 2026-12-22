@@ -63,12 +63,12 @@ check('data/predicates.csv — columns and allowed values', () => {
   const lead = ['verb', 'semantic_class', 'ahg_class', 'ahg_rofi', 'ahg_factive', 'ahg_alt_classes', 'ahg_subclass'];
   if (header.slice(0, lead.length).join() !== lead.join()) P.push(`header must start with ${lead.join(',')}`);
   if (header[header.length - 1] !== 'notes') P.push('the last column must be notes');
-  // DACE_FEATURES also documents the two categorical columns; only binary ones are feature columns
-  const feats = Object.keys(lex.DACE_FEATURES).filter((k) => !['factivity', 'veridicality'].includes(k));
+  // DACE_FEATURES also documents the categorical columns and the derived modal profile; only binary ones are feature columns
+  const feats = Object.keys(lex.DACE_FEATURES).filter((k) => !['cat', 'derived'].includes(lex.DACE_FEATURES[k].kind));
   const missing = feats.filter((k) => !binaryCols.includes(k)), extra = binaryCols.filter((k) => !feats.includes(k));
   if (missing.length) P.push('features defined in src/glossary.js but missing from the CSV: ' + missing.join(', '));
   if (extra.length) P.push('CSV columns with no DACE_FEATURES entry in src/glossary.js: ' + extra.join(', '));
-  const fac = Object.keys(lex.DACE_CATS.factivity.values), ver = Object.keys(lex.DACE_CATS.veridicality.values);
+  const fac = Object.keys(lex.DACE_CATS.factivity.values), ver = Object.keys(lex.DACE_CATS.veridicality.values), ord = Object.keys(lex.DACE_CATS.ordering.values);
   const sem = Object.keys(lex.DACE_CLASSES), ahg = Object.keys(lex.DACE_AHG_CLASSES);
   const seen = new Set();
   records.forEach((r, i) => {
@@ -79,7 +79,8 @@ check('data/predicates.csv — columns and allowed values', () => {
     if (!sem.includes(r.semantic_class)) P.push(`${at}: unknown semantic_class "${r.semantic_class}"`);
     if (!fac.includes(r.factivity)) P.push(`${at}: unknown factivity "${r.factivity}"`);
     if (!ver.includes(r.veridicality)) P.push(`${at}: unknown veridicality "${r.veridicality}"`);
-    // blank = not judged yet: only the modal features, which have no hand coding (§28)
+    if (r.ordering !== '' && !ord.includes(r.ordering)) P.push(`${at}: unknown ordering "${r.ordering}" (blank = not coded yet)`);
+    // blank = not judged yet: only the modal features, which have no hand coding (§§28–35)
     for (const k of binaryCols) if (!['0', '1', '5'].includes(r[k]) && !(r[k] === '' && lex.DACE_FEATURES[k].group === 'F')) P.push(`${at}: ${k} must be 0, 1 or 5 (marginal), not "${r[k]}"`);
     if (r.ahg_class === '') {
       if (r.ahg_rofi || r.ahg_factive || r.ahg_alt_classes || r.ahg_subclass) P.push(`${at}: AHG columns filled but ahg_class is empty`);
@@ -89,6 +90,22 @@ check('data/predicates.csv — columns and allowed values', () => {
       for (const a of r.ahg_alt_classes ? r.ahg_alt_classes.split(';') : []) if (!ahg.includes(a)) P.push(`${at}: unknown class "${a}" in ahg_alt_classes`);
     }
   });
+  return P;
+});
+
+check('data/ordering_basis.csv — a reason for every ordering value, and no others', () => {
+  const P = [];
+  const byVerb = new Map(records.map((r) => [r.verb, r]));
+  const seen = new Set();
+  for (const b of data.basisRows) {
+    const r = byVerb.get(b.verb);
+    if (seen.has(b.verb)) P.push(`${b.verb}: listed twice`);
+    seen.add(b.verb);
+    if (!r) P.push(`${b.verb}: not in predicates.csv`);
+    else if (r.ordering !== b.ordering) P.push(`${b.verb}: "${b.ordering}" here, "${r.ordering}" in predicates.csv`);
+    if (!b.basis || !b.coder) P.push(`${b.verb}: basis and coder must be filled`);
+  }
+  for (const r of records) if (r.ordering && !seen.has(r.verb)) P.push(`${r.verb}: has an ordering but no reason`);
   return P;
 });
 

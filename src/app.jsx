@@ -106,6 +106,9 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
         <FacetChips title="Veridicality"
           options={Object.keys(DACE_CATS.veridicality.values).map((v) => ({ v, label: v }))}
           selected={f.veridicality} onToggle={(v) => toggleSet("veridicality", v)} />
+        <FacetChips title="Ordering (coded for some predicates only)"
+          options={Object.keys(DACE_CATS.ordering.values).map((v) => ({ v, label: v }))}
+          selected={f.ordering} onToggle={(v) => toggleSet("ordering", v)} />
 
         <div className="facet">
           <div className="facet-title feat-title">
@@ -193,7 +196,7 @@ Object.assign(window, { DocViewer });
 const TWEAK_DEFAULTS = { direction: "reading", accent: "green", density: "cozy", dark: false };
 
 const emptyFilters = () => ({
-  query: "", classes: new Set(), ahgClasses: new Set(), ahgRofi: new Set(), levinClasses: new Set(), factivity: new Set(), veridicality: new Set(),
+  query: "", classes: new Set(), ahgClasses: new Set(), ahgRofi: new Set(), levinClasses: new Set(), factivity: new Set(), veridicality: new Set(), ordering: new Set(),
   features: {}, featureMode: "AND",
 });
 
@@ -299,7 +302,7 @@ function App() {
   }, []);
 
   const activeCount =
-    f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + Object.keys(f.features).length;
+    f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + f.ordering.size + Object.keys(f.features).length;
 
   const sortOpts = [
     { k: "verb|asc", label: "A → Z" }, { k: "verb|desc", label: "Z → A" },

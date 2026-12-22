@@ -43,14 +43,14 @@ window.daceCardButtons = function (fk) {
 // is this a legal answer to this card? (answers from before the 1–7 scale are not)
 window.daceIsResponse = function (fk, resp) { return Object.prototype.hasOwnProperty.call(window.daceCardButtons(fk), resp); };
 
-// how to read the modal on the §28 cards: rule out the other flavour, say nothing else
+// how to read the modal on the §§28–35 cards: rule out the other flavour, say nothing else
 const daceReadModal = function (fk) {
   if (/^(epi|harm)_(poss|nec)$/.test(fk)) return " Read the modal as about how likely it is that he was left-handed, not as an obligation, permission or ability.";
   const m = fk.match(/deon_(must|should)$/);
   return m ? " Read <i>" + m[1] + "</i> as about what he is obliged or supposed to do, not about what is likely." : "";
 };
 
-// The card's heading: { label, sec, def }. The modal cards (§28) have a neutral label of
+// The card's heading: { label, sec, def }. The modal cards (§§28–35) have a neutral label of
 // their own and no definition, so that nobody rates them from the idea of a harmonic modal.
 window.DACE_CARD_LABEL = {
   epi_base: "Plain that-clause", epi_poss: "might in the that-clause", epi_nec: "had to in the that-clause",

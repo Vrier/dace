@@ -33,7 +33,7 @@ window.DACE_UNJUDGED = ["phrasal", "be_copula"];
 // records Acceptable as 0 for these; daceTestSentence stars them when on.
 window.DACE_INVERTED = ["weak_island", "stative"];
 
-// --- modals in the complement (alternations.md §28) ---
+// --- modals in the complement (alternations.md §§28–35) ---
 // epi_*: an epistemic modal in the that-clause (might, had to), with the plain clause
 // as its control; deon_*: a deontic one (must, should). harm_*: does the sentence with
 // the modal say the same as the one without it (a harmonic modal)?
@@ -189,7 +189,7 @@ window.DACE_FRAMES = {
     derived_nominal:  "her [NOM] that he left",
     phrasal:          "She [VD] [that he was there].",
     be_copula:        "She is [glad / aware] [that he was wrong].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "She [VD] [that he was left-handed].",
     epi_poss:         "She [VD] [that he might be left-handed].",
     harm_poss:        "She [VD] that he might be left-handed \u2248 She [VD] that he was left-handed.",
@@ -244,7 +244,7 @@ window.DACE_FRAMES = {
     content_noun_fact:"[The fact that he left] [VD] her.",
     derived_nominal:  "her [NOM] that he had left",
     be_copula:        "She is [VN] [that he was wrong].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "She was [VN] [that he was left-handed].",
     epi_poss:         "She was [VN] [that he might be left-handed].",
     harm_poss:        "She was [VN] that he might be left-handed \u2248 She was [VN] that he was left-handed.",
@@ -282,7 +282,7 @@ window.DACE_FRAMES = {
     comp_exclamative: "She [VD] him [what a linguist he is].",
     stative:          "She is [VG] him that he is there.",
     content_noun_fact:"She [VD] him [the fact that he left].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "She [VD] him [that the buyer was left-handed].",
     epi_poss:         "She [VD] him [that the buyer might be left-handed].",
     harm_poss:        "She [VD] him that the buyer might be left-handed \u2248 She [VD] him that the buyer was left-handed.",
@@ -352,7 +352,7 @@ window.DACE_FRAMES = {
     comp_exclamative: null,
     np_comp_alt:      null,
     direct_speech:    null,
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "It [VD] [that he was left-handed].",
     epi_poss:         "It [VD] [that he might be left-handed].",
     harm_poss:        "It [VD] that he might be left-handed \u2248 It [VD] that he was left-handed.",
@@ -426,7 +426,7 @@ window.DACE_FRAMES = {
     derived_nominal:  "the [NOM] that he left",
     phrasal:          "It was [ADJ] [that he was there].",
     be_copula:        "It is [ADJ] [that he was wrong].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "It was [ADJ] [that he was left-handed].",
     epi_poss:         "It was [ADJ] [that he might be left-handed].",
     harm_poss:        "It was [ADJ] that he might be left-handed \u2248 It was [ADJ] that he was left-handed.",

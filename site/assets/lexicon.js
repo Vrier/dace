@@ -15,7 +15,7 @@ window.DACE_GROUPS = [
   { key: "C", label: "Complement–matrix interface", note: "Substitution and polarity that cross the clause boundary." },
   { key: "D", label: "Semantic & inferential properties", note: "Inference patterns over the truth and type of the complement." },
   { key: "E", label: "Morpholexical classification", note: "Properties of the predicate's own lexical form." },
-  { key: "F", label: "Modals in the complement", note: "Which modals the clause accepts, and whether they add anything to the attitude." },
+  { key: "F", label: "Modals and ordering", note: "Which modals the clause accepts, whether they add anything, and whether the attitude ranks possibilities." },
 ];
 
 // feature key -> { label, group, def, eg, sec, url, kind }
@@ -113,33 +113,38 @@ window.DACE_FEATURES = {
     def: "A copular <i>be</i> + adjective/noun predicate.", eg: "be glad / be aware that\u2026" ,
     test: "<em>She is [ADJ/N] [that he was wrong].</em> — copula + predicative adjective/noun embedding a clause." },
 
-  epi_base:         { label: "Plain clause (control)", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  epi_base:         { label: "Plain clause (control)", group: "F", sec: 28, url: ALT + "#28-epistemic-might",
     def: "The same <i>that</i>-clause without a modal: the baseline for the epistemic modals.", eg: "She hoped that he was left-handed.",
     test: "<em>She [VERB]-ed [that he was left-handed].</em>" },
-  epi_poss:         { label: "Epistemic might", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  epi_poss:         { label: "Epistemic might", group: "F", sec: 28, url: ALT + "#28-epistemic-might",
     def: "Accepts an epistemic possibility modal in its <i>that</i>-clause.", eg: "She hoped that he might be left-handed.",
     test: "<em>She [VERB]-ed [that he might be left-handed].</em> — read as about how likely it is." },
-  harm_poss:        { label: "Harmonic might", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  harm_poss:        { label: "Harmonic might", group: "F", sec: 29, url: ALT + "#29-harmonic-might",
     def: "<i>Might</i> in the complement can add little or nothing to the attitude (a harmonic modal).", eg: "She feared that he might be left-handed \u2248 She feared that he was left-handed.",
     test: "<em>She [VERB]-ed that he might be left-handed \u2248 She [VERB]-ed that he was left-handed.</em>" },
-  epi_nec:          { label: "Epistemic had to", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  epi_nec:          { label: "Epistemic had to", group: "F", sec: 30, url: ALT + "#30-epistemic-had-to",
     def: "Accepts an epistemic necessity modal in its <i>that</i>-clause.", eg: "She concluded that he had to be left-handed.",
     test: "<em>She [VERB]-ed [that he had to be left-handed].</em> — read as about how likely it is, not as an obligation." },
-  harm_nec:         { label: "Harmonic had to", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  harm_nec:         { label: "Harmonic had to", group: "F", sec: 31, url: ALT + "#31-harmonic-had-to",
     def: "Epistemic <i>had to</i> in the complement can add little or nothing to the attitude.", eg: "She concluded that he had to be left-handed \u2248 She concluded that he was left-handed.",
     test: "<em>She [VERB]-ed that he had to be left-handed \u2248 She [VERB]-ed that he was left-handed.</em>" },
-  deon_must:        { label: "Deontic must", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  deon_must:        { label: "Deontic must", group: "F", sec: 32, url: ALT + "#32-deontic-must",
     def: "Accepts deontic <i>must</i> in its <i>that</i>-clause.", eg: "She demanded that he must leave.",
     test: "<em>She [VERB]-ed [that he must leave].</em> — read as an obligation." },
-  harm_deon_must:   { label: "Harmonic must", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  harm_deon_must:   { label: "Harmonic must", group: "F", sec: 33, url: ALT + "#33-harmonic-must",
     def: "Deontic <i>must</i> in the complement says what the mandative subjunctive says.", eg: "She demanded that he must leave \u2248 She demanded that he leave.",
     test: "<em>She [VERB]-ed that he must leave \u2248 She [VERB]-ed that he leave.</em>" },
-  deon_should:      { label: "Deontic should", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  deon_should:      { label: "Deontic should", group: "F", sec: 34, url: ALT + "#34-deontic-should",
     def: "Accepts deontic <i>should</i> in its <i>that</i>-clause.", eg: "She demanded that he should leave.",
     test: "<em>She [VERB]-ed [that he should leave].</em> — read as an obligation." },
-  harm_deon_should: { label: "Harmonic should", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+  harm_deon_should: { label: "Harmonic should", group: "F", sec: 35, url: ALT + "#35-harmonic-should",
     def: "Deontic <i>should</i> in the complement says what the mandative subjunctive says.", eg: "She demanded that he should leave \u2248 She demanded that he leave.",
     test: "<em>She [VERB]-ed that he should leave \u2248 She [VERB]-ed that he leave.</em>" },
+  modal_profile:    { label: "Modal profile", group: "F", sec: 36, url: ALT + "#36-the-modal-profile", kind: "derived",
+    def: "Which epistemic modals the complement accepts: worked out from <i>might</i> and <i>had to</i>, not stored." },
+  ordering:         { label: "Ordering", group: "F", sec: 37, url: ALT + "#37-ordering", kind: "cat",
+    def: "Whether the predicate ranks possibilities, by preference or by likelihood, or only describes them.",
+    test: "<em>She [VERB]-ed [that he had won].</em> \u2014 does it say that some outcomes are better, or likelier, than others?" },
 };
 
 // categorical value glossaries
@@ -159,6 +164,15 @@ window.DACE_CATS = {
       "veridical":      { label: "veridical",      def: "Matrix truth entails complement truth." },
       "non-veridical":  { label: "non-veridical",  def: "Matrix truth entails nothing about complement truth." },
       "anti-veridical": { label: "anti-veridical", def: "Matrix truth entails complement falsity." },
+    }
+  },
+  // blank in the CSV = not coded yet, never "none" (alternations.md §37)
+  ordering: {
+    label: "Ordering",
+    values: {
+      "preference":     { label: "preference",     def: "Ranks possibilities by someone's wishes, aims or rules, or by how good or bad they are." },
+      "likelihood":     { label: "likelihood",     def: "Ranks possibilities by how likely they are, without presenting the clause as settled." },
+      "none":           { label: "none",           def: "Describes what the subject takes, says or finds to be so, with no ranking." },
     }
   }
 };
@@ -189,7 +203,7 @@ window.DACE_CLASSES = {
 window.DACE_SENSES = { oe: "object-experiencer sense", se: "subject-experiencer sense", impl: "implicative sense", ev: "evidential sense" };
 
 // csv: the site's own copy of data/predicates.csv (copied into site/data/ by the build)
-// Modal profile (alternations.md §28), derived from the two epistemic cells and never
+// Modal profile (alternations.md §36), derived from the two epistemic cells and never
 // stored: which kind of attitude the complement's modals point to. The profile does not
 // say that a predicate is preferential; it is the evidence for or against it.
 window.DACE_MODAL_PROFILES = {
@@ -237,7 +251,7 @@ window.DACE_FEATURE_PAIRS = {
   stative:          { good: "discover: She is discovering the answer.  (eventive)", bad: "know: *She is knowing the answer.  (stative)" },
   content_noun_fact:{ good: "She regretted the fact that he had left.", bad: "*She thought the fact that he had left." },
   derived_nominal:  { good: "believe \u2192 her belief that he had left", bad: "find out \u2192 *her find-out that he had left" },
-  // modals (§28): the examples use frames of their own, never a predicate that is judged
+  // modals (§§28–35): the examples use frames of their own, never a predicate that is judged
   epi_base:         { good: "It was common knowledge that he was left-handed.", bad: "*She tended that he was left-handed." },
   epi_poss:         { good: "She had a hunch that he might be left-handed.", bad: "*She tended that he might be left-handed." },
   harm_poss:        { good: "There was a possibility that he might be left-handed. \u2248 There was a possibility that he was left-handed.", bad: "There was proof that he might be left-handed. \u2260 There was proof that he was left-handed." },
@@ -682,7 +696,7 @@ window.DACE_UNJUDGED = ["phrasal", "be_copula"];
 // records Acceptable as 0 for these; daceTestSentence stars them when on.
 window.DACE_INVERTED = ["weak_island", "stative"];
 
-// --- modals in the complement (alternations.md §28) ---
+// --- modals in the complement (alternations.md §§28–35) ---
 // epi_*: an epistemic modal in the that-clause (might, had to), with the plain clause
 // as its control; deon_*: a deontic one (must, should). harm_*: does the sentence with
 // the modal say the same as the one without it (a harmonic modal)?
@@ -838,7 +852,7 @@ window.DACE_FRAMES = {
     derived_nominal:  "her [NOM] that he left",
     phrasal:          "She [VD] [that he was there].",
     be_copula:        "She is [glad / aware] [that he was wrong].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "She [VD] [that he was left-handed].",
     epi_poss:         "She [VD] [that he might be left-handed].",
     harm_poss:        "She [VD] that he might be left-handed \u2248 She [VD] that he was left-handed.",
@@ -893,7 +907,7 @@ window.DACE_FRAMES = {
     content_noun_fact:"[The fact that he left] [VD] her.",
     derived_nominal:  "her [NOM] that he had left",
     be_copula:        "She is [VN] [that he was wrong].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "She was [VN] [that he was left-handed].",
     epi_poss:         "She was [VN] [that he might be left-handed].",
     harm_poss:        "She was [VN] that he might be left-handed \u2248 She was [VN] that he was left-handed.",
@@ -931,7 +945,7 @@ window.DACE_FRAMES = {
     comp_exclamative: "She [VD] him [what a linguist he is].",
     stative:          "She is [VG] him that he is there.",
     content_noun_fact:"She [VD] him [the fact that he left].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "She [VD] him [that the buyer was left-handed].",
     epi_poss:         "She [VD] him [that the buyer might be left-handed].",
     harm_poss:        "She [VD] him that the buyer might be left-handed \u2248 She [VD] him that the buyer was left-handed.",
@@ -1001,7 +1015,7 @@ window.DACE_FRAMES = {
     comp_exclamative: null,
     np_comp_alt:      null,
     direct_speech:    null,
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "It [VD] [that he was left-handed].",
     epi_poss:         "It [VD] [that he might be left-handed].",
     harm_poss:        "It [VD] that he might be left-handed \u2248 It [VD] that he was left-handed.",
@@ -1075,7 +1089,7 @@ window.DACE_FRAMES = {
     derived_nominal:  "the [NOM] that he left",
     phrasal:          "It was [ADJ] [that he was there].",
     be_copula:        "It is [ADJ] [that he was wrong].",
-    // modals in the complement (§28); in scope: data/modal_scope.csv
+    // modals in the complement (§§28–35); in scope: data/modal_scope.csv
     epi_base:         "It was [ADJ] [that he was left-handed].",
     epi_poss:         "It was [ADJ] [that he might be left-handed].",
     harm_poss:        "It was [ADJ] that he might be left-handed \u2248 It was [ADJ] that he was left-handed.",
@@ -1270,14 +1284,14 @@ window.daceCardButtons = function (fk) {
 // is this a legal answer to this card? (answers from before the 1–7 scale are not)
 window.daceIsResponse = function (fk, resp) { return Object.prototype.hasOwnProperty.call(window.daceCardButtons(fk), resp); };
 
-// how to read the modal on the §28 cards: rule out the other flavour, say nothing else
+// how to read the modal on the §§28–35 cards: rule out the other flavour, say nothing else
 const daceReadModal = function (fk) {
   if (/^(epi|harm)_(poss|nec)$/.test(fk)) return " Read the modal as about how likely it is that he was left-handed, not as an obligation, permission or ability.";
   const m = fk.match(/deon_(must|should)$/);
   return m ? " Read <i>" + m[1] + "</i> as about what he is obliged or supposed to do, not about what is likely." : "";
 };
 
-// The card's heading: { label, sec, def }. The modal cards (§28) have a neutral label of
+// The card's heading: { label, sec, def }. The modal cards (§§28–35) have a neutral label of
 // their own and no definition, so that nobody rates them from the idea of a harmonic modal.
 window.DACE_CARD_LABEL = {
   epi_base: "Plain that-clause", epi_poss: "might in the that-clause", epi_nec: "had to in the that-clause",

@@ -146,6 +146,7 @@ function predicateMatches(p, f) {
   if (f.levinClasses.size && !f.levinClasses.has(p.levin_class)) return false;
   if (f.factivity.size && !f.factivity.has(p.factivity)) return false;
   if (f.veridicality.size && !f.veridicality.has(p.veridicality)) return false;
+  if (f.ordering.size && !f.ordering.has(p.ordering)) return false;
   const reqs = Object.entries(f.features);
   if (reqs.length) {
     const checks = reqs.map(([k, want]) => want === "on" ? p[k] === 1 : p[k] === 0);
@@ -409,15 +410,31 @@ function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatur
     on ? "\u25B8" : "\xB7"
   ));
 }
+function CatRow({ fk, children }) {
+  const f = DACE_FEATURES[fk];
+  const t = useTip();
+  return /* @__PURE__ */ React.createElement("div", { className: "flag cat-flag" }, /* @__PURE__ */ React.createElement(
+    "a",
+    {
+      className: "flag-doc",
+      href: f.url,
+      target: "_blank",
+      rel: "noopener",
+      onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement(FeatureTipCard, { fk })),
+      onMouseLeave: () => t && t.hide()
+    },
+    /* @__PURE__ */ React.createElement("span", { className: "flag-label" }, f.label)
+  ), children);
+}
 function DetailBody({ p, accent, onFeatureClick }) {
   const groups = DACE_GROUPS.map((g) => ({
     g,
     keys: window.DACE_SHOWN_COLS.filter((k) => DACE_FEATURES[k] && DACE_FEATURES[k].group === g.key)
-  })).filter((x) => x.keys.length);
+  })).filter((x) => x.keys.length || x.g.key === "F" && p.ordering);
   const profile = window.daceModalProfile(p);
   const customEx = window.DACE_CUSTOM_SENTENCES && window.DACE_CUSTOM_SENTENCES[p.verb];
   const example = customEx || (window.daceDefaultExample ? window.daceDefaultExample(p.verb, p.display, p.levin_class) : "");
-  return /* @__PURE__ */ React.createElement("div", { className: "detail" }, /* @__PURE__ */ React.createElement("div", { className: "detail-top" }, /* @__PURE__ */ React.createElement("div", { className: "detail-title" }, /* @__PURE__ */ React.createElement("h2", null, p.display), p.verb !== p.display && /* @__PURE__ */ React.createElement("code", { className: "detail-key" }, p.verb), (p.gloss || p.sense) && /* @__PURE__ */ React.createElement("div", { className: "detail-gloss" }, p.gloss || window.DACE_SENSES[p.sense] || p.sense), isEstimated(p) && /* @__PURE__ */ React.createElement("span", { className: "detail-est", title: "This predicate was imported from a source inventory (AHG 2017 appendix or a verb_classes.md members list). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation." }, "imported \xB7 est. features")), /* @__PURE__ */ React.createElement("div", { className: "detail-meta" }, p.ahg_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag ahg" }, "AHG"), /* @__PURE__ */ React.createElement(AhgChip, { p })), /* @__PURE__ */ React.createElement("span", { className: "class-label-tag sem" }, "Sem"), /* @__PURE__ */ React.createElement(ClassChip, { cls: p.semantic_class }), p.levin_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag levin" }, "Levin"), /* @__PURE__ */ React.createElement(LevinChip, { code: p.levin_class })), /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity }), /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality }))), /* @__PURE__ */ React.createElement(WiktionarySenses, { lemma: p.lemma, display: p.display }), example && /* @__PURE__ */ React.createElement("div", { className: "detail-example" }, /* @__PURE__ */ React.createElement("span", { className: "ex-tag" + (customEx ? " custom" : "") }, customEx ? "custom example" : "example"), /* @__PURE__ */ React.createElement("span", { className: "ex-text" }, example)), p.notesClean && /* @__PURE__ */ React.createElement("div", { className: "detail-notes" }, /* @__PURE__ */ React.createElement("span", { className: "notes-tag" }, "note"), p.notesClean), /* @__PURE__ */ React.createElement("div", { className: "flags-wrap" }, groups.map(({ g, keys }) => /* @__PURE__ */ React.createElement("div", { className: "flag-group", key: g.key }, /* @__PURE__ */ React.createElement("div", { className: "flag-group-head" }, /* @__PURE__ */ React.createElement("span", { className: "fgh-key" }, g.key), /* @__PURE__ */ React.createElement("span", { className: "fgh-label" }, g.label)), /* @__PURE__ */ React.createElement("div", { className: "flag-grid" }, keys.map((k) => /* @__PURE__ */ React.createElement(FlagRow, { key: k, fk: k, on: p[k] === 1, value: p[k], p, accent, verb: p.verb, display: p.display, levinClass: p.levin_class, onFeatureClick })), g.key === "F" && profile && /* @__PURE__ */ React.createElement("div", { className: "flag cat-flag" }, /* @__PURE__ */ React.createElement("span", { className: "flag-label" }, "Modal profile"), /* @__PURE__ */ React.createElement("span", { className: "cat-tag neu", title: DACE_MODAL_PROFILES[profile].def }, DACE_MODAL_PROFILES[profile].label)), g.key === "D" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "flag cat-flag" }, /* @__PURE__ */ React.createElement("span", { className: "flag-label" }, "Factivity"), /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity })), /* @__PURE__ */ React.createElement("div", { className: "flag cat-flag" }, /* @__PURE__ */ React.createElement("span", { className: "flag-label" }, "Veridicality"), /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality }))))))), /* @__PURE__ */ React.createElement("div", { className: "detail-foot" }, /* @__PURE__ */ React.createElement("a", { href: DACE_LINKS.csv, download: true }, "Download predicates.csv"), /* @__PURE__ */ React.createElement("a", { href: DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].url : DACE_LINKS.vc, target: "_blank", rel: "noopener" }, "Class in Verb Classes \u2197")));
+  return /* @__PURE__ */ React.createElement("div", { className: "detail" }, /* @__PURE__ */ React.createElement("div", { className: "detail-top" }, /* @__PURE__ */ React.createElement("div", { className: "detail-title" }, /* @__PURE__ */ React.createElement("h2", null, p.display), p.verb !== p.display && /* @__PURE__ */ React.createElement("code", { className: "detail-key" }, p.verb), (p.gloss || p.sense) && /* @__PURE__ */ React.createElement("div", { className: "detail-gloss" }, p.gloss || window.DACE_SENSES[p.sense] || p.sense), isEstimated(p) && /* @__PURE__ */ React.createElement("span", { className: "detail-est", title: "This predicate was imported from a source inventory (AHG 2017 appendix or a verb_classes.md members list). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation." }, "imported \xB7 est. features")), /* @__PURE__ */ React.createElement("div", { className: "detail-meta" }, p.ahg_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag ahg" }, "AHG"), /* @__PURE__ */ React.createElement(AhgChip, { p })), /* @__PURE__ */ React.createElement("span", { className: "class-label-tag sem" }, "Sem"), /* @__PURE__ */ React.createElement(ClassChip, { cls: p.semantic_class }), p.levin_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag levin" }, "Levin"), /* @__PURE__ */ React.createElement(LevinChip, { code: p.levin_class })), /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity }), /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality }))), /* @__PURE__ */ React.createElement(WiktionarySenses, { lemma: p.lemma, display: p.display }), example && /* @__PURE__ */ React.createElement("div", { className: "detail-example" }, /* @__PURE__ */ React.createElement("span", { className: "ex-tag" + (customEx ? " custom" : "") }, customEx ? "custom example" : "example"), /* @__PURE__ */ React.createElement("span", { className: "ex-text" }, example)), p.notesClean && /* @__PURE__ */ React.createElement("div", { className: "detail-notes" }, /* @__PURE__ */ React.createElement("span", { className: "notes-tag" }, "note"), p.notesClean), /* @__PURE__ */ React.createElement("div", { className: "flags-wrap" }, groups.map(({ g, keys }) => /* @__PURE__ */ React.createElement("div", { className: "flag-group", key: g.key }, /* @__PURE__ */ React.createElement("div", { className: "flag-group-head" }, /* @__PURE__ */ React.createElement("span", { className: "fgh-key" }, g.key), /* @__PURE__ */ React.createElement("span", { className: "fgh-label" }, g.label)), /* @__PURE__ */ React.createElement("div", { className: "flag-grid" }, keys.map((k) => /* @__PURE__ */ React.createElement(FlagRow, { key: k, fk: k, on: p[k] === 1, value: p[k], p, accent, verb: p.verb, display: p.display, levinClass: p.levin_class, onFeatureClick })), g.key === "F" && profile && /* @__PURE__ */ React.createElement(CatRow, { fk: "modal_profile" }, /* @__PURE__ */ React.createElement("span", { className: "cat-tag neu", title: DACE_MODAL_PROFILES[profile].def }, DACE_MODAL_PROFILES[profile].label)), g.key === "F" && p.ordering && /* @__PURE__ */ React.createElement(CatRow, { fk: "ordering" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "ordering", value: p.ordering })), g.key === "D" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(CatRow, { fk: "factivity" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity })), /* @__PURE__ */ React.createElement(CatRow, { fk: "veridicality" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality })))), g.key === "F" && p.ordering_basis && /* @__PURE__ */ React.createElement("p", { className: "flag-basis" }, /* @__PURE__ */ React.createElement("b", null, "Why ", p.ordering === "none" ? "no ordering" : p.ordering, ":"), " ", p.ordering_basis, !p.ordering_checked && /* @__PURE__ */ React.createElement("span", null, " First-pass value, not yet checked by the editor."))))), /* @__PURE__ */ React.createElement("div", { className: "detail-foot" }, /* @__PURE__ */ React.createElement("a", { href: DACE_LINKS.csv, download: true }, "Download predicates.csv"), /* @__PURE__ */ React.createElement("a", { href: DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].url : DACE_LINKS.vc, target: "_blank", rel: "noopener" }, "Class in Verb Classes \u2197")));
 }
 function DetailModal({ p, accent, onClose, onFeatureClick }) {
   useEffectD(() => {
@@ -781,6 +798,14 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
       selected: f.veridicality,
       onToggle: (v) => toggleSet("veridicality", v)
     }
+  ), /* @__PURE__ */ React.createElement(
+    FacetChips,
+    {
+      title: "Ordering (coded for some predicates only)",
+      options: Object.keys(DACE_CATS.ordering.values).map((v) => ({ v, label: v })),
+      selected: f.ordering,
+      onToggle: (v) => toggleSet("ordering", v)
+    }
   ), /* @__PURE__ */ React.createElement("div", { className: "facet" }, /* @__PURE__ */ React.createElement("div", { className: "facet-title feat-title" }, "Feature requirements", /* @__PURE__ */ React.createElement("div", { className: "mode-seg" }, /* @__PURE__ */ React.createElement("button", { className: f.featureMode === "AND" ? "on" : "", onClick: () => setF((s) => ({ ...s, featureMode: "AND" })) }, "all (AND)"), /* @__PURE__ */ React.createElement("button", { className: f.featureMode === "OR" ? "on" : "", onClick: () => setF((s) => ({ ...s, featureMode: "OR" })) }, "any (OR)"))), /* @__PURE__ */ React.createElement("div", { className: "feat-legend" }, "Click to require ", /* @__PURE__ */ React.createElement("b", { className: "lg-on" }, "present"), " \xB7 again for ", /* @__PURE__ */ React.createElement("b", { className: "lg-off" }, "absent"), " \xB7 again to clear"), groups.map(({ g, keys }) => /* @__PURE__ */ React.createElement("div", { className: "feat-group", key: g.key }, /* @__PURE__ */ React.createElement("div", { className: "feat-group-label" }, g.label), /* @__PURE__ */ React.createElement("div", { className: "feat-reqs" }, keys.map((k) => {
     const st = f.features[k];
     return /* @__PURE__ */ React.createElement(
@@ -845,6 +870,7 @@ const emptyFilters = () => ({
   levinClasses: /* @__PURE__ */ new Set(),
   factivity: /* @__PURE__ */ new Set(),
   veridicality: /* @__PURE__ */ new Set(),
+  ordering: /* @__PURE__ */ new Set(),
   features: {},
   featureMode: "AND"
 });
@@ -953,7 +979,7 @@ function App() {
       return { ...s, features: nf };
     });
   }, []);
-  const activeCount = f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + Object.keys(f.features).length;
+  const activeCount = f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + f.ordering.size + Object.keys(f.features).length;
   const sortOpts = [
     { k: "verb|asc", label: "A \u2192 Z" },
     { k: "verb|desc", label: "Z \u2192 A" },

@@ -9,7 +9,7 @@ This document describes the syntactic alternations, semantic properties, and mor
 - **Part C** (§§19–20): Complement–matrix interface phenomena
 - **Part D** (§§21–24): Semantic and inferential properties
 - **Part E** (§§25–27): Morpholexical classification
-- **Part F** (§28): Modals in the complement
+- **Part F** (§§28–37): Modals and ordering
 
 Within each Part, sections follow the column order in `predicates.csv` so that the database and documentation are directly cross-referenceable. Alternation sections follow the organisation of Levin (1993), with each alternation characterised by the syntactic frames a participating predicate may appear in, illustrated with numbered examples.
 
@@ -1160,83 +1160,352 @@ The `be_copula` column codes 1 for copular predicates, 0 for simplex verbals.
 
 ---
 
-# Part F — Modals in the complement
+# Part F — Modals and ordering
 
-*Which modals does the embedded clause accept, and do they add anything to the attitude? These columns are asked only of the predicates in `data/modal_scope.csv` and are not applicable elsewhere.*
+*Which modals does the embedded clause accept, do they add anything to the attitude, and does the attitude rank possibilities or only describe them? The eight modal columns are asked only of the predicates in `data/modal_scope.csv` and are not applicable elsewhere.*
+
+Anand & Hacquard (2013) show that attitude predicates differ in the epistemic
+modals they allow in their complement. The first four sections cover those
+modals (*might*, *had to*); the next four cover deontic *must* and *should*. Each
+modal has two columns, because two things have to be kept apart: whether the
+modal is **acceptable** in the clause, and whether it is **harmonic**, that is,
+whether the sentence says much the same without it. The last two sections cover
+what the modals are evidence for: the *modal profile* and the *ordering*.
 
 ---
 
-## 28. Modals in the Complement
+## 28. Epistemic Might
 
-Attitude predicates differ in the modals they allow in their *that*-clause.
-Anand & Hacquard (2013) show that epistemic modals are at home under predicates
-of acceptance, are split under predicates that also express a preference or a
-doubt, and are out under desideratives and directives:
+Some predicates accept a modal of epistemic possibility in their *that*-clause.
+*Might* is read as about how likely it is that the clause is true, not as about
+what is permitted:
 
-> (82)  a.  She concluded [that he **might** / **had to** be left-handed].  *(both)*  
->       b.  She hoped [that he **might** / ??**had to** be left-handed].  *(possibility only)*  
->       c.  \*She demanded [that he **might** / **had to** be left-handed].  *(neither)*
+> (82)  a.  She concluded [that he **might** be left-handed].  
+>       b.  She hoped [that he **might** be left-handed].  
+>       c.  \*She demanded [that he **might** be left-handed].
 
-*Had to* and *might* are meant epistemically throughout: how likely it is that
-he was left-handed, not what he was obliged or allowed to do.
+Predicates of acceptance (*believe*, *conclude*) take it freely. So do *hope*,
+*fear* and *doubt*, which reject the corresponding necessity modal (§30).
+Directives reject both.
 
-**Harmonic modals.** Being allowed is not the only question. A modal is
-*harmonic* when it matches the attitude and adds little of its own, and
-*non-harmonic* when it adds a second layer:
+**Tests.** *She [VERB]-ed [that he might be left-handed].* The complement
+describes a lasting state, so there is no reading about permission or ability,
+and *left-handed* is neither good nor bad, so it suits *hope* and *fear* alike.
+The same sentence with *was* in place of *might be* is rated too (`epi_base`, a
+control that the Explorer does not show). If the plain sentence is already bad,
+the modal has not been tested.
 
-> (83)  a.  She feared that he might be left-handed. ≈ She feared that he was.  
->       b.  She believed that he might be left-handed. ≠ She believed that he was.
+**What it shows.** An epistemic modal needs a body of information to quantify
+over, and under an attitude it takes the one the attitude supplies. A predicate
+that accepts *might* therefore has a component that describes how the subject
+takes the world to be. For *hope* and *fear* this is the evidence that they are
+not purely about preference.
 
-> (84)  a.  She demanded that he must leave. ≈ She demanded that he leave.  
->       b.  She demanded that he should leave. ≈ She demanded that he leave.
+**Participating classes:** expected of conjecture (§1.3), comprehend (§1.1),
+discover (§1.2) and say (§4.1) predicates, and of fear predicates (§2.2) and
+*hope*; not of order predicates (§6.1).
 
-A sentence can therefore be fine because the modal is harmonic, or because it is
-read with its full force. The acceptability columns cannot tell these apart, so
-each has a companion that asks about meaning.
+**Literature.** Anand & Hacquard (2013, *Semantics and Pragmatics* 6:8) is the
+source of the diagnostic; they build on the treatments of embedded
+epistemics in Hacquard (2006, 2010) and Yalcin (2007).
 
-**Columns.**
+---
 
-- `epi_poss`, `epi_nec`: is epistemic *might* / *had to* acceptable in the clause?
-- `harm_poss`, `harm_nec`: does the sentence with the modal say the same as the
-  one without it?
-- `deon_must`, `deon_should`: is deontic *must* / *should* acceptable? Asked of
-  predicates that take, or may take, the mandative subjunctive (§8).
-- `harm_deon_must`, `harm_deon_should`: does it say what the subjunctive says?
-- `epi_base`: the same clause with no modal. It is a control and is not shown in
-  the Explorer.
+## 29. Harmonic Might
+
+A modal is *harmonic* when it matches the attitude and adds little of its own.
+*Might* is harmonic under a predicate that already leaves the matter open:
+
+> (83)  a.  She feared that he **might** be left-handed.  
+>       b.  ≈ She feared that he was left-handed.
+>
+> (84)  a.  She believed that he **might** be left-handed.  
+>       b.  ≠ She believed that he was left-handed.
+
+In (83) both sentences report the same fear. In (84) they do not report the same
+belief: (84a) says only that she did not rule it out.
+
+**Tests.** *She [VERB]-ed that he might be left-handed ≈ She [VERB]-ed that he
+was left-handed.* The judge rates how close the first sentence is to saying what
+the second says. The question is asked only if the same judge rated the sentence
+with *might* 3 or more out of 7. The two need not be exact paraphrases: Anand &
+Hacquard report that *might* makes the feared possibility sound more remote under
+*be worried*, and less so under *hope*.
+
+**What it shows.** A sentence with *might* can be acceptable for two reasons:
+because the modal is harmonic, or because it is read with its full force. This
+column separates them. A high rating shows that a harmonic reading exists, not
+that it is the only one.
+
+**Participating classes:** expected of fear predicates (§2.2) and *hope*; not of
+*believe* or *know*.
+
+**Literature.** Anand & Hacquard (2013, §5.3) relate the pattern to modal
+concord. Portner (1997, *Natural Language Semantics* 5) discusses *may* under
+*hope* and *pray*, where it seems to mark mood. Moltmann (2018) discusses harmonic
+modals in complement clauses, and credits the term in this use to Kratzer.
+
+---
+
+## 30. Epistemic Had To
+
+Other predicates also accept a modal of epistemic necessity. *Had to* is read as
+a conclusion (it was certain, or nearly so), not as an obligation:
+
+> (85)  a.  She concluded [that he **had to** be left-handed].  
+>       b.  ??She hoped [that he **had to** be left-handed].  
+>       c.  \*She demanded [that he **had to** be left-handed].
+
+The contrast between (85a) and (85b) is the one that matters. *Conclude* and
+*hope* both accept *might* (§28), and only *conclude* accepts *had to*.
+
+**Tests.** *She [VERB]-ed [that he had to be left-handed].* The cost of the modal
+is the rating of the plain sentence minus the rating of this one. *Had to* is
+used, not *must*, because *must* is excluded under desideratives and directives
+on syntactic grounds, whatever its meaning (Anand & Hacquard 2013, fn. 1). Its
+drawback is that a reading about obligation is never far away, so the card asks
+the judge to set that reading aside.
+
+**What it shows.** A predicate that accepts necessity describes a settled state
+of information. One that accepts possibility but not necessity needs the matter
+to be open, as *hope*, *fear* and *doubt* do. Rejecting *had to* does not by itself
+show that a predicate expresses a preference: Anand & Hacquard's survey found
+necessity dispreferred under emotive factives as well.
+
+**Participating classes:** expected of conjecture (§1.3), comprehend (§1.1),
+discover (§1.2) and say (§4.1) predicates; resisted by emotive predicates (§§2.1,
+2.2, 3.1), desideratives (§5.1) and order predicates (§6.1).
+
+**Literature.** Anand & Hacquard (2013). They note that some speakers accept
+necessity under *doubt*, but only with contrastive focus on the modal, in reply to
+something already said or asked (fn. 24).
+
+---
+
+## 31. Harmonic Had To
+
+*Had to* is harmonic under a predicate that already presents its complement as
+settled:
+
+> (86)  a.  She concluded that he **had to** be left-handed.  
+>       b.  ≈ She concluded that he was left-handed.
+>
+> (87)  a.  She doubted that he **had to** be left-handed.  
+>       b.  ≠ She doubted that he was left-handed.
+
+In (87a) the doubt is about whether the matter is settled; in (87b) it is about
+whether he is left-handed.
+
+**Tests.** *She [VERB]-ed that he had to be left-handed ≈ She [VERB]-ed that he was
+left-handed*, asked only if the same judge rated the sentence with *had to* 3 or
+more out of 7.
+
+**What it shows.** If belief is truth in every world compatible with what the
+subject takes to be the case, then adding a necessity modal over the same worlds
+should change nothing, and *had to* should be harmonic. If it is not, the modal
+contributes something else, most plausibly that the subject got there by
+inference. The column therefore bears on whether necessity modals carry evidential
+meaning, as well as on the attitude.
+
+**Participating classes:** expected of conjecture (§1.3) and discover (§1.2)
+predicates.
+
+**Literature.** Anand & Hacquard (2013, §5.3). Zeijlstra (2007, *SALT* 17) treats
+modal concord in general as syntactic agreement.
+
+---
+
+## 32. Deontic Must
+
+Predicates that take the mandative subjunctive (§8) may also take a finite clause
+with *must*, read as an obligation:
+
+> (88)  a.  She insisted [that he **must** leave].  
+>       b.  She insisted [that he leave].
+
+*Must* has no past form, so it stays the same under a past-tense predicate.
+
+**Tests.** *She [VERB]-ed [that he must leave].* The card asks the judge to read
+*must* as about what he is obliged to do. The column is asked only of predicates
+that take, or may take, the subjunctive.
+
+**What it shows.** Verbs of saying pass this test easily, but for a different
+reason: *She said that he must leave* reports a claim about an obligation. So
+accepting *must* does not make a predicate directive. The companion column (§33)
+draws that line.
+
+**Participating classes:** order predicates (§6.1), important predicates (§6.2)
+and those say predicates (§4.1) that have a directive use (*insist*, *rule*,
+*decree*).
+
+**Literature.** See §8 on the mandative subjunctive.
+
+---
+
+## 33. Harmonic Must
+
+Deontic *must* is harmonic when the predicate itself imposes the obligation, so
+that the sentence says what the subjunctive says:
+
+> (89)  a.  She decreed that he **must** leave.  
+>       b.  ≈ She decreed that he leave.
+>
+> (90)  a.  She was concerned that he **must** leave.  
+>       b.  ≠ She was concerned that he leave.
+
+In (89a) there is one obligation, and the decree creates it. In (90a) the
+obligation exists independently, and she is concerned about it.
+
+**Tests.** *She [VERB]-ed that he must leave ≈ She [VERB]-ed that he leave*, asked
+only if the same judge rated the sentence with *must* 3 or more out of 7.
+
+**What it shows.** This is a positive test for directive meaning. The epistemic
+columns can only show that directives reject epistemic modals. This one shows that
+the predicate has a deontic force of its own for the modal to match. *Insist* has
+both uses: with *must* it can impose an obligation or assert that there is one.
+
+**Participating classes:** order (§6.1) and important (§6.2) predicates, and
+*decree*, *rule* and *insist* among say predicates (§4.1).
+
+**Literature.** Moltmann (2018) on harmonic modals; Zeijlstra (2007) on modal
+concord.
+
+---
+
+## 34. Deontic Should
+
+*Should* is the other modal that competes with the mandative subjunctive, above
+all in British and Irish English:
+
+> (91)  a.  She recommended [that he **should** leave].  
+>       b.  She recommended [that he leave].
+
+**Tests.** *She [VERB]-ed [that he should leave]*, with *should* read as about what
+he is supposed to do. *Must* and *should* have separate columns because predicates
+differ in the strength of modal they go with: *recommend* and *advise* suit
+*should* better than *must*.
+
+**What it shows.** *Should* has a second use that this column does not test. In
+British and Irish English it appears after evaluative predicates with no sense of
+obligation (*It was surprising that he should be so late*), where it is often
+called *putative*. The frame uses an action, *leave*, and asks for the reading
+about obligation, to keep that use out.
+
+**Participating classes:** as for §32, and more readily the weaker directives
+(*recommend*, *suggest*, *advise*, *urge*).
+
+**Literature.** See §8 on the mandative subjunctive.
+
+---
+
+## 35. Harmonic Should
+
+*Should* is harmonic when the sentence says what the subjunctive says:
+
+> (92)  a.  She urged that he **should** leave.  
+>       b.  ≈ She urged that he leave.
+>
+> (93)  a.  She mentioned that he **should** leave.  
+>       b.  ≠ She mentioned that he leave.
+
+**Tests.** *She [VERB]-ed that he should leave ≈ She [VERB]-ed that he leave*, asked
+only if the same judge rated the sentence with *should* 3 or more out of 7.
+
+**What it shows.** As in §33, a harmonic modal is one that the predicate's own
+meaning already supplies. For many British and Irish speakers *should* here simply
+is the mandative form, so this column is expected to follow `subjunctive_comp`
+more closely than §33 does.
+
+**Participating classes:** order (§6.1) and important (§6.2) predicates, and the
+directive uses of say (§4.1) and tell (§4.2) predicates.
+
+**Literature.** As for §33.
+
+---
+
+## 36. The Modal Profile
+
+The two epistemic columns (§§28, 30) give each predicate a *modal profile*. The
+Explorer works it out; it is not a column in `predicates.csv`.
+
+| Profile | *might* | *had to* | Expected of |
+|---|---|---|---|
+| representational | yes | yes | *believe*, *conclude* |
+| mixed | yes | no | *hope*, *fear* |
+| non-representational | no | no | *wish* |
+| unexpected | no | yes | — |
+
+No profile is shown if the plain clause is itself unacceptable, or if either modal
+is marginal or not yet judged.
+
+**What it shows.** The terms go back to Bolinger's (1968) division between
+attitudes that represent the world and attitudes that do not. Anand & Hacquard
+analyse the mixed predicates as hybrids: a part that describes the subject's
+information, which admits *might*, and a part that ranks possibilities, by
+preference for *hope* and *fear* and by likelihood for *doubt*.
+
+**What it does not show.** A mixed profile is not proof of an ordering. Factive
+predicates can resist necessity too: if the truth of the clause is taken for
+granted, it is odd to present it as an inference. That is why ordering is coded
+separately (§37). Nor does the profile test for *preferential* predicates in the
+sense of Uegaki & Sudo (2019), who define them by sensitivity to focus.
+
+**Literature.** Bolinger (1968, *Canadian Journal of Linguistics* 14:1); Anand &
+Hacquard (2013); Uegaki & Sudo (2019, *Natural Language Semantics* 27).
+
+---
+
+## 37. Ordering
+
+Some attitudes describe how the subject takes the world to be. Others rank
+possibilities, and in the usual terms need an *ordering source*: something that
+says which worlds are better, or likelier, than which. The `ordering` column
+records which kind of ranking, if any, the predicate expresses with a finite
+clause.
+
+> (94)  a.  She hoped [that he had won].  *(preference)*  
+>       b.  She doubted [that he had won].  *(likelihood)*  
+>       c.  She believed [that he had won].  *(none)*
+
+| Value | Meaning |
+|---|---|
+| `preference` | ranks possibilities by someone's wishes, aims or rules, or by how good or bad they are |
+| `likelihood` | ranks possibilities by how likely they are, without presenting the clause as settled |
+| `none` | describes what the subject takes, says or finds to be so, with no ranking |
+| *(blank)* | not coded yet; this does not mean *none* |
+
+*Preference* is meant broadly. It covers wishes (*want*), fears (*fear*), plans
+(*intend*), commands and permissions (*order*, *permit*) and what a goal or a rule
+requires (*be necessary*).
 
 **Tests.**
 
-*(a) Acceptability.* *She [VERB]-ed [that he might / had to be left-handed]*, and
-the same sentence with *was*. The complement is an individual-level state, which
-has no root reading under *had to* and no built-in good or bad value, so it suits
-*hope* and *fear* alike. The cost of a modal is the rating of the plain sentence
-minus the rating of the sentence with the modal.
+*(a) Settled belief.* A preference can survive certainty that things are
+otherwise: *She wishes he had won, though she knows he didn't*. *Hope* and *fear*
+cannot, since they also need the matter to be open.
 
-*(b) Meaning.* *She [VERB]-ed that he might be left-handed ≈ She [VERB]-ed that he
-was left-handed.* This is asked only if the same judge rated the sentence with
-the modal 3 or more out of 7. A high rating shows that a harmonic reading
-exists, not that it is the only one.
+*(b) Comparison.* A preference compares the clause with its alternatives: *She'd
+rather he won than drew*. A ranking by likelihood compares how probable they are.
 
-**What it shows.** The two epistemic columns give each predicate a *modal
-profile*, which the Explorer derives and the table does not store:
-*representational* (both modals), *mixed* (possibility only) or
-*non-representational* (neither, although the plain clause is fine). Anand &
-Hacquard analyse the mixed predicates as hybrids: a doxastic part, which admits
-the possibility modal, and an ordering, of preference for *hope* and *fear* and
-of likelihood for *doubt*. The profile is thus evidence on whether a predicate
-needs an ordering source. It is
-not by itself a test for *preferential* predicates in the sense of Uegaki & Sudo
-(2019), who define them by focus sensitivity.
+*(c) Focus.* With preferential predicates, moving the focus in the clause can
+change whether the sentence is true (Uegaki & Sudo 2019; Villalta 2008).
 
-**Participating classes:** conjecture (§1.3), comprehend (§1.1) and discover
-(§1.2) verbs are expected to take both epistemic modals; emotive predicates and
-*hope* to resist necessity; order verbs (§6.1) to take the deontic modals only.
+**How it is coded.** By hand, from the meaning of the predicate, and not from the
+modal columns, so that the two can be compared. So far it covers the desiderative
+and directive predicates and those that Anand, Grimshaw & Hacquard (2017) list as
+preference-reporting. These are first-pass values that have not been checked by the
+editor. The reason for each is in `data/ordering_basis.csv` and is shown with the
+value in the Explorer.
 
-**Literature.** Anand & Hacquard (2013, *Semantics and Pragmatics* 6:8) is the
-source of the diagnostic and of the split. Zeijlstra (2007, SALT 17) treats modal
-concord as syntactic agreement. Heim (1992, *Journal of Semantics* 9:3) gives the
-preference semantics for desire predicates. Uegaki & Sudo (2019, *Natural Language
-Semantics* 27) connect preferential predicates to the ban on interrogative
-complements.
+**Participating classes:** *preference* — want (§5.1), order (§6.1), important
+(§6.2) and part of regret (§2.1) and fear (§2.2). Whether all emotive and
+psych-causative predicates belong here is left open.
 
+**Literature.** Heim (1992, *Journal of Semantics* 9:3) analyses desire as a
+comparison between the worlds where the complement is true and those where it is
+not. Von Fintel (1999, *Journal of Semantics* 16:2) gives *want* a preference ordering
+over the worlds the subject believes possible. Villalta (2008, *Linguistics and Philosophy* 31:4) derives the
+Spanish subjunctive from comparison with alternatives. Uegaki & Sudo (2019, *Natural
+Language Semantics* 27) argue that preferential predicates that are not veridical
+cannot embed questions; White (2021, *Semantics and Pragmatics* 14:6) presents
+evidence that *hope* and *fear* can.

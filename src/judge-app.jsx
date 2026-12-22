@@ -15,7 +15,7 @@
 // works through the cells in their own fixed random order (seeded by account),
 // with the anchor cells (data/gold.csv, data/gold_candidates.csv) spread through it,
 // and about one judgement in RETEST_EVERY is followed by a test–retest repeat of an
-// older cell. A harmonic-modal card (§28) comes after the sentence with the modal, and
+// older cell. A harmonic-modal card (§§28–35) comes after the sentence with the modal, and
 // only if this judge rated that sentence DACE_GATE_MIN or more.
 
 const { useState, useEffect, useMemo, useRef, useCallback } = React;

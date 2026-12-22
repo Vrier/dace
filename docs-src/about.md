@@ -8,7 +8,7 @@ This is a preview release (version {{version}}). The data and documentation are 
 
 ## What the database contains
 
-DACE currently lists {{predicates}} predicates. Each is coded for {{features}} binary features, documented in [Alternations](#alternations), together with factivity and veridicality. Each predicate is classified three ways: into DACE's own {{semanticClasses}} semantic classes and {{levinClasses}} Levin-style subclasses, documented in [Verb Classes](#verb-classes), and into the four-way classification of Anand, Grimshaw & Hacquard (2017), labelled AHG in the interface.
+DACE currently lists {{predicates}} predicates. Each is coded for {{features}} binary features, documented in [Alternations](#alternations), together with factivity and veridicality and, for some predicates so far, [ordering](docs/alternations.html#37-ordering). Each predicate is classified three ways: into DACE's own {{semanticClasses}} semantic classes and {{levinClasses}} Levin-style subclasses, documented in [Verb Classes](#verb-classes), and into the four-way classification of Anand, Grimshaw & Hacquard (2017), labelled AHG in the interface.
 
 {{estimated}} predicates were imported from source inventories (the AHG appendix and the Verb Classes membership lists). Their classes follow the source, but their feature values are estimates that have not yet been annotated; the Explorer marks them *est.*
 
