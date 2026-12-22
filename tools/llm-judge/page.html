@@ -62,6 +62,7 @@ details p{font-size:13.5px;color:var(--ink-soft);max-width:68ch}
 table.t{border-collapse:collapse;font-size:13px;width:100%}.t th,.t td{padding:6px 10px 6px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}.t thead th{border-top:none;color:var(--ink-soft);font-weight:500;white-space:nowrap}
 .t td.n,.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.t tbody th{font-weight:600;white-space:nowrap}.t .s{font-family:var(--serif);font-size:16px;line-height:1.35;min-width:220px}.t .s small{display:block;font-family:var(--ui);font-size:12px;color:var(--ink-faint)}
 .t .md{font-weight:600}
+.controls+.controls,.feat+.controls{margin-top:14px}
 @media (max-width:560px){ .t .s{min-width:0;font-size:15px} .t th,.t td{padding-right:6px} .t thead th{font-size:12px} }
 input[type=search]{font:inherit;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:9px 12px;flex:1;min-width:0}
 </style>
@@ -69,7 +70,7 @@ input[type=search]{font:inherit;border-radius:9px;border:1px solid var(--line-st
 <body>
 <main>
   <h1>DACE LLM judge</h1>
-  <p class="lede">Run 3: three Claude models rate the Judge's cards from 1 to 7. Each is its own judge. The page uses your Claude plan's usage, needs to stay open, and stops at the first limit or error; Start carries on from there.</p>
+  <p class="lede">Run 3: three Claude models rate the Judge's cards from 1 to 7. Each is its own judge. The page uses your Claude plan's usage, and needs to stay open. It always carries on from where it stopped.</p>
 
   <section class="panel" aria-label="Progress">
     <div class="wide"><table class="t">
@@ -85,11 +86,17 @@ input[type=search]{font:inherit;border-radius:9px;border:1px solid var(--line-st
       <label for="model" class="feat">Model</label>
       <select id="model"><option value="all" selected>all three, in turn</option><option value="opus">Opus 5.6</option><option value="sonnet">Sonnet 5.6</option><option value="haiku">Haiku 5.5</option></select>
       <label for="set" class="feat">Cards</label>
-      <select id="set"><option value="anchors" selected>anchor cards first</option><option value="main">main features</option><option value="modal">modal features</option><option value="all">everything</option></select>
-      <label for="n" class="feat">Run</label>
-      <select id="n"><option value="1">1 block a model</option><option value="10">10 blocks a model</option><option value="100">100 blocks a model</option><option value="99999" selected>until finished</option></select>
-      <button id="run" class="primary" disabled>Start</button>
+      <select id="set"><option value="all" selected>everything, anchors first</option><option value="anchors">anchor cards only</option><option value="main">main features</option><option value="modal">modal features</option></select>
+    </div>
+    <div class="controls">
+      <button id="keep" class="primary" disabled>Keep going until done</button>
       <button id="stop" disabled>Stop</button>
+    </div>
+    <p class="feat">Stops only when these cards are finished or your Claude usage runs out. It waits and tries again after a passing error. Leave this page open and the screen on.</p>
+    <div class="controls">
+      <label for="n" class="feat">Or a short run</label>
+      <select id="n"><option value="1" selected>1 block a model</option><option value="10">10 blocks a model</option><option value="100">100 blocks a model</option></select>
+      <button id="run" disabled>Start</button>
     </div>
     <p class="feat" id="cost"></p>
     <div id="status" class="status" role="status">Loading…</div>
@@ -339,6 +346,48 @@ const WHY = {
   sampling_disabled: "Claude isn't available to this page for your account.",
   session_expired: "Your session has expired. Sign in again and start again.",
 };
+// "Keep going until done" rides out what passes by itself. A model whose usage is spent leaves the
+// run and the others carry on (a plan can limit one model alone); a model that is overloaded or
+// replaced sits out for a while. After WAITS.length failures in a row with no answer, it leaves too.
+const FATAL = new Set(["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed", "session_expired", "invalid_request", "prompt_too_large", "transform_error"]);
+const WAITS = [15000, 60000, 180000, 300000, 600000, 900000], ODD_MAX = 6;
+let KEEP = false;
+const nap = async (ms) => { for (const end = Date.now() + ms; Date.now() < end && !stopAsked;) await new Promise((r) => setTimeout(r, Math.min(500, end - Date.now()))); };
+const clock = (t) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+async function keepGoing(turn, want) {
+  let did = 0, skipped = 0, screen = null;
+  const t0 = Date.now(), left = [];
+  const wake = async () => { try { if (!document.hidden) screen = await navigator.wakeLock.request("screen"); } catch {} };  // keeps the screen on where the browser allows it
+  document.addEventListener("visibilitychange", wake); await wake();
+  for (const M of turn) { M.odd = M.tries = M.sweeps = 0; M.until = 0; }
+  const leave = (M, why) => { turn = turn.filter((x) => x !== M); left.push(why); };
+  try {
+    while (turn.length) {
+      if (stopAsked) return { text: "Stopped. Press the button again to carry on from here." };
+      const M = turn.reduce((a, b) => (b.until < a.until ? b : a));                             // the one that has waited longest
+      if (M.until > Date.now()) { say(`${turn.length > 1 ? "No model is" : M.label + " isn't"} answering just now. Trying again at ${clock(M.until)}.`); await nap(M.until - Date.now()); continue; }
+      say(`${M.label}: block ${(M.state.current !== null ? M.state.current : M.state.next) + 1}…` + (did ? ` ${did.toLocaleString()} blocks so far, about ${((Date.now() - t0) / did / 60000).toFixed(1)} min each.` : "") + (left.length ? " " + left.join(" ") : ""));
+      let x;
+      try { x = await runBlock(M, want); }
+      catch (e) { x = { kind: "busy", code: "saving failed", stop: `Saving failed (${(e && e.code) || "error"}).` }; }
+      M.until = Date.now();
+      if (!x) { did++; estimate(); continue; }
+      if (x.all) {
+        const missed = [...M.failed.keys()].filter((k) => want(k) && status(M, k) === "ask").length;
+        if (missed && M.sweeps++ < 3) { M.failed.clear(); continue; }                          // cards given up on get another go
+        turn = turn.filter((y) => y !== M); if (missed) skipped += missed;
+        continue;
+      }
+      if (stopAsked) continue;
+      if (x.kind === "fatal") return { text: x.stop, err: true };
+      if (x.kind === "spent") { leave(M, `${M.label}: usage limit reached.`); continue; }
+      if (M.tries >= WAITS.length) { leave(M, x.kind === "swapped" ? `${M.label} wasn't available, so it left the run.` : `${M.label} stopped answering (${x.code || "error"}), so it left the run.`); continue; }
+      M.until = Date.now() + WAITS[M.tries++];
+    }
+    const more = left.length ? " " + left.join(" ") : "";
+    return left.length ? { text: `Stopped after ${did.toLocaleString()} blocks.${more} Press the button again later to carry on from here.`, err: true } : { text: skipped ? `Finished, except for ${skipped.toLocaleString()} ratings that came back unreadable each time. Press the button again to retry them.` : "Finished: nothing in this selection is left to rate." };
+  } finally { document.removeEventListener("visibilitychange", wake); try { screen && await screen.release(); } catch {} }
+}
 // returns null (block done), {all: true} (nothing left), {stop: message} or {drop: message} (this model only)
 async function runBlock(M, want) {
   const blk = await currentBlock(M, want);
@@ -351,8 +400,14 @@ async function runBlock(M, want) {
       const call = todo.shift();
       let res;
       try { res = await sample(prompt(call.cells), { model: M.model, modelTier: "default", cache: false }); }
-      catch (e) { const c = e && e.code; end = end || { stop: WHY[c] || `${M.label} didn't answer a request (${c || "error"}). Start again to carry on.`, err: true }; return; }
-      if (res.modelApplied !== M.model) { end = { drop: `${M.label} isn't answering (another model did), so nothing from that request was kept.` }; return; }
+      catch (e) {
+        const c = e && e.code;
+        if (KEEP && (c === "refused" || c === "empty_completion") && ++M.odd < ODD_MAX) continue;  // left out: its cards come back in another block
+        end = end || { stop: WHY[c] || `${M.label} didn't answer a request (${c || "error"}). Start again to carry on.`, err: true,
+          code: c, kind: c === "rate_limited" ? (e.reason === "usage_limit" ? "spent" : "busy") : FATAL.has(c) ? "fatal" : "busy" };
+        return;
+      }
+      if (res.modelApplied !== M.model) { end = { drop: `${M.label} isn't answering (another model did), so nothing from that request was kept.`, kind: "swapped" }; return; }
       const arr = readReply(res.text), a = {}, bad = {};
       call.cells.forEach((key, i) => {
         const o = arr.find((x) => x.id === "c" + (i + 1)); if (!o) return;
@@ -366,11 +421,13 @@ async function runBlock(M, want) {
       });
       if (!Object.keys(a).length) {
         try { await db.collection("failures").doc(M.judge + "_" + n + "_" + call.key + "_" + Date.now()).set({ at: new Date().toISOString(), reply: String(res.text || "").slice(0, 20000) }); } catch {}
-        end = { stop: `${M.label}'s reply couldn't be read, so that request wasn't saved. Start again to carry on.`, err: true }; return;
+        if (KEEP && ++M.odd < ODD_MAX) continue;                                               // its cards come back in another block
+        end = { stop: `${M.label}'s reply couldn't be read, so that request wasn't saved. Start again to carry on.`, err: true, kind: "fatal" }; return;
       }
       calls[call.key] = Object.assign({ at: new Date().toISOString(), model: res.modelApplied, a }, Object.keys(bad).length ? { x: bad } : {});
       saving = saving.then(() => blockRef(M, n).update({ calls: JSON.parse(JSON.stringify(calls)) }));
       await saving;
+      M.odd = M.tries = 0;
       showCall(M, n, call, a);
     }
   };
@@ -390,9 +447,10 @@ async function runBlock(M, want) {
   render(); drawGrid();
   return null;
 }
-async function run() {
+async function run(keep) {
   if (running) return;
-  running = true; stopAsked = false; ui();
+  running = true; stopAsked = false; KEEP = keep === true; ui();
+  let kept = null;
   const want = inSet[$("set").value], rounds = +$("n").value, t0 = Date.now(), dropped = [];
   let turn = $("model").value === "all" ? all() : [MODELS[$("model").value]], did = 0, last = null, timer = null;
   try {
@@ -401,7 +459,8 @@ async function run() {
     else {
       timer = setInterval(() => beat().catch(() => {}), 60000);
       for (const M of turn) await load(M);  // another copy may have judged since this page opened
-      for (let i = 0; i < rounds && turn.length && !(last && last.stop); i++) {
+      if (KEEP) kept = await keepGoing(turn, want);
+      else for (let i = 0; i < rounds && turn.length && !(last && last.stop); i++) {
         for (const M of [...turn]) {
           say(`${M.label}: block ${(M.state.current !== null ? M.state.current : M.state.next) + 1}…` + (did ? ` About ${((Date.now() - t0) / did / 60000).toFixed(1)} min a block so far.` : ""));
           last = await runBlock(M, want);
@@ -415,12 +474,13 @@ async function run() {
   await dropLock();
   running = false; ui(); render(); drawGrid(); estimate();
   const tail = dropped.length ? " " + dropped.join(" ") : "";
-  if (last && last.stop) say(last.stop + tail, last.err || dropped.length > 0);
+  if (kept) say(kept.text, kept.err);
+  else if (last && last.stop) say(last.stop + tail, last.err || dropped.length > 0);
   else if (!turn.length && !dropped.length) say("Finished: nothing in this selection is left to rate.");
   else say(`Done: ${did} block${did === 1 ? "" : "s"} this run.` + tail, dropped.length > 0);
 }
 function ui() {
-  $("run").disabled = running || !sample; $("stop").disabled = !running;
+  $("run").disabled = $("keep").disabled = running || !sample; $("stop").disabled = !running;
   for (const id of ["model", "set", "n"]) $(id).disabled = running;
   $("export").disabled = $("export-old").disabled = running || !downloads;
 }
@@ -504,7 +564,8 @@ function estimate() {
   for (const M of Ms) { let a = 0, r = 0; for (const k of KEYS) if (want(k) && ["ask", "wait"].includes(status(M, k))) { if (ANCHOR.has(k)) a++; else r++; } req += Math.ceil(a / PER_CALL) * ANCHOR_PASSES + Math.ceil(r / PER_CALL); }
   $("cost").textContent = req ? `At most ${req.toLocaleString()} requests for this selection.` : "Nothing left in this selection.";
 }
-$("run").onclick = run;
+$("run").onclick = () => run(false);
+$("keep").onclick = () => run(true);
 $("stop").onclick = () => { stopAsked = true; $("stop").disabled = true; say("Stopping after the requests in progress…"); };
 $("export").onclick = exportRun;
 $("export-old").onclick = exportOld;
