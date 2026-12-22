@@ -1,9 +1,11 @@
 // judge-app.jsx — the DACE judgement tool, behind a login.
-// The judge rates the test SENTENCE: 1 acceptable, 0 unacceptable, 5 marginal,
-// 9 can't judge; 7 flags the cell for review (with an optional note). Responses are
-// logged raw, with the frame item and version and the exact sentence shown
-// (daceTestItem, frames.js); turning them into feature values — inverting
-// weak_island and stative — happens at consolidation (PLAN.md, "Judgement data").
+// The judge rates the test SENTENCE from 1 to 7 (keys 1–7; 9 can't judge). R marks
+// that it is better on another reading than the one asked about, F flags the cell for
+// review (with an optional note). Ratings are logged raw, with the frame item and
+// version and the exact sentence shown (daceTestItem, frames.js); turning them into
+// feature values — cut-offs, inverting weak_island and stative — happens at
+// consolidation (PLAN.md, "The 1–7 scale"). Three-point answers from before the scale
+// stay on the server but no longer count as judged here.
 // The derived-nominal question is a plain Yes / No (logged as acceptable /
 // unacceptable, so consolidation needs no special case); after Yes the judge types
 // the nominal form(s), saved as one comma-separated `nominal` event per predicate.
@@ -11,18 +13,21 @@
 // Every change is appended to the judge's event log on the server through
 // judge-sync.js (window.DACE_SYNC); nothing is kept in this browser. Each judge
 // works through the cells in their own fixed random order (seeded by account),
-// with the gold cells (data/gold.csv) spread through it, and about one judgement
-// in RETEST_EVERY is followed by a test–retest repeat of an older cell.
+// with the anchor cells (data/gold.csv, data/gold_candidates.csv) spread through it,
+// and about one judgement in RETEST_EVERY is followed by a test–retest repeat of an
+// older cell. A harmonic-modal card (§28) comes after the sentence with the modal, and
+// only if this judge rated that sentence DACE_GATE_MIN or more.
 
 const { useState, useEffect, useMemo, useRef, useCallback } = React;
 
 const SYNC = window.DACE_SYNC;
-// responses, their keys and colour classes (judge.css)
-const RESP = window.DACE_RESPONSE_BUTTONS; // src/judge-card.js
-const KEY_TO_RESP = Object.fromEntries(Object.entries(RESP).map(([r, o]) => [o.key, r]));
 const GOLD = window.DACE_GOLD || {};       // "verb|feature" -> expected response (data/gold.csv)
-const GOLD_EVERY = 25;                      // one gold cell per this many items, until they run out
-const RETEST_EVERY = 100;                   // about one repeat per this many judgements
+const ANCHORS = window.DACE_ANCHORS || { clear: [], middling: [] }; // cells every judge meets early (data/gold_candidates.csv)
+const ANCHOR_KEYS = new Set([...Object.keys(GOLD), ...ANCHORS.clear, ...ANCHORS.middling]);
+const CLEAR_KEYS = new Set([...Object.keys(GOLD).filter((k) => GOLD[k] !== "marginal"), ...ANCHORS.clear]);
+const ANCHOR_START = 10;                    // the queue opens with this many clear cells: the ends of the scale
+const ANCHOR_EVERY = 25;                    // then one anchor per this many items, until they run out
+const RETEST_EVERY = 50;                    // about one repeat per this many judgements
 const RETEST_MIN_AGE = 24 * 3600 * 1000;    // only cells judged at least a day ago
 const FEATURES = window.DACE_BINARY_COLS;
 const PREDS = window.DACE_PREDICATES;
@@ -35,17 +40,7 @@ const CLASS_COLORS = {
 
 function jkey(verb, feature) { return verb + "|" + feature; }
 
-// The feature value a response stands for (shown on the card only; consolidation
-// does this for real): for weak_island and stative (DACE_INVERTED) an acceptable
-// sentence means the feature is absent.
-function featureValue(fk, resp) {
-  if (resp === "marginal") return "5";
-  if (resp !== "acceptable" && resp !== "unacceptable") return null;
-  const has = resp === "acceptable";
-  return (window.DACE_INVERTED.includes(fk) ? !has : has) ? "1" : "0";
-}
-
-// phone layout below 700px: one-row header with a menu, 2×2 judgement buttons,
+// phone layout below 700px: one-row header with a menu, the scale in one row,
 // a bottom bar for moving through the queue (judge.css, @media (max-width: 700px))
 const NARROW_MQ = "(max-width: 700px)";
 function useNarrow() {
@@ -90,32 +85,58 @@ function judgeOrder(seedText) {
   return order;
 }
 
-// random order with the gold cells moved forward: one every GOLD_EVERY items
-function withGold(order) {
-  const isGold = (qi) => GOLD[jkey(QUEUE[qi].verb, QUEUE[qi].feature)] !== undefined;
-  const gold = order.filter(isGold), rest = order.filter((qi) => !isGold(qi));
-  const out = [];
+// random order with the anchor cells moved forward: ANCHOR_START clear ones to open
+// with, then one every ANCHOR_EVERY items
+function withAnchors(order) {
+  const keyOf = (qi) => jkey(QUEUE[qi].verb, QUEUE[qi].feature);
+  const anchors = order.filter((qi) => ANCHOR_KEYS.has(keyOf(qi))), rest = order.filter((qi) => !ANCHOR_KEYS.has(keyOf(qi)));
+  const out = anchors.filter((qi) => CLEAR_KEYS.has(keyOf(qi))).slice(0, ANCHOR_START);
+  const later = anchors.filter((qi) => !out.includes(qi));
   let g = 0;
   for (const qi of rest) {
     out.push(qi);
-    if (g < gold.length && out.length % GOLD_EVERY === GOLD_EVERY - 1) out.push(gold[g++]);
+    if (g < later.length && out.length % ANCHOR_EVERY === ANCHOR_EVERY - 1) out.push(later[g++]);
   }
-  while (g < gold.length) out.push(gold[g++]);
+  while (g < later.length) out.push(later[g++]);
   return out;
 }
-function makeOrder(mode, userId) { return mode === "csv" ? QUEUE.map((_, i) => i) : withGold(judgeOrder(userId)); }
+// a harmonic card never comes before the sentence it depends on: swap the two
+function gatesInOrder(order) {
+  const pos = new Array(order.length);
+  order.forEach((qi, i) => { pos[qi] = i; });
+  for (const [fk, dep] of Object.entries(window.DACE_GATE)) for (const p of PREDS) {
+    const h = QUEUE_INDEX[jkey(p.verb, fk)], d = QUEUE_INDEX[jkey(p.verb, dep)];
+    if (h === undefined || d === undefined || pos[h] > pos[d]) continue;
+    [order[pos[h]], order[pos[d]]] = [d, h];
+    [pos[h], pos[d]] = [pos[d], pos[h]];
+  }
+  return order;
+}
+function makeOrder(mode, userId) { return mode === "csv" ? QUEUE.map((_, i) => i) : gatesInOrder(withAnchors(judgeOrder(userId))); }
+
+// a harmonic card's standing for this judge: "ask", "wait" (the sentence with the modal
+// isn't rated yet) or "out" (it was rated below DACE_GATE_MIN, or couldn't be judged)
+function gateOf(verb, fk, judgements) {
+  const dep = window.DACE_GATE[fk];
+  if (!dep) return "ask";
+  const r = judgements[jkey(verb, dep)];
+  if (r === undefined) return "wait";
+  return Number(r) >= window.DACE_GATE_MIN ? "ask" : "out"; // can't judge → NaN → out
+}
+const GATED = QUEUE.filter((it) => window.DACE_GATE[it.feature]);
 
 // the judge's cache (verb -> data, format v2) flattened to the maps the UI works with
 function flatten(records) {
-  const judgements = {}, times = {}, flags = {}, notes = {}, sentences = {}, nominals = {};
+  const judgements = {}, times = {}, flags = {}, readings = {}, notes = {}, sentences = {}, nominals = {};
   for (const [verb, d] of Object.entries(records)) {
-    for (const [fk, v] of Object.entries(d.r || {})) if (RESP[v]) { judgements[jkey(verb, fk)] = v; times[jkey(verb, fk)] = (d.t || {})[fk]; }
+    for (const [fk, v] of Object.entries(d.r || {})) if (window.daceIsResponse(fk, v)) { judgements[jkey(verb, fk)] = v; times[jkey(verb, fk)] = (d.t || {})[fk]; }
     for (const fk of Object.keys(d.flags || {})) flags[jkey(verb, fk)] = true;
+    for (const fk of Object.keys(d.alt || {})) readings[jkey(verb, fk)] = true;
     for (const [fk, n] of Object.entries(d.notes || {})) notes[jkey(verb, fk)] = n;
     if (d.sentence) sentences[verb] = d.sentence;
     if (d.nominal) nominals[verb] = d.nominal;
   }
-  return { judgements, times, flags, notes, sentences, nominals };
+  return { judgements, times, flags, readings, notes, sentences, nominals };
 }
 
 function downloadBlob(text, filename, type) {
@@ -172,30 +193,32 @@ function LevinChip2({ code }) {
 }
 
 function TestSentence({ item }) {
-  const f = DACE_FEATURES[item.feature];
+  const head = window.daceCardHead(item.feature);
   const nomInfo = window.daceNominal ? window.daceNominal(item.verb, item.display) : null;
   const nominal = nomInfo ? nomInfo.nom : null;
   // judge mode: never starred (the judge decides) and the that-omission test without
   // "(that)" — the same rendering daceTestItem logs as the sentence judged (frames.js)
   let html = window.daceTestSentence ? window.daceTestSentence(item.feature, 1, item.levin, item.display, nominal, { judge: true }) : null;
   // a meaning question shows its two sentences one above the other
-  if (html && QTYPE[item.feature] === "meaning") html = html.replace(" \u2248 ", '.</div><div class="test-mean">can it mean</div><div class="test-line">');
+  const type = window.daceQuestionType(item.feature);
+  if (html && (type === "meaning" || type === "same")) html = html.replace(" \u2248 ", `.</div><div class="test-mean">${type === "same" ? "compared with" : "can it mean"}</div><div class="test-line">`);
   return (
     <div className="ts">
-      <div className="ts-def" dangerouslySetInnerHTML={{ __html: f ? f.def : "" }} />
+      {head.def && <div className="ts-def" dangerouslySetInnerHTML={{ __html: head.def }} />}
       <div className="ts-sentence" dangerouslySetInnerHTML={{ __html: html || "<em>No frame for this feature.</em>" }} />
     </div>
   );
 }
 
-// one predicate that clearly has the feature, one that clearly lacks it (glossary.js)
+// the reference pair (glossary.js): on every card, one example near each end of the scale
 function MinimalPair({ fk }) {
   const pr = window.DACE_FEATURE_PAIRS && window.DACE_FEATURE_PAIRS[fk];
   if (!pr) return null;
+  const rated = window.daceIsRated(fk);
   return (
     <div className="card-pair">
-      <span className="pair-ok"><i>✓</i> {pr.good}</span>
-      <span className="pair-bad"><i>✗</i> {pr.bad}</span>
+      <span className="pair-ok"><i>{rated ? "near 7" : "yes"}</i> {pr.good}</span>
+      <span className="pair-bad"><i>{rated ? "near 1" : "no"}</i> {pr.bad}</span>
     </div>
   );
 }
@@ -203,17 +226,30 @@ function MinimalPair({ fk }) {
 // repeat: a test–retest item — the judge's earlier response is not shown
 // the nominal forms a judge typed, stored as one comma-separated string
 const splitNoms = (s) => (s || "").split(/\s*[,;]\s*/).filter(Boolean);
-// question types and their buttons: src/judge-card.js (shared with the LLM judge)
-const QTYPE = window.DACE_QUESTION_TYPE;
+// the scale and the buttons: src/judge-card.js (shared with the LLM judges)
 const buttonsFor = (fk) => window.daceCardButtons(fk);
 
-function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudge, onFlag, onNote, onSentence, onNominal, onNext }) {
-  const f = DACE_FEATURES[item.feature];
-  const isNom = QTYPE[item.feature] === "nominal";
+// 1–7 in one row, the ends labelled above it
+function Scale({ fk, shown, onJudge }) {
+  const s = window.daceCardScale(fk);
+  return (
+    <div className="scale" role="group" aria-label={`Rating from 1, ${s.lo}, to 7, ${s.hi}`}>
+      <div className="scale-ends"><span><b>1</b> {s.lo}</span><span>{s.hi} <b>7</b></span></div>
+      <div className="scale-row">
+        {["1", "2", "3", "4", "5", "6", "7"].map((r) => (
+          <button key={r} className={"sb" + (shown === r ? " on" : "")} aria-pressed={shown === r}
+            onClick={(e) => { e.currentTarget.blur(); onJudge(r); }}>{r}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Card({ item, response, flagged, reading, gate, note, repeat, sentence, nominal, onJudge, onFlag, onReading, onNote, onSentence, onNominal, onNext }) {
+  const head = window.daceCardHead(item.feature);
+  const isNom = !window.daceIsRated(item.feature);
   const buttons = buttonsFor(item.feature);
   const shown = repeat ? undefined : response;
-  const fv = shown ? featureValue(item.feature, shown) : null;
-  const inverted = window.DACE_INVERTED.includes(item.feature);
   const defaultEx = useMemo(() => {
     const baked = window.DACE_BAKED_ANNOTATIONS && window.DACE_BAKED_ANNOTATIONS.sentences && window.DACE_BAKED_ANNOTATIONS.sentences[item.verb];
     return baked || (window.daceDefaultExample ? window.daceDefaultExample(item.verb, item.display, item.levin) : "");
@@ -249,8 +285,8 @@ function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudg
           </div>
         </div>
         <div className="card-right">
-          <div className="card-feat">{f ? f.label : item.feature}</div>
-          <div className="card-feat-sec">{f ? "§" + f.sec : ""}</div>
+          <div className="card-feat">{head.label}</div>
+          <div className="card-feat-sec">{head.sec ? "§" + head.sec : ""}</div>
         </div>
       </div>
 
@@ -259,18 +295,29 @@ function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudg
 
       <TestSentence item={item} />
 
+      {gate !== "ask" && (
+        <div className="card-gate">{gate === "wait"
+          ? "This card depends on the sentence with the modal, which you haven't rated yet. It will come round again once you have."
+          : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`}</div>
+      )}
+      {!isNom && <Scale fk={item.feature} shown={shown} onJudge={onJudge} />}
       <div className="judge-btns">
-        {Object.entries(buttons).map(([r, o]) => (
-          <button key={r} className={"jb " + o.cls + (shown === r ? " on" : "")} onClick={(e) => { e.currentTarget.blur(); onJudge(r); }}>
-            <kbd>{o.key}</kbd><span className="jb-l">{o.label}</span><span className="jb-s">{o.sub}</span>
+        {Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => (
+          <button key={r} className={"jb " + o.cls + (shown === r ? " on" : "")} aria-pressed={shown === r} onClick={(e) => { e.currentTarget.blur(); onJudge(r); }}>
+            <span className="jb-l"><kbd>{o.key}</kbd> {o.label}</span><span className="jb-s">{o.sub}</span>
           </button>
         ))}
-        <button className={"jb vflag" + (flagged ? " on" : "")} onClick={(e) => { e.currentTarget.blur(); onFlag(); }}>
-          <kbd>7</kbd><span className="jb-l">{flagged ? "Flagged" : "Flag"}</span><span className="jb-s">review later</span>
+        {!isNom && !repeat && (
+          <button className={"jb vread" + (reading ? " on" : "")} aria-pressed={!!reading} onClick={(e) => { e.currentTarget.blur(); onReading(); }}>
+            <span className="jb-l"><kbd>R</kbd> <i className="tick">{reading ? "☑" : "☐"}</i> Better on another reading</span><span className="jb-s">tick it, then rate the reading asked about</span>
+          </button>
+        )}
+        <button className={"jb vflag" + (flagged ? " on" : "")} aria-pressed={!!flagged} onClick={(e) => { e.currentTarget.blur(); onFlag(); }}>
+          <span className="jb-l"><kbd>F</kbd> {flagged ? "Flagged" : "Flag"}</span><span className="jb-s">review later</span>
         </button>
       </div>
       {shown !== undefined && (
-        <div className="card-current">Recorded: <b className={RESP[shown].cls}>{(buttons[shown] || RESP[shown]).label.toLowerCase()}</b>{inverted && fv !== null && fv !== "5" ? ` (feature value ${fv})` : ""}{flagged ? " · ⚑ flagged" : ""} — press a key or button to change</div>
+        <div className="card-current">Recorded: <b>{isNom || shown === "cant_judge" ? buttons[shown].label.toLowerCase() : `${shown} of 7`}</b>{reading ? " · better on another reading" : ""}{flagged ? " · ⚑ flagged" : ""}. Press a key or button to change it.</div>
       )}
       {flagged && (
         <label className="anno-field card-note">
@@ -316,6 +363,7 @@ function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudg
 }
 
 function Overview({ judgements, flags, onJump, onClose }) {
+  const judged = FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk));
   // onJump takes a QUEUE index; the app maps it into the judge's own order
   return (
     <div className="ov-scrim" onClick={onClose}>
@@ -325,23 +373,22 @@ function Overview({ judgements, flags, onJump, onClose }) {
           <button className="ov-close" onClick={onClose}>✕</button>
         </div>
         <div className="ov-legend">
-          <span><i className="sw v1" /> acceptable</span><span><i className="sw v0" /> unacceptable</span>
-          <span><i className="sw v5" /> marginal</span><span><i className="sw vcj" /> can't judge</span><span><i className="sw vu" /> unjudged</span><span><i className="sw vna" /> n/a</span>
+          <span className="ov-ramp">1 {["1", "2", "3", "4", "5", "6", "7"].map((r) => <i key={r} className={"sw r" + r} />)} 7</span>
+          <span><i className="sw v1" /> yes</span><span><i className="sw v0" /> no</span><span><i className="sw vcj" /> can't judge</span><span><i className="sw vu" /> unjudged</span><span><i className="sw vna" /> n/a</span>
           <span><i className="sw flag" /> flagged ⚑</span>
         </div>
         <div className="ov-grid-wrap">
           <table className="ov-grid">
-            <thead><tr><th className="ov-corner"></th>{FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk)).map((fk) => <th key={fk} className="ov-fh" title={DACE_FEATURES[fk]?.label}>{fk.slice(0, 4)}</th>)}</tr></thead>
+            <thead><tr><th className="ov-corner"></th>{judged.map((fk) => <th key={fk} className="ov-fh" title={DACE_FEATURES[fk]?.label}>{fk.replace(/^comp_/, "").replace("harm_deon_", "h_").replace("harm_", "h_").slice(0, 7)}</th>)}</tr></thead>
             <tbody>
               {PREDS.map((p, pi) => (
                 <tr key={p.verb}>
                   <td className="ov-vh">{p.display}</td>
-                  {FEATURES.map((fk) => {
+                  {judged.map((fk) => {
                     const j = judgements[jkey(p.verb, fk)];
                     const fl = flags[jkey(p.verb, fk)];
-                    if (window.DACE_UNJUDGED.includes(fk)) return null;
                     if (window.daceInapplicable(p.verb, fk)) return <td key={fk} className="ov-c vna" title="not applicable" />;
-                    const cls = j && RESP[j] ? RESP[j].cls : "vu";
+                    const cls = j !== undefined ? buttonsFor(fk)[j].cls : gateOf(p.verb, fk, judgements) === "out" ? "vna" : "vu";
                     return <td key={fk} className={"ov-c " + cls + (fl ? " flagged" : "")} onClick={() => onJump(QUEUE_INDEX[jkey(p.verb, fk)])} />;
                   })}
                 </tr>
@@ -471,7 +518,7 @@ function JudgesPanel({ onClose }) {
           {agree && agree.cells_multi > 0 && (
             <div className="jp-agree">
               {agree.cells_multi.toLocaleString()} cells judged by two or more judges: {Math.round((agree.agree / agree.cells_multi) * 100)}% agree
-              ({agree.disagree.toLocaleString()} disagreements; Can't judge left out).
+              ({agree.disagree.toLocaleString()} disagreements). Ratings agree if they are within one point; Can't judge is left out.
               {agree.pairs.map((p) => <div key={p.a + p.b} className="jp-pair">{p.a} × {p.b}: {p.agree}/{p.overlap}</div>)}
             </div>
           )}
@@ -556,12 +603,12 @@ function Judge({ user, onSignOut, onProfile }) {
   const POS_OF = useMemo(() => { const m = new Array(ORDER.length); ORDER.forEach((qi, pos) => { m[qi] = pos; }); return m; }, [ORDER]);
 
   const [state, setState] = useState(() => flatten(SYNC.all()));
-  const { judgements, times, flags, notes, sentences, nominals } = state;
+  const { judgements, times, flags, readings, notes, sentences, nominals } = state;
   const refreshState = useCallback(() => setState(flatten(SYNC.all())), []);
 
   const [pos, setPos] = useState(() => {
     const j = flatten(SYNC.all()).judgements;
-    const first = ORDER.findIndex((qi) => j[jkey(QUEUE[qi].verb, QUEUE[qi].feature)] === undefined);
+    const first = ORDER.findIndex((qi) => j[jkey(QUEUE[qi].verb, QUEUE[qi].feature)] === undefined && gateOf(QUEUE[qi].verb, QUEUE[qi].feature, j) === "ask");
     return first === -1 ? 0 : first;
   });
   const [showOverview, setShowOverview] = useState(false);
@@ -583,19 +630,27 @@ function Judge({ user, onSignOut, onProfile }) {
   const queued = QUEUE[ORDER[pos]];
   const item = repeatItem || queued;
   const judgedCount = Object.keys(judgements).length;
-  const remaining = TOTAL - judgedCount;
-  const pct = Math.round((judgedCount / TOTAL) * 100);
+  // harmonic cards this judge won't be asked, because the sentence with the modal is out
+  const skipped = useMemo(() => GATED.filter((it) => judgements[jkey(it.verb, it.feature)] === undefined && gateOf(it.verb, it.feature, judgements) === "out").length, [judgements]);
+  const remaining = TOTAL - judgedCount - skipped;
+  const pct = Math.round((judgedCount / (TOTAL - skipped)) * 100);
 
+  // the next item to ask, wrapping round once (a card may have been waiting for another)
   const nextUnjudgedFrom = useCallback((from, j) => {
-    let n = from + 1;
-    while (n < ORDER.length && j[jkey(QUEUE[ORDER[n]].verb, QUEUE[ORDER[n]].feature)] !== undefined) n++;
-    return n < ORDER.length ? n : -1;
+    for (let k = 1; k < ORDER.length; k++) {
+      const n = (from + k) % ORDER.length, it = QUEUE[ORDER[n]];
+      if (j[jkey(it.verb, it.feature)] === undefined && gateOf(it.verb, it.feature, j) === "ask") return n;
+    }
+    return -1;
   }, [ORDER]);
 
-  // a random cell this judge answered at least a day ago (not the current one)
+  // a random cell this judge answered at least a day ago (not the current one): half the
+  // time an anchor cell, so that drift along the scale shows on the same sentences
   const pickRepeat = useCallback((exceptKey) => {
     const now = Date.now();
-    const keys = Object.keys(judgements).filter((k) => k !== exceptKey && times[k] && now - Date.parse(times[k]) >= RETEST_MIN_AGE);
+    const old = Object.keys(judgements).filter((k) => k !== exceptKey && times[k] && now - Date.parse(times[k]) >= RETEST_MIN_AGE);
+    const anchors = old.filter((k) => ANCHOR_KEYS.has(k));
+    const keys = anchors.length && Math.random() < 0.5 ? anchors : old;
     if (!keys.length) return null;
     const qi = QUEUE_INDEX[keys[Math.floor(Math.random() * keys.length)]];
     return qi === undefined ? null : QUEUE[qi];
@@ -615,7 +670,7 @@ function Judge({ user, onSignOut, onProfile }) {
     const ti = window.daceTestItem(item.feature, item.levin, item.display);
     SYNC.record({ verb: item.verb, feature: item.feature, kind: "judge", response: resp,
       item: ti ? ti.item : item.feature + ":none", frame_v: ti ? ti.frame_v : 0, sentence: ti ? (ti.text || "") : "",
-      gold: GOLD[key] !== undefined, repeat: !!repeatItem });
+      gold: ANCHOR_KEYS.has(key), repeat: !!repeatItem });
     if (repeatItem) { setRepeatItem(null); return; } // the queue position already moved on
     // changing a nominal Yes to No withdraws the forms typed for it
     if (item.feature === "derived_nominal" && resp === "unacceptable" && (SYNC.get(item.verb) || {}).nominal) {
@@ -634,6 +689,12 @@ function Judge({ user, onSignOut, onProfile }) {
     SYNC.record({ verb: item.verb, feature: item.feature, kind: on ? "unflag" : "flag" });
     refreshState();
   }, [item, flags, refreshState]);
+  const markReading = useCallback(() => {
+    if (!item || repeatItem || !window.daceIsRated(item.feature)) return;
+    const on = !!readings[jkey(item.verb, item.feature)];
+    SYNC.record({ verb: item.verb, feature: item.feature, kind: on ? "unreading" : "reading" });
+    refreshState();
+  }, [item, repeatItem, readings, refreshState]);
   const setNote = useCallback((it, val) => {
     SYNC.record({ verb: it.verb, feature: it.feature, kind: "note", response: (val || "").trim() });
     refreshState();
@@ -663,17 +724,20 @@ function Judge({ user, onSignOut, onProfile }) {
     function onKey(e) {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (showOverview || showJudges) return;
-      const resp = KEY_TO_RESP[e.key];
+      if (e.ctrlKey || e.metaKey || e.altKey) return; // the browser's own shortcuts
+      const hit = item && Object.entries(buttonsFor(item.feature)).find(([, o]) => o.key === e.key);
+      const k = e.key.toLowerCase();
       // preventDefault: a Yes moves the cursor into the nominal box, which must not get the "1"
-      if (resp && (!item || buttonsFor(item.feature)[resp])) { e.preventDefault(); judge(resp); }
-      else if (e.key === "7") flag();
+      if (hit) { e.preventDefault(); judge(hit[0]); }
+      else if (k === "f") flag();
+      else if (k === "r") markReading();
       else if (e.key === "ArrowRight" || e.key === "ArrowDown") go(1);
       else if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(-1);
-      else if (e.key.toLowerCase() === "u") nextUnjudged();
+      else if (k === "u") nextUnjudged();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [judge, flag, go, nextUnjudged, showOverview, showJudges, item]);
+  }, [judge, flag, markReading, go, nextUnjudged, showOverview, showJudges, item]);
 
   function signOut() {
     if (saveSt.pending && !confirm(saveSt.pending + " change(s) haven't reached the server yet. Sign out anyway and lose them?")) return;
@@ -733,9 +797,11 @@ function Judge({ user, onSignOut, onProfile }) {
           {item && <Card item={item} repeat={!!repeatItem}
             response={judgements[jkey(item.verb, item.feature)]}
             flagged={!!flags[jkey(item.verb, item.feature)]}
+            reading={!repeatItem && !!readings[jkey(item.verb, item.feature)]}
+            gate={repeatItem || judgements[jkey(item.verb, item.feature)] !== undefined ? "ask" : gateOf(item.verb, item.feature, judgements)}
             note={notes[jkey(item.verb, item.feature)]}
             sentence={sentences[item.verb]} nominal={nominals[item.verb]}
-            onJudge={judge} onFlag={flag} onNote={setNote} onSentence={setSentence} onNominal={setNominal}
+            onJudge={judge} onFlag={flag} onReading={markReading} onNote={setNote} onSentence={setSentence} onNominal={setNominal}
             onNext={() => advance(jkey(item.verb, item.feature))} />}
           <button className="next-unjudged" onClick={nextUnjudged}>Skip to next unjudged →  <kbd>U</kbd></button>
         </div>
@@ -752,11 +818,10 @@ function Judge({ user, onSignOut, onProfile }) {
       )}
 
       <footer className="foot">
-        <span className="kb"><kbd>1</kbd> Acceptable</span>
-        <span className="kb"><kbd>0</kbd> Unacceptable</span>
-        <span className="kb"><kbd>5</kbd> Marginal</span>
+        <span className="kb"><kbd>1</kbd>–<kbd>7</kbd> Rate</span>
         <span className="kb"><kbd>9</kbd> Can't judge</span>
-        <span className="kb"><kbd>7</kbd> Flag</span>
+        <span className="kb"><kbd>R</kbd> Better on another reading</span>
+        <span className="kb"><kbd>F</kbd> Flag</span>
         <span className="kb"><kbd>←</kbd><kbd>→</kbd> Back / forward</span>
         <span className="kb"><kbd>U</kbd> Next unjudged</span>
         <span className="foot-note">Saved to your account as you go.</span>

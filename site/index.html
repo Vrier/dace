@@ -100,9 +100,11 @@ button { font-family:inherit; cursor:pointer; }
 .fdot { width:9px; height:9px; border-radius:50%; border:1.5px solid var(--line-strong); display:inline-block; }
 .fdot.on { border:none; }
 .fdot.na { border-style:dotted; opacity:.55; }
+.fdot.unk { border:none; height:1.5px; border-radius:0; background:var(--line-strong); vertical-align:middle; }
 /* marginal (5): half-filled; judged-cell provenance (data/cells.csv) as a ring */
 .fdot.marg { background:linear-gradient(90deg, var(--acc, var(--ink-soft)) 50%, transparent 50%); }
 .fdot.st-provisional { outline:1px dotted var(--ink-faint); outline-offset:1.5px; }
+.fdot.st-llm { outline:1px dashed var(--ink-faint); outline-offset:1.5px; }
 .fdot.st-contested { outline:1.5px solid var(--neg); outline-offset:1.5px; }
 .fdot.st-adjudicated { outline:1px solid var(--ink-soft); outline-offset:1.5px; }
 .fdot { flex-shrink:0; }
@@ -448,8 +450,8 @@ button { font-family:inherit; cursor:pointer; }
 <div id="root"></div>
 <noscript><p style="font-family:Georgia,serif;padding:24px;color:#eceae4">The DACE Explorer needs JavaScript. The full table is available as <a style="color:#5fb98f" href="data/predicates.csv">predicates.csv</a>.</p></noscript>
 <script src="assets/react.js?v=731d621c18"></script>
-<script src="assets/data.js?v=7094864891"></script>
-<script src="assets/lexicon.js?v=29ddf40230"></script>
-<script src="assets/explorer.js?v=8b67a6795c"></script>
+<script src="assets/data.js?v=9717f903a4"></script>
+<script src="assets/lexicon.js?v=41cf899806"></script>
+<script src="assets/explorer.js?v=1f3b1b582a"></script>
 </body>
 </html>

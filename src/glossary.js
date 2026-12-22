@@ -13,6 +13,7 @@ window.DACE_GROUPS = [
   { key: "C", label: "Complement–matrix interface", note: "Substitution and polarity that cross the clause boundary." },
   { key: "D", label: "Semantic & inferential properties", note: "Inference patterns over the truth and type of the complement." },
   { key: "E", label: "Morpholexical classification", note: "Properties of the predicate's own lexical form." },
+  { key: "F", label: "Modals in the complement", note: "Which modals the clause accepts, and whether they add anything to the attitude." },
 ];
 
 // feature key -> { label, group, def, eg, sec, url, kind }
@@ -109,6 +110,34 @@ window.DACE_FEATURES = {
   be_copula:        { label: "Copular",              group: "E", sec: 27, url: ALT + "#27-copular-be-adjectivenoun-constructions",
     def: "A copular <i>be</i> + adjective/noun predicate.", eg: "be glad / be aware that\u2026" ,
     test: "<em>She is [ADJ/N] [that he was wrong].</em> — copula + predicative adjective/noun embedding a clause." },
+
+  epi_base:         { label: "Plain clause (control)", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "The same <i>that</i>-clause without a modal: the baseline for the epistemic modals.", eg: "She hoped that he was left-handed.",
+    test: "<em>She [VERB]-ed [that he was left-handed].</em>" },
+  epi_poss:         { label: "Epistemic might", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Accepts an epistemic possibility modal in its <i>that</i>-clause.", eg: "She hoped that he might be left-handed.",
+    test: "<em>She [VERB]-ed [that he might be left-handed].</em> — read as about how likely it is." },
+  harm_poss:        { label: "Harmonic might", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "<i>Might</i> in the complement can add little or nothing to the attitude (a harmonic modal).", eg: "She feared that he might be left-handed \u2248 She feared that he was left-handed.",
+    test: "<em>She [VERB]-ed that he might be left-handed \u2248 She [VERB]-ed that he was left-handed.</em>" },
+  epi_nec:          { label: "Epistemic had to", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Accepts an epistemic necessity modal in its <i>that</i>-clause.", eg: "She concluded that he had to be left-handed.",
+    test: "<em>She [VERB]-ed [that he had to be left-handed].</em> — read as about how likely it is, not as an obligation." },
+  harm_nec:         { label: "Harmonic had to", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Epistemic <i>had to</i> in the complement can add little or nothing to the attitude.", eg: "She concluded that he had to be left-handed \u2248 She concluded that he was left-handed.",
+    test: "<em>She [VERB]-ed that he had to be left-handed \u2248 She [VERB]-ed that he was left-handed.</em>" },
+  deon_must:        { label: "Deontic must", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Accepts deontic <i>must</i> in its <i>that</i>-clause.", eg: "She demanded that he must leave.",
+    test: "<em>She [VERB]-ed [that he must leave].</em> — read as an obligation." },
+  harm_deon_must:   { label: "Harmonic must", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Deontic <i>must</i> in the complement says what the mandative subjunctive says.", eg: "She demanded that he must leave \u2248 She demanded that he leave.",
+    test: "<em>She [VERB]-ed that he must leave \u2248 She [VERB]-ed that he leave.</em>" },
+  deon_should:      { label: "Deontic should", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Accepts deontic <i>should</i> in its <i>that</i>-clause.", eg: "She demanded that he should leave.",
+    test: "<em>She [VERB]-ed [that he should leave].</em> — read as an obligation." },
+  harm_deon_should: { label: "Harmonic should", group: "F", sec: 28, url: ALT + "#28-modals-in-the-complement",
+    def: "Deontic <i>should</i> in the complement says what the mandative subjunctive says.", eg: "She demanded that he should leave \u2248 She demanded that he leave.",
+    test: "<em>She [VERB]-ed that he should leave \u2248 She [VERB]-ed that he leave.</em>" },
 };
 
 // categorical value glossaries
@@ -158,6 +187,22 @@ window.DACE_CLASSES = {
 window.DACE_SENSES = { oe: "object-experiencer sense", se: "subject-experiencer sense", impl: "implicative sense", ev: "evidential sense" };
 
 // csv: the site's own copy of data/predicates.csv (copied into site/data/ by the build)
+// Modal profile (alternations.md §28), derived from the two epistemic cells and never
+// stored: which kind of attitude the complement's modals point to. The profile does not
+// say that a predicate is preferential; it is the evidence for or against it.
+window.DACE_MODAL_PROFILES = {
+  representational: { label: "representational", def: "Takes both possibility and necessity modals, as attitudes of acceptance do (believe, conclude)." },
+  mixed:            { label: "mixed", def: "Takes a possibility modal but resists a necessity modal, as attitudes with a preference or likelihood ordering do (hope, fear, doubt)." },
+  neither:          { label: "non-representational", def: "Resists both modals although the plain clause is fine, as desideratives do (wish)." },
+  unexpected:       { label: "unexpected", def: "Takes a necessity modal but resists a possibility modal." },
+};
+window.daceModalProfile = function (p) {
+  if (!(p.modal || "").includes("e") || p.epi_base === 0) return null;
+  const a = p.epi_poss, b = p.epi_nec;
+  if (![0, 1].includes(a) || ![0, 1].includes(b)) return null;  // not judged yet, or marginal
+  return a ? (b ? "representational" : "mixed") : b ? "unexpected" : "neither";
+};
+
 window.DACE_LINKS = { alt: ALT, vc: VC, csv: "data/predicates.csv" };
 
 // Minimal pairs shown under the Judge's question: one predicate that clearly has
@@ -184,12 +229,22 @@ window.DACE_FEATURE_PAIRS = {
   ditransitive:     { good: "She told him that it was over.",           bad: "*She said him that it was over." },
   factive_passive:  { good: "He was told that the meeting was cancelled.", bad: "*He was known that he was guilty." },
   neg_raising:      { good: "I didn\u2019t think that he left \u2248 I thought that he didn\u2019t.", bad: "I didn\u2019t know that he left \u2260 I knew that he didn\u2019t." },
-  weak_island:      { good: "How did she say that he fixed it __?  (bridge: feature value 0)", bad: "*How did she regret that he fixed it __?  (island: feature value 1)" },
+  weak_island:      { good: "How did she say that he fixed it __?  (bridge)", bad: "*How did she regret that he fixed it __?  (weak island)" },
   pro_complement:   { good: "Had he left? \u2014 She thought so.",     bad: "*Had he left? \u2014 She regretted so." },
   npi_licenser:     { good: "I doubt he has any money.",                bad: "*I think he has any money." },
-  stative:          { good: "discover: She is discovering the answer.  (eventive: feature value 0)", bad: "know: *She is knowing the answer.  (stative: feature value 1)" },
+  stative:          { good: "discover: She is discovering the answer.  (eventive)", bad: "know: *She is knowing the answer.  (stative)" },
   content_noun_fact:{ good: "She regretted the fact that he had left.", bad: "*She thought the fact that he had left." },
   derived_nominal:  { good: "believe \u2192 her belief that he had left", bad: "find out \u2192 *her find-out that he had left" },
+  // modals (§28): the examples use frames of their own, never a predicate that is judged
+  epi_base:         { good: "It was common knowledge that he was left-handed.", bad: "*She tended that he was left-handed." },
+  epi_poss:         { good: "She had a hunch that he might be left-handed.", bad: "*She tended that he might be left-handed." },
+  harm_poss:        { good: "There was a possibility that he might be left-handed. \u2248 There was a possibility that he was left-handed.", bad: "There was proof that he might be left-handed. \u2260 There was proof that he was left-handed." },
+  epi_nec:          { good: "She took the view that he had to be left-handed.", bad: "*She tended that he had to be left-handed." },
+  harm_nec:         { good: "There was no escaping the conclusion that he had to be left-handed. \u2248 There was no escaping the conclusion that he was left-handed.", bad: "It was an open question whether he had to be left-handed. \u2260 It was an open question whether he was left-handed." },
+  deon_must:        { good: "She took the view that he must leave.", bad: "*She tended that he must leave." },
+  harm_deon_must:   { good: "It was compulsory that he must leave. \u2248 It was compulsory that he leave.", bad: "There was a rumour that he must leave. \u2260 There was a rumour that he had left." },
+  deon_should:      { good: "She took the view that he should leave.", bad: "*She tended that he should leave." },
+  harm_deon_should: { good: "It was compulsory that he should leave. \u2248 It was compulsory that he leave.", bad: "There was a rumour that he should leave. \u2260 There was a rumour that he had left." },
 };
 
 // Nominalising suffixes, with an example each, for the derived-nominal question.

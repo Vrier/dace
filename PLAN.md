@@ -84,7 +84,7 @@ Why: today each judge has one overwritten record per predicate (history is lost)
 
 ### Decisions (proposed — Thomas to confirm)
 
-- **Scale.** Keep Acceptable / Marginal / Unacceptable and add **Can't judge** (needs context, can't get a reading). Not a 7-point scale: 22,400 cells per judge and a categorical dictionary don't justify it.
+- **Scale.** *(Reversed 22 Dec 2026: see* The 1–7 scale *below.)* Keep Acceptable / Marginal / Unacceptable and add **Can't judge** (needs context, can't get a reading). Not a 7-point scale: 22,400 cells per judge and a categorical dictionary don't justify it.
 - **Thresholds.** A cell is *consensus* with ≥ 3 judges and ≥ 75 % of usable responses (Can't judge excluded) on one value. Set in `data/consolidation.json`, so they can change without code.
 - **Frame versions.** By default only responses to the current version of a feature's frame count; older ones are kept and reported but not used.
 - **Thomas as judge.** Counted like any other judge, but marked `author` in the register; consolidation reports author-vs-others agreement and can exclude the author (`exclude_author`, default false).
@@ -204,6 +204,25 @@ Every judged frame was rendered for one predicate of each class and checked for 
 - [ ] Thomas: carry on in blocks; read the flagged notes now and then.
 - Pace: a request on the most capable tier takes up to a minute or two and judges ten cells once, so the whole grid (747 blocks × 9 requests) is a long, intermittent job bounded by plan limits.
 - [ ] The `claude@dace.com` judge account made for the API plan is unused: delete it in the PocketBase dashboard.
+
+## The 1–7 scale and the modal features (December 2026)
+
+**Decided by Thomas, 22 Dec 2026.** (1) A 7-point scale. (2) Neg-raising is rated too; the derived nominal stays Yes / No. (3) The reference pair is on every card. (4) A *better on another reading* tick. (5) The LLM judge is three different models. (6) LLM values are the dictionary's first pass, to be replaced by people's. (7) Cut-offs wait for the data; his present view of a 5 is "acceptable, but maybe ?". (8) Middling gold cells as well as clear ones, to catch drift.
+
+This reverses the October decision against seven points. Reasons: most of the interesting cells were landing in *marginal*, where three points can't separate them; his own judgement rounds already use 1–7; and no judged value was in the dictionary yet. Only the ends of the scale are labelled.
+
+- [x] October's post-pilot frames, which had never reached GitHub, restored from the chat they were made in.
+- [x] COMPOSE (S128): migration `1751700013`, responses 1–7, kinds `reading` / `unreading`, keys with a `.sense` suffix (`worry.oe`, refused until then), agreement within one point.
+- [x] The Judge: scale, keys (1–7, 9, R, F, U), anchors, retest half on anchors, `harm_*` cards gated on the judge's own rating, coverage map shaded by rating.
+- [x] Nine modal columns (§28), scope file, frames, glossary, the derived modal profile.
+- [x] Consolidation: median, mean and sd in `cells.csv`; `cutoffs: null` keeps every value where it is.
+- [x] The LLM judge's page for three models (run 3).
+- [ ] Run 3: the anchors first, then compare the models before the full run.
+- [ ] Thomas rates the anchors; `data/gold.csv` from his ratings.
+- [ ] Cut-offs from the data; then `llm_first_pass`, and whether it may overwrite values he coded by hand.
+- [ ] A hand-coded `preferential` column? The modal profile is not the same property (§28).
+- [ ] `degree_mod` (*very much*) was left out: *believe*, *suspect* and *doubt* all passed it in the pilot.
+- [ ] Frame ideas from run 2 not acted on, e.g. extraposition n/a outside psych, stimulus and raising predicates.
 
 ### Later
 

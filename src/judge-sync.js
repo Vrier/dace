@@ -2,12 +2,12 @@
 //
 // Judges sign in against COMPOSE's PocketBase (https://compose.tstephen.com; the
 // routes, hooks and collections are in Vrier/compose, server/pb_hooks/dace.pb.js
-// and migrations 1751700008 + 1751700009). Every act of judging is APPENDED to
+// and migrations 1751700008, 1751700009 and 1751700013). Every act of judging is APPENDED to
 // the `dace_events` collection — one small request per keypress, queued and sent
 // in order, retried with back-off — and never edited afterwards (PLAN.md,
 // "Judgement data"). The server keeps a per-(judge, predicate) cache of the
 // judge's current state in `dace_judgements`, which this module reads on sign-in:
-//   { v: 2, r: { <feature>: <response> }, flags: { <feature>: true },
+//   { v: 2, r: { <feature>: <response> }, flags: { <feature>: true }, alt: { <feature>: true },
 //     t: { <feature>: <ISO time> }, notes: { <feature>: "…" }, sentence, nominal }
 // Changes are applied to that state here at once (the server applies the same
 // event to its copy), so the page never waits for the network. Nothing is kept in
@@ -23,7 +23,9 @@ window.DACE_SYNC = (function () {
   const pb = new PocketBase(base);
   pb.autoCancellation(false);
 
-  const RESPONSES = ["acceptable", "marginal", "unacceptable", "cant_judge"];
+  // "1"–"7" on the rated cards, acceptable / unacceptable on the Yes / No card
+  // (src/judge-card.js); marginal only in answers from before the 1–7 scale
+  const RESPONSES = ["1", "2", "3", "4", "5", "6", "7", "acceptable", "marginal", "unacceptable", "cant_judge"];
   const records = {};  // verb -> cache data (format v2)
   const queue = [];    // events not yet on the server, oldest first
   let flushing = false, failed = false, rejected = 0, attempt = 0, timer = null;
@@ -104,6 +106,8 @@ window.DACE_SYNC = (function () {
       case "judge": if (resp === "clear") { delete d.r[fk]; delete d.t[fk]; } else { d.r[fk] = resp; d.t[fk] = at; } break;
       case "flag": d.flags[fk] = true; break;
       case "unflag": delete d.flags[fk]; break;
+      case "reading": d.alt = d.alt || {}; d.alt[fk] = true; break; // better on another reading
+      case "unreading": if (d.alt) delete d.alt[fk]; break;
       case "note": if (resp) d.notes[fk] = resp; else delete d.notes[fk]; break;
       case "sentence": if (resp) d.sentence = resp; else delete d.sentence; break;
       case "nominal": if (resp) d.nominal = resp; else delete d.nominal; break;

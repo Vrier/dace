@@ -78,20 +78,32 @@ kbd{font-family:var(--mono);font-size:11px;background:var(--panel2);border:1px s
 .ts-sentence .bad{color:var(--neg);font-weight:700}
 .ts-sentence .nom-candidate{color:var(--mid);border-bottom:1px dashed currentColor}
 
-.judge-btns{display:flex;gap:12px}
-.jb{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 12px;border:2px solid var(--line-strong);background:var(--bg);border-radius:12px;color:var(--ink-soft);transition:all .12s}
+/* the 1–7 scale: neutral buttons (no red or green, which would colour the rating) */
+.scale{display:flex;flex-direction:column;gap:8px}
+.scale-ends{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--ink-soft)}
+.scale-ends b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.scale-row{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sb{height:58px;border:2px solid var(--line-strong);background:var(--bg);border-radius:12px;color:var(--ink);font-family:var(--serif);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .12s,background .12s}
+.sb:hover{border-color:var(--accent);color:var(--accent)}
+.sb.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
+.sb:focus-visible,.jb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card-gate{font-size:13.5px;color:var(--ink-soft);background:var(--panel2);border-radius:10px;padding:11px 14px}
+.tick{font-style:normal}
+.judge-btns{display:flex;gap:10px}
+.jb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 12px;border:2px solid var(--line-strong);background:var(--bg);border-radius:12px;color:var(--ink-soft);transition:all .12s}
 .jb:hover{transform:translateY(-2px);box-shadow:0 6px 18px -6px rgba(0,0,0,.2)}
 @media (hover:none){.jb:hover{transform:none;box-shadow:none}}
-.jb kbd{font-size:15px;font-weight:600;padding:3px 11px;background:var(--panel);margin-bottom:2px}
-.jb-l{font-size:15px;font-weight:600}
+.jb kbd{font-size:12px;font-weight:600;padding:2px 7px;background:var(--panel);margin-right:3px}
+.jb.vread{flex:2}
+.jb-l{font-size:14px;font-weight:600}
 .jb-s{font-size:11px;opacity:.7}
 .jb.v1:hover,.jb.v1.on{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 12%,transparent);color:var(--pos)}
 .jb.v0:hover,.jb.v0.on{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,transparent);color:var(--neg)}
-.jb.v5:hover,.jb.v5.on{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 12%,transparent);color:var(--mid)}
+.jb.vread:hover,.jb.vread.on{border-color:var(--accent);background:var(--accent-tint);color:var(--accent)}
 .jb.vcj:hover,.jb.vcj.on{border-color:var(--ink-soft);background:color-mix(in srgb,var(--ink-soft) 10%,transparent);color:var(--ink)}
 .jb.on kbd{background:var(--panel)}
 .card-current{font-size:12.5px;color:var(--ink-soft);text-align:center}
-.card-current .v1{color:var(--pos)}.card-current .v0{color:var(--neg)}.card-current .v5{color:var(--mid)}.card-current .vcj{color:var(--ink)}
+.card-current b{color:var(--ink)}
 .card-note{margin-top:-4px}
 
 /* footer */
@@ -126,20 +138,24 @@ kbd{font-family:var(--mono);font-size:11px;background:var(--panel2);border:1px s
 .ov{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);max-width:1100px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
 .ov-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:17px;font-weight:600}
 .ov-close{border:none;background:var(--panel2);color:var(--ink-soft);width:30px;height:30px;border-radius:8px;font-size:13px}
-.ov-legend{display:flex;gap:18px;padding:10px 22px;font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+.ov-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 22px;font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--line)}
 .ov-legend span{display:flex;align-items:center;gap:6px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
 .sw.vna,.ov-c.vna{background:repeating-linear-gradient(45deg,var(--panel2) 0 3px,var(--line) 3px 4px);cursor:default}
-.sw.v1{background:var(--pos)}.sw.v0{background:var(--neg)}.sw.v5{background:var(--mid)}.sw.vcj{background:var(--ink-faint)}.sw.vu{background:var(--panel2);border:1px solid var(--line-strong)}
+/* coverage map: ratings as one ramp, so it doesn't presuppose a cut-off */
+.r1{--r:8%}.r2{--r:22%}.r3{--r:37%}.r4{--r:52%}.r5{--r:67%}.r6{--r:83%}.r7{--r:100%}
+.sw[class*=" r"],.ov-c[class*=" r"]{background:color-mix(in srgb,var(--accent) var(--r),var(--mid))}
+.ov-ramp .sw{border-radius:0}.ov-legend .ov-ramp{gap:2px}
+.sw.v1{background:var(--pos)}.sw.v0{background:var(--neg)}.sw.vcj{background:var(--ink-faint)}.sw.vu{background:var(--panel2);border:1px solid var(--line-strong)}
 .ov-grid-wrap{overflow:auto;padding:0}
 .ov-grid{border-collapse:separate;border-spacing:0;font-size:10px}
 .ov-grid th{position:sticky;background:var(--panel);z-index:2}
 .ov-grid thead th{top:0}
 .ov-corner{left:0;z-index:3}
-.ov-fh{font-family:var(--mono);font-weight:500;color:var(--ink-faint);padding:6px 2px;writing-mode:vertical-rl;transform:rotate(180deg);height:48px}
+.ov-fh{font-family:var(--mono);font-weight:500;color:var(--ink-faint);padding:6px 2px;writing-mode:vertical-rl;transform:rotate(180deg);height:58px}
 .ov-vh{position:sticky;left:0;background:var(--panel);font-family:var(--serif);font-size:12px;padding:2px 10px 2px 16px;white-space:nowrap;border-right:1px solid var(--line);z-index:1}
 .ov-c{width:15px;height:15px;cursor:pointer;border:1px solid var(--panel)}
-.ov-c.v1{background:var(--pos)}.ov-c.v0{background:var(--neg)}.ov-c.v5{background:var(--mid)}.ov-c.vcj{background:var(--ink-faint)}.ov-c.vu{background:var(--panel2)}
+.ov-c.v1{background:var(--pos)}.ov-c.v0{background:var(--neg)}.ov-c.vcj{background:var(--ink-faint)}.ov-c.vu{background:var(--panel2)}
 .ov-c:hover{outline:2px solid var(--accent);outline-offset:-1px}
 .ov-grid tbody tr:nth-child(even) .ov-vh{background:var(--panel2)}
 
@@ -237,10 +253,13 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .ts{padding:14px 15px;gap:9px}
   .ts-def{font-size:12.5px}
   .ts-sentence{font-size:20px;line-height:1.4}
+  .scale-row{gap:5px}
+  .scale-ends{font-size:11.5px;gap:10px}
+  .sb{height:54px;border-radius:10px;font-size:21px}
   .judge-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .jb.vflag{grid-column:span 2;min-height:0;padding:10px 8px}
+  .jb.vread{grid-column:span 2;order:-1}
   .pos.pos-repeat{display:block;font-size:12px}
-  .jb{padding:13px 8px 11px;gap:3px;min-height:76px}
+  .jb{padding:10px 8px;gap:2px;min-height:52px}
   .jb kbd{display:none}
   .jb-l{font-size:15px}
   .jb-s{font-size:11px}
@@ -284,8 +303,8 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 <noscript><p style="font-family:Georgia,serif;padding:24px">The DACE Judge needs JavaScript.</p></noscript>
 <script src="../assets/react.js?v=731d621c18"></script>
 <script src="../assets/pocketbase.js?v=f8080de99f"></script>
-<script src="../assets/data.js?v=7094864891"></script>
-<script src="../assets/lexicon.js?v=29ddf40230"></script>
-<script src="../assets/judge.js?v=905caba35a"></script>
+<script src="../assets/data.js?v=9717f903a4"></script>
+<script src="../assets/lexicon.js?v=41cf899806"></script>
+<script src="../assets/judge.js?v=e28da14d87"></script>
 </body>
 </html>

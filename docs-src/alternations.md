@@ -2,13 +2,14 @@
 
 *Dictionary of Alternations in Clause Embedding*
 
-This document describes the syntactic alternations, semantic properties, and morphosyntactic features used to classify English clause-embedding predicates in `predicates.csv`. Every column in the database has a corresponding section here describing its empirical tests, what the property reveals about predicate class, and the relevant literature. Sections are organised into five Parts:
+This document describes the syntactic alternations, semantic properties, and morphosyntactic features used to classify English clause-embedding predicates in `predicates.csv`. Every column in the database has a corresponding section here describing its empirical tests, what the property reveals about predicate class, and the relevant literature. Sections are organised into six Parts:
 
 - **Part A** (§§1–12): Complement-type selection
 - **Part B** (§§13–18): Matrix structural alternations
 - **Part C** (§§19–20): Complement–matrix interface phenomena
 - **Part D** (§§21–24): Semantic and inferential properties
 - **Part E** (§§25–27): Morpholexical classification
+- **Part F** (§28): Modals in the complement
 
 Within each Part, sections follow the column order in `predicates.csv` so that the database and documentation are directly cross-referenceable. Alternation sections follow the organisation of Levin (1993), with each alternation characterised by the syntactic frames a participating predicate may appear in, illustrated with numbered examples.
 
@@ -1156,3 +1157,86 @@ Typology and Syntactic Description*, Cambridge UP) discusses adjectival and
 nominal predicates as complement-takers. Moltmann (2003, *Propositional Attitudes
 without Propositions*, *Synthese* 135:1) analyses attitudinal adjectives.
 The `be_copula` column codes 1 for copular predicates, 0 for simplex verbals.
+
+---
+
+# Part F — Modals in the complement
+
+*Which modals does the embedded clause accept, and do they add anything to the attitude? These columns are asked only of the predicates in `data/modal_scope.csv` and are not applicable elsewhere.*
+
+---
+
+## 28. Modals in the Complement
+
+Attitude predicates differ in the modals they allow in their *that*-clause.
+Anand & Hacquard (2013) show that epistemic modals are at home under predicates
+of acceptance, are split under predicates that also express a preference or a
+doubt, and are out under desideratives and directives:
+
+> (82)  a.  She concluded [that he **might** / **had to** be left-handed].  *(both)*  
+>       b.  She hoped [that he **might** / ??**had to** be left-handed].  *(possibility only)*  
+>       c.  \*She demanded [that he **might** / **had to** be left-handed].  *(neither)*
+
+*Had to* and *might* are meant epistemically throughout: how likely it is that
+he was left-handed, not what he was obliged or allowed to do.
+
+**Harmonic modals.** Being allowed is not the only question. A modal is
+*harmonic* when it matches the attitude and adds little of its own, and
+*non-harmonic* when it adds a second layer:
+
+> (83)  a.  She feared that he might be left-handed. ≈ She feared that he was.  
+>       b.  She believed that he might be left-handed. ≠ She believed that he was.
+
+> (84)  a.  She demanded that he must leave. ≈ She demanded that he leave.  
+>       b.  She demanded that he should leave. ≈ She demanded that he leave.
+
+A sentence can therefore be fine because the modal is harmonic, or because it is
+read with its full force. The acceptability columns cannot tell these apart, so
+each has a companion that asks about meaning.
+
+**Columns.**
+
+- `epi_poss`, `epi_nec`: is epistemic *might* / *had to* acceptable in the clause?
+- `harm_poss`, `harm_nec`: does the sentence with the modal say the same as the
+  one without it?
+- `deon_must`, `deon_should`: is deontic *must* / *should* acceptable? Asked of
+  predicates that take, or may take, the mandative subjunctive (§8).
+- `harm_deon_must`, `harm_deon_should`: does it say what the subjunctive says?
+- `epi_base`: the same clause with no modal. It is a control and is not shown in
+  the Explorer.
+
+**Tests.**
+
+*(a) Acceptability.* *She [VERB]-ed [that he might / had to be left-handed]*, and
+the same sentence with *was*. The complement is an individual-level state, which
+has no root reading under *had to* and no built-in good or bad value, so it suits
+*hope* and *fear* alike. The cost of a modal is the rating of the plain sentence
+minus the rating of the sentence with the modal.
+
+*(b) Meaning.* *She [VERB]-ed that he might be left-handed ≈ She [VERB]-ed that he
+was left-handed.* This is asked only if the same judge rated the sentence with
+the modal 3 or more out of 7. A high rating shows that a harmonic reading
+exists, not that it is the only one.
+
+**What it shows.** The two epistemic columns give each predicate a *modal
+profile*, which the Explorer derives and the table does not store:
+*representational* (both modals), *mixed* (possibility only) or
+*non-representational* (neither, although the plain clause is fine). Anand &
+Hacquard analyse the mixed predicates as hybrids: a doxastic part, which admits
+the possibility modal, and an ordering, of preference for *hope* and *fear* and
+of likelihood for *doubt*. The profile is thus evidence on whether a predicate
+needs an ordering source. It is
+not by itself a test for *preferential* predicates in the sense of Uegaki & Sudo
+(2019), who define them by focus sensitivity.
+
+**Participating classes:** conjecture (§1.3), comprehend (§1.1) and discover
+(§1.2) verbs are expected to take both epistemic modals; emotive predicates and
+*hope* to resist necessity; order verbs (§6.1) to take the deontic modals only.
+
+**Literature.** Anand & Hacquard (2013, *Semantics and Pragmatics* 6:8) is the
+source of the diagnostic and of the split. Zeijlstra (2007, SALT 17) treats modal
+concord as syntactic agreement. Heim (1992, *Journal of Semantics* 9:3) gives the
+preference semantics for desire predicates. Uegaki & Sudo (2019, *Natural Language
+Semantics* 27) connect preferential predicates to the ban on interrogative
+complements.
+

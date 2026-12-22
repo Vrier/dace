@@ -10,7 +10,7 @@ import { headingIds } from './lib/docs.mjs';
 import { buildSite, listFiles } from './lib/site.mjs';
 import { frameTemplates, readLock, nextLock, frameRules, csvWriter } from './lib/frames.mjs';
 import { krippendorffAlpha } from './lib/agreement.mjs';
-import { consolidate, STATUSES } from './lib/consolidate.mjs';
+import { consolidate, STATUSES, ratingValue } from './lib/consolidate.mjs';
 import { loadSite, judgeQueue, cardPrompt } from './lib/llm-prompt.mjs';
 import { buildPage } from './llm-page.mjs';
 
@@ -79,7 +79,8 @@ check('data/predicates.csv — columns and allowed values', () => {
     if (!sem.includes(r.semantic_class)) P.push(`${at}: unknown semantic_class "${r.semantic_class}"`);
     if (!fac.includes(r.factivity)) P.push(`${at}: unknown factivity "${r.factivity}"`);
     if (!ver.includes(r.veridicality)) P.push(`${at}: unknown veridicality "${r.veridicality}"`);
-    for (const k of binaryCols) if (!['0', '1', '5'].includes(r[k])) P.push(`${at}: ${k} must be 0, 1 or 5 (marginal), not "${r[k]}"`);
+    // blank = not judged yet: only the modal features, which have no hand coding (§28)
+    for (const k of binaryCols) if (!['0', '1', '5'].includes(r[k]) && !(r[k] === '' && lex.DACE_FEATURES[k].group === 'F')) P.push(`${at}: ${k} must be 0, 1 or 5 (marginal), not "${r[k]}"`);
     if (r.ahg_class === '') {
       if (r.ahg_rofi || r.ahg_factive || r.ahg_alt_classes || r.ahg_subclass) P.push(`${at}: AHG columns filled but ahg_class is empty`);
     } else {
@@ -227,7 +228,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 22692) P.push(`expected 22,692 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 27900) P.push(`expected 27,900 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -235,12 +236,15 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 22692) P.push(`${q.length} cells in the LLM judge's queue, expected 22,692`);
+  if (q.length !== 27900) P.push(`${q.length} cells in the LLM judge's queue, expected 27,900`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
-    const allowed = Object.keys(W.daceCardButtons(c.feature));
-    const shown = [...pr.matchAll(/^  ([a-z_]+) = /gm)].map((m) => m[1]);
-    if (shown.join() !== allowed.join()) { P.push(`${c.verb}.${c.feature}: prompt offers ${shown}, the Judge ${allowed}`); continue; }
+    const scale = W.daceCardScale(c.feature);
+    const allowed = Object.keys(W.daceCardButtons(c.feature)).join();
+    if (allowed !== (scale ? '1,2,3,4,5,6,7,cant_judge' : 'acceptable,unacceptable')) P.push(`${c.verb}.${c.feature}: the Judge offers ${allowed}`);
+    if (!pr.includes(scale ? `Scale: 1 = ${scale.lo}, 7 = ${scale.hi}.` : 'Answer yes or no.')) { P.push(`${c.verb}.${c.feature}: the prompt lacks the card's scale`); continue; }
+    if (/harmonic/i.test(pr)) P.push(`${c.verb}.${c.feature}: the prompt names the idea it tests`);
+    if (!/^Example (near 7|of yes): /m.test(pr)) P.push(`${c.verb}.${c.feature}: the prompt lacks the reference pair`);
     for (const part of c.sentence.split(' \u2248 ')) if (!pr.includes(part)) P.push(`${c.verb}.${c.feature}: prompt lacks the sentence "${part}"`);
     if (/<[a-z\/][^>]*>/.test(pr)) P.push(`${c.verb}.${c.feature}: HTML left in the prompt`);
   }
@@ -264,6 +268,31 @@ check('data/gold.csv — gold cells are judgeable cells with a valid expected re
     if (seen.has(k)) P.push(`${at}: listed twice`);
     seen.add(k);
   });
+  return P;
+});
+
+check('data/gold_candidates.csv — anchor cells are rated cells, once each', () => {
+  const P = [], rules = frameRules(ROOT, data.frameV), byVerb = new Map(predicates.map((p) => [p.verb, p])), seen = new Set();
+  data.anchorRows.forEach((a, i) => {
+    const at = `line ${i + 2} (${a.verb}.${a.feature})`, p = byVerb.get(a.verb), k = a.verb + '|' + a.feature;
+    if (!p || !binaryCols.includes(a.feature)) { P.push(`${at}: no such cell`); return; }
+    if (rules.unjudged.includes(a.feature) || rules.inapplicable(a.verb, a.feature, p) || !rules.rated(a.feature)) P.push(`${at}: not a rated cell`);
+    if (!['acceptable', 'marginal', 'unacceptable'].includes(a.llm)) P.push(`${at}: llm must be acceptable, marginal or unacceptable`);
+    if (seen.has(k)) P.push(`${at}: listed twice`);
+    seen.add(k);
+  });
+  return P;
+});
+
+check('data/modal_scope.csv — known predicates; a harmonic card always has its sentence with the modal', () => {
+  const P = [], verbs = new Set(predicates.map((p) => p.verb)), seen = new Set(), rules = frameRules(ROOT, data.frameV);
+  for (const s of data.scopeRows) {
+    if (!verbs.has(s.verb)) P.push(`"${s.verb}" is not in predicates.csv`);
+    if (seen.has(s.verb)) P.push(`"${s.verb}" is listed twice`);
+    seen.add(s.verb);
+    if (!['0', '1'].includes(s.epistemic) || !['0', '1'].includes(s.deontic) || s.epistemic + s.deontic === '00') P.push(`${s.verb}: epistemic and deontic must be 0 or 1, at least one of them 1`);
+  }
+  for (const [fk, dep] of Object.entries(rules.gate)) for (const p of predicates) if (rules.inapplicable(p.verb, fk, p) !== rules.inapplicable(p.verb, dep, p)) P.push(`${p.verb}: ${fk} and ${dep} must be in scope together`);
   return P;
 });
 
@@ -292,11 +321,13 @@ check('data/cells.csv — one row per cell, agreeing with predicates.csv (if not
     const r = cellsRows[i++];
     const at = `${p.verb}.${fk}`;
     if (!r || r.verb !== p.verb || r.feature !== fk) { P.push(`row ${i + 1}: expected ${at}, found ${r ? r.verb + '.' + r.feature : 'nothing'}`); return P; }
-    if (r.value !== String(p[fk])) P.push(`${at}: cells.csv says ${r.value}, predicates.csv ${p[fk]}`);
+    if (r.value !== (p[fk] === null ? '' : String(p[fk]))) P.push(`${at}: cells.csv says "${r.value}", predicates.csv "${p[fk] ?? ''}"`);
     if (!STATUSES.includes(r.status)) P.push(`${at}: unknown status ${r.status}`);
     const lexical = rules.unjudged.includes(fk), na = rules.inapplicable(p.verb, fk, p);
     if (lexical !== (r.status === 'lexical')) P.push(`${at}: status ${r.status}, but the cell is ${lexical ? '' : 'not '}lexical`);
-    if (na !== (r.status === 'na')) P.push(`${at}: status ${r.status}, but the cell is ${na ? '' : 'not '}n/a`);
+    const gated = r.status === 'na' && r.value === '' && !!rules.gate[fk]; // the sentence with the modal was rated out
+    if (na !== (r.status === 'na') && !gated) P.push(`${at}: status ${r.status}, but the cell is ${na ? '' : 'not '}n/a`);
+    if (r.status === 'unjudged' && r.value !== '') P.push(`${at}: unjudged, but it has a value`);
     if (r.status === 'estimated' && !/features estimated/i.test(p.notes)) P.push(`${at}: estimated, but the row isn't marked "features estimated"`);
   }
   if (cellsRows.length !== i) P.push(`${cellsRows.length - i} extra row(s) at the end`);
@@ -328,64 +359,99 @@ check('consolidation rules (scripts/lib/consolidate.mjs) on a fixture log', () =
   const byVerb = new Map(predicates.map((p) => [p.verb, p]));
   const base = { ...data, byVerb, gold: {} };
   const know = byVerb.get('know');
-  const est = predicates.find((p) => /features estimated/i.test(p.notes));
+  const est = predicates.find((p) => /features estimated/i.test(p.notes) && !p.modal);
   const J = (judge, verb, fk, response, extra = {}) => {
     const item = rules.item(fk, byVerb.get(verb));
-    return { judge, verb, feature: fk, kind: 'judge', response, item, frame_v: String(rules.version(item)), sentence: 's', gold: '0', repeat: '0', ...extra };
+    return { judge, verb, feature: fk, kind: 'judge', response: String(response), item, frame_v: String(rules.version(item)), sentence: 's', gold: '0', repeat: '0', ...extra };
   };
+  const all = (judges, fk, rs) => rs.map((r, i) => J(judges[i], 'know', fk, r));
+  const J3 = ['J01', 'J02', 'J03'];
+  const CUT = { acceptable_min: 5.5, unacceptable_max: 2.5 };
   const events = [
-    J('J01', 'know', 'comp_inf', 'acceptable'), J('J02', 'know', 'comp_inf', 'acceptable'), J('J03', 'know', 'comp_inf', 'acceptable'),
-    J('J01', 'know', 'ecm', 'acceptable'), J('J02', 'know', 'ecm', 'unacceptable'), J('J03', 'know', 'ecm', 'unacceptable'),
-    J('J01', 'know', 'weak_island', 'acceptable'),
-    J('J01', 'know', 'stative', 'acceptable'), J('J01', 'know', 'stative', 'clear'),
+    ...all(J3, 'comp_inf', [7, 6, 6]), ...all(J3, 'ecm', [6, 2, 2]), ...all(J3, 'comp_for_to', [3, 4, 5]), ...all(['J01', 'J02'], 'comp_bare_inf', [5, 6]),
+    J('J01', 'know', 'weak_island', 7),
+    J('J01', 'know', 'stative', 7), J('J01', 'know', 'stative', 'clear'),
     J('J01', 'know', 'raising', 'cant_judge'),
-    J('J01', 'know', 'comp_gerund', 'acceptable', { frame_v: '99' }),
-    J('J02', 'know', 'comp_gerund', 'marginal', { item: 'comp_gerund:legacy', frame_v: '0' }),
-    J('J01', 'know', 'np_comp_alt', 'acceptable'), J('J01', 'know', 'np_comp_alt', 'unacceptable', { repeat: '1' }),
-    J('J01', 'know', 'extraposition', 'unacceptable'),
-    J('J04', 'know', 'that_omission', 'unacceptable'), J('J04', 'know', 'ecm', 'acceptable'),
-    ...binaryCols.filter((fk) => !rules.unjudged.includes(fk) && !rules.inapplicable(est.verb, fk, est)).map((fk) => J('J01', est.verb, fk, 'marginal')),
+    J('J01', 'know', 'comp_gerund', 7, { frame_v: '99' }), J('J02', 'know', 'comp_gerund', 'marginal'), J('J03', 'know', 'comp_gerund', 4),
+    J('J01', 'know', 'np_comp_alt', 6), J('J01', 'know', 'np_comp_alt', 7, { repeat: '1' }), J('J01', 'know', 'ecm', 2, { repeat: '1' }),
+    J('J01', 'know', 'extraposition', 1),
+    J('J04', 'know', 'that_omission', 1), J('J04', 'know', 'ecm', 7),
+    ...all(J3, 'derived_nominal', ['acceptable', 'acceptable', 'acceptable']),
+    J('J01', 'know', 'epi_poss', 2), J('J01', 'know', 'epi_nec', 6), J('J01', 'know', 'harm_nec', 5),
+    { judge: 'J01', verb: 'know', feature: 'epi_nec', kind: 'reading', response: '', item: '', frame_v: '0', repeat: '0' },
+    ...binaryCols.filter((fk) => !rules.unjudged.includes(fk) && !rules.inapplicable(est.verb, fk, est)).map((fk) => J('J01', est.verb, fk, rules.rated(fk) ? 4 : 'unacceptable')),
   ];
-  const adjudications = [{ verb: 'know', feature: 'extraposition', value: '1', rationale: 'fixture', date: '2026-10-07' }];
-  const run = (config, gold = {}) => consolidate({ data: { ...base, gold }, frames: rules, events, adjudications, config: { min_gold_seen: 1, ...config }, writeCsv });
+  const adjudications = [{ verb: 'know', feature: 'extraposition', value: '1', rationale: 'fixture', date: '2026-12-22' }];
+  const run = (config, gold = {}, register = [], evs = events) => consolidate({ data: { ...base, gold }, frames: rules, events: evs, adjudications, config: { cutoffs: CUT, min_gold_seen: 1, ...config }, writeCsv, register });
   const cell = (res, verb, fk) => res.rows.find((r) => r.verb === verb && r.feature === fk) || {};
+  const old = (fk) => (know[fk] === null ? '' : String(know[fk]));
   const want = (res, verb, fk, status, value, label) => {
     const r = cell(res, verb, fk);
-    if (r.status !== status || (value !== undefined && r.value !== value)) P.push(`${label}: ${verb}.${fk} is ${r.status} ${r.value}, expected ${status} ${value ?? ''}`);
+    if (r.status !== status || (value !== undefined && r.value !== value)) P.push(`${label}: ${verb}.${fk} is ${r.status} "${r.value}", expected ${status} "${value ?? ''}"`);
   };
-  const a = run({}, { 'know|that_omission': 'acceptable' });
-  want(a, 'know', 'comp_inf', 'consensus', '1', '3 of 3 agree');
-  want(a, 'know', 'ecm', 'contested', String(know.ecm), '2 of 3, below 75 %; J04 excluded on gold');
+  // the median and the cut-offs
+  for (const [fk, r, v] of [['ecm', 5.5, '1'], ['ecm', 5, '5'], ['ecm', 2.5, '0'], ['ecm', 3, '5'], ['weak_island', 7, '0'], ['stative', 1, '1'], ['stative', 4, '5']])
+    if (ratingValue(fk, r, rules.inverted, CUT) !== v) P.push(`ratingValue(${fk}, ${r}) should be ${v}`);
+
+  const a = run({}, { 'know|that_omission': 'acceptable', 'know|comp_for_to': 'marginal' });
+  want(a, 'know', 'comp_inf', 'consensus', '1', '7, 6, 6');
+  want(a, 'know', 'ecm', 'contested', old('ecm'), '6, 2, 2: one of three far off; J04 excluded on gold');
+  want(a, 'know', 'comp_for_to', 'consensus', '5', '3, 4, 5: all within a point of 4');
+  want(a, 'know', 'comp_bare_inf', 'provisional', '1', '5 and 6: median 5.5, two judges');
   want(a, 'know', 'weak_island', 'provisional', '0', 'inverted feature, one judge');
-  want(a, 'know', 'stative', 'coded', String(know.stative), 'cleared judgement');
-  want(a, 'know', 'raising', 'coded', String(know.raising), "can't judge only");
-  want(a, 'know', 'comp_gerund', 'provisional', '5', 'superseded frame dropped, legacy kept');
+  want(a, 'know', 'stative', 'coded', old('stative'), 'cleared judgement');
+  want(a, 'know', 'raising', 'coded', old('raising'), "can't judge only");
+  want(a, 'know', 'comp_gerund', 'provisional', '5', 'superseded frame and three-point answer dropped');
   want(a, 'know', 'np_comp_alt', 'provisional', '1', 'repeat ignored');
   want(a, 'know', 'extraposition', 'adjudicated', '1', 'adjudication wins');
   want(a, 'know', 'phrasal', 'lexical', String(know.phrasal), 'lexical');
+  want(a, 'know', 'derived_nominal', 'consensus', '1', 'three Yes');
+  want(a, 'know', 'harm_poss', 'na', '', 'might rated out, so the harmonic card is n/a');
+  want(a, 'know', 'harm_nec', 'provisional', '5', 'had to is fine, so the harmonic card counts');
+  want(a, 'know', 'epi_base', 'unjudged', '', 'not judged yet');
+  if (a.summary.droppedScale !== 1 || a.summary.droppedFrames !== 1) P.push(`dropped ${a.summary.droppedScale} three-point and ${a.summary.droppedFrames} superseded answers, expected 1 and 1`);
+  const ci = cell(a, 'know', 'comp_inf');
+  if (ci.median !== 6 || ci.mean !== 6.33 || ci.sd !== 0.58 || ci.agreement !== 1) P.push(`know.comp_inf: median ${ci.median}, mean ${ci.mean}, sd ${ci.sd}, agreement ${ci.agreement}`);
+  if (a.summary.readings.epi_nec !== 1) P.push('the reading mark on epi_nec should be counted');
   if (!a.summary.judges.find((j) => j.judge === 'J04' && j.excluded === 'gold')) P.push('J04 should be excluded for failing the gold cell');
+  if (a.summary.judges.find((j) => j.judge === 'J02').goldSeen !== 0) P.push('a middling gold cell must not be scored');
   const j1 = a.summary.judges.find((j) => j.judge === 'J01');
-  if (!j1 || j1.retest !== 1 || j1.retestAgree !== 0) P.push('J01 retest should be 1 repeat, 0 agreeing');
+  if (!j1 || j1.retest !== 2 || j1.retestAgree !== 1 || j1.retestShift !== -1.5) P.push(`J01 retest should be 1 of 2 within a point, shift -1.5; got ${j1.retestAgree} of ${j1.retest}, ${j1.retestShift}`);
   if (a.contested.length !== 1 || a.contested[0].feature !== 'ecm') P.push('exactly know.ecm should be contested');
   const estLine = a.csv.split('\n').find((l) => l.startsWith(est.verb + ','));
   if (/features estimated/i.test(estLine)) P.push(`${est.verb}: fully judged, but "features estimated" was kept`);
-  if (cell(a, est.verb, binaryCols.find((fk) => !rules.unjudged.includes(fk))).value !== '5') P.push(`${est.verb}: marginal responses should give 5`);
-  const b = run({ author: ['J03'], exclude_author: true, use_legacy: false });
+
+  // without cut-offs ratings are recorded and no rated cell moves
+  const z = run({ cutoffs: null });
+  want(z, 'know', 'comp_inf', 'rated', old('comp_inf'), 'no cut-offs');
+  want(z, 'know', 'derived_nominal', 'consensus', '1', 'Yes / No needs no cut-offs');
+  if (cell(z, 'know', 'comp_inf').median !== 6) P.push('without cut-offs the median should still be recorded');
+  if (z.changed.some((c) => rules.rated(c.feature) && !['adjudicated', 'na'].includes(c.status))) P.push('without cut-offs no rated cell may change value');
+
+  const b = run({ author: ['J03'], exclude_author: true });
   want(b, 'know', 'comp_inf', 'provisional', '1', 'author excluded leaves 2 judges');
-  want(b, 'know', 'comp_gerund', 'coded', String(know.comp_gerund), 'legacy not used');
-  // an LLM judge (register variety "LLM: …") or a listed judge is left out, but still measured
-  const llm = consolidate({ data: { ...base, gold: {} }, frames: rules, events, adjudications, config: { min_gold_seen: 1 }, writeCsv,
-    register: [{ judge: 'J02', variety: 'LLM: claude-opus-5-5' }] });
-  want(llm, 'know', 'comp_inf', 'provisional', '1', 'LLM judge excluded leaves 2 judges');
-  want(llm, 'know', 'ecm', 'contested', String(know.ecm), 'J01 + J03 split once the LLM is out');
-  const j2 = llm.summary.judges.find((j) => j.judge === 'J02');
-  if (!j2 || j2.excluded !== 'LLM') P.push('J02 should be excluded as an LLM judge');
-  else if (!j2.vsMajority || j2.vsMajority.overlap < 1) P.push("an excluded judge's agreement with the others should be reported");
-  const listed = run({ exclude: ['J02'] });
-  want(listed, 'know', 'comp_inf', 'provisional', '1', 'listed judge excluded');
-  const incl = consolidate({ data: { ...base, gold: {} }, frames: rules, events, adjudications, config: { include_llm: true }, writeCsv,
-    register: [{ judge: 'J02', variety: 'LLM: x' }] });
-  want(incl, 'know', 'comp_inf', 'consensus', '1', 'include_llm counts the LLM again');
+  want(run({ exclude: ['J02'] }), 'know', 'comp_inf', 'provisional', '1', 'listed judge excluded');
+
+  // language models: never counted with people; their first pass fills cells no one has judged
+  const reg = [['LLM31', 'Opus 5.6'], ['LLM32', 'Sonnet 5.6'], ['LLM33', 'Haiku 5.5'], ['LLM21', 'Opus 5.6']].map(([judge, m]) => ({ judge, variety: `LLM: ${m}, prompt x` }));
+  const M3 = ['LLM31', 'LLM32', 'LLM33'];
+  const withLlm = [J('LLM21', 'know', 'comp_small_clause', 1), ...events, ...all(M3, 'comp_inf', [1, 1, 1]), ...all(M3, 'comp_small_clause', [6, 7, 3]), J('LLM31', 'know', 'subjunctive_comp', 7),
+    ...all(M3, 'epi_base', [7, 7, 6]), ...all(['LLM32', 'LLM33'], 'epi_poss', [7, 7])];
+  const off = run({}, {}, reg, withLlm);
+  want(off, 'know', 'comp_inf', 'consensus', '1', 'models do not count with people');
+  want(off, 'know', 'comp_small_clause', 'coded', old('comp_small_clause'), 'first pass switched off');
+  const oc = cell(off, 'know', 'comp_small_clause');
+  if (oc.llm_n !== 3 || oc.llm_median !== 6) P.push(`the models' median should be recorded, one answer a model: ${oc.llm_n} models, median ${oc.llm_median}`);
+  const on = run({ llm_first_pass: true }, {}, reg, withLlm);
+  want(on, 'know', 'comp_small_clause', 'llm', '1', 'first pass: median of three models');
+  want(on, 'know', 'subjunctive_comp', 'coded', old('subjunctive_comp'), 'one model is not enough');
+  want(on, 'know', 'epi_base', 'llm', '1', 'first pass fills a blank cell');
+  want(on, 'know', 'epi_poss', 'provisional', '0', "a person's rating beats the models'");
+  want(run({ llm_first_pass: true, cutoffs: null }, {}, reg, withLlm), 'know', 'comp_small_clause', 'coded', old('comp_small_clause'), 'no first pass without cut-offs');
+  const l1 = on.summary.judges.find((j) => j.judge === 'LLM31');
+  if (!l1 || l1.excluded !== 'LLM' || l1.model !== 'Opus 5.6') P.push('LLM31 should be recognised as Opus 5.6');
+  else if (!l1.vsMajority || l1.vsMajority.overlap !== 1 || l1.vsMajority.agree !== 0) P.push("a model's agreement with the judges should be reported");
+
   const none = consolidate({ data: base, frames: rules, events: [], adjudications: [], config: {}, writeCsv });
   if (none.csv !== read('data/predicates.csv')) P.push('with no judgements, consolidation must reproduce data/predicates.csv exactly');
   return P;

@@ -47,14 +47,20 @@ for (const j of s.judges) {
   console.log(`  ${j.judge}${variety[j.judge] ? ' (' + variety[j.judge] + ')' : ''}: ${j.used} responses used` +
     ` · gold ${j.goldSeen ? pct(j.goldAccuracy * j.goldSeen, j.goldSeen) + ' of ' + j.goldSeen : 'none seen'}` +
     ` · retest ${j.retest ? pct(j.retestAgree, j.retest) + ' of ' + j.retest : 'none'}` +
-    (j.excluded ? `  — EXCLUDED (${j.excluded})` : '') +
-    (j.vsMajority && j.vsMajority.overlap ? ` · vs the others' majority ${pct(j.vsMajority.agree, j.vsMajority.overlap)} of ${j.vsMajority.overlap}` : ''));
+    (j.retestShift !== null ? ` (shift ${j.retestShift > 0 ? '+' : ''}${j.retestShift})` : '') +
+    (j.ratings ? ` · mean rating ${j.meanRating}` : '') +
+    (j.excluded === 'LLM' ? `  — language model (${j.model}), not counted with people` : j.excluded ? `  — EXCLUDED (${j.excluded})` : '') +
+    (j.vsMajority && j.vsMajority.overlap ? ` · within a point of the judges' median ${pct(j.vsMajority.agree, j.vsMajority.overlap)} of ${j.vsMajority.overlap}` : ''));
 }
 if (s.droppedFrames) console.log(`  ${s.droppedFrames} response(s) on superseded frame versions left out.`);
+if (s.droppedScale) console.log(`  ${s.droppedScale} three-point answer(s) to cards that are now rated 1–7 left out.`);
 if (s.legacyUsed) console.log(`  ${s.legacyUsed} pre-versioning (legacy) response(s) used.`);
-console.log(`Agreement: ordinal Krippendorff's α = ${s.alpha === null ? 'n/a' : s.alpha.toFixed(3)} over ${s.alphaUnits} cell(s) with 2+ judges.`);
+console.log(`Agreement: ordinal Krippendorff's α = ${s.alpha === null ? 'n/a' : s.alpha.toFixed(3)} over ${s.alphaUnits} rated cell(s) with 2+ judges` +
+  (s.yesNo.cells ? `; Yes / No cards: ${pct(s.yesNo.agree, s.yesNo.cells)} of ${s.yesNo.cells} unanimous.` : '.'));
+if (Object.keys(s.readings).length) console.log('Better on another reading: ' + Object.entries(s.readings).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · '));
+if (!config.cutoffs) console.log('Cut-offs are not set (data/consolidation.json): ratings are recorded in cells.csv, and no rated cell changes value.');
 for (const p of s.pairs) console.log(`  ${p.a} × ${p.b}: ${p.agree}/${p.overlap} (${pct(p.agree, p.overlap)})`);
-if (s.authorVsOthers.overlap) console.log(`  Author vs others' majority: ${s.authorVsOthers.agree}/${s.authorVsOthers.overlap} (${pct(s.authorVsOthers.agree, s.authorVsOthers.overlap)})`);
+if (s.authorVsOthers.overlap) console.log(`  Author vs the others: ${s.authorVsOthers.agree}/${s.authorVsOthers.overlap} (${pct(s.authorVsOthers.agree, s.authorVsOthers.overlap)})`);
 console.log('\nCells: ' + Object.entries(res.counts).filter(([, n]) => n).map(([k, n]) => `${k} ${n.toLocaleString()}`).join(' · '));
 console.log(`${res.changed.length} value(s) change in data/predicates.csv` + (res.changed.length ? ':' : '.'));
 for (const c of res.changed.slice(0, 30)) console.log(`  ${c.verb}.${c.feature}: ${c.from} → ${c.to} (${c.status})`);

@@ -57,6 +57,15 @@ export const renderLock = (lock) =>
 /** item -> version, for data.js (retired items included: old judgements still name them). */
 export const frameVersions = (lock) => Object.fromEntries(Object.entries(lock).map(([k, v]) => [k, v.v]));
 
+/** Features judged only as a baseline for others (never shown in the Explorer). */
+export function frameControls(root) {
+  const sb = {};
+  sb.window = sb;
+  vm.createContext(sb);
+  vm.runInContext(read(root, 'src/frames.js'), sb, { filename: 'src/frames.js' });
+  return [...sb.DACE_CONTROLS];
+}
+
 /** What consolidation needs from src/frames.js: the item a cell is judged on, its
  *  current version, and the unjudged / inverted / inapplicable rules (inapplicable
  *  takes the predicate as a third argument: n/a depends on its frame table). */
@@ -65,12 +74,16 @@ export function frameRules(root, versions) {
   sb.window = sb;
   vm.createContext(sb);
   vm.runInContext(read(root, 'src/frames.js'), sb, { filename: 'src/frames.js' });
+  vm.runInContext(read(root, 'src/judge-card.js'), sb, { filename: 'src/judge-card.js' });
   return {
+    rated: (fk) => sb.daceIsRated(fk),
     item: (fk, p) => { const s = sb.daceFrameSource(fk, p.levin_class, p.display); return s && s.tmpl !== null ? s.item : null; },
     version: (item) => (item && versions[item]) || 0,
     unjudged: [...sb.DACE_UNJUDGED],
     inverted: [...sb.DACE_INVERTED],
-    inapplicable: (verb, fk, p) => sb.daceInapplicable(verb, fk, p ? p.levin_class : undefined, p ? p.display : undefined),
+    gate: { ...sb.DACE_GATE },
+    gateMin: sb.DACE_GATE_MIN,
+    inapplicable: (verb, fk, p) => sb.daceInapplicable(verb, fk, p ? p.levin_class : undefined, p ? p.display : undefined, p ? p.modal : undefined),
   };
 }
 

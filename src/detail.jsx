@@ -110,8 +110,9 @@ function DetailBody({ p, accent, onFeatureClick }) {
   // group features by Part
   const groups = DACE_GROUPS.map((g) => ({
     g,
-    keys: window.DACE_BINARY_COLS.filter((k) => DACE_FEATURES[k] && DACE_FEATURES[k].group === g.key),
-  }));
+    keys: window.DACE_SHOWN_COLS.filter((k) => DACE_FEATURES[k] && DACE_FEATURES[k].group === g.key),
+  })).filter((x) => x.keys.length);
+  const profile = window.daceModalProfile(p);
   const customEx = window.DACE_CUSTOM_SENTENCES && window.DACE_CUSTOM_SENTENCES[p.verb];
   const example = customEx || (window.daceDefaultExample ? window.daceDefaultExample(p.verb, p.display, p.levin_class) : "");
   return (
@@ -148,6 +149,12 @@ function DetailBody({ p, accent, onFeatureClick }) {
             </div>
             <div className="flag-grid">
               {keys.map((k) => <FlagRow key={k} fk={k} on={p[k] === 1} value={p[k]} p={p} accent={accent} verb={p.verb} display={p.display} levinClass={p.levin_class} onFeatureClick={onFeatureClick} />)}
+              {g.key === "F" && profile && (
+                <div className="flag cat-flag">
+                  <span className="flag-label">Modal profile</span>
+                  <span className="cat-tag neu" title={DACE_MODAL_PROFILES[profile].def}>{DACE_MODAL_PROFILES[profile].label}</span>
+                </div>
+              )}
               {g.key === "D" && (
                 <React.Fragment>
                   <div className="flag cat-flag">

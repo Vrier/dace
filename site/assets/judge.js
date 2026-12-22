@@ -5,7 +5,7 @@ window.DACE_SYNC = function() {
   const base = new URLSearchParams(window.location.search).get("pb") || DEFAULT_BASE;
   const pb = new PocketBase(base);
   pb.autoCancellation(false);
-  const RESPONSES = ["acceptable", "marginal", "unacceptable", "cant_judge"];
+  const RESPONSES = ["1", "2", "3", "4", "5", "6", "7", "acceptable", "marginal", "unacceptable", "cant_judge"];
   const records = {};
   const queue = [];
   let flushing = false, failed = false, rejected = 0, attempt = 0, timer = null;
@@ -122,6 +122,13 @@ window.DACE_SYNC = function() {
         break;
       case "unflag":
         delete d.flags[fk];
+        break;
+      case "reading":
+        d.alt = d.alt || {};
+        d.alt[fk] = true;
+        break;
+      case "unreading":
+        if (d.alt) delete d.alt[fk];
         break;
       case "note":
         if (resp) d.notes[fk] = resp;
@@ -246,11 +253,13 @@ window.DACE_SYNC = function() {
 // ---- src/judge-app.jsx
 const { useState, useEffect, useMemo, useRef, useCallback } = React;
 const SYNC = window.DACE_SYNC;
-const RESP = window.DACE_RESPONSE_BUTTONS;
-const KEY_TO_RESP = Object.fromEntries(Object.entries(RESP).map(([r, o]) => [o.key, r]));
 const GOLD = window.DACE_GOLD || {};
-const GOLD_EVERY = 25;
-const RETEST_EVERY = 100;
+const ANCHORS = window.DACE_ANCHORS || { clear: [], middling: [] };
+const ANCHOR_KEYS = /* @__PURE__ */ new Set([...Object.keys(GOLD), ...ANCHORS.clear, ...ANCHORS.middling]);
+const CLEAR_KEYS = /* @__PURE__ */ new Set([...Object.keys(GOLD).filter((k) => GOLD[k] !== "marginal"), ...ANCHORS.clear]);
+const ANCHOR_START = 10;
+const ANCHOR_EVERY = 25;
+const RETEST_EVERY = 50;
 const RETEST_MIN_AGE = 24 * 3600 * 1e3;
 const FEATURES = window.DACE_BINARY_COLS;
 const PREDS = window.DACE_PREDICATES;
@@ -267,12 +276,6 @@ const CLASS_COLORS = {
 };
 function jkey(verb, feature) {
   return verb + "|" + feature;
-}
-function featureValue(fk, resp) {
-  if (resp === "marginal") return "5";
-  if (resp !== "acceptable" && resp !== "unacceptable") return null;
-  const has = resp === "acceptable";
-  return (window.DACE_INVERTED.includes(fk) ? !has : has) ? "1" : "0";
 }
 const NARROW_MQ = "(max-width: 700px)";
 function useNarrow() {
@@ -333,34 +336,57 @@ function judgeOrder(seedText) {
   }
   return order;
 }
-function withGold(order) {
-  const isGold = (qi) => GOLD[jkey(QUEUE[qi].verb, QUEUE[qi].feature)] !== void 0;
-  const gold = order.filter(isGold), rest = order.filter((qi) => !isGold(qi));
-  const out = [];
+function withAnchors(order) {
+  const keyOf = (qi) => jkey(QUEUE[qi].verb, QUEUE[qi].feature);
+  const anchors = order.filter((qi) => ANCHOR_KEYS.has(keyOf(qi))), rest = order.filter((qi) => !ANCHOR_KEYS.has(keyOf(qi)));
+  const out = anchors.filter((qi) => CLEAR_KEYS.has(keyOf(qi))).slice(0, ANCHOR_START);
+  const later = anchors.filter((qi) => !out.includes(qi));
   let g = 0;
   for (const qi of rest) {
     out.push(qi);
-    if (g < gold.length && out.length % GOLD_EVERY === GOLD_EVERY - 1) out.push(gold[g++]);
+    if (g < later.length && out.length % ANCHOR_EVERY === ANCHOR_EVERY - 1) out.push(later[g++]);
   }
-  while (g < gold.length) out.push(gold[g++]);
+  while (g < later.length) out.push(later[g++]);
   return out;
 }
-function makeOrder(mode, userId) {
-  return mode === "csv" ? QUEUE.map((_, i) => i) : withGold(judgeOrder(userId));
+function gatesInOrder(order) {
+  const pos = new Array(order.length);
+  order.forEach((qi, i) => {
+    pos[qi] = i;
+  });
+  for (const [fk, dep] of Object.entries(window.DACE_GATE)) for (const p of PREDS) {
+    const h = QUEUE_INDEX[jkey(p.verb, fk)], d = QUEUE_INDEX[jkey(p.verb, dep)];
+    if (h === void 0 || d === void 0 || pos[h] > pos[d]) continue;
+    [order[pos[h]], order[pos[d]]] = [d, h];
+    [pos[h], pos[d]] = [pos[d], pos[h]];
+  }
+  return order;
 }
+function makeOrder(mode, userId) {
+  return mode === "csv" ? QUEUE.map((_, i) => i) : gatesInOrder(withAnchors(judgeOrder(userId)));
+}
+function gateOf(verb, fk, judgements) {
+  const dep = window.DACE_GATE[fk];
+  if (!dep) return "ask";
+  const r = judgements[jkey(verb, dep)];
+  if (r === void 0) return "wait";
+  return Number(r) >= window.DACE_GATE_MIN ? "ask" : "out";
+}
+const GATED = QUEUE.filter((it) => window.DACE_GATE[it.feature]);
 function flatten(records) {
-  const judgements = {}, times = {}, flags = {}, notes = {}, sentences = {}, nominals = {};
+  const judgements = {}, times = {}, flags = {}, readings = {}, notes = {}, sentences = {}, nominals = {};
   for (const [verb, d] of Object.entries(records)) {
-    for (const [fk, v] of Object.entries(d.r || {})) if (RESP[v]) {
+    for (const [fk, v] of Object.entries(d.r || {})) if (window.daceIsResponse(fk, v)) {
       judgements[jkey(verb, fk)] = v;
       times[jkey(verb, fk)] = (d.t || {})[fk];
     }
     for (const fk of Object.keys(d.flags || {})) flags[jkey(verb, fk)] = true;
+    for (const fk of Object.keys(d.alt || {})) readings[jkey(verb, fk)] = true;
     for (const [fk, n] of Object.entries(d.notes || {})) notes[jkey(verb, fk)] = n;
     if (d.sentence) sentences[verb] = d.sentence;
     if (d.nominal) nominals[verb] = d.nominal;
   }
-  return { judgements, times, flags, notes, sentences, nominals };
+  return { judgements, times, flags, readings, notes, sentences, nominals };
 }
 function downloadBlob(text, filename, type) {
   const blob = new Blob([text], { type });
@@ -427,28 +453,43 @@ function LevinChip2({ code }) {
   return /* @__PURE__ */ React.createElement("span", { className: "chip" }, /* @__PURE__ */ React.createElement("span", { className: "chip-dot", style: { background: DACE_LEVIN_COLORS[code] } }), lc.fullName || lc.label);
 }
 function TestSentence({ item }) {
-  const f = DACE_FEATURES[item.feature];
+  const head = window.daceCardHead(item.feature);
   const nomInfo = window.daceNominal ? window.daceNominal(item.verb, item.display) : null;
   const nominal = nomInfo ? nomInfo.nom : null;
   let html = window.daceTestSentence ? window.daceTestSentence(item.feature, 1, item.levin, item.display, nominal, { judge: true }) : null;
-  if (html && QTYPE[item.feature] === "meaning") html = html.replace(" \u2248 ", '.</div><div class="test-mean">can it mean</div><div class="test-line">');
-  return /* @__PURE__ */ React.createElement("div", { className: "ts" }, /* @__PURE__ */ React.createElement("div", { className: "ts-def", dangerouslySetInnerHTML: { __html: f ? f.def : "" } }), /* @__PURE__ */ React.createElement("div", { className: "ts-sentence", dangerouslySetInnerHTML: { __html: html || "<em>No frame for this feature.</em>" } }));
+  const type = window.daceQuestionType(item.feature);
+  if (html && (type === "meaning" || type === "same")) html = html.replace(" \u2248 ", `.</div><div class="test-mean">${type === "same" ? "compared with" : "can it mean"}</div><div class="test-line">`);
+  return /* @__PURE__ */ React.createElement("div", { className: "ts" }, head.def && /* @__PURE__ */ React.createElement("div", { className: "ts-def", dangerouslySetInnerHTML: { __html: head.def } }), /* @__PURE__ */ React.createElement("div", { className: "ts-sentence", dangerouslySetInnerHTML: { __html: html || "<em>No frame for this feature.</em>" } }));
 }
 function MinimalPair({ fk }) {
   const pr = window.DACE_FEATURE_PAIRS && window.DACE_FEATURE_PAIRS[fk];
   if (!pr) return null;
-  return /* @__PURE__ */ React.createElement("div", { className: "card-pair" }, /* @__PURE__ */ React.createElement("span", { className: "pair-ok" }, /* @__PURE__ */ React.createElement("i", null, "\u2713"), " ", pr.good), /* @__PURE__ */ React.createElement("span", { className: "pair-bad" }, /* @__PURE__ */ React.createElement("i", null, "\u2717"), " ", pr.bad));
+  const rated = window.daceIsRated(fk);
+  return /* @__PURE__ */ React.createElement("div", { className: "card-pair" }, /* @__PURE__ */ React.createElement("span", { className: "pair-ok" }, /* @__PURE__ */ React.createElement("i", null, rated ? "near 7" : "yes"), " ", pr.good), /* @__PURE__ */ React.createElement("span", { className: "pair-bad" }, /* @__PURE__ */ React.createElement("i", null, rated ? "near 1" : "no"), " ", pr.bad));
 }
 const splitNoms = (s) => (s || "").split(/\s*[,;]\s*/).filter(Boolean);
-const QTYPE = window.DACE_QUESTION_TYPE;
 const buttonsFor = (fk) => window.daceCardButtons(fk);
-function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudge, onFlag, onNote, onSentence, onNominal, onNext }) {
-  const f = DACE_FEATURES[item.feature];
-  const isNom = QTYPE[item.feature] === "nominal";
+function Scale({ fk, shown, onJudge }) {
+  const s = window.daceCardScale(fk);
+  return /* @__PURE__ */ React.createElement("div", { className: "scale", role: "group", "aria-label": `Rating from 1, ${s.lo}, to 7, ${s.hi}` }, /* @__PURE__ */ React.createElement("div", { className: "scale-ends" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "1"), " ", s.lo), /* @__PURE__ */ React.createElement("span", null, s.hi, " ", /* @__PURE__ */ React.createElement("b", null, "7"))), /* @__PURE__ */ React.createElement("div", { className: "scale-row" }, ["1", "2", "3", "4", "5", "6", "7"].map((r) => /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      key: r,
+      className: "sb" + (shown === r ? " on" : ""),
+      "aria-pressed": shown === r,
+      onClick: (e) => {
+        e.currentTarget.blur();
+        onJudge(r);
+      }
+    },
+    r
+  ))));
+}
+function Card({ item, response, flagged, reading, gate, note, repeat, sentence, nominal, onJudge, onFlag, onReading, onNote, onSentence, onNominal, onNext }) {
+  const head = window.daceCardHead(item.feature);
+  const isNom = !window.daceIsRated(item.feature);
   const buttons = buttonsFor(item.feature);
   const shown = repeat ? void 0 : response;
-  const fv = shown ? featureValue(item.feature, shown) : null;
-  const inverted = window.DACE_INVERTED.includes(item.feature);
   const defaultEx = useMemo(() => {
     const baked = window.DACE_BAKED_ANNOTATIONS && window.DACE_BAKED_ANNOTATIONS.sentences && window.DACE_BAKED_ANNOTATIONS.sentences[item.verb];
     return baked || (window.daceDefaultExample ? window.daceDefaultExample(item.verb, item.display, item.levin) : "");
@@ -478,13 +519,16 @@ function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudg
   useEffect(() => {
     setNoteVal(note || "");
   }, [item.verb, item.feature]);
-  return /* @__PURE__ */ React.createElement("div", { className: "card" }, /* @__PURE__ */ React.createElement("div", { className: "card-top" }, /* @__PURE__ */ React.createElement("div", { className: "card-left" }, /* @__PURE__ */ React.createElement("div", { className: "card-verb" }, item.display, flagged && /* @__PURE__ */ React.createElement("span", { className: "flag-badge", title: "Flagged for review" }, "\u2691")), (item.p.gloss || item.p.sense) && /* @__PURE__ */ React.createElement("div", { className: "card-gloss" }, item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense), /* @__PURE__ */ React.createElement("div", { className: "card-chips" }, /* @__PURE__ */ React.createElement(AhgChip, { cls: item.ahg }), item.levin && /* @__PURE__ */ React.createElement(LevinChip2, { code: item.levin }))), /* @__PURE__ */ React.createElement("div", { className: "card-right" }, /* @__PURE__ */ React.createElement("div", { className: "card-feat" }, f ? f.label : item.feature), /* @__PURE__ */ React.createElement("div", { className: "card-feat-sec" }, f ? "\xA7" + f.sec : ""))), /* @__PURE__ */ React.createElement("div", { className: "card-q", dangerouslySetInnerHTML: { __html: window.daceCardQuestion(item.feature, item.display) } }), /* @__PURE__ */ React.createElement(MinimalPair, { fk: item.feature }), /* @__PURE__ */ React.createElement(TestSentence, { item }), /* @__PURE__ */ React.createElement("div", { className: "judge-btns" }, Object.entries(buttons).map(([r, o]) => /* @__PURE__ */ React.createElement("button", { key: r, className: "jb " + o.cls + (shown === r ? " on" : ""), onClick: (e) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "card" }, /* @__PURE__ */ React.createElement("div", { className: "card-top" }, /* @__PURE__ */ React.createElement("div", { className: "card-left" }, /* @__PURE__ */ React.createElement("div", { className: "card-verb" }, item.display, flagged && /* @__PURE__ */ React.createElement("span", { className: "flag-badge", title: "Flagged for review" }, "\u2691")), (item.p.gloss || item.p.sense) && /* @__PURE__ */ React.createElement("div", { className: "card-gloss" }, item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense), /* @__PURE__ */ React.createElement("div", { className: "card-chips" }, /* @__PURE__ */ React.createElement(AhgChip, { cls: item.ahg }), item.levin && /* @__PURE__ */ React.createElement(LevinChip2, { code: item.levin }))), /* @__PURE__ */ React.createElement("div", { className: "card-right" }, /* @__PURE__ */ React.createElement("div", { className: "card-feat" }, head.label), /* @__PURE__ */ React.createElement("div", { className: "card-feat-sec" }, head.sec ? "\xA7" + head.sec : ""))), /* @__PURE__ */ React.createElement("div", { className: "card-q", dangerouslySetInnerHTML: { __html: window.daceCardQuestion(item.feature, item.display) } }), /* @__PURE__ */ React.createElement(MinimalPair, { fk: item.feature }), /* @__PURE__ */ React.createElement(TestSentence, { item }), gate !== "ask" && /* @__PURE__ */ React.createElement("div", { className: "card-gate" }, gate === "wait" ? "This card depends on the sentence with the modal, which you haven't rated yet. It will come round again once you have." : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`), !isNom && /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown, onJudge }), /* @__PURE__ */ React.createElement("div", { className: "judge-btns" }, Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => /* @__PURE__ */ React.createElement("button", { key: r, className: "jb " + o.cls + (shown === r ? " on" : ""), "aria-pressed": shown === r, onClick: (e) => {
     e.currentTarget.blur();
     onJudge(r);
-  } }, /* @__PURE__ */ React.createElement("kbd", null, o.key), /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, o.label), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, o.sub))), /* @__PURE__ */ React.createElement("button", { className: "jb vflag" + (flagged ? " on" : ""), onClick: (e) => {
+  } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, o.key), " ", o.label), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, o.sub))), !isNom && !repeat && /* @__PURE__ */ React.createElement("button", { className: "jb vread" + (reading ? " on" : ""), "aria-pressed": !!reading, onClick: (e) => {
+    e.currentTarget.blur();
+    onReading();
+  } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, "R"), " ", /* @__PURE__ */ React.createElement("i", { className: "tick" }, reading ? "\u2611" : "\u2610"), " Better on another reading"), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, "tick it, then rate the reading asked about")), /* @__PURE__ */ React.createElement("button", { className: "jb vflag" + (flagged ? " on" : ""), "aria-pressed": !!flagged, onClick: (e) => {
     e.currentTarget.blur();
     onFlag();
-  } }, /* @__PURE__ */ React.createElement("kbd", null, "7"), /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, flagged ? "Flagged" : "Flag"), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, "review later"))), shown !== void 0 && /* @__PURE__ */ React.createElement("div", { className: "card-current" }, "Recorded: ", /* @__PURE__ */ React.createElement("b", { className: RESP[shown].cls }, (buttons[shown] || RESP[shown]).label.toLowerCase()), inverted && fv !== null && fv !== "5" ? ` (feature value ${fv})` : "", flagged ? " \xB7 \u2691 flagged" : "", " \u2014 press a key or button to change"), flagged && /* @__PURE__ */ React.createElement("label", { className: "anno-field card-note" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "Note on this cell ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "(why you flagged it; optional)")), /* @__PURE__ */ React.createElement(
+  } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, "F"), " ", flagged ? "Flagged" : "Flag"), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, "review later"))), shown !== void 0 && /* @__PURE__ */ React.createElement("div", { className: "card-current" }, "Recorded: ", /* @__PURE__ */ React.createElement("b", null, isNom || shown === "cant_judge" ? buttons[shown].label.toLowerCase() : `${shown} of 7`), reading ? " \xB7 better on another reading" : "", flagged ? " \xB7 \u2691 flagged" : "", ". Press a key or button to change it."), flagged && /* @__PURE__ */ React.createElement("label", { className: "anno-field card-note" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "Note on this cell ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "(why you flagged it; optional)")), /* @__PURE__ */ React.createElement(
     "input",
     {
       className: "anno-input",
@@ -537,12 +581,12 @@ function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudg
   ))));
 }
 function Overview({ judgements, flags, onJump, onClose }) {
-  return /* @__PURE__ */ React.createElement("div", { className: "ov-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "ov", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "ov-head" }, /* @__PURE__ */ React.createElement("span", null, "Coverage map \u2014 ", Object.keys(judgements).length.toLocaleString(), " / ", TOTAL.toLocaleString(), " judged \xB7 ", Object.keys(flags).length, " flagged"), /* @__PURE__ */ React.createElement("button", { className: "ov-close", onClick: onClose }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "ov-legend" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v1" }), " acceptable"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v0" }), " unacceptable"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v5" }), " marginal"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vcj" }), " can't judge"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vu" }), " unjudged"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vna" }), " n/a"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw flag" }), " flagged \u2691")), /* @__PURE__ */ React.createElement("div", { className: "ov-grid-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "ov-grid" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "ov-corner" }), FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk)).map((fk) => /* @__PURE__ */ React.createElement("th", { key: fk, className: "ov-fh", title: DACE_FEATURES[fk]?.label }, fk.slice(0, 4))))), /* @__PURE__ */ React.createElement("tbody", null, PREDS.map((p, pi) => /* @__PURE__ */ React.createElement("tr", { key: p.verb }, /* @__PURE__ */ React.createElement("td", { className: "ov-vh" }, p.display), FEATURES.map((fk) => {
+  const judged = FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk));
+  return /* @__PURE__ */ React.createElement("div", { className: "ov-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "ov", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "ov-head" }, /* @__PURE__ */ React.createElement("span", null, "Coverage map \u2014 ", Object.keys(judgements).length.toLocaleString(), " / ", TOTAL.toLocaleString(), " judged \xB7 ", Object.keys(flags).length, " flagged"), /* @__PURE__ */ React.createElement("button", { className: "ov-close", onClick: onClose }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "ov-legend" }, /* @__PURE__ */ React.createElement("span", { className: "ov-ramp" }, "1 ", ["1", "2", "3", "4", "5", "6", "7"].map((r) => /* @__PURE__ */ React.createElement("i", { key: r, className: "sw r" + r })), " 7"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v1" }), " yes"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v0" }), " no"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vcj" }), " can't judge"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vu" }), " unjudged"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vna" }), " n/a"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw flag" }), " flagged \u2691")), /* @__PURE__ */ React.createElement("div", { className: "ov-grid-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "ov-grid" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "ov-corner" }), judged.map((fk) => /* @__PURE__ */ React.createElement("th", { key: fk, className: "ov-fh", title: DACE_FEATURES[fk]?.label }, fk.replace(/^comp_/, "").replace("harm_deon_", "h_").replace("harm_", "h_").slice(0, 7))))), /* @__PURE__ */ React.createElement("tbody", null, PREDS.map((p, pi) => /* @__PURE__ */ React.createElement("tr", { key: p.verb }, /* @__PURE__ */ React.createElement("td", { className: "ov-vh" }, p.display), judged.map((fk) => {
     const j = judgements[jkey(p.verb, fk)];
     const fl = flags[jkey(p.verb, fk)];
-    if (window.DACE_UNJUDGED.includes(fk)) return null;
     if (window.daceInapplicable(p.verb, fk)) return /* @__PURE__ */ React.createElement("td", { key: fk, className: "ov-c vna", title: "not applicable" });
-    const cls = j && RESP[j] ? RESP[j].cls : "vu";
+    const cls = j !== void 0 ? buttonsFor(fk)[j].cls : gateOf(p.verb, fk, judgements) === "out" ? "vna" : "vu";
     return /* @__PURE__ */ React.createElement("td", { key: fk, className: "ov-c " + cls + (fl ? " flagged" : ""), onClick: () => onJump(QUEUE_INDEX[jkey(p.verb, fk)]) });
   }))))))));
 }
@@ -599,7 +643,7 @@ function JudgesPanel({ onClose }) {
   }, []);
   const dl = (path, name) => SYNC.adminDownload(path, name).catch((e) => alert(SYNC.errorMessage(e)));
   const fname = (j) => j.judge_code || j.email.replace(/[^a-z0-9]+/gi, "_");
-  return /* @__PURE__ */ React.createElement("div", { className: "ov-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "ov ov-narrow", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "ov-head" }, /* @__PURE__ */ React.createElement("span", null, "Judges"), /* @__PURE__ */ React.createElement("button", { className: "ov-close", onClick: onClose }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "jp-body" }, err && /* @__PURE__ */ React.createElement("div", { className: "auth-err" }, err), !err && !list && /* @__PURE__ */ React.createElement("div", { className: "jp-empty" }, "Loading\u2026"), list && list.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "jp-empty" }, "No judge accounts yet."), list && list.length > 0 && /* @__PURE__ */ React.createElement("table", { className: "jp-table" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "Code"), /* @__PURE__ */ React.createElement("th", null, "Judge"), /* @__PURE__ */ React.createElement("th", null, "Variety"), /* @__PURE__ */ React.createElement("th", null, "Judged"), /* @__PURE__ */ React.createElement("th", null, "Flagged"), /* @__PURE__ */ React.createElement("th", null, "Events"), /* @__PURE__ */ React.createElement("th", null, "Last activity"), /* @__PURE__ */ React.createElement("th", null, "Files"))), /* @__PURE__ */ React.createElement("tbody", null, list.map((j) => /* @__PURE__ */ React.createElement("tr", { key: j.id }, /* @__PURE__ */ React.createElement("td", { className: "mono" }, j.judge_code || "\u2014"), /* @__PURE__ */ React.createElement("td", { className: "jp-email" }, j.email, j.linguist ? /* @__PURE__ */ React.createElement("span", { className: "jp-tag", title: "linguist" }, "ling") : null), /* @__PURE__ */ React.createElement("td", null, j.variety || (j.profile_done ? "\u2014" : /* @__PURE__ */ React.createElement("i", null, "no profile yet"))), /* @__PURE__ */ React.createElement("td", { className: "num" }, j.cells.toLocaleString(), " ", /* @__PURE__ */ React.createElement("span", { className: "jp-pct" }, "(", Math.round(j.cells / TOTAL * 100), "%)")), /* @__PURE__ */ React.createElement("td", { className: "num" }, j.flagged), /* @__PURE__ */ React.createElement("td", { className: "num" }, (j.events || 0).toLocaleString()), /* @__PURE__ */ React.createElement("td", null, j.last_activity ? j.last_activity.slice(0, 16).replace("T", " ").replace(" ", " \xB7 ") : "\u2014"), /* @__PURE__ */ React.createElement("td", { className: "jp-files" }, /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/judges/" + j.id + "/judgements.csv", "dace_events_" + fname(j) + ".csv") }, "events.csv"), /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/judges/" + j.id + "/annotations.json", "dace_annotations_" + fname(j) + ".json") }, "annotations.json")))))), agree && agree.cells_multi > 0 && /* @__PURE__ */ React.createElement("div", { className: "jp-agree" }, agree.cells_multi.toLocaleString(), " cells judged by two or more judges: ", Math.round(agree.agree / agree.cells_multi * 100), "% agree (", agree.disagree.toLocaleString(), " disagreements; Can't judge left out).", agree.pairs.map((p) => /* @__PURE__ */ React.createElement("div", { key: p.a + p.b, className: "jp-pair" }, p.a, " \xD7 ", p.b, ": ", p.agree, "/", p.overlap))), /* @__PURE__ */ React.createElement("div", { className: "jp-all" }, /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/events.csv", "dace_events.csv") }, "All events (events.csv)"), /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/judges.csv", "dace_judges.csv") }, "Judge register (judges.csv)"), /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/agreement.csv", "dace_agreement.csv") }, "Agreement (.csv)")), /* @__PURE__ */ React.createElement("div", { className: "jp-foot" }, "Files are rendered from the database when you download them, so they are always current. events.csv and judges.csv name judges by code only, never by email; save them in ", /* @__PURE__ */ React.createElement("code", null, "judgements/"), " (gitignored) for consolidation."))));
+  return /* @__PURE__ */ React.createElement("div", { className: "ov-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "ov ov-narrow", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "ov-head" }, /* @__PURE__ */ React.createElement("span", null, "Judges"), /* @__PURE__ */ React.createElement("button", { className: "ov-close", onClick: onClose }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "jp-body" }, err && /* @__PURE__ */ React.createElement("div", { className: "auth-err" }, err), !err && !list && /* @__PURE__ */ React.createElement("div", { className: "jp-empty" }, "Loading\u2026"), list && list.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "jp-empty" }, "No judge accounts yet."), list && list.length > 0 && /* @__PURE__ */ React.createElement("table", { className: "jp-table" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "Code"), /* @__PURE__ */ React.createElement("th", null, "Judge"), /* @__PURE__ */ React.createElement("th", null, "Variety"), /* @__PURE__ */ React.createElement("th", null, "Judged"), /* @__PURE__ */ React.createElement("th", null, "Flagged"), /* @__PURE__ */ React.createElement("th", null, "Events"), /* @__PURE__ */ React.createElement("th", null, "Last activity"), /* @__PURE__ */ React.createElement("th", null, "Files"))), /* @__PURE__ */ React.createElement("tbody", null, list.map((j) => /* @__PURE__ */ React.createElement("tr", { key: j.id }, /* @__PURE__ */ React.createElement("td", { className: "mono" }, j.judge_code || "\u2014"), /* @__PURE__ */ React.createElement("td", { className: "jp-email" }, j.email, j.linguist ? /* @__PURE__ */ React.createElement("span", { className: "jp-tag", title: "linguist" }, "ling") : null), /* @__PURE__ */ React.createElement("td", null, j.variety || (j.profile_done ? "\u2014" : /* @__PURE__ */ React.createElement("i", null, "no profile yet"))), /* @__PURE__ */ React.createElement("td", { className: "num" }, j.cells.toLocaleString(), " ", /* @__PURE__ */ React.createElement("span", { className: "jp-pct" }, "(", Math.round(j.cells / TOTAL * 100), "%)")), /* @__PURE__ */ React.createElement("td", { className: "num" }, j.flagged), /* @__PURE__ */ React.createElement("td", { className: "num" }, (j.events || 0).toLocaleString()), /* @__PURE__ */ React.createElement("td", null, j.last_activity ? j.last_activity.slice(0, 16).replace("T", " ").replace(" ", " \xB7 ") : "\u2014"), /* @__PURE__ */ React.createElement("td", { className: "jp-files" }, /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/judges/" + j.id + "/judgements.csv", "dace_events_" + fname(j) + ".csv") }, "events.csv"), /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/judges/" + j.id + "/annotations.json", "dace_annotations_" + fname(j) + ".json") }, "annotations.json")))))), agree && agree.cells_multi > 0 && /* @__PURE__ */ React.createElement("div", { className: "jp-agree" }, agree.cells_multi.toLocaleString(), " cells judged by two or more judges: ", Math.round(agree.agree / agree.cells_multi * 100), "% agree (", agree.disagree.toLocaleString(), " disagreements). Ratings agree if they are within one point; Can't judge is left out.", agree.pairs.map((p) => /* @__PURE__ */ React.createElement("div", { key: p.a + p.b, className: "jp-pair" }, p.a, " \xD7 ", p.b, ": ", p.agree, "/", p.overlap))), /* @__PURE__ */ React.createElement("div", { className: "jp-all" }, /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/events.csv", "dace_events.csv") }, "All events (events.csv)"), /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/judges.csv", "dace_judges.csv") }, "Judge register (judges.csv)"), /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => dl("/api/dace/agreement.csv", "dace_agreement.csv") }, "Agreement (.csv)")), /* @__PURE__ */ React.createElement("div", { className: "jp-foot" }, "Files are rendered from the database when you download them, so they are always current. events.csv and judges.csv name judges by code only, never by email; save them in ", /* @__PURE__ */ React.createElement("code", null, "judgements/"), " (gitignored) for consolidation."))));
 }
 const VARIETIES = ["Irish English", "British English", "American English"];
 function ProfileCard({ user, onSaved, onCancel }) {
@@ -642,11 +686,11 @@ function Judge({ user, onSignOut, onProfile }) {
     return m;
   }, [ORDER]);
   const [state, setState] = useState(() => flatten(SYNC.all()));
-  const { judgements, times, flags, notes, sentences, nominals } = state;
+  const { judgements, times, flags, readings, notes, sentences, nominals } = state;
   const refreshState = useCallback(() => setState(flatten(SYNC.all())), []);
   const [pos, setPos] = useState(() => {
     const j = flatten(SYNC.all()).judgements;
-    const first = ORDER.findIndex((qi) => j[jkey(QUEUE[qi].verb, QUEUE[qi].feature)] === void 0);
+    const first = ORDER.findIndex((qi) => j[jkey(QUEUE[qi].verb, QUEUE[qi].feature)] === void 0 && gateOf(QUEUE[qi].verb, QUEUE[qi].feature, j) === "ask");
     return first === -1 ? 0 : first;
   });
   const [showOverview, setShowOverview] = useState(false);
@@ -665,16 +709,21 @@ function Judge({ user, onSignOut, onProfile }) {
   const queued = QUEUE[ORDER[pos]];
   const item = repeatItem || queued;
   const judgedCount = Object.keys(judgements).length;
-  const remaining = TOTAL - judgedCount;
-  const pct = Math.round(judgedCount / TOTAL * 100);
+  const skipped = useMemo(() => GATED.filter((it) => judgements[jkey(it.verb, it.feature)] === void 0 && gateOf(it.verb, it.feature, judgements) === "out").length, [judgements]);
+  const remaining = TOTAL - judgedCount - skipped;
+  const pct = Math.round(judgedCount / (TOTAL - skipped) * 100);
   const nextUnjudgedFrom = useCallback((from, j) => {
-    let n = from + 1;
-    while (n < ORDER.length && j[jkey(QUEUE[ORDER[n]].verb, QUEUE[ORDER[n]].feature)] !== void 0) n++;
-    return n < ORDER.length ? n : -1;
+    for (let k = 1; k < ORDER.length; k++) {
+      const n = (from + k) % ORDER.length, it = QUEUE[ORDER[n]];
+      if (j[jkey(it.verb, it.feature)] === void 0 && gateOf(it.verb, it.feature, j) === "ask") return n;
+    }
+    return -1;
   }, [ORDER]);
   const pickRepeat = useCallback((exceptKey) => {
     const now = Date.now();
-    const keys = Object.keys(judgements).filter((k) => k !== exceptKey && times[k] && now - Date.parse(times[k]) >= RETEST_MIN_AGE);
+    const old = Object.keys(judgements).filter((k) => k !== exceptKey && times[k] && now - Date.parse(times[k]) >= RETEST_MIN_AGE);
+    const anchors = old.filter((k) => ANCHOR_KEYS.has(k));
+    const keys = anchors.length && Math.random() < 0.5 ? anchors : old;
     if (!keys.length) return null;
     const qi = QUEUE_INDEX[keys[Math.floor(Math.random() * keys.length)]];
     return qi === void 0 ? null : QUEUE[qi];
@@ -697,7 +746,7 @@ function Judge({ user, onSignOut, onProfile }) {
       item: ti ? ti.item : item.feature + ":none",
       frame_v: ti ? ti.frame_v : 0,
       sentence: ti ? ti.text || "" : "",
-      gold: GOLD[key] !== void 0,
+      gold: ANCHOR_KEYS.has(key),
       repeat: !!repeatItem
     });
     if (repeatItem) {
@@ -717,6 +766,12 @@ function Judge({ user, onSignOut, onProfile }) {
     SYNC.record({ verb: item.verb, feature: item.feature, kind: on ? "unflag" : "flag" });
     refreshState();
   }, [item, flags, refreshState]);
+  const markReading = useCallback(() => {
+    if (!item || repeatItem || !window.daceIsRated(item.feature)) return;
+    const on = !!readings[jkey(item.verb, item.feature)];
+    SYNC.record({ verb: item.verb, feature: item.feature, kind: on ? "unreading" : "reading" });
+    refreshState();
+  }, [item, repeatItem, readings, refreshState]);
   const setNote = useCallback((it, val) => {
     SYNC.record({ verb: it.verb, feature: it.feature, kind: "note", response: (val || "").trim() });
     refreshState();
@@ -746,18 +801,21 @@ function Judge({ user, onSignOut, onProfile }) {
     function onKey(e) {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (showOverview || showJudges) return;
-      const resp = KEY_TO_RESP[e.key];
-      if (resp && (!item || buttonsFor(item.feature)[resp])) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const hit = item && Object.entries(buttonsFor(item.feature)).find(([, o]) => o.key === e.key);
+      const k = e.key.toLowerCase();
+      if (hit) {
         e.preventDefault();
-        judge(resp);
-      } else if (e.key === "7") flag();
+        judge(hit[0]);
+      } else if (k === "f") flag();
+      else if (k === "r") markReading();
       else if (e.key === "ArrowRight" || e.key === "ArrowDown") go(1);
       else if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(-1);
-      else if (e.key.toLowerCase() === "u") nextUnjudged();
+      else if (k === "u") nextUnjudged();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [judge, flag, go, nextUnjudged, showOverview, showJudges, item]);
+  }, [judge, flag, markReading, go, nextUnjudged, showOverview, showJudges, item]);
   function signOut() {
     if (saveSt.pending && !confirm(saveSt.pending + " change(s) haven't reached the server yet. Sign out anyway and lose them?")) return;
     onSignOut();
@@ -789,17 +847,20 @@ function Judge({ user, onSignOut, onProfile }) {
       repeat: !!repeatItem,
       response: judgements[jkey(item.verb, item.feature)],
       flagged: !!flags[jkey(item.verb, item.feature)],
+      reading: !repeatItem && !!readings[jkey(item.verb, item.feature)],
+      gate: repeatItem || judgements[jkey(item.verb, item.feature)] !== void 0 ? "ask" : gateOf(item.verb, item.feature, judgements),
       note: notes[jkey(item.verb, item.feature)],
       sentence: sentences[item.verb],
       nominal: nominals[item.verb],
       onJudge: judge,
       onFlag: flag,
+      onReading: markReading,
       onNote: setNote,
       onSentence: setSentence,
       onNominal: setNominal,
       onNext: () => advance(jkey(item.verb, item.feature))
     }
-  ), /* @__PURE__ */ React.createElement("button", { className: "next-unjudged", onClick: nextUnjudged }, "Skip to next unjudged \u2192  ", /* @__PURE__ */ React.createElement("kbd", null, "U"))), /* @__PURE__ */ React.createElement("button", { className: "nav", onClick: () => go(1), disabled: pos >= ORDER.length - 1, title: "Next in your queue (\u2192)" }, "\u203A")), narrow && /* @__PURE__ */ React.createElement("nav", { className: "mnav" }, /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: () => go(-1), disabled: pos === 0 }, "\u2039 Back"), /* @__PURE__ */ React.createElement("span", { className: "mnav-pos" }, pos + 1, " / ", ORDER.length.toLocaleString()), /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: nextUnjudged, title: "Next unjudged" }, "Unjudged \u21B7"), /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: () => go(1), disabled: pos >= ORDER.length - 1 }, "Next \u203A")), /* @__PURE__ */ React.createElement("footer", { className: "foot" }, /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "1"), " Acceptable"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "0"), " Unacceptable"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "5"), " Marginal"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "9"), " Can't judge"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "7"), " Flag"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "\u2190"), /* @__PURE__ */ React.createElement("kbd", null, "\u2192"), " Back / forward"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "U"), " Next unjudged"), /* @__PURE__ */ React.createElement("span", { className: "foot-note" }, "Saved to your account as you go.")), showOverview && /* @__PURE__ */ React.createElement(Overview, { judgements, flags, onClose: () => setShowOverview(false), onJump: (qi) => {
+  ), /* @__PURE__ */ React.createElement("button", { className: "next-unjudged", onClick: nextUnjudged }, "Skip to next unjudged \u2192  ", /* @__PURE__ */ React.createElement("kbd", null, "U"))), /* @__PURE__ */ React.createElement("button", { className: "nav", onClick: () => go(1), disabled: pos >= ORDER.length - 1, title: "Next in your queue (\u2192)" }, "\u203A")), narrow && /* @__PURE__ */ React.createElement("nav", { className: "mnav" }, /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: () => go(-1), disabled: pos === 0 }, "\u2039 Back"), /* @__PURE__ */ React.createElement("span", { className: "mnav-pos" }, pos + 1, " / ", ORDER.length.toLocaleString()), /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: nextUnjudged, title: "Next unjudged" }, "Unjudged \u21B7"), /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: () => go(1), disabled: pos >= ORDER.length - 1 }, "Next \u203A")), /* @__PURE__ */ React.createElement("footer", { className: "foot" }, /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "1"), "\u2013", /* @__PURE__ */ React.createElement("kbd", null, "7"), " Rate"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "9"), " Can't judge"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "R"), " Better on another reading"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "F"), " Flag"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "\u2190"), /* @__PURE__ */ React.createElement("kbd", null, "\u2192"), " Back / forward"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "U"), " Next unjudged"), /* @__PURE__ */ React.createElement("span", { className: "foot-note" }, "Saved to your account as you go.")), showOverview && /* @__PURE__ */ React.createElement(Overview, { judgements, flags, onClose: () => setShowOverview(false), onJump: (qi) => {
     setRepeatItem(null);
     setPos(POS_OF[qi]);
     setShowOverview(false);

@@ -1,12 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DACE · LLM judge</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="The language-model judges for DACE, the Dictionary of Alternations in Clause Embedding. Three Claude models rate test sentences for English clause-embedding predicates from 1 to 7, including the modal features. Start a run, compare the models by predicate, download the ratings as CSV. Linguistics judgement tool.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4efe3; --panel:#fffdf7; --panel2:#efe8d8; --ink:#2b2620; --ink-soft:#6d6453; --ink-faint:#9d9482;
@@ -30,7 +29,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;
 main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
 h1{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1;margin:0 0 6px}
 .lede{color:var(--ink-soft);margin:0 0 24px;max-width:64ch}
-.run-label{display:inline-block;vertical-align:middle;font-family:var(--ui);font-weight:600;font-size:13px;letter-spacing:.02em;color:var(--accent);background:var(--accent-tint);border-radius:20px;padding:4px 12px;margin-left:10px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
 .meter{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
 .meter b{font-family:var(--serif);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -53,9 +51,6 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 .sent em{font-style:normal;font-weight:600}
 .feat{font-size:12.5px;color:var(--ink-faint)}
 .verdict{font-size:13px;font-weight:600;align-self:start;white-space:nowrap;padding:3px 10px;border-radius:20px;background:var(--panel2);color:var(--ink-faint)}
-.verdict.acceptable{color:var(--pos);background:color-mix(in srgb,var(--pos) 13%,transparent)}
-.verdict.unacceptable{color:var(--neg);background:color-mix(in srgb,var(--neg) 13%,transparent)}
-.verdict.marginal{color:var(--mid);background:color-mix(in srgb,var(--mid) 15%,transparent)}
 .why{grid-column:1/-1;font-size:13px;color:var(--ink-soft)}
 .why.flag{color:var(--neg)}
 .empty{color:var(--ink-faint);font-size:14px;margin:0}
@@ -64,439 +59,469 @@ details p{font-size:13.5px;color:var(--ink-soft);max-width:68ch}
 .wide{overflow-x:auto}
 @media (max-width:560px){ h1{font-size:26px} .meter{gap:18px} .meter b{font-size:24px} }
 @media (prefers-reduced-motion:reduce){ .bar i{transition:none} }
+table.t{border-collapse:collapse;font-size:13px;width:100%}.t th,.t td{padding:6px 10px 6px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}.t thead th{border-top:none;color:var(--ink-soft);font-weight:500;white-space:nowrap}
+.t td.n,.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.t tbody th{font-weight:600;white-space:nowrap}.t .s{font-family:var(--serif);font-size:16px;line-height:1.35;min-width:220px}.t .s small{display:block;font-family:var(--ui);font-size:12px;color:var(--ink-faint)}
+.t .md{font-weight:600}
+@media (max-width:560px){ .t .s{min-width:0;font-size:15px} .t th,.t td{padding-right:6px} .t thead th{font-size:12px} }
+input[type=search]{font:inherit;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:9px 12px;flex:1;min-width:0}
 </style>
 </head>
 <body>
 <main>
-  <h1>DACE LLM judge <span id="run-label" class="run-label"></span></h1>
-  <p class="lede">Claude answers the Judge's cards, ten unrelated cards per request, three independent answers per cell. Each run uses your Claude plan's usage and stops at the first limit or error. Answers are stored with this page and read back into consolidation as their own judge, never counted with the human judges.</p>
+  <h1>DACE LLM judge</h1>
+  <p class="lede">Run 3: three Claude models rate the Judge's cards from 1 to 7. Each is its own judge. The page uses your Claude plan's usage, needs to stay open, and stops at the first limit or error; Start carries on from there.</p>
 
   <section class="panel" aria-label="Progress">
-    <div class="meter">
-      <div><b id="m-cells">–</b><br>cells answered</div>
-      <div><b id="m-left">–</b><br>still to do</div>
-      <div><b id="m-stable">–</b><br>answers matching the first</div>
-      <div><b id="m-flags">–</b><br>flagged this session</div>
-    </div>
+    <div class="wide"><table class="t">
+      <thead><tr><th>Model</th><th class="n">Rated</th><th class="n">Left, at most</th><th class="n">Skipped</th><th class="n">Steady</th></tr></thead>
+      <tbody id="models"></tbody>
+    </table></div>
     <div class="bar"><i id="bar"></i></div>
+    <p class="feat" id="agree"></p>
   </section>
 
   <section class="panel" aria-label="Run">
     <div class="controls">
+      <label for="model" class="feat">Model</label>
+      <select id="model"><option value="all" selected>all three, in turn</option><option value="opus">Opus 5.6</option><option value="sonnet">Sonnet 5.6</option><option value="haiku">Haiku 5.5</option></select>
+      <label for="set" class="feat">Cards</label>
+      <select id="set"><option value="anchors" selected>anchor cards first</option><option value="main">main features</option><option value="modal">modal features</option><option value="all">everything</option></select>
       <label for="n" class="feat">Run</label>
-      <select id="n">
-        <option value="1">1 block (30 cells, 9 requests)</option>
-        <option value="3" selected>3 blocks (90 cells)</option>
-        <option value="10">10 blocks (300 cells)</option>
-        <option value="40">40 blocks (1,200 cells)</option>
-        <option value="100">100 blocks (3,000 cells, 900 requests)</option>
-      </select>
-      <label class="feat" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="carry"> count cells answered under the previous prompt whose sentence hasn't changed as done</label>
-      <button id="run" class="primary" disabled>Start judging</button>
-      <button id="stop" disabled>Stop after this request</button>
-      <select id="export-scope">
-        <option value="run" selected>this run only</option>
-        <option value="all">every run (pilot included)</option>
-      </select>
-      <button id="export" disabled>Download events.csv</button>
+      <select id="n"><option value="1">1 block a model</option><option value="10">10 blocks a model</option><option value="100">100 blocks a model</option><option value="99999" selected>until finished</option></select>
+      <button id="run" class="primary" disabled>Start</button>
+      <button id="stop" disabled>Stop</button>
     </div>
+    <p class="feat" id="cost"></p>
     <div id="status" class="status" role="status">Loading…</div>
   </section>
 
   <section class="panel" aria-label="Latest request">
     <p class="call" id="call">No request yet.</p>
-    <ul class="cards" id="cards"><li><p class="empty">The ten cards of each request appear here with Claude's answers.</p></li></ul>
+    <ul class="cards" id="cards"><li><p class="empty">Each request's cards appear here with the model's ratings and reasons.</p></li></ul>
   </section>
 
-  <details class="panel">
-    <summary>How this works</summary>
-    <p>The cells are the Judge's 22,692, in a fixed random order (the declarative that-clause cells first), taken in blocks of 30. When a test sentence changes, its cell is asked again; answers on the old sentence stay on record. Each block gets three passes; in every pass the 30 cells are split into three requests of ten, grouped differently each time, so a cell's three answers come from three different contexts. The first answer counts as the LLM judge's judgement, the other two as repeats, which consolidation reports as its stability. The prompt shows each card as a person sees it: the question, the minimal pair, the sentence and the buttons.</p>
-    <p>Requests use Claude's balanced default tier, never the most capable one, and take up to a minute each; the tier that answered is shown above each request. Each tier and each prompt version is its own judge (the prompt version is shown in the status line); answers under earlier prompts stay on record and are exported under their own judge code. A stopped or failed run picks up where it left off next time. Before every block the page re-reads the saved progress, so two open copies of the page never judge the same cells twice.</p>
-    <p>Each campaign on a prompt is a <em>run</em>, named in the heading and stamped on every block it writes; <em>Download events.csv</em> exports this run alone (<code>llm-events-&lt;run&gt;.csv</code>) or every run together. The pilot is run 1.</p>
-    <p>Since the October 2026 pilot: the declarative that-clause cells are asked first (every finite-complement test depends on them); <em>repeat</em> in the export is the pass number (0, 1, 2 …); the nouns given on every pass of a derived-nominal card are exported; and the cells come in blocks of 30 as before.</p>
-  </details>
-</main>
+  <section class="panel" aria-label="Ratings">
+    <div class="controls"><label for="q" class="feat">Ratings for</label><input id="q" type="search" placeholder="a predicate, e.g. hope" autocomplete="off"></div>
+    <p class="feat" id="shown"></p>
+    <div class="wide"><table class="t">
+      <thead><tr><th>Card</th><th class="n">Opus</th><th class="n">Sonnet</th><th class="n">Haiku</th><th class="n">Median</th></tr></thead>
+      <tbody id="grid"></tbody>
+    </table></div>
+  </section>
 
+  <section class="panel" aria-label="Files and notes">
+    <div class="controls"><button id="export" disabled>Download ratings (run 3)</button><button id="export-old" disabled>Download October answers (runs 1 and 2)</button></div>
+    <details style="margin-top:14px"><summary>How it works</summary>
+      <p>A block is 30 cards in requests of ten, with no predicate twice. The <span id="n-anchor"></span> anchor cards are rated three times by each model, to show how steady it is (the Steady column: anchors whose ratings stay within one point). Every other card is rated once by each model.</p>
+      <p>A card that asks whether a modal adds anything is skipped if the same model rated the sentence with the modal below 3.</p>
+      <p>The three models are all Claude, so their agreement is weaker evidence than agreement between unrelated judges. In DACE their median is a first pass, marked as such, until people have judged the cell.</p>
+      <p>· not rated yet; ? can't judge; – not asked. An answer is kept only if the model asked for is the one that gave it. The October answers were on three points and are never converted.</p>
+    </details>
+  </section>
+</main>
 <script>
 const DATA = /*DATA*/null;
 const SNAP = "/*SNAP*/";
-const PROMPT_VERSION = "chat-2";
-const PREVIOUS_PROMPT = "chat-1";
-// The run: a label for the whole campaign on this prompt. Every block records it,
-// the page shows it, and the export can be limited to it (llm-events-<run>.csv).
-// Blocks without a run field are the pilot (run 1, prompt chat-1, 7–15 Oct 2026).
-const RUN = { id: "run2", label: "Run 2 \u2014 prompt chat-2, from 16 Oct 2026" };
-const runOfBlock = (d) => d.run || "run1";
-const BLOCK = 30, PER_CALL = 10, SAMPLES = 3;
-// The page can only ask for a model tier, not a named model. "default" is the
-// balanced everyday tier: the "complex" (most capable) tier is never requested.
-// Each tier is its own judge, so answers from different models never mix:
-const TIER = "default";
-// judge codes by prompt version and tier (CLAUDE.md, "The LLM judge")
-const JUDGE = { "chat-1": { complex: "LLM01", default: "LLM02", quick: "LLM03" },
-                "chat-2": { complex: "LLM11", default: "LLM12", quick: "LLM13" } };
-const judgeOf = (prompt, tier) => (JUDGE[prompt || "chat-1"] || {})[tier] || "LLM0x";
+const PROMPT_VERSION = "chat-3";
+// The run: stamped on every block, shown in the heading, named in the export.
+// Runs 1 and 2 (prompts chat-1 and chat-2, three-point answers, October 2026) are the
+// documents in `blocks`; this page never writes there, it can only export them.
+const RUN = { id: "run3", label: "Run 3" };
+const BLOCK = 30, PER_CALL = 10, PARALLEL = 2, ANCHOR_PASSES = 3;
+// Each model is its own judge, with its own answers and progress. The page asks for the
+// model by name and keeps an answer only if that model gave it.
+const MODELS = {
+  opus:   { judge: "LLM31", model: "claude-opus-5-6",   label: "Opus 5.6" },
+  sonnet: { judge: "LLM32", model: "claude-sonnet-5-6", label: "Sonnet 5.6" },
+  haiku:  { judge: "LLM33", model: "claude-haiku-5-5",  label: "Haiku 5.5" },
+};
 
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const total = DATA.c.length;
-const gold = new Set(DATA.gold);
+// ---- cells and cards (generated by scripts/llm-page.mjs from the repo) ----
+// DATA.v [verb, display, head line] · DATA.f {k, label, type, dep, t} · DATA.i [item, version]
+// DATA.c [verb index, feature index, item index, sentence] · DATA.anchors [key]
+const FEAT = new Map(DATA.f.map((f) => [f.k, f]));
+const CELL = new Map(DATA.c.map((c) => [DATA.v[c[0]][0] + "|" + DATA.f[c[1]].k, c]));
+const KEYS = [...CELL.keys()];
+const fkOf = (key) => key.slice(key.lastIndexOf("|") + 1), verbOf = (key) => key.slice(0, key.lastIndexOf("|"));
+const itemv = (key) => { const i = DATA.i[CELL.get(key)[2]]; return i[0] + "@" + i[1]; };
+const sentence = (key) => CELL.get(key)[3];
+const display = (key) => DATA.v[CELL.get(key)[0]][1];
+const isModal = (key) => FEAT.get(fkOf(key)).modal;
+const ANCHOR = new Set(DATA.anchors);
+function card(key) {
+  const c = CELL.get(key), v = DATA.v[c[0]], F = DATA.f[c[1]];
+  const t = F.t.split("\u0001").join(v[1]).split("\u0004").join(v[2]);
+  if (t.includes("\u0003")) { const [a, b] = c[3].split(" \u2248 "); return t.replace("\u0002", () => a).replace("\u0003", () => b); }
+  return t.replace("\u0002", () => c[3]);
+}
+const INSTRUCTIONS = `You are one of several judges building DACE, a dictionary of the alternations of English clause-embedding predicates. Below are {N} cards from the judging tool, with the same question, sentence, scale and examples that a human judge sees. The cards are unrelated: rate each one on its own, as if it were the only card, and don't let one card's rating influence another's.
 
-// Cells are identified by "verb|feature" and stored with their frame item and
-// version, so the page can be rebuilt after a frame change: a cell counts as done
-// only while its stored item and version are still the current ones.
-const KEY = (ci) => DATA.v[DATA.c[ci][0]][0] + "|" + DATA.f[DATA.c[ci][1]].k;
-const ITEMV = (ci) => DATA.i[DATA.c[ci][2]].join("@");
-const BYKEY = new Map(DATA.c.map((_, ci) => [KEY(ci), ci]));
+How to judge:
+- Rate from 1 to 7, in whole numbers. The card says what 1 and 7 mean. Use the whole scale: 4 is the midpoint, and 2, 3, 5 and 6 are for sentences that fall in between.
+- Judge the sentence as written, as a careful native speaker of English would, in ordinary usage with a natural intonation. Judge the string, not the predicate: don't reason from what the predicate should allow in theory, or from what linguists have said about it.
+- The examples only show what the two ends of the scale are like for this construction. They are not about the card's predicate.
+- Where a card gives a sense ("— sense: …"), judge the predicate in that sense. Otherwise judge it in its clause-embedding sense (stand = tolerate, not posture).
+- Rate the reading the card asks about. If the sentence is better on a different reading (another sense of the verb, a modal read as an obligation where the card asks about likelihood, "how" attached to the wrong verb), set "other_reading" to true and still rate the reading asked about.
+- "Second sentence" cards ask about meaning, not style. A small difference in strength or tone still leaves two sentences close; a difference in what is being said does not. On neg-raising cards, if the first sentence is not an acceptable sentence at all, answer "cant_judge".
+- Some predicates are shown on purpose in the passive ("She was surprised that …") or with the clause as subject ("[That he had left] surprised her"), and the frames leave out prepositions on purpose ("She informed him the news", not "of the news"). Don't flag that. If a missing preposition makes the sentence bad, rate it low.
+- Derived-nominal cards are yes or no: think of every noun derived from the predicate, put each in the blank, answer "yes" if any gives a natural phrase, and list all of those in "nominals".
+- "cant_judge" is for a card with no reading to rate at all: a malformed string, a word you don't know. It is not a middle rating.
+- Set "flag" to true, with a one-sentence "note", only if the sentence fails for a reason that has nothing to do with the construction: the predicate needs an object the frame doesn't give it, it needs an expletive subject, or the string is malformed. Still give your rating.
 
-// fixed random order (mulberry32); the next block is the next 30 cells not yet done
+Reply with only a JSON array, one object per card, in card order:
+[{"id": "c1", "reason": "<at most 20 words>", "rating": 5, "other_reading": false, "flag": false, "note": "", "nominals": []}, ...]
+"rating" is a whole number from 1 to 7, or "cant_judge"; on a derived-nominal card it is "yes" or "no".`;
+const prompt = (keys) => INSTRUCTIONS.replace("{N}", keys.length) + "\n\n" + keys.map((k, i) => `=== Card c${i + 1} ===\n${card(k)}`).join("\n\n");
+
+// ---- order: the anchor cells, then the main features, then the modal ones ----
 function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function shuffle(a, seed) { const r = rng(seed), x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
-// the declarative that-clause cells first (the gate for every finite-complement test), then the rest
-const ORDER = (() => { const all = shuffle([...Array(total).keys()], 20261008); const isThat = (ci) => DATA.f[DATA.c[ci][1]].k === "comp_that"; return [...all.filter(isThat), ...all.filter((ci) => !isThat(ci))]; })();
-// the requests of a block: pass s splits its cells into groups of ten, differently each pass
-function blockCalls(cells, n) {
+const ORDER = (() => { const all = shuffle(KEYS, 20261223); return [...all.filter((k) => ANCHOR.has(k)), ...all.filter((k) => !ANCHOR.has(k) && !isModal(k)), ...all.filter((k) => !ANCHOR.has(k) && isModal(k))]; })();
+const inSet = { anchors: (k) => ANCHOR.has(k), all: () => true, main: (k) => ANCHOR.has(k) || !isModal(k), modal: isModal };
+// a block's requests: ten cards each, regrouped and reshuffled on every pass
+function blockCalls(cells, n, passes) {
   const G = Math.ceil(cells.length / PER_CALL), calls = [];
-  for (let s = 1; s <= SAMPLES; s++) {
+  for (let s = 1; s <= passes; s++) {
     const groups = Array.from({ length: G }, () => []);
-    cells.forEach((c, i) => {
-      const g = s === 1 ? Math.floor(i / PER_CALL) : s === 2 ? i % G : (i + Math.floor(i / G)) % G;
-      groups[Math.min(g, G - 1)].push(c);
-    });
-    groups.forEach((cs, g) => calls.push({ key: s + "_" + g, s, cells: shuffle(cs, n * 100 + s * 10 + g) }));
+    cells.forEach((c, i) => groups[s === 1 ? Math.floor(i / PER_CALL) : s === 2 ? i % G : (i + Math.floor(i / G)) % G].push(c));
+    groups.forEach((cs, g) => { if (cs.length) calls.push({ key: s + "_" + g, s, cells: shuffle(cs, n * 100 + s * 10 + g) }); });
   }
   return calls;
 }
 
-// The answer objects in Claude's reply: the JSON array if it parses (with or
-// without a code fence or a sentence before it), else every complete
-// {"id": …, "response": …} object that can be read, so a reply that is cut short
-// or slightly malformed still saves the cards it did answer.
+// ---- reading the reply ----
 function readReply(text) {
   const t = String(text || "").replace(/```(?:json)?/gi, "");
-  const ok = (x) => x && typeof x === "object" && typeof x.id === "string" && typeof x.response === "string";
+  const ok = (x) => x && typeof x === "object" && typeof x.id === "string" && "rating" in x;
   const end = t.lastIndexOf("]");
-  for (let i = t.indexOf("["); i !== -1 && i < end; i = t.indexOf("[", i + 1)) {
-    try { const a = JSON.parse(t.slice(i, end + 1)); if (Array.isArray(a) && a.some(ok)) return a.filter(ok); } catch {}
-  }
+  for (let i = t.indexOf("["); i !== -1 && i < end; i = t.indexOf("[", i + 1)) { try { const a = JSON.parse(t.slice(i, end + 1)); if (Array.isArray(a) && a.some(ok)) return a.filter(ok); } catch {} }
   const out = [];
   for (const m of t.matchAll(/\{[^{}]*\}/g)) { try { const o = JSON.parse(m[0]); if (ok(o)) out.push(o); } catch {} }
   return out;
 }
-
-// one card, exactly as scripts/llm-judge.mjs cardPrompt() writes it
-function card(ci) {
-  const [v, f, , sentence] = DATA.c[ci];
-  const F = DATA.f[f], display = DATA.v[v][1], head = DATA.v[v][2] || display;
-  let t = F.t.split("\u0001").join(display).split("\u0004").join(head);
-  if (t.includes("\u0003")) { const [a, b] = sentence.split(" \u2248 "); return t.replace("\u0002", () => a).replace("\u0003", () => b); }
-  return t.replace("\u0002", () => sentence);
-}
-const INSTRUCTIONS = `You are one of several judges building DACE, a dictionary of the alternations of English clause-embedding predicates. Below are ${"{N}"} cards from the judging tool, each exactly as a human judge sees it. The cards are unrelated: judge each one on its own, as if it were the only card, and don't let one card's answer influence another's.
-
-How to judge:
-- Judge the test sentence as written, as a careful native speaker of English would, in ordinary usage with a natural intonation. Judge the string, not the predicate: the question names the construction and the reference pair only illustrates it; your answer says whether this sentence is acceptable, not whether the predicate "has the property" in theory.
-- Where a card gives a sense ("— sense: …"), judge the predicate in that sense. Where it doesn't, judge it in its clause-embedding sense (stand = tolerate, not posture).
-- Acceptable: the sentence is fine. Marginal: degraded but not out (some speakers would accept it, or it needs a strained reading). Unacceptable: the sentence is out. Can't judge: no reading to judge at all (a malformed string, a word you don't know).
-- Psych verbs (surprise, annoy, depress …) are shown on purpose in the adjectival passive with the experiencer as subject ("She was surprised that …") or with the stimulus as subject ("[That he had left] surprised her"): that is the construction the dictionary records for them. Don't flag the passive.
-- The frames leave out prepositions on purpose ("She informed him the news", not "of the news"; "She was uptight his leaving", not "about his leaving"): the dictionary records the bare construction. If the missing preposition makes the sentence bad, answer unacceptable — that is the intended result — and don't flag it or mention it.
-- Flag ("flag": true, with a one-sentence "note") only when the sentence fails for a reason unrelated to the construction being tested that the dictionary should know about: the predicate needs an object the frame doesn't give it; the frame forces a sense the predicate doesn't have; the predicate needs an expletive subject; the string is malformed. Still give your judgement of the sentence. A predicate that takes no finite complement at all gets unacceptable on its finite-complement cards and the note "no finite complement".
-- Neg-raising cards ask a meaning question: can the first sentence mean the second, with the negation understood inside the clause? If the first sentence is not an acceptable sentence at all, answer cant_judge, not unacceptable.
-- Pro-complement cards: in the reply, "so" stands for the clause the lead-in question raises (as in "I think so"), never for a degree or a manner.
-- Weak-island cards: read "how" as asking about the fixing (the gap is inside the bracket), not about the matrix predicate.
-- Derived-nominal cards: think of every noun derived from the predicate, put each in the blank and keep the ones that give a natural phrase; answer acceptable (Yes) if any does and list all of them in "nominals"; otherwise unacceptable with an empty list.
-- Each card lists its allowed responses; use only those.
-
-Reply with only a JSON array, one object per card, in card order:
-[{"id": "c1", "reason": "<at most 25 words>", "response": "<an allowed value>", "flag": false, "note": "", "nominals": []}, ...]
-"note" stays empty unless "flag" is true. "nominals" is empty except on a derived-nominal card answered acceptable.`;
-function prompt(cells) {
-  return INSTRUCTIONS.replace("{N}", cells.length) + "\n\n" + cells.map((ci, k) => `=== Card c${k + 1} ===\n` + card(ci)).join("\n\n");
+// 1–7, 0 = can't judge, "y" / "n" on the nominal card; undefined = not a legal answer
+function rating(key, x) {
+  if (FEAT.get(fkOf(key)).type === "nominal") return x === "yes" || x === true ? "y" : x === "no" || x === false ? "n" : undefined;
+  if (x === "cant_judge" || x === null) return 0;
+  const n = Number(x);
+  return x !== "" && x !== true && x !== false && Number.isInteger(n) && n >= 1 && n <= 7 ? n : undefined;
 }
 
+// ---- state: one judge per model ----
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let db = null, sample = null, downloads = null, running = false, stopAsked = false;
-let done = new Set();   // keys of cells whose three answers are on the current item and version
-let state = { next: 0, current: null };
-const session = { flags: 0, pairs: 0, same: 0 };
-const stateRef = () => db.doc("state/run");
-// One copy of the page judges at a time. Two open copies pick the same next cells (run 2
-// judged about 700 cells twice that way on 18 Oct), so a running copy keeps a heartbeat in
-// state/lock and another copy refuses to start while it is fresh; a copy that has been
-// quiet for three minutes (closed, crashed, asleep) no longer counts.
+for (const M of Object.values(MODELS)) Object.assign(M, { state: { next: 0, current: null }, R: new Map(), failed: new Map() });  // R: key -> [answer per pass]
+const stateRef = (M) => db.doc("state/" + M.judge);
+const blockRef = (M, n) => db.collection("blocks-" + M.judge).doc(String(n).padStart(5, "0"));
+const indexRef = (M, fk) => db.collection("index-" + M.judge).doc(fk);
+const median = (xs) => { const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const rated = (a) => (a || []).filter((x) => typeof x === "number" && x > 0);
+// one model's answer to a cell: the median of its passes, "y" / "n", 0 = can't judge, undefined = none
+function answer(M, key) {
+  const a = M.R.get(key);
+  if (!a) return undefined;
+  if (typeof a[0] === "string") return a.filter((x) => x === "y").length * 2 > a.length ? "y" : "n";
+  const r = rated(a);
+  return r.length ? median(r) : 0;
+}
+// a harmonic card is asked only if this model rated the sentence with the modal DATA.gateMin or more
+function status(M, key) {
+  if (M.R.has(key)) return "done";
+  const dep = FEAT.get(fkOf(key)).dep;
+  if (!dep) return "ask";
+  const d = answer(M, verbOf(key) + "|" + dep);
+  return d === undefined ? "wait" : d >= DATA.gateMin ? "ask" : "skip";
+}
+
+// One copy of the page judges at a time (run 2 judged about 700 cells twice from two copies).
 const lockRef = () => db.doc("state/lock");
 const OWNER = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-const LOCK_MS = 3 * 60 * 1000;
+const LOCK_MS = 180000, SETTLE_MS = 1500;
 const lockBusy = (d) => !!(d && d.owner && d.owner !== OWNER && Date.now() - (d.t || 0) < LOCK_MS);
+const beat = () => lockRef().set({ owner: OWNER, t: Date.now() });
 async function takeLock() {
   const s = await lockRef().get();
-  if (s.exists && lockBusy(s.data())) return `Another copy of this page is judging (last active ${Math.round((Date.now() - (s.data().t || 0)) / 1000)} s ago). Stop it there first; a copy that has been quiet for three minutes no longer counts.`;
-  await lockRef().set({ owner: OWNER, t: Date.now() });
-  await new Promise((r) => setTimeout(r, 1500));  // two copies starting together: the later write wins, the other backs off
-  const s2 = await lockRef().get();
-  return s2.exists && s2.data().owner === OWNER ? null : "Another copy of this page started judging at the same moment. Keep one copy open and start again there.";
+  if (s.exists && lockBusy(s.data())) return "Another open copy of this page is judging. Stop it there, or wait three minutes after closing it.";
+  await beat();
+  await new Promise((r) => setTimeout(r, SETTLE_MS));  // two copies starting together: the later write wins
+  const t = await lockRef().get();
+  return t.exists && t.data().owner === OWNER ? null : "Another copy of this page started at the same moment. Keep one open and start again there.";
 }
-async function beat() {
-  const s = await lockRef().get();
-  if (s.exists && lockBusy(s.data())) return false;
-  await lockRef().set({ owner: OWNER, t: Date.now() });
-  return true;
-}
-async function dropLock() {
-  try { const s = await lockRef().get(); if (s.exists && s.data().owner === OWNER) await lockRef().set({ owner: null, t: 0 }); } catch {}
-}
-const blockRef = (n) => db.collection("blocks").doc(String(n).padStart(5, "0"));
-// index/<feature> (complex tier, the first runs), index-<tier>/<feature> (chat-1) or
-// index-<tier>-<prompt>/<feature> (later prompts): { e: { verb: "item@version" } }
-const indexName = (prompt) => prompt === "chat-1" ? (TIER === "complex" ? "index" : "index-" + TIER) : "index-" + TIER + "-" + prompt;
-const INDEX = indexName(PROMPT_VERSION);
-const indexRef = (fk) => db.collection(INDEX).doc(fk);
+async function dropLock() { try { const s = await lockRef().get(); if (s.exists && s.data().owner === OWNER) await lockRef().set({ owner: null, t: 0 }); } catch {} }
 
+async function load(M) {
+  const s = await stateRef(M).get();
+  M.state = s.exists ? { next: s.data().next || 0, current: s.data().current ?? null } : { next: 0, current: null };
+  M.R = new Map(); M.failed = new Map();
+  for (const d of (await db.collection("index-" + M.judge).get()).docs)
+    for (const [v, e] of Object.entries((d.data() || {}).e || {})) { const key = v + "|" + d.id; if (CELL.has(key) && e.iv === itemv(key)) M.R.set(key, e.r); }
+}
+
+// ---- drawing ----
+function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+const show = (x) => (x === undefined ? "·" : x === 0 ? "?" : x === "y" ? "yes" : x === "n" ? "no" : String(x));
+const all = () => Object.values(MODELS);
 function render() {
-  const n = done.size;
-  $("m-cells").textContent = n.toLocaleString();
-  $("m-left").textContent = (total - n).toLocaleString();
-  $("m-stable").textContent = session.pairs ? Math.round((100 * session.same) / session.pairs) + "%" : "–";
-  $("m-flags").textContent = session.flags.toLocaleString();
-  $("bar").style.width = ((100 * n) / total).toFixed(2) + "%";
+  const body = $("models"); body.textContent = "";
+  let doneAll = 0, needAll = 0;
+  for (const M of all()) {
+    let left = 0, skip = 0, near = 0, seen = 0;
+    for (const k of KEYS) { const s = status(M, k); if (s === "skip") skip++; else if (s !== "done") left++; }
+    for (const k of DATA.anchors) { const r = rated(M.R.get(k)); if (r.length >= 2) { seen++; if (Math.max(...r) - Math.min(...r) <= 1) near++; } }
+    doneAll += M.R.size; needAll += M.R.size + left;
+    const tr = el("tr");
+    tr.append(el("th", M.label), el("td", M.R.size.toLocaleString(), "n"), el("td", left.toLocaleString(), "n"), el("td", skip.toLocaleString(), "n"), el("td", seen ? Math.round((100 * near) / seen) + "%" : "–", "n"));
+    body.append(tr);
+  }
+  $("bar").style.width = ((100 * doneAll) / Math.max(1, needAll)).toFixed(2) + "%";
+  // agreement between the models on rated cells
+  let both = 0, close = 0, far = 0;
+  for (const k of KEYS) {
+    const r = all().map((M) => answer(M, k)).filter((x) => typeof x === "number" && x > 0);
+    if (r.length < 2) continue;
+    both++; const d = Math.max(...r) - Math.min(...r);
+    if (d <= 1) close++; else if (d >= 3) far++;
+  }
+  $("agree").textContent = both ? `On ${both.toLocaleString()} cards rated by two or more models, ${Math.round((100 * close) / both)}% are within one point and ${far.toLocaleString()} are three or more points apart.` : "Agreement between the models appears here once two of them have rated the same cards.";
+}
+function drawGrid() {
+  const q = $("q").value.trim().toLowerCase(), body = $("grid"); body.textContent = "";
+  const spread = (k) => { const r = all().map((M) => answer(M, k)).filter((x) => typeof x === "number" && x > 0); return r.length > 1 ? Math.max(...r) - Math.min(...r) : 0; };
+  let keys;
+  if (q) { const exact = KEYS.filter((k) => display(k).toLowerCase() === q || verbOf(k) === q); keys = exact.length ? exact : KEYS.filter((k) => display(k).toLowerCase().includes(q)); }
+  else keys = KEYS.filter((k) => spread(k) >= 3).sort((a, b) => spread(b) - spread(a));
+  for (const k of keys.slice(0, 80)) {
+    const xs = all().map((M) => answer(M, k)), r = xs.filter((x) => typeof x === "number" && x > 0), tr = el("tr"), s = el("td", undefined, "s");
+    s.append(sentence(k), el("small", `${display(k)} · ${FEAT.get(fkOf(k)).label}`));
+    tr.append(s, ...xs.map((x, i) => el("td", status(all()[i], k) === "skip" ? "–" : show(x), "n")), el("td", r.length ? show(median(r)) : "", "n md"));
+    body.append(tr);
+  }
+  $("shown").textContent = q ? (keys.length ? `${Math.min(80, keys.length)} of ${keys.length} cards` : "No such predicate.") : keys.length ? `Where the models are three or more points apart: ${Math.min(80, keys.length)} of ${keys.length}. Search to see any predicate.` : "Search to see a predicate's ratings. Cards on which the models disagree will be listed here.";
 }
 function say(text, err) { $("status").textContent = text; $("status").className = "status" + (err ? " err" : ""); }
-
-async function loadDone() {
-  done = new Set();
-  const names = [INDEX]; if ($("carry").checked) names.push(indexName(PREVIOUS_PROMPT));
-  for (const name of names) {
-    const q = await db.collection(name).get();
-    for (const d of q.docs) {
-      const fk = d.id, e = (d.data() || {}).e || {};
-      for (const [verb, iv] of Object.entries(e)) { const ci = BYKEY.get(verb + "|" + fk); if (ci !== undefined && ITEMV(ci) === iv) done.add(verb + "|" + fk); }
-    }
-  }
-}
-$("carry").onchange = async () => { if (!db) return; try { await loadDone(); render(); say(`${done.size.toLocaleString()} cells count as done.`); } catch {} };
-
-function showCall(n, call, answers, tier) {
-  $("call").textContent = `Block ${n + 1}, pass ${call.s} of ${SAMPLES}` + (tier ? `, ${tier} tier` : "") + ".";
-  $("cards").innerHTML = call.cells.map((ci) => {
-    const [v, f, , sentence] = DATA.c[ci];
-    const a = answers && answers[KEY(ci)];
-    const label = a ? ({ acceptable: "Acceptable", unacceptable: "Unacceptable", marginal: "Marginal", cant_judge: "Can't judge" }[a.r]) : "waiting";
-    const yn = DATA.f[f].k === "neg_raising" || DATA.f[f].k === "derived_nominal";
-    const shown = a && yn ? ({ acceptable: "Yes", unacceptable: "No", cant_judge: "Can't tell" }[a.r] || label) : label;
-    return `<li><div><div class="sent">${esc(sentence)}</div><div class="feat"><em>${esc(DATA.v[v][1])}</em> · ${esc(DATA.f[f].label)}</div></div>` +
-      `<span class="verdict ${a ? a.r : ""}">${esc(shown)}</span>` +
-      (a && (a.note || a.why) ? `<div class="why${a.f ? " flag" : ""}">${a.f ? "Flagged: " : ""}${esc(a.note || a.why)}${a.nom && a.nom.length ? " (" + esc(a.nom.join(", ")) + ")" : ""}</div>` : "") + "</li>";
+function showCall(M, n, call, answers) {
+  $("call").textContent = `${M.label}, block ${n + 1}, pass ${call.s}.`;
+  $("cards").innerHTML = call.cells.map((key) => {
+    const a = answers[key], r = a ? a.r : undefined, w = typeof r === "string" ? show(r) : r === undefined ? "no answer" : r === 0 ? "can't judge" : r + " / 7";
+    return `<li><div><div class="sent">${esc(sentence(key))}</div><div class="feat">${esc(display(key))} · ${esc(FEAT.get(fkOf(key)).label)}</div></div><span class="verdict">${w}</span>` +
+      (a && (a.note || a.why) ? `<div class="why${a.f ? " flag" : ""}">${a.o ? "Better on another reading. " : ""}${a.f ? "Flagged: " : ""}${esc(a.note || a.why)}</div>` : "") + "</li>";
   }).join("");
 }
 
-// the block in progress, or a new one from the next 30 cells not done. The saved
-// state and progress are re-read first: another open copy of the page may have
-// started or finished a block since this one loaded (the pilot judged 300 cells
-// twice that way).
-async function currentBlock() {
-  try {
-    const s = await stateRef().get();
-    if (s.exists) state = { next: Math.max(state.next, s.data().next || 0), current: s.data().current ?? null };
-    await loadDone();
-  } catch {}
-  if (state.current !== null) {
-    const s = await blockRef(state.current).get();
-    if (s.exists && (s.data().tier || "complex") === TIER && (s.data().prompt || "chat-1") === PROMPT_VERSION && runOfBlock(s.data()) === RUN.id) {
-      const d = s.data();
-      const cells = (d.order || []).map((k) => BYKEY.get(k)).filter((ci) => ci !== undefined && (d.cells[KEY(ci)] || {}).iv === ITEMV(ci));
-      if (cells.length === (d.order || []).length) return { n: state.current, cells, calls: d.calls || {} };
-      // a frame, the tier or the prompt changed under an unfinished block: keep its answers on record, start afresh
-    }
+// ---- running ----
+async function currentBlock(M, want) {
+  if (M.state.current !== null) {
+    const s = await blockRef(M, M.state.current).get();
+    if (s.exists) { const d = s.data(); if (d.prompt === PROMPT_VERSION && d.order.every((k) => CELL.has(k) && d.cells[k].iv === itemv(k))) return { n: M.state.current, cells: [...d.order], passes: d.passes || 1, calls: { ...(d.calls || {}) } }; }  // copies: snapshots are read-only
   }
-  const cells = [];
-  for (const ci of ORDER) { if (!done.has(KEY(ci))) cells.push(ci); if (cells.length === BLOCK) break; }
+  const cells = [], seen = new Set();
+  let anchors = null;
+  for (const key of ORDER) {
+    if (anchors !== null && ANCHOR.has(key) !== anchors) continue;                       // a block is all anchors (three passes) or none
+    if (seen.has(display(key)) || !want(key) || (M.failed.get(key) || 0) >= 2 || status(M, key) !== "ask") continue;  // a predicate once a block
+    anchors = ANCHOR.has(key); cells.push(key); seen.add(display(key));
+    if (cells.length === BLOCK) break;
+  }
   if (!cells.length) return null;
-  let n = state.next;
-  while ((await blockRef(n).get()).exists) n++;  // never overwrite a block another copy of the page wrote
-  const meta = {};
-  for (const ci of cells) { const [it, fv] = DATA.i[DATA.c[ci][2]]; meta[KEY(ci)] = { iv: it + "@" + fv, sentence: DATA.c[ci][3] }; }
-  await blockRef(n).set({ n, run: RUN.id, prompt: PROMPT_VERSION, page: SNAP, tier: TIER, order: cells.map(KEY), cells: meta, calls: {} });
-  state = { next: n + 1, current: n };
-  await stateRef().set(state);
-  return { n, cells, calls: {} };
+  let n = M.state.next;
+  while ((await blockRef(M, n).get()).exists) n++;                                       // never write over a block
+  const meta = {}, passes = anchors ? ANCHOR_PASSES : 1;
+  for (const k of cells) meta[k] = { iv: itemv(k), sentence: sentence(k) };
+  await blockRef(M, n).set({ n, run: RUN.id, prompt: PROMPT_VERSION, page: SNAP, judge: M.judge, model: M.model, passes, order: cells, cells: meta, calls: {} });
+  M.state = { next: n + 1, current: n };
+  await stateRef(M).set(M.state);
+  return { n, cells, passes, calls: {} };
 }
-
-async function runOne() {
-  const blk = await currentBlock();
-  if (!blk) return "all";
-  const { n, cells } = blk;
-  // db snapshots are frozen, so work on a copy of the stored requests: assigning into the
-  // snapshot fails silently, and a resumed block's later answers went uncounted (run 2
-  // re-asked about 260 cells that way, some of them four times)
-  const stored = { ...(blk.calls || {}) };
-  const firsts = {};
-  for (const [k, c] of Object.entries(stored)) if (k.startsWith("1_")) for (const [key, a] of Object.entries(c.a || {})) firsts[key] = a.r;
-  for (const call of blockCalls(cells, n)) {
-    if (stored[call.key]) continue;
-    if (stopAsked) return "stopped";
-    if (!(await beat())) return "Another copy of this page has started judging, so this copy stopped. Keep only one copy running.";
-    showCall(n, call, null);
-    say(`Asking Claude about ${call.cells.length} cards… (this can take up to a minute)`);
-    let reply, tier;
-    try {
-      const res = await sample(prompt(call.cells), { modelTier: TIER, cache: false });
-      tier = res.modelTierApplied; reply = res.text;
-    } catch (e) {
-      const code = e && e.code;
-      if (code === "rate_limited") return "You've reached a usage or rate limit. Try again later; the run picks up where it stopped.";
-      if (code === "not_granted" || code === "sampling_disabled" || code === "capability_disabled") return "This page isn't allowed to ask Claude in this view. Allow it in the page's permissions and run again.";
-      if (code === "session_expired") return "Your session has expired. Sign in again and run again.";
-      return `Claude didn't answer this request (${code || "error"}). Run again to retry it.`;
+const WHY = {
+  rate_limited: "You've reached a usage or rate limit. Start again later; it carries on from here.",
+  not_granted: "This page isn't allowed to ask Claude. Allow it and start again.",
+  sampling_disabled: "Claude isn't available to this page for your account.",
+  session_expired: "Your session has expired. Sign in again and start again.",
+};
+// returns null (block done), {all: true} (nothing left), {stop: message} or {drop: message} (this model only)
+async function runBlock(M, want) {
+  const blk = await currentBlock(M, want);
+  if (!blk) return { all: true };
+  const { n, cells, passes, calls } = blk, todo = blockCalls(cells, n, passes).filter((c) => !calls[c.key]);
+  let end = null, saving = Promise.resolve();
+  const worker = async () => {
+    while (todo.length && !end) {
+      if (stopAsked) { end = { stop: "Stopped. Start again to carry on from here." }; return; }
+      const call = todo.shift();
+      let res;
+      try { res = await sample(prompt(call.cells), { model: M.model, modelTier: "default", cache: false }); }
+      catch (e) { const c = e && e.code; end = end || { stop: WHY[c] || `${M.label} didn't answer a request (${c || "error"}). Start again to carry on.`, err: true }; return; }
+      if (res.modelApplied !== M.model) { end = { drop: `${M.label} isn't answering (another model did), so nothing from that request was kept.` }; return; }
+      const arr = readReply(res.text), a = {}, bad = {};
+      call.cells.forEach((key, i) => {
+        const o = arr.find((x) => x.id === "c" + (i + 1)); if (!o) return;
+        const r = rating(key, o.rating);
+        if (r === undefined) { bad[key] = String(o.rating).slice(0, 40); return; }
+        const x = { r, why: String(o.reason || "").slice(0, 200) };
+        if (o.other_reading === true) x.o = true;
+        if (o.flag === true) { x.f = true; x.note = String(o.note || "").slice(0, 600); }
+        if (r === "y") x.nom = (Array.isArray(o.nominals) ? o.nominals : []).map((s) => String(s).trim().slice(0, 60)).filter(Boolean).slice(0, 12);
+        a[key] = x;
+      });
+      if (!Object.keys(a).length) {
+        try { await db.collection("failures").doc(M.judge + "_" + n + "_" + call.key + "_" + Date.now()).set({ at: new Date().toISOString(), reply: String(res.text || "").slice(0, 20000) }); } catch {}
+        end = { stop: `${M.label}'s reply couldn't be read, so that request wasn't saved. Start again to carry on.`, err: true }; return;
+      }
+      calls[call.key] = Object.assign({ at: new Date().toISOString(), model: res.modelApplied, a }, Object.keys(bad).length ? { x: bad } : {});
+      saving = saving.then(() => blockRef(M, n).update({ calls: JSON.parse(JSON.stringify(calls)) }));
+      await saving;
+      showCall(M, n, call, a);
     }
-    const arr = readReply(reply);
-    if (!arr.length) {
-      // keep the raw reply for diagnosis; the request is asked again next run
-      try { await db.collection("failures").doc(n + "_" + call.key + "_" + Date.now()).set({ at: new Date().toISOString(), tier: tier || TIER, reply: String(reply || "").slice(0, 20000) }); } catch {}
-      return "Claude's answer couldn't be read, so nothing was saved for that request. Start again to retry it; earlier answers are kept.";
-    }
-    const answers = {}, rejected = {};
-    call.cells.forEach((ci, k) => {
-      const o = arr.find((x) => x && x.id === "c" + (k + 1));
-      const F = DATA.f[DATA.c[ci][1]];
-      if (o && !F.allowed.includes(o.response)) rejected[KEY(ci)] = String(o.response).slice(0, 40);  // kept for diagnosis, e.g. "marginal" on a Yes/No card
-      if (!o || !F.allowed.includes(o.response)) return;
-      answers[KEY(ci)] = { r: o.response, f: o.flag === true, note: o.flag === true ? String(o.note || o.reason || "").slice(0, 1000) : "",
-        why: String(o.reason || "").slice(0, 300), nom: F.k === "derived_nominal" && Array.isArray(o.nominals) ? o.nominals.map(String).filter(Boolean).slice(0, 6) : [] };
-    });
-    await blockRef(n).update({ calls: { [call.key]: Object.assign({ at: new Date().toISOString(), tier: tier || TIER, a: answers }, Object.keys(rejected).length ? { x: rejected } : {}) } });
-    stored[call.key] = { a: answers };
-    for (const [key, a] of Object.entries(answers)) {
-      if (a.f && call.s === 1) session.flags++;
-      if (call.s === 1) firsts[key] = a.r;
-      else if (firsts[key]) { session.pairs++; if (firsts[key] === a.r) session.same++; }
-    }
-    showCall(n, call, answers, tier);
-    render();
+  };
+  await Promise.all(Array.from({ length: PARALLEL }, worker));
+  await saving;
+  if (end) return end;
+  const byF = {};
+  for (const key of cells) {
+    const r = [];
+    for (let s = 1; s <= passes; s++) { const c = Object.entries(calls).find(([k, c]) => k.startsWith(s + "_") && c.a[key]); r.push(c ? c[1].a[key].r : undefined); }
+    if (r.includes(undefined)) { M.failed.set(key, (M.failed.get(key) || 0) + 1); continue; }
+    const fk = fkOf(key); (byF[fk] = byF[fk] || {})[verbOf(key)] = { iv: itemv(key), r }; M.R.set(key, r);
   }
-  // a cell is done once all three passes answered it; record it in the per-feature index
-  const count = {};
-  for (const c of Object.values(stored)) for (const key of Object.keys(c.a || {})) count[key] = (count[key] || 0) + 1;
-  const byFeature = {};
-  for (const ci of cells) {
-    const key = KEY(ci);
-    if ((count[key] || 0) < SAMPLES) continue;
-    const [verb, fk] = key.split("|");
-    (byFeature[fk] = byFeature[fk] || {})[verb] = ITEMV(ci);
-    done.add(key);
-  }
-  for (const [fk, e] of Object.entries(byFeature)) {
-    const ref = indexRef(fk), s = await ref.get();
-    if (s.exists) await ref.update({ e }); else await ref.set({ e });
-  }
-  state = { next: state.next, current: null };
-  await stateRef().set(state);
-  render();
+  for (const [fk, e] of Object.entries(byF)) { const s = await indexRef(M, fk).get(); await indexRef(M, fk).set({ e: { ...(s.exists ? s.data().e : {}), ...e } }); }
+  M.state = { next: M.state.next, current: null };
+  await stateRef(M).set(M.state);
+  render(); drawGrid();
   return null;
 }
-
 async function run() {
   if (running) return;
-  running = true; stopAsked = false;
-  $("run").disabled = true; $("stop").disabled = false; $("export").disabled = true;
-  const want = parseInt($("n").value, 10);
-  let did = 0, msg = null;
+  running = true; stopAsked = false; ui();
+  const want = inSet[$("set").value], rounds = +$("n").value, t0 = Date.now(), dropped = [];
+  let turn = $("model").value === "all" ? all() : [MODELS[$("model").value]], did = 0, last = null, timer = null;
   try {
-    msg = await takeLock();
-    while (!msg && did < want) {
-      msg = await runOne();
-      if (msg) break;
-      did++;
-    }
-  } catch (e) {
-    msg = "Saving failed (" + ((e && e.code) || "error") + "). Run again to carry on.";
-  }
-  await dropLock();
-  running = false;
-  $("run").disabled = false; $("stop").disabled = true; $("export").disabled = !downloads;
-  if (msg === "stopped") say(`Stopped. ${did} block(s) finished this run.`);
-  else if (msg === "all") say("Every cell has its three answers.");
-  else if (msg) say(msg, true);
-  else say(`Done: ${did} block(s) this run. Start again for more.`);
-}
-
-// events.csv in the Judge's format, for npm run consolidate. Every stored answer is
-// exported with the item and version it was given on, so answers on frames that
-// have changed since are kept but left out by consolidation. The judge code is the
-// tier and prompt version that answered; `repeat` is the answer's rank for that
-// judge, cell and frame version (0 = the judgement, 1, 2 … = repeats); the nouns
-// of every pass of a derived-nominal card are exported.
-async function exportCsv() {
-  $("export").disabled = true;
-  const scope = $("export-scope").value;  // "run": this run's blocks only; "all": every block ever
-  const filename = scope === "run" ? `llm-events-${RUN.id}.csv` : "llm-events-all.csv";
-  say(`Collecting ${scope === "run" ? "this run's" : "every run's"} answers…`);
-  try {
-    const rows = [["event_id", "judge", "verb", "feature", "kind", "response", "item", "frame_v", "sentence", "gold", "repeat", "at"]];
-    const q = (s) => /[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s);
-    let id = 0;
-    const ev = (judge, key, meta, kind, response, at, repeat) => {
-      const [verb, fk] = key.split("|");
-      const at2 = meta.iv.lastIndexOf("@"), item = meta.iv.slice(0, at2), fv = meta.iv.slice(at2 + 1);
-      const j = kind === "judge";
-      rows.push(["llm-" + (++id), judge, verb, kind === "nominal" ? "" : fk, kind, response, j ? item : "", j ? fv : "", j ? meta.sentence : "",
-        gold.has(key) ? 1 : 0, repeat, at]);
-    };
-    const rank = {};  // judge|key|item@version -> answers exported so far
-    for (let lo = 0; lo <= state.next; lo += 250) {
-      const snapq = await db.collection("blocks").where("n", ">=", lo).where("n", "<", lo + 250).limit(250).get();
-      const docs = snapq.docs.map((d) => d.data()).filter((d) => scope === "all" || runOfBlock(d) === RUN.id).sort((a, b) => a.n - b.n);
-      for (const d of docs) {
-        const per = {}; // judge|cell -> [{s, at, a}]: each tier and prompt that answered is its own judge
-        for (const [k, c] of Object.entries(d.calls || {})) {
-          const s = +k.split("_")[0], judge = judgeOf(d.prompt, c.tier);
-          for (const [key, a] of Object.entries(c.a || {})) (per[judge + "|" + key] = per[judge + "|" + key] || []).push({ s, at: c.at, a });
-        }
-        for (const [jk, list] of Object.entries(per)) {
-          const judge = jk.slice(0, jk.indexOf("|")), key = jk.slice(jk.indexOf("|") + 1);
-          const meta = (d.cells || {})[key];
-          if (!meta) continue;
-          list.sort((x, y) => x.s - y.s || String(x.at).localeCompare(String(y.at)));
-          const rk = jk + "|" + meta.iv;
-          for (const r of list) {
-            const i = rank[rk] = (rank[rk] || 0);
-            rank[rk]++;
-            ev(judge, key, meta, "judge", r.a.r, r.at, i);
-            if (i === 0 && r.a.f) { ev(judge, key, meta, "flag", "", r.at, i); if (r.a.note) ev(judge, key, meta, "note", r.a.note, r.at, i); }
-            if (i > 0 && r.a.f && r.a.note) ev(judge, key, meta, "note", r.a.note, r.at, i);
-            if (key.endsWith("|derived_nominal") && r.a.r === "acceptable" && (r.a.nom || []).length) ev(judge, key, meta, "nominal", r.a.nom.join(", "), r.at, i);
-          }
+    const busy = await takeLock();
+    if (busy) last = { stop: busy, err: true };
+    else {
+      timer = setInterval(() => beat().catch(() => {}), 60000);
+      for (const M of turn) await load(M);  // another copy may have judged since this page opened
+      for (let i = 0; i < rounds && turn.length && !(last && last.stop); i++) {
+        for (const M of [...turn]) {
+          say(`${M.label}: block ${(M.state.current !== null ? M.state.current : M.state.next) + 1}…` + (did ? ` About ${((Date.now() - t0) / did / 60000).toFixed(1)} min a block so far.` : ""));
+          last = await runBlock(M, want);
+          if (last && last.stop) break;
+          if (last) { turn = turn.filter((x) => x !== M); if (last.drop) dropped.push(last.drop); } else did++;
         }
       }
     }
-    const csv = rows.map((r) => r.map(q).join(",")).join("\n") + "\n";
-    await downloads.save({ filename, data: csv });
-    say(`Saved ${filename} (${(rows.length - 1).toLocaleString()} events${scope === "run" ? `, ${RUN.label}` : ", every run"}). In judges.csv, list LLM01/LLM02 as "LLM: claude.ai complex/default tier, prompt chat-1" and LLM11/LLM12 as the same with "prompt chat-2".`);
-  } catch (e) {
-    if (!(e && e.code === "cancelled")) say("The download didn't complete (" + ((e && e.code) || "error") + ").", true);
-  }
-  $("export").disabled = false;
+  } catch (e) { last = { stop: "Saving failed (" + ((e && e.code) || "error") + "). Start again to carry on.", err: true }; }
+  if (timer) clearInterval(timer);
+  await dropLock();
+  running = false; ui(); render(); drawGrid(); estimate();
+  const tail = dropped.length ? " " + dropped.join(" ") : "";
+  if (last && last.stop) say(last.stop + tail, last.err || dropped.length > 0);
+  else if (!turn.length && !dropped.length) say("Finished: nothing in this selection is left to rate.");
+  else say(`Done: ${did} block${did === 1 ? "" : "s"} this run.` + tail, dropped.length > 0);
+}
+function ui() {
+  $("run").disabled = running || !sample; $("stop").disabled = !running;
+  for (const id of ["model", "set", "n"]) $(id).disabled = running;
+  $("export").disabled = $("export-old").disabled = running || !downloads;
 }
 
+// ---- export: the Judge's event format, for npm run consolidate ----
+const csvq = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
+const HEAD = ["event_id", "judge", "verb", "feature", "kind", "response", "item", "frame_v", "sentence", "gold", "repeat", "at"];
+async function pages(name, upto, fn) {
+  for (let lo = 0; lo <= upto; lo += 200) {
+    const docs = (await db.collection(name).where("n", ">=", lo).where("n", "<", lo + 200).limit(200).get()).docs.map((d) => d.data()).sort((a, b) => a.n - b.n);
+    docs.forEach(fn);
+  }
+}
+function writer(rows) {
+  let id = 0;
+  return (judge, key, meta, kind, response, at, repeat) => {
+    const cut = meta.iv.lastIndexOf("@"), j = kind === "judge";
+    rows.push(["llm-" + (++id), judge, verbOf(key), kind === "nominal" ? "" : fkOf(key), kind, response, j ? meta.iv.slice(0, cut) : "", j ? meta.iv.slice(cut + 1) : "", j ? meta.sentence : "", ANCHOR.has(key) ? 1 : 0, repeat, at]);
+  };
+}
+async function save(filename, rows, done) {
+  await downloads.save({ filename, data: rows.map((r) => r.map(csvq).join(",")).join("\n") + "\n" });
+  say(`Saved ${filename}: ${(rows.length - 1).toLocaleString()} events. ${done}`);
+}
+// `repeat` is the pass (0 = the judgement; 1, 2 = an anchor's repeats); `reason` rows carry the
+// model's reason, `reading` rows mark a sentence as better on another reading.
+async function exportRun() {
+  say("Collecting ratings…"); $("export").disabled = true;
+  try {
+    const rows = [HEAD], ev = writer(rows);
+    for (const M of all()) await pages("blocks-" + M.judge, M.state.next, (d) => {
+      if (d.run !== RUN.id) return;
+      for (const key of d.order) for (let s = 1; s <= (d.passes || 1); s++) {
+        const c = Object.entries(d.calls || {}).find(([k, c]) => k.startsWith(s + "_") && c.a[key]); if (!c) continue;
+        const a = c[1].a[key], at = c[1].at, i = s - 1, meta = d.cells[key];
+        ev(M.judge, key, meta, "judge", a.r === "y" ? "acceptable" : a.r === "n" ? "unacceptable" : a.r === 0 ? "cant_judge" : a.r, at, i);
+        if (a.why) ev(M.judge, key, meta, "reason", a.why, at, i);
+        if (a.o && i === 0) ev(M.judge, key, meta, "reading", "", at, i);
+        if (a.f) { if (i === 0) ev(M.judge, key, meta, "flag", "", at, i); if (a.note) ev(M.judge, key, meta, "note", a.note, at, i); }
+        if (a.nom && a.nom.length) ev(M.judge, key, meta, "nominal", a.nom.join(", "), at, i);
+      }
+    });
+    await save(`llm-events-${RUN.id}.csv`, rows, "The judges.csv rows to go with it are in CLAUDE.md.");
+  } catch (e) { say(e && e.code === "cancelled" ? "Download cancelled." : "The download didn't complete (" + ((e && e.code) || "error") + ").", !(e && e.code === "cancelled")); }
+  ui();
+}
+// runs 1 and 2: three-point answers, one judge per tier and prompt version
+const OLD_JUDGE = { "chat-1": { complex: "LLM01", default: "LLM02", quick: "LLM03" }, "chat-2": { complex: "LLM11", default: "LLM12", quick: "LLM13" } };
+async function exportOld() {
+  say("Collecting the October answers…"); $("export-old").disabled = true;
+  try {
+    const rows = [HEAD], ev = writer(rows), rank = {}, s = await db.doc("state/run").get();
+    await pages("blocks", s.exists ? s.data().next || 0 : 0, (d) => {
+      const per = {};
+      for (const [k, c] of Object.entries(d.calls || {})) for (const [key, a] of Object.entries(c.a || {})) {
+        const jk = ((OLD_JUDGE[d.prompt || "chat-1"] || {})[c.tier] || "LLM0x") + "|" + key;
+        (per[jk] = per[jk] || []).push({ s: +k.split("_")[0], at: c.at, a });
+      }
+      for (const [jk, list] of Object.entries(per)) {
+        const cut = jk.indexOf("|"), judge = jk.slice(0, cut), key = jk.slice(cut + 1), meta = (d.cells || {})[key];
+        if (!meta) continue;
+        list.sort((x, y) => x.s - y.s || String(x.at).localeCompare(String(y.at)));
+        for (const { a, at } of list) {
+          const rk = jk + "|" + meta.iv, i = rank[rk] = rank[rk] === undefined ? 0 : rank[rk] + 1;
+          ev(judge, key, meta, "judge", a.r, at, i);
+          if (a.f) { if (i === 0) ev(judge, key, meta, "flag", "", at, i); if (a.note) ev(judge, key, meta, "note", a.note, at, i); }
+          if (fkOf(key) === "derived_nominal" && a.r === "acceptable" && (a.nom || []).length) ev(judge, key, meta, "nominal", a.nom.join(", "), at, i);
+        }
+      }
+    });
+    await save("llm-events-runs-1-2.csv", rows, "These are three-point answers; consolidation keeps them out of the ratings.");
+  } catch (e) { say(e && e.code === "cancelled" ? "Download cancelled." : "The download didn't complete (" + ((e && e.code) || "error") + ").", !(e && e.code === "cancelled")); }
+  ui();
+}
+
+// what a selection still costs, in requests
+function estimate() {
+  if (running || !db) return;
+  const want = inSet[$("set").value], Ms = $("model").value === "all" ? all() : [MODELS[$("model").value]];
+  let req = 0;
+  for (const M of Ms) { let a = 0, r = 0; for (const k of KEYS) if (want(k) && ["ask", "wait"].includes(status(M, k))) { if (ANCHOR.has(k)) a++; else r++; } req += Math.ceil(a / PER_CALL) * ANCHOR_PASSES + Math.ceil(r / PER_CALL); }
+  $("cost").textContent = req ? `At most ${req.toLocaleString()} requests for this selection.` : "Nothing left in this selection.";
+}
 $("run").onclick = run;
-$("stop").onclick = () => { stopAsked = true; $("stop").disabled = true; say("Stopping after the current request…"); };
-$("export").onclick = exportCsv;
+$("stop").onclick = () => { stopAsked = true; $("stop").disabled = true; say("Stopping after the requests in progress…"); };
+$("export").onclick = exportRun;
+$("export-old").onclick = exportOld;
+$("q").oninput = drawGrid;
+$("model").onchange = $("set").onchange = estimate;
 
 (async () => {
-  $("run-label").textContent = RUN.label;
-  document.title = `DACE \u00b7 LLM judge \u00b7 ${RUN.id}`;
-  render();
-  if (!window.claude) { say("Open this page in Claude to run it.", true); return; }
+  $("n-anchor").textContent = DATA.anchors.length;
+  render(); drawGrid();
+  if (!window.claude) return say("Open this page in Claude to run it.", true);
   [db, sample, downloads] = await Promise.all([claude.use("db"), claude.use("sample"), claude.use("downloads")]);
-  if (!db) { say("Saved answers can't be reached in this view. Open the page in Claude, signed in as its owner.", true); return; }
-  try {
-    const s = await stateRef().get();
-    if (s.exists) state = { next: s.data().next || 0, current: s.data().current ?? null };
-    await loadDone();
-  } catch (e) { say("Couldn't read the saved progress (" + ((e && e.code) || "error") + "). Reload to try again.", true); return; }
-  render();
-  $("export").disabled = !downloads;
-  if (!sample) { say("Asking Claude isn't available in this view, so judging can't run here.", true); return; }
-  $("run").disabled = false;
-  say((done.size ? `Ready. ${done.size.toLocaleString()} cells answered on their current sentences` : "Ready") + ` (${RUN.label}; ${TIER} tier). ` + (done.size ? "" : "The first request asks you to allow this page to use Claude."));
+  if (!db) return say("Saved ratings can't be reached in this view. Open the page in Claude, signed in as its owner.", true);
+  try { for (const M of all()) await load(M); } catch { return say("Couldn't read the saved progress. Reload to try again.", true); }
+  ui(); render(); drawGrid(); estimate();
+  if (!sample) return say("Asking Claude isn't available in this view.", true);
+  const some = all().some((M) => M.R.size || M.state.current !== null);
+  say(some ? "Ready to carry on from where it stopped." : "Ready. The first request asks you to allow this page to use Claude.");
 })();
 </script>
 </body>

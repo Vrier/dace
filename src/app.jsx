@@ -74,7 +74,7 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
     return { ...s, features: nf };
   });
   const classOpts = Object.keys(DACE_CLASSES).map((k) => ({ v: k, label: DACE_CLASSES[k].label })); // kept for filter panel
-  const groups = DACE_GROUPS.map((g) => ({ g, keys: window.DACE_BINARY_COLS.filter((k) => DACE_FEATURES[k].group === g.key) }));
+  const groups = DACE_GROUPS.map((g) => ({ g, keys: window.DACE_SHOWN_COLS.filter((k) => DACE_FEATURES[k].group === g.key) })).filter((x) => x.keys.length);
   const t = useTip();
 
   return (

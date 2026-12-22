@@ -109,7 +109,7 @@ function FeatureTipCard({ fk }) {
 // ---------- atoms ----------
 // where a cell's value came from: p.st holds one letter per binary column
 // (scripts/lib/data.mjs CELL_CODE, from data/cells.csv); p.jn[fk] = [judges, agreement]
-const CELL_STATUS = { a: "adjudicated", k: "consensus", p: "provisional", x: "contested", e: "estimated", c: "coded", l: "lexical", n: "na" };
+const CELL_STATUS = { a: "adjudicated", k: "consensus", p: "provisional", x: "contested", r: "rated", m: "llm", e: "estimated", c: "coded", u: "unjudged", l: "lexical", n: "na" };
 function cellStatus(p, fk) {
   const i = window.DACE_BINARY_COLS.indexOf(fk);
   return (p && p.st && CELL_STATUS[p.st[i]]) || "coded";
@@ -118,18 +118,23 @@ const CELL_STATUS_TEXT = {
   consensus: "judged: judges agree", provisional: "judged: fewer judges than needed so far, all agreeing",
   contested: "judges disagree: awaiting a decision", adjudicated: "decided by the editor after judging",
   estimated: "estimate, not yet judged", coded: "editor's coding, not yet judged",
+  rated: "rated by judges, awaiting a cut-off", llm: "first pass by language models, not yet judged by people",
+  unjudged: "not judged yet",
 };
 function cellTitle(p, fk, value) {
   const st = cellStatus(p, fk);
   const jn = p && p.jn && p.jn[fk];
   let t = (value === 5 ? "marginal · " : "") + (CELL_STATUS_TEXT[st] || "");
+  const rt = p && p.rt && p.rt[fk]; // [median, mean, sd, judges], or [median, models] for the first pass
   if (jn) t += ` (${jn[0]} judge${jn[0] === 1 ? "" : "s"}, ${Math.round(jn[1] * 100)}% agree)`;
+  if (rt) t += rt.length === 4 ? ` · mean ${rt[1]} of 7` : ` · median ${rt[0]} of 7, ${rt[1]} model${rt[1] === 1 ? "" : "s"}`;
   return t;
 }
 
-// value 1 = filled, 5 = marginal (half), 0 = empty; status adds a ring style
+// value 1 = filled, 5 = marginal (half), 0 = empty, null = not judged yet; status adds a ring style
 function Dot({ on, accent, na, value, status, title }) {
-  if (na) return <span className="fdot na" title="not applicable to a copular predicate" />;
+  if (na) return <span className="fdot na" title="not applicable" />;
+  if (value === null) return <span className="fdot unk" title={title || "not judged yet"} />;
   const marg = value === 5;
   const cls = "fdot" + (on ? " on" : "") + (marg ? " marg" : "") + (status ? " st-" + status : "");
   const style = on ? { background: accent, borderColor: accent } : marg ? { borderColor: accent, "--acc": accent } : null;

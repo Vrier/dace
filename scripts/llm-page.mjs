@@ -2,10 +2,10 @@
 // Embeds every judgeable cell (verb, feature, item, frame version, sentence) and the
 // per-feature card text into tools/llm-judge/page.html and writes
 // tools/llm-judge/out/dace-llm-judge.html (gitignored), which Claude publishes as the
-// artifact. The page asks Claude through the viewer's own claude.ai plan and keeps
-// its answers in the artifact's database, keyed by a snapshot id (a hash of the
-// embedded data): after a frame change, rebuild and republish to the same artifact;
-// answers on the old snapshot stay readable for consolidation.
+// artifact. The page asks three Claude models through the viewer's own claude.ai plan and
+// keeps their ratings in the artifact's database, each with the item and version it was
+// given on: after a frame change, rebuild and republish to the same artifact, and only the
+// changed cells are asked again. The snapshot id is a hash of the embedded data.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,8 +21,8 @@ export function buildPage(files) {
   for (const p of W.DACE_PREDICATES) { vIdx.set(p.verb, verbs.length); verbs.push([p.verb, p.display, headLine(W, p)]); }
   const feats = [...new Set(q.map((c) => c.feature))];
   const F = feats.map((fk) => {
-    const meaning = W.DACE_QUESTION_TYPE[fk] === 'meaning';
-    return { k: fk, label: (W.DACE_FEATURES[fk] || {}).label || fk, allowed: Object.keys(W.daceCardButtons(fk)),
+    const type = W.daceQuestionType(fk), meaning = type === 'meaning' || type === 'same';
+    return { k: fk, label: W.daceCardHead(fk).label, type, dep: W.DACE_GATE[fk], modal: W.DACE_FEATURES[fk].group === 'F',
       t: cardPrompt(W, { feature: fk, display: '\u0001', head: '\u0004', sentence: meaning ? '\u0002 \u2248 \u0003' : '\u0002' }) };
   });
   const items = [], iIdx = new Map();
@@ -39,12 +39,13 @@ export function buildPage(files) {
   };
   let mismatches = 0;
   for (const c of q) if (fill(F[feats.indexOf(c.feature)], c.display, c.head, c.sentence) !== cardPrompt(W, c)) mismatches++;
-  const data = JSON.stringify({ v: verbs, f: F, i: items, c: C, gold: Object.keys(W.DACE_GOLD || {}) });
+  const data = JSON.stringify({ v: verbs, f: F, i: items, c: C, gateMin: W.DACE_GATE_MIN,
+    anchors: [...new Set([...Object.keys(W.DACE_GOLD || {}), ...W.DACE_ANCHORS.clear, ...W.DACE_ANCHORS.middling])] });
   let h = 2166136261;
   for (let i = 0; i < data.length; i++) { h ^= data.charCodeAt(i); h = Math.imul(h, 16777619); }
   const snap = (h >>> 0).toString(16).padStart(8, '0');
   const html = fs.readFileSync(path.join(ROOT, 'tools/llm-judge/page.html'), 'utf8')
-    .replace('/*DATA*/null', () => data).replace('/*SNAP*/', snap);
+    .replace('/*DATA*/null', () => data.replace(/</g, '\\u003c')).replace('/*SNAP*/', snap);
   return { html, snap, cells: C.length, mismatches };
 }
 

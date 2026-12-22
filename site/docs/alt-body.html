@@ -1,12 +1,13 @@
 <h1 id="dace-complement-embedding-alternations">DACE — Complement-Embedding Alternations</h1>
 <p><em>Dictionary of Alternations in Clause Embedding</em></p>
-<p>This document describes the syntactic alternations, semantic properties, and morphosyntactic features used to classify English clause-embedding predicates in <code>predicates.csv</code>. Every column in the database has a corresponding section here describing its empirical tests, what the property reveals about predicate class, and the relevant literature. Sections are organised into five Parts:</p>
+<p>This document describes the syntactic alternations, semantic properties, and morphosyntactic features used to classify English clause-embedding predicates in <code>predicates.csv</code>. Every column in the database has a corresponding section here describing its empirical tests, what the property reveals about predicate class, and the relevant literature. Sections are organised into six Parts:</p>
 <ul>
 <li><strong>Part A</strong> (§§1–12): Complement-type selection</li>
 <li><strong>Part B</strong> (§§13–18): Matrix structural alternations</li>
 <li><strong>Part C</strong> (§§19–20): Complement–matrix interface phenomena</li>
 <li><strong>Part D</strong> (§§21–24): Semantic and inferential properties</li>
 <li><strong>Part E</strong> (§§25–27): Morpholexical classification</li>
+<li><strong>Part F</strong> (§28): Modals in the complement</li>
 </ul>
 <p>Within each Part, sections follow the column order in <code>predicates.csv</code> so that the database and documentation are directly cross-referenceable. Alternation sections follow the organisation of Levin (1993), with each alternation characterised by the syntactic frames a participating predicate may appear in, illustrated with numbered examples.</p>
 <hr>
@@ -842,3 +843,69 @@ Typology and Syntactic Description</em>, Cambridge UP) discusses adjectival and
 nominal predicates as complement-takers. Moltmann (2003, <em>Propositional Attitudes
 without Propositions</em>, <em>Synthese</em> 135:1) analyses attitudinal adjectives.
 The <code>be_copula</code> column codes 1 for copular predicates, 0 for simplex verbals.</p>
+<hr>
+<h1 id="part-f-modals-in-the-complement">Part F — Modals in the complement</h1>
+<p><em>Which modals does the embedded clause accept, and do they add anything to the attitude? These columns are asked only of the predicates in <code>data/modal_scope.csv</code> and are not applicable elsewhere.</em></p>
+<hr>
+<h2 id="28-modals-in-the-complement">28. Modals in the Complement</h2>
+<p>Attitude predicates differ in the modals they allow in their <em>that</em>-clause.
+Anand &amp; Hacquard (2013) show that epistemic modals are at home under predicates
+of acceptance, are split under predicates that also express a preference or a
+doubt, and are out under desideratives and directives:</p>
+<blockquote>
+<p>(82)  a.  She concluded [that he <strong>might</strong> / <strong>had to</strong> be left-handed].  <em>(both)</em><br>b.  She hoped [that he <strong>might</strong> / ??<strong>had to</strong> be left-handed].  <em>(possibility only)</em><br>c.  *She demanded [that he <strong>might</strong> / <strong>had to</strong> be left-handed].  <em>(neither)</em></p>
+</blockquote>
+<p><em>Had to</em> and <em>might</em> are meant epistemically throughout: how likely it is that
+he was left-handed, not what he was obliged or allowed to do.</p>
+<p><strong>Harmonic modals.</strong> Being allowed is not the only question. A modal is
+<em>harmonic</em> when it matches the attitude and adds little of its own, and
+<em>non-harmonic</em> when it adds a second layer:</p>
+<blockquote>
+<p>(83)  a.  She feared that he might be left-handed. ≈ She feared that he was.<br>b.  She believed that he might be left-handed. ≠ She believed that he was.</p>
+</blockquote>
+<blockquote>
+<p>(84)  a.  She demanded that he must leave. ≈ She demanded that he leave.<br>b.  She demanded that he should leave. ≈ She demanded that he leave.</p>
+</blockquote>
+<p>A sentence can therefore be fine because the modal is harmonic, or because it is
+read with its full force. The acceptability columns cannot tell these apart, so
+each has a companion that asks about meaning.</p>
+<p><strong>Columns.</strong></p>
+<ul>
+<li><code>epi_poss</code>, <code>epi_nec</code>: is epistemic <em>might</em> / <em>had to</em> acceptable in the clause?</li>
+<li><code>harm_poss</code>, <code>harm_nec</code>: does the sentence with the modal say the same as the
+one without it?</li>
+<li><code>deon_must</code>, <code>deon_should</code>: is deontic <em>must</em> / <em>should</em> acceptable? Asked of
+predicates that take, or may take, the mandative subjunctive (§8).</li>
+<li><code>harm_deon_must</code>, <code>harm_deon_should</code>: does it say what the subjunctive says?</li>
+<li><code>epi_base</code>: the same clause with no modal. It is a control and is not shown in
+the Explorer.</li>
+</ul>
+<p><strong>Tests.</strong></p>
+<p><em>(a) Acceptability.</em> <em>She [VERB]-ed [that he might / had to be left-handed]</em>, and
+the same sentence with <em>was</em>. The complement is an individual-level state, which
+has no root reading under <em>had to</em> and no built-in good or bad value, so it suits
+<em>hope</em> and <em>fear</em> alike. The cost of a modal is the rating of the plain sentence
+minus the rating of the sentence with the modal.</p>
+<p><em>(b) Meaning.</em> <em>She [VERB]-ed that he might be left-handed ≈ She [VERB]-ed that he
+was left-handed.</em> This is asked only if the same judge rated the sentence with
+the modal 3 or more out of 7. A high rating shows that a harmonic reading
+exists, not that it is the only one.</p>
+<p><strong>What it shows.</strong> The two epistemic columns give each predicate a <em>modal
+profile</em>, which the Explorer derives and the table does not store:
+<em>representational</em> (both modals), <em>mixed</em> (possibility only) or
+<em>non-representational</em> (neither, although the plain clause is fine). Anand &amp;
+Hacquard analyse the mixed predicates as hybrids: a doxastic part, which admits
+the possibility modal, and an ordering, of preference for <em>hope</em> and <em>fear</em> and
+of likelihood for <em>doubt</em>. The profile is thus evidence on whether a predicate
+needs an ordering source. It is
+not by itself a test for <em>preferential</em> predicates in the sense of Uegaki &amp; Sudo
+(2019), who define them by focus sensitivity.</p>
+<p><strong>Participating classes:</strong> conjecture (§1.3), comprehend (§1.1) and discover
+(§1.2) verbs are expected to take both epistemic modals; emotive predicates and
+<em>hope</em> to resist necessity; order verbs (§6.1) to take the deontic modals only.</p>
+<p><strong>Literature.</strong> Anand &amp; Hacquard (2013, <em>Semantics and Pragmatics</em> 6:8) is the
+source of the diagnostic and of the split. Zeijlstra (2007, SALT 17) treats modal
+concord as syntactic agreement. Heim (1992, <em>Journal of Semantics</em> 9:3) gives the
+preference semantics for desire predicates. Uegaki &amp; Sudo (2019, <em>Natural Language
+Semantics</em> 27) connect preferential predicates to the ban on interrogative
+complements.</p>

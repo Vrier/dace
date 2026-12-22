@@ -32,14 +32,34 @@ window.DACE_UNJUDGED = ["phrasal", "be_copula"];
 // extraction) and stative (1 = stative, so the progressive is out). The Judge
 // records Acceptable as 0 for these; daceTestSentence stars them when on.
 window.DACE_INVERTED = ["weak_island", "stative"];
+
+// --- modals in the complement (alternations.md §28) ---
+// epi_*: an epistemic modal in the that-clause (might, had to), with the plain clause
+// as its control; deon_*: a deontic one (must, should). harm_*: does the sentence with
+// the modal say the same as the one without it (a harmonic modal)?
+window.DACE_MODAL_EPI = ["epi_base", "epi_poss", "harm_poss", "epi_nec", "harm_nec"];
+window.DACE_MODAL_DEON = ["deon_must", "harm_deon_must", "deon_should", "harm_deon_should"];
+// The control is judged so that a modal's rating can be read against the same clause
+// without it. It is not a property of its own, so the Explorer never shows it.
+window.DACE_CONTROLS = ["epi_base"];
+// A harm_* card is asked only if the same judge gave the sentence with the modal at
+// least DACE_GATE_MIN out of 7.
+window.DACE_GATE = { harm_poss: "epi_poss", harm_nec: "epi_nec", harm_deon_must: "deon_must", harm_deon_should: "deon_should" };
+window.DACE_GATE_MIN = 3;
 // n/a for this predicate: a copular n/a cell, or a null template in its table.
 // levinClass and display are needed for the table lookup; without them (old
 // callers) only the copular rule applies.
-window.daceInapplicable = function (verb, fk, levinClass, display) {
+// The modal features also need the predicate's scope (p.modal: "e", "d", "ed" or "",
+// from data/modal_scope.csv).
+let daceByVerb = null;
+window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
   if (levinClass === undefined && window.DACE_PREDICATES) {
-    const p = window.DACE_PREDICATES.find((x) => x.verb === verb);
-    if (p) { levinClass = p.levin_class; display = p.display; }
+    daceByVerb = daceByVerb || new Map(window.DACE_PREDICATES.map((x) => [x.verb, x]));
+    const p = daceByVerb.get(verb);
+    if (p) { levinClass = p.levin_class; display = p.display; modal = p.modal; }
   }
+  if (DACE_MODAL_EPI.includes(fk)) return !(modal || "").includes("e");
+  if (DACE_MODAL_DEON.includes(fk)) return !(modal || "").includes("d");
   const disp = display || verb.replace(/_/g, " ");
   if (verb.startsWith("be_") && window.DACE_COPULAR_NA.includes(fk) && window.daceFrameType(levinClass || "", disp) !== "stim") return true;
   if (levinClass === undefined) return false;
@@ -102,7 +122,7 @@ window.DACE_IRREGULAR = {
 window.DACE_DOUBLING = new Set(["admit", "permit", "omit", "regret", "prefer", "concur", "demur", "submit",
   "dispel", "infer", "repel", "commit", "refer", "deter", "occur", "incur", "upset", "abet", "equip", "remit",
   "transmit", "quarrel", "signal", "marvel", "yodel", "carol", "counsel", "label", "level", "model", "travel",
-  "abhor", "recap", "rebut", "allot", "compel", "excel", "propel", "expel", "confer", "aver", "recur", "befit"]);
+  "abhor", "recap", "forget", "beget", "rebut", "allot", "compel", "excel", "propel", "expel", "confer", "aver", "recur", "befit"]);
 function daceDouble(w) {
   if (DACE_DOUBLING.has(w)) return true;
   // one syllable, ends consonant-vowel-consonant, final consonant not w/x/y
@@ -169,6 +189,16 @@ window.DACE_FRAMES = {
     derived_nominal:  "her [NOM] that he left",
     phrasal:          "She [VD] [that he was there].",
     be_copula:        "She is [glad / aware] [that he was wrong].",
+    // modals in the complement (§28); in scope: data/modal_scope.csv
+    epi_base:         "She [VD] [that he was left-handed].",
+    epi_poss:         "She [VD] [that he might be left-handed].",
+    harm_poss:        "She [VD] that he might be left-handed \u2248 She [VD] that he was left-handed.",
+    epi_nec:          "She [VD] [that he had to be left-handed].",
+    harm_nec:         "She [VD] that he had to be left-handed \u2248 She [VD] that he was left-handed.",
+    deon_must:        "She [VD] [that he must leave].",
+    harm_deon_must:   "She [VD] that he must leave \u2248 She [VD] that he leave.",
+    deon_should:      "She [VD] [that he should leave].",
+    harm_deon_should: "She [VD] that he should leave \u2248 She [VD] that he leave.",
   },
 
   // assertive report — like base, quotative emphasised
@@ -214,6 +244,16 @@ window.DACE_FRAMES = {
     content_noun_fact:"[The fact that he left] [VD] her.",
     derived_nominal:  "her [NOM] that he had left",
     be_copula:        "She is [VN] [that he was wrong].",
+    // modals in the complement (§28); in scope: data/modal_scope.csv
+    epi_base:         "She was [VN] [that he was left-handed].",
+    epi_poss:         "She was [VN] [that he might be left-handed].",
+    harm_poss:        "She was [VN] that he might be left-handed \u2248 She was [VN] that he was left-handed.",
+    epi_nec:          "She was [VN] [that he had to be left-handed].",
+    harm_nec:         "She was [VN] that he had to be left-handed \u2248 She was [VN] that he was left-handed.",
+    deon_must:        "She was [VN] [that he must leave].",
+    harm_deon_must:   "She was [VN] that he must leave \u2248 She was [VN] that he leave.",
+    deon_should:      "She was [VN] [that he should leave].",
+    harm_deon_should: "She was [VN] that he should leave \u2248 She was [VN] that he leave.",
   },
 
   // tell / report-to — agent + recipient + clause
@@ -242,6 +282,16 @@ window.DACE_FRAMES = {
     comp_exclamative: "She [VD] him [what a linguist he is].",
     stative:          "She is [VG] him that he is there.",
     content_noun_fact:"She [VD] him [the fact that he left].",
+    // modals in the complement (§28); in scope: data/modal_scope.csv
+    epi_base:         "She [VD] him [that the buyer was left-handed].",
+    epi_poss:         "She [VD] him [that the buyer might be left-handed].",
+    harm_poss:        "She [VD] him that the buyer might be left-handed \u2248 She [VD] him that the buyer was left-handed.",
+    epi_nec:          "She [VD] him [that the buyer had to be left-handed].",
+    harm_nec:         "She [VD] him that the buyer had to be left-handed \u2248 She [VD] him that the buyer was left-handed.",
+    deon_must:        "She [VD] him [that he must leave].",
+    harm_deon_must:   "She [VD] him that he must leave \u2248 She [VD] him that he leave.",
+    deon_should:      "She [VD] him [that he should leave].",
+    harm_deon_should: "She [VD] him that he should leave \u2248 She [VD] him that he leave.",
   },
 
   // desiderative — subject-control infinitive primary
@@ -302,7 +352,16 @@ window.DACE_FRAMES = {
     comp_exclamative: null,
     np_comp_alt:      null,
     direct_speech:    null,
-  },
+    // modals in the complement (§28); in scope: data/modal_scope.csv
+    epi_base:         "It [VD] [that he was left-handed].",
+    epi_poss:         "It [VD] [that he might be left-handed].",
+    harm_poss:        "It [VD] that he might be left-handed \u2248 It [VD] that he was left-handed.",
+    epi_nec:          "It [VD] [that he had to be left-handed].",
+    harm_nec:         "It [VD] that he had to be left-handed \u2248 It [VD] that he was left-handed.",
+    deon_must:        "It [VD] [that he must leave].",
+    harm_deon_must:   "It [VD] that he must leave \u2248 It [VD] that he leave.",
+    deon_should:      "It [VD] [that he should leave].",
+    harm_deon_should: "It [VD] that he should leave \u2248 It [VD] that he leave.",  },
 
   // perception — perceiver + perceived event
   percep: {
@@ -367,6 +426,16 @@ window.DACE_FRAMES = {
     derived_nominal:  "the [NOM] that he left",
     phrasal:          "It was [ADJ] [that he was there].",
     be_copula:        "It is [ADJ] [that he was wrong].",
+    // modals in the complement (§28); in scope: data/modal_scope.csv
+    epi_base:         "It was [ADJ] [that he was left-handed].",
+    epi_poss:         "It was [ADJ] [that he might be left-handed].",
+    harm_poss:        "It was [ADJ] that he might be left-handed \u2248 It was [ADJ] that he was left-handed.",
+    epi_nec:          "It was [ADJ] [that he had to be left-handed].",
+    harm_nec:         "It was [ADJ] that he had to be left-handed \u2248 It was [ADJ] that he was left-handed.",
+    deon_must:        "It was [ADJ] [that he must leave].",
+    harm_deon_must:   "It was [ADJ] that he must leave \u2248 It was [ADJ] that he leave.",
+    deon_should:      "It was [ADJ] [that he should leave].",
+    harm_deon_should: "It was [ADJ] that he should leave \u2248 It was [ADJ] that he leave.",
   },
 };
 

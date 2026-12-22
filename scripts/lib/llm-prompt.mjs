@@ -21,7 +21,8 @@ export function loadSite(files) {
   return w;
 }
 
-// the Judge's 22,692 cells (Oct 2026: 973 predicates × 25 judged features, minus the n/a cells), in predicates.csv order (judge-app.jsx QUEUE)
+// the Judge's 27,900 cells (Dec 2026: 973 predicates, 25 features plus the nine modal ones where in
+// scope, minus the n/a cells), in predicates.csv order (judge-app.jsx QUEUE)
 export function judgeQueue(W) {
   const q = [];
   for (const p of W.DACE_PREDICATES) for (const fk of W.DACE_BINARY_COLS) {
@@ -41,23 +42,27 @@ const text = (html) => String(html || '')
   .replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').trim();
 
 export function cardPrompt(W, c) {
-  const f = W.DACE_FEATURES[c.feature] || {};
+  const head = W.daceCardHead(c.feature);
   const pair = W.DACE_FEATURE_PAIRS[c.feature];
-  const qtype = W.DACE_QUESTION_TYPE[c.feature];
-  const buttons = W.daceCardButtons(c.feature);
-  const lines = [`Predicate: ${c.head || c.display}`, `Feature: ${f.label || c.feature}${f.sec ? ` (§${f.sec})` : ''} — ${text(f.def)}`, '',
-    `Question: ${text(W.daceCardQuestion(c.feature, c.display))}`];
-  if (pair) lines.push('', 'Reference pair (a clearly good and a clearly bad example of the construction):', `  ✓ ${pair.good}`, `  ✗ ${pair.bad}`);
-  lines.push('');
-  if (qtype === 'meaning') {
+  const qtype = W.daceQuestionType(c.feature);
+  const scale = W.daceCardScale(c.feature);
+  const lines = [`Predicate: ${c.head || c.display}`, `Construction: ${head.label}${head.sec ? ` (§${head.sec})` : ''}${head.def ? ` — ${text(head.def)}` : ''}`, '',
+    `Question: ${text(W.daceCardQuestion(c.feature, c.display))}`, ''];
+  if (qtype === 'meaning' || qtype === 'same') {
     const [a, b] = c.sentence.split(' \u2248 ');
-    lines.push(`Sentence: ${a}`, `Can it mean: ${b}`);
+    lines.push(`First sentence: ${a}`, `Second sentence: ${b}`);
   } else if (qtype === 'nominal') {
     lines.push(`Frame (the blank is the nominal): ${c.sentence}`);
   } else {
-    lines.push(`Test sentence: ${c.sentence}`);
+    lines.push(`Sentence: ${c.sentence}`);
   }
-  lines.push('', 'Allowed responses:');
-  for (const [r, b] of Object.entries(buttons)) lines.push(`  ${r} = ${b.label} (${b.sub.replace(/^\?\s+/, '')})`);
+  lines.push('');
+  if (scale) {
+    lines.push(`Scale: 1 = ${scale.lo}, 7 = ${scale.hi}. Answer with a whole number from 1 to 7, or cant_judge (${W.DACE_CANT.sub}).`);
+    if (pair) lines.push(`Example near 7: ${pair.good}`, `Example near 1: ${pair.bad}`);
+  } else {
+    lines.push('Answer yes or no.');
+    if (pair) lines.push(`Example of yes: ${pair.good}`, `Example of no: ${pair.bad}`);
+  }
   return lines.join('\n');
 }

@@ -7,6 +7,8 @@ const FCODES = {
   factive_passive: "Fpas", neg_raising: "NR", weak_island: "brdg", pro_complement: "so/not",
   npi_licenser: "NPI", stative: "stat", content_noun_fact: "CN", derived_nominal: "nom",
   phrasal: "phr", be_copula: "cop",
+  epi_poss: "might", harm_poss: "might\u2248", epi_nec: "had to", harm_nec: "had to\u2248",
+  deon_must: "must", harm_deon_must: "must\u2248", deon_should: "should", harm_deon_should: "should\u2248",
 };
 
 function SortHead({ label, k, sort, onSort, className, title }) {
@@ -40,7 +42,7 @@ const TableRow = React.memo(function TableRow({ p, accent, onOpen }) {
       </td>
       <td className="col-cat"><CatTag kind="factivity" value={p.factivity} /></td>
       <td className="col-cat"><CatTag kind="veridicality" value={p.veridicality} /></td>
-      {window.DACE_BINARY_COLS.map((k) => (
+      {window.DACE_SHOWN_COLS.map((k) => (
         <td key={k} className={"col-feat" + (p[k] ? " y" : "")}>
           <Dot on={p[k] === 1} value={p[k]} status={cellStatus(p, k)} title={cellTitle(p, k, p[k])} accent={accent} na={window.daceInapplicable(p.verb, k)} />
         </td>
@@ -70,7 +72,7 @@ function TableView({ rows, accent, sort, onSort, onOpen }) {
   const start = Math.min(win.start, Math.max(0, rows.length - 1));
   const end = Math.min(win.end, rows.length);
   const slice = rows.slice(start, end);
-  const nCols = 7 + window.DACE_BINARY_COLS.length;
+  const nCols = 7 + window.DACE_SHOWN_COLS.length;
   const Spacer = ({ h }) => <tr aria-hidden="true"><td colSpan={nCols} style={{ height: h, padding: 0, border: "none" }}></td></tr>;
   return (
     <div className="tbl-wrap" ref={wrapRef} onScroll={onScroll}>
@@ -83,7 +85,7 @@ function TableView({ rows, accent, sort, onSort, onOpen }) {
             <SortHead label="Levin class" k="levin_class" sort={sort} onSort={onSort} className="col-cls" />
             <SortHead label="Factivity" k="factivity" sort={sort} onSort={onSort} className="col-cat" />
             <SortHead label="Veridicality" k="veridicality" sort={sort} onSort={onSort} className="col-cat" />
-            {window.DACE_BINARY_COLS.map((k) => {
+            {window.DACE_SHOWN_COLS.map((k) => {
               const active = sort.key === k;
               return (
                 <th key={k} className={"col-feat" + (active ? " sorted" : "")} onClick={() => onSort(k)}
