@@ -220,8 +220,9 @@ This reverses the October decision against seven points. Reasons: most of the in
 - [ ] Run 3: the anchors first, then compare the models before the full run.
 - [ ] Thomas rates the anchors; `data/gold.csv` from his ratings.
 - [ ] Cut-offs from the data; then `llm_first_pass`, and whether it may overwrite values he coded by hand.
-- [x] A hand-coded column for ordering (`ordering`: preference / likelihood / none, §37), first pass for 44 predicates; the modal profile is not the same property (§36).
-- [ ] `ordering` for the other emotive and psych-causative predicates: preference by default?
+- [x] A hand-coded column for ordering (`ordering`: preference / likelihood / none, §37), first pass; the modal profile is not the same property (§36).
+- [x] `ordering` for the other emotive and psych-causative predicates: preference by default, after Uegaki & Sudo (2019), with exceptions.
+- [ ] `ordering` for the cognitive, communicative, evidential, perception and imaginative predicates (*doubt*, *suspect*, *be likely* …).
 - [ ] `degree_mod` (*very much*) was left out: *believe*, *suspect* and *doubt* all passed it in the pilot.
 - [ ] Frame ideas from run 2 not acted on, e.g. extraposition n/a outside psych, stimulus and raising predicates.
 

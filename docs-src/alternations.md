@@ -1469,14 +1469,47 @@ clause.
 
 | Value | Meaning |
 |---|---|
-| `preference` | ranks possibilities by someone's wishes, aims or rules, or by how good or bad they are |
+| `preference` | ranks possibilities by someone's wishes, aims or rules, by how good or bad they are, or against what was expected |
 | `likelihood` | ranks possibilities by how likely they are, without presenting the clause as settled |
 | `none` | describes what the subject takes, says or finds to be so, with no ranking |
 | *(blank)* | not coded yet; this does not mean *none* |
 
 *Preference* is meant broadly. It covers wishes (*want*), fears (*fear*), plans
-(*intend*), commands and permissions (*order*, *permit*) and what a goal or a rule
-requires (*be necessary*).
+(*intend*), commands and permissions (*order*, *permit*), what a goal or a rule
+requires (*be necessary*), and the evaluations that emotive and psych-causative
+predicates express (*be glad*, *annoy*, *surprise*).
+
+**Emotive and psych-causative predicates.** These are coded `preference` by default,
+following Uegaki & Sudo (2019). They call an attitude predicate *preferential* if its
+meaning compares the clause with its alternatives, so that moving the focus can change
+whether the sentence is true. Suppose she wanted him to teach logic rather than syntax,
+and did not mind which day:
+
+> (95)  a.  She was glad [that he taught LOGIC on Monday].  *(true)*  
+>       b.  She was glad [that he taught logic on MONDAY].  *(false)*
+
+On this definition being glad that something is so and hoping that it is so belong
+together, although only the first takes it as fact. Uegaki & Sudo list *be surprised*,
+*be annoyed*, *be glad*, *be happy*, *like*, *love* and *hate* as veridical preferential
+predicates, beside non-veridical *hope*, *wish*, *want*, *fear*, *prefer*, *desire* and
+*expect*. For *surprise* they use an example from Romero (2015).
+
+DACE goes further than they do in two ways:
+
+- **It extends the value to the whole class.** Uegaki & Sudo do not claim that every
+  emotive predicate is preferential, and most of those coded here have not been tested
+  for focus.
+- **It includes *regret*.** They leave it out: it resists questions, as *hope* does, and
+  they say that this needs another explanation. Here it is coded from its meaning, which
+  ranks the outcome as bad.
+
+Surprise needs a comment. It compares what happened with what was expected, not with what
+was wanted. It is coded `preference`, in line with their list, and not `likelihood`,
+because the clause is presented as settled.
+
+The exceptions are coded `none`: predicates that report attention (*interest*,
+*fascinate*), a strong effect with no evaluation (*overwhelm*), conviction (*be
+resolute*), or a manner of speaking (*sigh*, *scoff*).
 
 **Tests.**
 
@@ -1488,24 +1521,34 @@ cannot, since they also need the matter to be open.
 rather he won than drew*. A ranking by likelihood compares how probable they are.
 
 *(c) Focus.* With preferential predicates, moving the focus in the clause can
-change whether the sentence is true (Uegaki & Sudo 2019; Villalta 2008).
+change whether the sentence is true, as in (95) (Uegaki & Sudo 2019; Villalta 2008).
+*Decide* fails this test: focus can make it odd but not false, so Uegaki & Sudo set it
+aside, and it is coded `none` here.
 
 **How it is coded.** By hand, from the meaning of the predicate, and not from the
-modal columns, so that the two can be compared. So far it covers the desiderative
-and directive predicates and those that Anand, Grimshaw & Hacquard (2017) list as
-preference-reporting. These are first-pass values that have not been checked by the
-editor. The reason for each is in `data/ordering_basis.csv` and is shown with the
+modal columns, so that the two can be compared. So far it covers the desiderative,
+directive, emotive and psych-causative predicates, with *expect* and *anticipate*;
+other cognitive, communicative, evidential, perception and imaginative predicates are
+still blank. These are first-pass values that have not been checked by the editor. The reason for each is in `data/ordering_basis.csv` and is shown with the
 value in the Explorer.
 
-**Participating classes:** *preference* — want (§5.1), order (§6.1), important
-(§6.2) and part of regret (§2.1) and fear (§2.2). Whether all emotive and
-psych-causative predicates belong here is left open.
+**What it shows.** Uegaki & Sudo use the class to explain which predicates embed
+questions. A preferential predicate that is not veridical should reject them (*\*She
+hoped who had won*), and one that is veridical may accept them (*She was surprised who
+had won*). It is disputed: White (2021) presents evidence that *hope* and *fear* do take
+questions. DACE cannot yet test the claim about veridical predicates. The frame for
+`comp_interrog` (§3) uses *whether*, and predicates like *be surprised* resist *whether*
+even though they accept *who* or *what* (Romero 2015).
+
+**Participating classes:** *preference* — regret (§2.1), fear (§2.2), amuse (§3.1),
+surprising (§3.2), want (§5.1), order (§6.1) and important (§6.2) predicates.
 
 **Literature.** Heim (1992, *Journal of Semantics* 9:3) analyses desire as a
 comparison between the worlds where the complement is true and those where it is
 not. Von Fintel (1999, *Journal of Semantics* 16:2) gives *want* a preference ordering
 over the worlds the subject believes possible. Villalta (2008, *Linguistics and Philosophy* 31:4) derives the
-Spanish subjunctive from comparison with alternatives. Uegaki & Sudo (2019, *Natural
-Language Semantics* 27) argue that preferential predicates that are not veridical
-cannot embed questions; White (2021, *Semantics and Pragmatics* 14:6) presents
-evidence that *hope* and *fear* can.
+Spanish subjunctive from comparison with alternatives, and Romero (2015, *SALT* 25)
+gives *surprise* and *disappoint* a semantics that is sensitive to focus. Uegaki & Sudo
+(2019, *The \*hope-wh puzzle*, *Natural Language Semantics* 27) build on both, and are the
+source of the class of preferential predicates. White (2021, *Semantics and Pragmatics*
+14:6) argues against their generalisation.

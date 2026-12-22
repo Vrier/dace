@@ -211,6 +211,13 @@ Emotive predicates express an affective attitude of an experiencer toward a
 propositional content. The subject argument is always an animate experiencer; the
 embedded clause denotes the proposition that is the object of the attitude.
 
+An emotive attitude does not only relate the experiencer to a proposition; it ranks
+it, as good, as bad, or against what was expected. Uegaki & Sudo (2019, *Natural
+Language Semantics* 27) call predicates of this kind *preferential*, and count
+*be glad*, *like* and *hate* among them as well as *hope* and *fear*. DACE follows
+them in coding emotive predicates as expressing an ordering of preference by default
+(§37 of `alternations.md`), with exceptions such as *overlook* and *be resolute*.
+
 ---
 
 ### 2.1 Regret Verbs (Factive Emotive)
@@ -299,6 +306,14 @@ These verbs do not participate in the following alternations:
 ---
 
 ## Part III: Psych-Causative Predicates
+
+These predicates describe the same evaluations as the emotive predicates, with the
+stimulus as subject and the experiencer as object: *It annoyed her that he left*
+beside *She was annoyed that he left*. They are therefore also coded as expressing an
+ordering of preference by default, after Uegaki & Sudo (2019), whose list includes
+*be surprised* and *be annoyed* (§37 of `alternations.md`). Verbs that report only
+that something held the experiencer's attention (*fascinate*, *intrigue*) or had a
+strong effect (*overwhelm*) are the exceptions.
 
 ---
 

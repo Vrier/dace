@@ -170,7 +170,7 @@ window.DACE_CATS = {
   ordering: {
     label: "Ordering",
     values: {
-      "preference":     { label: "preference",     def: "Ranks possibilities by someone's wishes, aims or rules, or by how good or bad they are." },
+      "preference":     { label: "preference",     def: "Ranks possibilities by someone's wishes, aims or rules, by how good or bad they are, or against what was expected." },
       "likelihood":     { label: "likelihood",     def: "Ranks possibilities by how likely they are, without presenting the clause as settled." },
       "none":           { label: "none",           def: "Describes what the subject takes, says or finds to be so, with no ranking." },
     }

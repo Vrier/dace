@@ -1149,7 +1149,7 @@ clause.</p>
 </thead>
 <tbody><tr>
 <td><code>preference</code></td>
-<td>ranks possibilities by someone&#39;s wishes, aims or rules, or by how good or bad they are</td>
+<td>ranks possibilities by someone&#39;s wishes, aims or rules, by how good or bad they are, or against what was expected</td>
 </tr>
 <tr>
 <td><code>likelihood</code></td>
@@ -1166,8 +1166,37 @@ clause.</p>
 </tbody></table>
 </div>
 <p><em>Preference</em> is meant broadly. It covers wishes (<em>want</em>), fears (<em>fear</em>), plans
-(<em>intend</em>), commands and permissions (<em>order</em>, <em>permit</em>) and what a goal or a rule
-requires (<em>be necessary</em>).</p>
+(<em>intend</em>), commands and permissions (<em>order</em>, <em>permit</em>), what a goal or a rule
+requires (<em>be necessary</em>), and the evaluations that emotive and psych-causative
+predicates express (<em>be glad</em>, <em>annoy</em>, <em>surprise</em>).</p>
+<p><strong>Emotive and psych-causative predicates.</strong> These are coded <code>preference</code> by default,
+following Uegaki &amp; Sudo (2019). They call an attitude predicate <em>preferential</em> if its
+meaning compares the clause with its alternatives, so that moving the focus can change
+whether the sentence is true. Suppose she wanted him to teach logic rather than syntax,
+and did not mind which day:</p>
+<blockquote>
+<p>(95)  a.  She was glad [that he taught LOGIC on Monday].  <em>(true)</em><br>b.  She was glad [that he taught logic on MONDAY].  <em>(false)</em></p>
+</blockquote>
+<p>On this definition being glad that something is so and hoping that it is so belong
+together, although only the first takes it as fact. Uegaki &amp; Sudo list <em>be surprised</em>,
+<em>be annoyed</em>, <em>be glad</em>, <em>be happy</em>, <em>like</em>, <em>love</em> and <em>hate</em> as veridical preferential
+predicates, beside non-veridical <em>hope</em>, <em>wish</em>, <em>want</em>, <em>fear</em>, <em>prefer</em>, <em>desire</em> and
+<em>expect</em>. For <em>surprise</em> they use an example from Romero (2015).</p>
+<p>DACE goes further than they do in two ways:</p>
+<ul>
+<li><strong>It extends the value to the whole class.</strong> Uegaki &amp; Sudo do not claim that every
+emotive predicate is preferential, and most of those coded here have not been tested
+for focus.</li>
+<li><strong>It includes <em>regret</em>.</strong> They leave it out: it resists questions, as <em>hope</em> does, and
+they say that this needs another explanation. Here it is coded from its meaning, which
+ranks the outcome as bad.</li>
+</ul>
+<p>Surprise needs a comment. It compares what happened with what was expected, not with what
+was wanted. It is coded <code>preference</code>, in line with their list, and not <code>likelihood</code>,
+because the clause is presented as settled.</p>
+<p>The exceptions are coded <code>none</code>: predicates that report attention (<em>interest</em>,
+<em>fascinate</em>), a strong effect with no evaluation (<em>overwhelm</em>), conviction (<em>be
+resolute</em>), or a manner of speaking (<em>sigh</em>, <em>scoff</em>).</p>
 <p><strong>Tests.</strong></p>
 <p><em>(a) Settled belief.</em> A preference can survive certainty that things are
 otherwise: <em>She wishes he had won, though she knows he didn&#39;t</em>. <em>Hope</em> and <em>fear</em>
@@ -1175,24 +1204,33 @@ cannot, since they also need the matter to be open.</p>
 <p><em>(b) Comparison.</em> A preference compares the clause with its alternatives: <em>She&#39;d
 rather he won than drew</em>. A ranking by likelihood compares how probable they are.</p>
 <p><em>(c) Focus.</em> With preferential predicates, moving the focus in the clause can
-change whether the sentence is true (Uegaki &amp; Sudo 2019; Villalta 2008).</p>
+change whether the sentence is true, as in (95) (Uegaki &amp; Sudo 2019; Villalta 2008).
+<em>Decide</em> fails this test: focus can make it odd but not false, so Uegaki &amp; Sudo set it
+aside, and it is coded <code>none</code> here.</p>
 <p><strong>How it is coded.</strong> By hand, from the meaning of the predicate, and not from the
-modal columns, so that the two can be compared. So far it covers the desiderative
-and directive predicates and those that Anand, Grimshaw &amp; Hacquard (2017) list as
-preference-reporting. These are first-pass values that have not been checked by the
-editor. The reason for each is in <code>data/ordering_basis.csv</code> and is shown with the
+modal columns, so that the two can be compared. So far it covers the desiderative,
+directive, emotive and psych-causative predicates, with <em>expect</em> and <em>anticipate</em>;
+other cognitive, communicative, evidential, perception and imaginative predicates are
+still blank. These are first-pass values that have not been checked by the editor. The reason for each is in <code>data/ordering_basis.csv</code> and is shown with the
 value in the Explorer.</p>
-<p><strong>Participating classes:</strong> <em>preference</em> — want (§5.1), order (§6.1), important
-(§6.2) and part of regret (§2.1) and fear (§2.2). Whether all emotive and
-psych-causative predicates belong here is left open.</p>
+<p><strong>What it shows.</strong> Uegaki &amp; Sudo use the class to explain which predicates embed
+questions. A preferential predicate that is not veridical should reject them (<em>*She
+hoped who had won</em>), and one that is veridical may accept them (<em>She was surprised who
+had won</em>). It is disputed: White (2021) presents evidence that <em>hope</em> and <em>fear</em> do take
+questions. DACE cannot yet test the claim about veridical predicates. The frame for
+<code>comp_interrog</code> (§3) uses <em>whether</em>, and predicates like <em>be surprised</em> resist <em>whether</em>
+even though they accept <em>who</em> or <em>what</em> (Romero 2015).</p>
+<p><strong>Participating classes:</strong> <em>preference</em> — regret (§2.1), fear (§2.2), amuse (§3.1),
+surprising (§3.2), want (§5.1), order (§6.1) and important (§6.2) predicates.</p>
 <p><strong>Literature.</strong> Heim (1992, <em>Journal of Semantics</em> 9:3) analyses desire as a
 comparison between the worlds where the complement is true and those where it is
 not. Von Fintel (1999, <em>Journal of Semantics</em> 16:2) gives <em>want</em> a preference ordering
 over the worlds the subject believes possible. Villalta (2008, <em>Linguistics and Philosophy</em> 31:4) derives the
-Spanish subjunctive from comparison with alternatives. Uegaki &amp; Sudo (2019, <em>Natural
-Language Semantics</em> 27) argue that preferential predicates that are not veridical
-cannot embed questions; White (2021, <em>Semantics and Pragmatics</em> 14:6) presents
-evidence that <em>hope</em> and <em>fear</em> can.</p>
+Spanish subjunctive from comparison with alternatives, and Romero (2015, <em>SALT</em> 25)
+gives <em>surprise</em> and <em>disappoint</em> a semantics that is sensitive to focus. Uegaki &amp; Sudo
+(2019, <em>The *hope-wh puzzle</em>, <em>Natural Language Semantics</em> 27) build on both, and are the
+source of the class of preferential predicates. White (2021, <em>Semantics and Pragmatics</em>
+14:6) argues against their generalisation.</p>
 </div>
 </body>
 </html>
