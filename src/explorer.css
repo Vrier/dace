@@ -163,6 +163,7 @@ button { font-family:inherit; cursor:pointer; }
 .detail-title { display:flex; align-items:baseline; gap:12px; }
 .detail-title h2 { font-family:var(--font-serif); font-weight:600; font-size:34px; margin:0; line-height:1; }
 .detail-key { font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); background:var(--panel2); padding:2px 7px; border-radius:5px; }
+.detail-gloss { font-size:13px; color:var(--ink-soft); font-style:italic; margin-top:4px; }
 .detail-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .detail-notes { font-family:var(--font-serif); font-style:italic; color:var(--ink-soft); font-size:14.5px; margin-bottom:20px;
   padding:10px 14px; border-left:2px solid var(--accent); background:var(--accent-tint); border-radius:0 8px 8px 0; }

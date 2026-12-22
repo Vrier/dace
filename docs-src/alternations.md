@@ -49,7 +49,18 @@ The that-clause complement is presupposed to be true by factive predicates
 non-factive predicates (*believe*, *think*, *say*). This distinction in factivity
 is orthogonal to the syntactic alternations described in subsequent sections.
 
-**Participating classes:** all classes in this inventory.
+**Participating classes:** all classes in this inventory — by definition. Since
+October 2026 the property is nevertheless judged rather than assumed: the
+`comp_that` column records whether the bare declarative frame is acceptable
+(*She [VERB]-ed [that he had left]*; for psych verbs, whose clausal argument is
+the stimulus, *[That he had left] [VERB]-ed her*; for stimulus adjectives,
+*[That he had left] was [ADJ]*). The LLM-judge pilot found that a number of the
+inventory's manner-of-speaking and action verbs (*yodel*, *envy*, *indict*,
+*videotape*) take no finite complement at all, so that every finite-complement
+test fails for the same reason. A predicate with `comp_that` = 0 should have its
+finite-complement features — that-omission, mandative subjunctive, extraposition,
+factive passive, neg-raising, weak island, NPI licensing, the stative test and
+the content noun — read as *not testable* rather than as negative evidence.
 
 ---
 
@@ -254,6 +265,12 @@ verbs (*claim*, *assert*, *declare*, *state*) and response verbs (*reply*,
 
 **Participating classes:** assertive report (§4.1), tell verbs (§4.2), concessive
 (§4.3, partial).
+
+**Test frame.** The Judge uses quotative inversion — *"He was late," she
+[VERB]-ed* — rather than a colon frame (*She [VERB]-ed: "He was late."*): with a
+colon, a quote after a non-speech predicate (*She was pleased: "He was late."*)
+is read as an explanation of the state rather than as its complement, and the
+pilot judges marked such sentences marginal rather than out.
 
 ---
 
@@ -638,6 +655,12 @@ Nor is it available to emotive predicates with a subject experiencer (*regret*,
 **Participating classes:** psych causative (§3.1), report-to (§4.2, partial:
 verbs with overt recipient *tell*, *inform*, *warn*, *advise*, *remind*, *assure*).
 
+**Test frame.** *She was [VERB]-ed [that he had left]* for most classes (*He was
+[VERB]-ed [that the meeting was cancelled]* for tell verbs): the object promoted
+to subject with the clause retained, as in (40b)–(42b). The impersonal passive
+(*It is known that he left*) is a different construction and is not what this
+column records.
+
 The factive passive is not applicable to copular predicates (§27). An adjective
 does not passivize, and the participial ones — *be surprised*, *be amazed*,
 *be appalled* — already *are* the factive passive of the corresponding verb,
@@ -668,6 +691,12 @@ predicates whose complements are presupposed:
 > (53)  a.  She doesn't know that he's here.  (≠ She knows that he isn't here)  
 >       b.  She doesn't regret that she left.  (≠ She regrets that she didn't leave)  
 >       c.  It doesn't surprise me that she called.  (≠ It surprises me that she didn't call)
+
+**Test frame.** *She didn't [VERB] that he'd come ≈ She [VERB]-ed that he
+wouldn't come*, with the complementiser kept: the pilot frame dropped it, so a
+predicate that resists that-omission failed for the wrong reason. The Judge asks
+a meaning question (can the first sentence mean the second?); if the first
+sentence is not acceptable at all, the answer is *Can't tell*, not *No*.
 
 **Tests.**
 
@@ -716,7 +745,12 @@ permitted (acts as a bridge verb).
 **Tests.**
 
 *(a) Wh-extraction test.* Form a wh-question in which the wh-item originates
-inside the embedded clause. Degradation indicates weak island status.
+inside the embedded clause. Degradation indicates weak island status. The Judge
+extracts an *adjunct* — *How did she [VERB] [that he fixed it ___]?*, with the
+gap marked inside the bracket so that *how* is read as asking about the fixing
+— since adjunct extraction is blocked more sharply by weak islands than argument
+extraction (*What did she [VERB] that he bought ___?*), which the pilot judges
+found gradient.
 
 *(b) Topicalisation test.* Topicalise an element from the embedded clause:
 *Beans, she said / \*regretted that he likes.*
@@ -779,6 +813,10 @@ that resists simple proform substitution.
 
 **Participating classes:** conjecture / doxastic (§1.3) exclusively; marginal with
 desiderative *hope*, *expect* (*I hope so*) in informal speech.
+
+**Test frame.** *Had he left? — She [VERB]-ed so.* The lead-in question supplies
+the proposition *so* stands for; without it (*She fretted so*, *She was hurt so*)
+*so* is read as a degree or manner adverb and the construction is not tested.
 
 ---
 
@@ -869,6 +907,13 @@ report (§4.1), concessive (§4.3), report-to (§4.2), desiderative (§5.1),
 raising evidential (§7.1).  
 **Achievement classes:** discover (§1.2), perception (§8.1, partial),
 implicative (§9.1).
+
+**Test frame.** *She is [VERB]-ing that he is there* (the progressive is out if
+the predicate is stative). Psych verbs are tested in the active, *It is
+[VERB]-ing her that he is there*: the passive progressive (*She is being
+surprised that…*) gets an agentive "behaving" reading that says nothing about
+the verb's aspect. Stimulus adjectives (§3.2 of the verb classes) are not
+tested — an adjective is stative.
 
 ---
 

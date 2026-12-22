@@ -58,7 +58,8 @@ export const renderLock = (lock) =>
 export const frameVersions = (lock) => Object.fromEntries(Object.entries(lock).map(([k, v]) => [k, v.v]));
 
 /** What consolidation needs from src/frames.js: the item a cell is judged on, its
- *  current version, and the unjudged / inverted / inapplicable rules. */
+ *  current version, and the unjudged / inverted / inapplicable rules (inapplicable
+ *  takes the predicate as a third argument: n/a depends on its frame table). */
 export function frameRules(root, versions) {
   const sb = {};
   sb.window = sb;
@@ -69,7 +70,7 @@ export function frameRules(root, versions) {
     version: (item) => (item && versions[item]) || 0,
     unjudged: [...sb.DACE_UNJUDGED],
     inverted: [...sb.DACE_INVERTED],
-    inapplicable: (verb, fk) => sb.daceInapplicable(verb, fk),
+    inapplicable: (verb, fk, p) => sb.daceInapplicable(verb, fk, p ? p.levin_class : undefined, p ? p.display : undefined),
   };
 }
 

@@ -21,17 +21,20 @@ export function loadSite(files) {
   return w;
 }
 
-// the Judge's 22,400 cells, in predicates.csv order (judge-app.jsx QUEUE)
+// the Judge's 22,692 cells (Oct 2026: 973 predicates × 25 judged features, minus the n/a cells), in predicates.csv order (judge-app.jsx QUEUE)
 export function judgeQueue(W) {
   const q = [];
   for (const p of W.DACE_PREDICATES) for (const fk of W.DACE_BINARY_COLS) {
     if (W.DACE_UNJUDGED.includes(fk) || W.daceInapplicable(p.verb, fk)) continue;
     const ti = W.daceTestItem(fk, p.levin_class, p.display);
     if (!ti) continue;
-    q.push({ verb: p.verb, display: p.display, feature: fk, item: ti.item, frame_v: ti.frame_v, sentence: ti.text });
+    q.push({ verb: p.verb, display: p.display, head: headLine(W, p), feature: fk, item: ti.item, frame_v: ti.frame_v, sentence: ti.text });
   }
   return q;
 }
+
+// the card's first line: the predicate, with its gloss (data/glosses.csv) or sense label
+export const headLine = (W, p) => p.display + (p.gloss ? ' \u2014 sense: ' + p.gloss : p.sense ? ' \u2014 ' + ((W.DACE_SENSES || {})[p.sense] || p.sense) : '');
 
 const text = (html) => String(html || '')
   .replace(/<li>/g, '\n  - ').replace(/<\/li>|<\/?ul[^>]*>/g, '')
@@ -42,7 +45,7 @@ export function cardPrompt(W, c) {
   const pair = W.DACE_FEATURE_PAIRS[c.feature];
   const qtype = W.DACE_QUESTION_TYPE[c.feature];
   const buttons = W.daceCardButtons(c.feature);
-  const lines = [`Predicate: ${c.display}`, `Feature: ${f.label || c.feature}${f.sec ? ` (§${f.sec})` : ''} — ${text(f.def)}`, '',
+  const lines = [`Predicate: ${c.head || c.display}`, `Feature: ${f.label || c.feature}${f.sec ? ` (§${f.sec})` : ''} — ${text(f.def)}`, '',
     `Question: ${text(W.daceCardQuestion(c.feature, c.display))}`];
   if (pair) lines.push('', 'Reference pair (a clearly good and a clearly bad example of the construction):', `  ✓ ${pair.good}`, `  ✗ ${pair.bad}`);
   lines.push('');

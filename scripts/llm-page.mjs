@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadSite, judgeQueue, cardPrompt } from './lib/llm-prompt.mjs';
+import { loadSite, judgeQueue, cardPrompt, headLine } from './lib/llm-prompt.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -18,12 +18,12 @@ export function buildPage(files) {
   const W = loadSite(files);
   const q = judgeQueue(W);
   const verbs = [], vIdx = new Map();
-  for (const p of W.DACE_PREDICATES) { vIdx.set(p.verb, verbs.length); verbs.push([p.verb, p.display]); }
+  for (const p of W.DACE_PREDICATES) { vIdx.set(p.verb, verbs.length); verbs.push([p.verb, p.display, headLine(W, p)]); }
   const feats = [...new Set(q.map((c) => c.feature))];
   const F = feats.map((fk) => {
     const meaning = W.DACE_QUESTION_TYPE[fk] === 'meaning';
     return { k: fk, label: (W.DACE_FEATURES[fk] || {}).label || fk, allowed: Object.keys(W.daceCardButtons(fk)),
-      t: cardPrompt(W, { feature: fk, display: '\u0001', sentence: meaning ? '\u0002 \u2248 \u0003' : '\u0002' }) };
+      t: cardPrompt(W, { feature: fk, display: '\u0001', head: '\u0004', sentence: meaning ? '\u0002 \u2248 \u0003' : '\u0002' }) };
   });
   const items = [], iIdx = new Map();
   const C = q.map((c) => {
@@ -32,13 +32,13 @@ export function buildPage(files) {
     return [vIdx.get(c.verb), feats.indexOf(c.feature), iIdx.get(ik), c.sentence];
   });
   // the page's card(): the same substitution, checked against cardPrompt for every cell
-  const fill = (f, display, sentence) => {
-    const t = f.t.split('\u0001').join(display);
+  const fill = (f, display, head, sentence) => {
+    const t = f.t.split('\u0001').join(display).split('\u0004').join(head);
     if (t.includes('\u0003')) { const [a, b] = sentence.split(' \u2248 '); return t.replace('\u0002', () => a).replace('\u0003', () => b); }
     return t.replace('\u0002', () => sentence);
   };
   let mismatches = 0;
-  for (const c of q) if (fill(F[feats.indexOf(c.feature)], c.display, c.sentence) !== cardPrompt(W, c)) mismatches++;
+  for (const c of q) if (fill(F[feats.indexOf(c.feature)], c.display, c.head, c.sentence) !== cardPrompt(W, c)) mismatches++;
   const data = JSON.stringify({ v: verbs, f: F, i: items, c: C, gold: Object.keys(W.DACE_GOLD || {}) });
   let h = 2166136261;
   for (let i = 0; i < data.length; i++) { h ^= data.charCodeAt(i); h = Math.imul(h, 16777619); }

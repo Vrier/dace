@@ -242,6 +242,7 @@ function Card({ item, response, flagged, note, repeat, sentence, nominal, onJudg
       <div className="card-top">
         <div className="card-left">
           <div className="card-verb">{item.display}{flagged && <span className="flag-badge" title="Flagged for review">⚑</span>}</div>
+          {(item.p.gloss || item.p.sense) && <div className="card-gloss">{item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense}</div>}
           <div className="card-chips">
             <AhgChip cls={item.ahg} />
             {item.levin && <LevinChip2 code={item.levin} />}

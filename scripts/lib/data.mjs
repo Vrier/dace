@@ -8,6 +8,9 @@
 //                              (predicates.csv holds only the primary sense).
 //   src/levin_classes.js       Levin-style class membership lists (verb_classes.md).
 //   data/annotations/*.json    Judge sidecar files (example sentences, derived nominals).
+//   data/glosses.csv           one-line sense glosses (verb, gloss): shown on Judge cards
+//                              so a polysemous predicate is judged in its clause-embedding
+//                              sense (stand = tolerate, not posture). Optional per verb.
 //   data/frames.lock.json      version of every test-sentence template (scripts/lib/frames.mjs).
 //   data/gold.csv              gold cells for the Judge: verb, feature, expected response
 //                              (uncontroversial cells, spread through each judge's queue).
@@ -16,7 +19,9 @@
 //                              plus judge count and agreement for judged cells.
 //   data/consolidation.json    the consolidation thresholds (for the About page).
 //
-// Derived fields (never stored): display, lemma, levin_class, ahg[], notesClean.
+// Derived fields (never stored): display, lemma, sense, gloss, levin_class, ahg[], notesClean.
+// A verb key may carry a sense suffix (worry.oe = the object-experiencer sense, a
+// second row for a predicate whose two senses take different frames); display drops it.
 // (MegaVeridicality scores were joined in here until Oct 2026; removed so DACE
 // redistributes no third-party data — see PLAN.md, "Licence".)
 import fs from 'node:fs';
@@ -27,6 +32,9 @@ import { readLock, frameVersions } from './frames.mjs';
 
 // cells.csv status → one letter in a predicate's `st` string (src/engine.jsx reads it)
 export const CELL_CODE = { adjudicated: 'a', consensus: 'k', provisional: 'p', contested: 'x', estimated: 'e', coded: 'c', lexical: 'l', na: 'n' };
+
+// sense suffixes a verb key may carry, with the label the Explorer shows
+export const SENSES = { oe: 'object-experiencer sense', se: 'subject-experiencer sense', impl: 'implicative sense', ev: 'evidential sense' };
 
 export const META_COLS = ['verb', 'semantic_class', 'ahg_class', 'ahg_rofi', 'ahg_factive',
   'ahg_alt_classes', 'ahg_subclass', 'factivity', 'veridicality', 'notes'];
@@ -73,14 +81,20 @@ export function buildData(root) {
   }
   const levinOf = lex.DACE_VERB_TO_LEVIN;
 
+  const glossRows = fs.existsSync(path.join(root, 'data/glosses.csv')) ? parseCSV(read(root, 'data/glosses.csv')).records : [];
+  const glossOf = new Map(glossRows.map((g) => [g.verb, g.gloss]));
+
   const predicates = records.map((r) => {
-    const display = r.verb.replace(/_/g, ' ');
+    const sense = (r.verb.match(/\.([a-z]+)$/) || [])[1] || '';
+    const display = r.verb.replace(/\.[a-z]+$/, '').replace(/_/g, ' ');
     const hasAhg = r.ahg_class !== '';
     const primary = hasAhg ? { c: r.ahg_class, r: Number(r.ahg_rofi), f: Number(r.ahg_factive), s: r.ahg_subclass } : null;
     const p = {
       verb: r.verb,
       display,
       lemma: r.verb.startsWith('be_') ? display.slice(3) : display, // adjectival rows query Wiktionary by the adjective
+      sense,
+      gloss: glossOf.get(r.verb) || '',
       semantic_class: r.semantic_class,
       ahg_class: r.ahg_class,
       ahg_rofi: hasAhg ? primary.r : 0,

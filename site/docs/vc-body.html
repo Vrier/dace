@@ -18,7 +18,7 @@ state or event.</p>
 <h3 id="11-comprehend-verbs">1.1 Comprehend Verbs</h3>
 <p><strong>Members of this class:</strong> appreciate, be_aware, be_certain, be_conscious,
 be_convinced, be_sure, be_unaware, comprehend, forget, know, remember,
-understand, wot.</p>
+understand.</p>
 <p><em>(Corresponds to Levin §87.1 / VerbNet comprehend-87.)</em></p>
 <p>Comprehend verbs express a stative, enduring cognitive relation between an agent
 and a propositional content. The subject knows, understands, or is aware of the
@@ -103,7 +103,7 @@ contemplate, credit, deem, derive, disbelieve, dismiss, doubt, evaluate, expect,
 fancy, figure, foresee, gather, gauge, generalize, guess, hallucinate, investigate,
 judge, make_out, measure, muse, ponder, posit, presuppose, reason, reason_out,
 reckon, recollect, reconsider, rediscover, ruminate, suppose, surmise, suspect,
-theorize, think, trow, trust, visualize, ween.</p>
+theorize, think, trust, visualize.</p>
 <p><em>(Corresponds to Levin §29.5 / VerbNet conjecture-29.5.)</em></p>
 <p>Conjecture verbs express a non-factive propositional attitude: the subject takes
 a stance toward an embedded proposition without presupposing it to be true. The
@@ -248,6 +248,8 @@ possible future (<em>dread</em>, <em>worry</em>, <em>fret</em>).</p>
 <hr>
 <h3 id="31-amuse-verbs-psych-causative">3.1 Amuse Verbs (Psych Causative)</h3>
 <p><strong>Members of this class:</strong> abash, affront, aggravate, agitate, alarm, alienate,
+bother, console.oe, freak_out.oe, grieve.oe, worry.oe (object-experiencer senses of
+verbs listed elsewhere: <em>It worried / grieved / consoled her that…</em>, <em>It freaked her out that…</em>),
 amaze, amuse, anger, anguish, annoy, antagonize, appall, appease, arouse,
 astonish, astound, awe, baffle, befuddle, bewilder, boggle, bore, bug, calm,
 captivate, chagrin, charm, cheer, chill, comfort, concern, confound, confuse,
@@ -307,6 +309,31 @@ clause-embedding predicates.</p>
 <li>Pro-complement alternation: *<em>It surprised her so.</em></li>
 </ul>
 <hr>
+<h3 id="32-surprising-adjectives-stimulus-psych-adjectives">3.2 Surprising Adjectives (Stimulus Psych Adjectives)</h3>
+<p><strong>Members of this class:</strong> be_amazing, be_annoying, be_depressing,
+be_disappointing, be_embarrassing, be_frustrating, be_odd, be_shocking,
+be_strange, be_surprising, be_upsetting.</p>
+<p><em>(No Levin class: the evaluative and participial adjectives corresponding to the
+amuse verbs of §3.1. Added October 2026 after the LLM-judge pilot.)</em></p>
+<p>Stimulus adjectives take the clause that describes the stimulus as their
+<em>subject</em> — in the neutral form extraposed with expletive <em>it</em>, or, more
+formally, as a clausal subject — and never have an experiencer subject:</p>
+<blockquote>
+<p>It was surprising [that he had left]. / [That he had left] was surprising.<br>*She was surprising [that he had left].</p>
+</blockquote>
+<p>They are therefore judged on their own frame table (<code>stim</code> in <code>src/frames.js</code>),
+in which every frame has the clause, gerund, NP or <em>fact</em>-phrase in subject
+position or extraposed: the declarative (§1), that-omission (§1), the infinitival
+(§2: <em>It was surprising to find the room empty</em>), the for-to clause (§9), the
+wh-exclamative (§11), poss-ing (§12), extraposition (§13), raising (§14: <em>There
+was surprising to be a problem</em>, expected out), neg-raising (§17), the weak-island
+test (§18), NPI licensing (§20, <em>It was surprising that anyone left</em>) and the
+content noun (§24). The constructions that require a verb with an object or
+an experiencer subject — ECM, small clause, bare infinitive, direct speech, the
+ditransitive, the factive passive, the pro-complement and the progressive — do
+not apply and are fixed at 0.</p>
+<p>Like the amuse verbs they are factive and veridical, and like them they are
+weak islands and license NPIs in their complement.</p>
 <h2 id="part-iv-communicative-predicates">Part IV: Communicative Predicates</h2>
 <p>Communicative predicates take a propositional complement that denotes a message
 conveyed, asserted, implied, or directed by a speaking agent. The subject is
@@ -565,6 +592,21 @@ completed].</em></li>
 <li>Pro-complement alternation: *<em>She demanded so.</em></li>
 </ul>
 <hr>
+<h3 id="62-important-adjectives-deontic-stimulus-adjectives">6.2 Important Adjectives (Deontic Stimulus Adjectives)</h3>
+<p><strong>Members of this class:</strong> be_crucial, be_essential, be_imperative,
+be_important, be_necessary, be_vital.</p>
+<p><em>(No Levin class. Added October 2026.)</em></p>
+<p>The adjectival counterparts of the order verbs: non-factive evaluative adjectives
+whose clausal subject (extraposed with expletive <em>it</em>) describes a state of
+affairs to be brought about, and which select the mandative subjunctive:</p>
+<blockquote>
+<p>It was important [that he leave]. / It was essential [for him to leave].<br>It was necessary [to lock the door].</p>
+</blockquote>
+<p>They are judged on the stimulus-adjective frame table (§3.2): the declarative,
+that-omission, infinitival, interrogative (<em>It was important whether…</em>), gerund,
+NP, mandative subjunctive, for-to, poss-ing, extraposition, raising (expected
+out), neg-raising, weak island, NPI and content-noun frames apply; the verbal
+constructions do not and are fixed at 0.</p>
 <h2 id="part-vii-raising-evidential-predicates">Part VII: Raising-Evidential Predicates</h2>
 <hr>
 <h3 id="71-seem-verbs-raising-evidential">7.1 Seem Verbs (Raising Evidential)</h3>
@@ -608,6 +650,25 @@ confirming the absence of a selectional restriction on the raised argument:</p>
 <li>Pro-complement alternation: *<em>It seemed so.</em></li>
 </ul>
 <hr>
+<h3 id="72-likely-adjectives-epistemic-stimulus-adjectives">7.2 Likely Adjectives (Epistemic Stimulus Adjectives)</h3>
+<p><strong>Members of this class:</strong> be_apparent, be_clear, be_evident, be_false,
+be_likely, be_obvious, be_plausible, be_possible, be_probable, be_true.</p>
+<p><em>(No Levin class; cf. VerbNet seem-109 for the raising members. Added October
+2026.)</em></p>
+<p>The adjectival counterparts of the seem verbs: epistemic and evidential
+adjectives whose clausal subject is extraposed with expletive <em>it</em> and which
+have no experiencer subject. Two subgroups differ in factivity: <em>clear</em>,
+<em>obvious</em>, <em>evident</em>, <em>apparent</em> and <em>true</em> entail their complement (and
+<em>false</em> entails its negation), whereas <em>likely</em>, <em>probable</em>, <em>possible</em> and
+<em>plausible</em> are non-veridical. The modal members raise (<em>There was likely to
+be a problem</em>) and neg-raise (<em>It wasn&#39;t likely that he&#39;d come ≈ It was likely
+that he wouldn&#39;t come</em>); the factive members are responsive (<em>It was clear
+whether he had left</em>) and take wh-exclamatives (<em>It was obvious what a linguist
+he is</em>).</p>
+<blockquote>
+<p>It was clear [that he had left]. / [That he had left] was clear.<br>It was likely [that he had left]. / He was likely [to have left].</p>
+</blockquote>
+<p>They are judged on the stimulus-adjective frame table (§3.2).</p>
 <h2 id="part-viii-perception-predicates">Part VIII: Perception Predicates</h2>
 <hr>
 <h3 id="81-see-verbs-perception">8.1 See Verbs (Perception)</h3>
@@ -655,7 +716,8 @@ stative. The class is therefore aspectually heterogeneous.</p>
 <h2 id="part-ix-implicative-predicates">Part IX: Implicative Predicates</h2>
 <hr>
 <h3 id="91-manage-verbs-implicative">9.1 Manage Verbs (Implicative)</h3>
-<p><strong>Members of this class:</strong> bother, care, fail, happen, manage, try.</p>
+<p><strong>Members of this class:</strong> bother.impl, care, fail, happen, manage, try.</p>
+<p><em>bother.impl</em> is the implicative sense of <em>bother</em> (<em>She didn&#39;t bother to call</em>); its object-experiencer sense (<em>It bothered her that…</em>) is the amuse verb <em>bother</em> (§3.1). A key with a <code>.sense</code> suffix is a second row for a predicate whose senses take different frames.</p>
 <p><em>(Corresponds to Levin §§95–96 / VerbNet succeed-74, try-61.)</em></p>
 <p>Manage verbs are <em>implicative</em> predicates: the truth value of the embedded
 complement can be inferred from the truth or falsity of the matrix predication.

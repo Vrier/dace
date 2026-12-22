@@ -10,7 +10,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#11-comprehend-verbs",
     def: "Stative factive verbs expressing an enduring cognitive relation. The subject knows, understands, or is aware of a presupposed fact.",
     levin: "Levin §87.1 / VerbNet comprehend-87",
-    members: ["appreciate","be_aware","be_certain","be_conscious","be_convinced","be_sure","be_unaware","comprehend","forget","know","remember","understand","wot"] },
+    members: ["appreciate","be_aware","be_certain","be_conscious","be_convinced","be_sure","be_unaware","comprehend","forget","know","remember","understand"] },
 
   "1.2": { label: "Discover", sec: "§1.2", short: "Discover (1.2)",
     fullName: "Discover Verbs",
@@ -26,7 +26,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#13-conjecture-verbs",
     def: "Stative non-factive doxastic verbs. The subject takes an epistemic stance without presupposing the complement's truth. Anti-responsive (no interrogative complement). Diagnostic: pro-complement alternation (think so, believe so).",
     levin: "Levin §29.5 / VerbNet conjecture-29.5",
-    members: ["assess","assume","be_confident","be_skeptical","be_uncertain","believe","calculate","categorize","conceive","conjecture","consider","contemplate","credit","deem","derive","disbelieve","dismiss","doubt","evaluate","expect","fancy","figure","foresee","gather","gauge","generalize","guess","hallucinate","investigate","judge","make_out","measure","muse","ponder","posit","presuppose","reason","reason_out","reckon","recollect","reconsider","rediscover","ruminate","suppose","surmise","suspect","theorize","think","trow","trust","visualize","ween"] },
+    members: ["assess","assume","be_confident","be_skeptical","be_uncertain","believe","calculate","categorize","conceive","conjecture","consider","contemplate","credit","deem","derive","disbelieve","dismiss","doubt","evaluate","expect","fancy","figure","foresee","gather","gauge","generalize","guess","hallucinate","investigate","judge","make_out","measure","muse","ponder","posit","presuppose","reason","reason_out","reckon","recollect","reconsider","rediscover","ruminate","suppose","surmise","suspect","theorize","think","trust","visualize"] },
 
   "1.4": { label: "Imagine", sec: "§1.4", short: "Imagine (1.4)",
     fullName: "Imagine Verbs",
@@ -58,7 +58,15 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#31-amuse-verbs-psych-causative",
     def: "Factive object-experiencer psych-causative verbs. A stimulus subject causes a psychological state in an experiencer object. Obligatory extraposition in active voice; diagnostic factive passive (she was surprised that…).",
     levin: "Levin §31.1 / VerbNet amuse-31.1",
-    members: ["abash","affront","aggravate","agitate","alarm","alienate","amaze","amuse","anger","anguish","annoy","antagonize","appall","appease","arouse","astonish","astound","awe","baffle","befuddle","bewilder","boggle","bore","bug","calm","captivate","chagrin","charm","cheer","chill","comfort","concern","confound","confuse","content","crush","daunt","daze","dazzle","deject","delight","demoralize","depress","devastate","disappoint","disarm","discomfit","disconcert","discourage","disgrace","disgruntle","disgust","dishearten","disillusion","dismay","dispirit","displease","disquiet","dissatisfy","distress","disturb","dumbfound","dupe","elate","electrify","embarrass","embitter","embolden","enchant","encourage","enrage","enrapture","entertain","enthrall","enthuse","entrance","exasperate","excite","exhilarate","fascinate","faze","flabbergast","flatter","floor","fluster","frighten","frustrate","gall","galvanize","gladden","gratify","haunt","hearten","horrify","humble","hurt","impress","incense","infuriate","inspire","interest","intimidate","intrigue","invigorate","irk","irritate","jade","jar","madden","mesmerize","miff","mortify","move","mystify","nauseate","nettle","nonplus","offend","outrage","overwhelm","pain","perplex","petrify","please","puzzle","rankle","relieve","repel","revolt","rile","sadden","satisfy","scare","shame","shock","sicken","soothe","spellbind","spook","startle","stimulate","stun","stupefy","surprise","tantalize","terrify","thrill","tire","torment","torture","traumatize","trouble","unnerve","unsettle","upset","vex","wow"] },
+    members: ["abash","affront","aggravate","agitate","alarm","alienate","amaze","amuse","anger","anguish","annoy","antagonize","appall","appease","arouse","astonish","astound","awe","baffle","befuddle","bewilder","boggle","bore","bother","bug","calm","captivate","chagrin","charm","cheer","chill","comfort","concern","confound","confuse","console.oe","content","crush","daunt","daze","dazzle","deject","delight","demoralize","depress","devastate","disappoint","disarm","discomfit","disconcert","discourage","disgrace","disgruntle","disgust","dishearten","disillusion","dismay","dispirit","displease","disquiet","dissatisfy","distress","disturb","dumbfound","dupe","elate","electrify","embarrass","embitter","embolden","enchant","encourage","enrage","enrapture","entertain","enthrall","enthuse","entrance","exasperate","excite","exhilarate","fascinate","faze","flabbergast","flatter","floor","fluster","freak_out.oe","frighten","frustrate","gall","galvanize","gladden","gratify","grieve.oe","haunt","hearten","horrify","humble","hurt","impress","incense","infuriate","inspire","interest","intimidate","intrigue","invigorate","irk","irritate","jade","jar","madden","mesmerize","miff","mortify","move","mystify","nauseate","nettle","nonplus","offend","outrage","overwhelm","pain","perplex","petrify","please","puzzle","rankle","relieve","repel","revolt","rile","sadden","satisfy","scare","shame","shock","sicken","soothe","spellbind","spook","startle","stimulate","stun","stupefy","surprise","tantalize","terrify","thrill","tire","torment","torture","traumatize","trouble","unnerve","unsettle","upset","vex","worry.oe","wow"] },
+
+  "3.2": { label: "Surprising", sec: "§3.2", short: "Surprising (3.2)",
+    fullName: "Surprising Adjectives (Stimulus Psych Adjectives)",
+    ahg: "psych",
+    url: VC_L + "#32-surprising-adjectives-stimulus-psych-adjectives",
+    def: "Factive adjectives whose clausal argument is the stimulus and surfaces as subject or extraposed with expletive it (It was surprising that…); there is no experiencer subject. The adjectival counterparts of the amuse verbs.",
+    levin: "No Levin class; the participial/evaluative adjectives of Levin §31.1",
+    members: ["be_amazing","be_annoying","be_depressing","be_disappointing","be_embarrassing","be_frustrating","be_odd","be_shocking","be_strange","be_surprising","be_upsetting"] },
 
   "4.1": { label: "Say", sec: "§4.1", short: "Say (4.1)",
     fullName: "Say Verbs (Assertive Report)",
@@ -108,6 +116,14 @@ window.DACE_LEVIN_CLASSES = {
     levin: "Levin §§58–67 / VerbNet order-60.1, ask-58.3, force-59",
     members: ["allow","ask","beg","command","demand","direct","enjoin","exhort","force","mandate","order","permit","prescribe","request","require","urge"] },
 
+  "6.2": { label: "Important", sec: "§6.2", short: "Important (6.2)",
+    fullName: "Important Adjectives (Deontic Stimulus Adjectives)",
+    ahg: "directive",
+    url: VC_L + "#62-important-adjectives-deontic-stimulus-adjectives",
+    def: "Non-factive evaluative adjectives that take the clause as subject or extraposed and select the mandative subjunctive (It was important that he leave). Adjectival counterparts of the order verbs.",
+    levin: "No Levin class",
+    members: ["be_crucial","be_essential","be_imperative","be_important","be_necessary","be_vital"] },
+
   "7.1": { label: "Seem", sec: "§7.1", short: "Seem (7.1)",
     fullName: "Seem Verbs (Raising Evidential)",
     ahg: "evidential",
@@ -115,6 +131,14 @@ window.DACE_LEVIN_CLASSES = {
     def: "Non-factive raising-evidential verbs. The predicate expresses an epistemic stance without assigning a theta-role to the matrix subject. Diagnostic: subject-to-subject raising (he seems to be ill).",
     levin: "Levin §109 / VerbNet seem-109",
     members: ["appear","emerge","follow","mean","seem","transpire","turn_out"] },
+
+  "7.2": { label: "Likely", sec: "§7.2", short: "Likely (7.2)",
+    fullName: "Likely Adjectives (Epistemic Stimulus Adjectives)",
+    ahg: "evidential",
+    url: VC_L + "#72-likely-adjectives-epistemic-stimulus-adjectives",
+    def: "Epistemic and evidential adjectives that take the clause as subject or extraposed (It was clear / likely that…); some raise (There was likely to be a problem). Adjectival counterparts of the seem verbs.",
+    levin: "No Levin class; cf. VerbNet seem-109 for the raising members",
+    members: ["be_apparent","be_clear","be_evident","be_false","be_likely","be_obvious","be_plausible","be_possible","be_probable","be_true"] },
 
   "8.1": { label: "See", sec: "§8.1", short: "See (8.1)",
     fullName: "See Verbs (Perception)",
@@ -130,7 +154,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#91-manage-verbs-implicative",
     def: "Implicative predicates: the complement's truth value is entailed by (or follows from the negation of) the matrix. Positive implicatives (manage, happen) entail complement truth; negative implicatives (fail) entail complement falsity.",
     levin: "Levin §§95–96 / VerbNet succeed-74, try-61",
-    members: ["bother","care","fail","happen","manage","try"] },
+    members: ["bother.impl","care","fail","happen","manage","try"] },
 };
 
 // Build fast verb → levin_class lookup
@@ -140,17 +164,17 @@ Object.entries(window.DACE_LEVIN_CLASSES).forEach(([code, c]) => {
 });
 
 // Ordered list of Levin class codes
-window.DACE_LEVIN_ORDER = ["1.1","1.2","1.3","1.4","2.1","2.2","3.1","4.1","4.2","4.3","4.4","5.1","6.1","7.1","8.1","9.1"];
+window.DACE_LEVIN_ORDER = ["1.1","1.2","1.3","1.4","2.1","2.2","3.1","3.2","4.1","4.2","4.3","4.4","5.1","6.1","6.2","7.1","7.2","8.1","9.1"];
 
 // Distinct colors for each Levin class (16 colors)
 window.DACE_LEVIN_COLORS = {
   "1.1":"#3b6ea5","1.2":"#2e8a6e","1.3":"#7a59b8","1.4":"#b88630",
   "2.1":"#3f8f70","2.2":"#6b80c0",
-  "3.1":"#c05070",
+  "3.1":"#c05070","3.2":"#d07a95",
   "4.1":"#1f7a63","4.2":"#2a6f3a","4.3":"#7a6830","4.4":"#a03848",
   "5.1":"#c08030",
-  "6.1":"#b03060",
-  "7.1":"#408888",
+  "6.1":"#b03060","6.2":"#c86a90",
+  "7.1":"#408888","7.2":"#6aa8a8",
   "8.1":"#5060c0",
   "9.1":"#808040",
 };

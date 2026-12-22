@@ -13,13 +13,17 @@ window.DACE_FRAME_TYPE = {
   "2.1": "cog", "2.2": "cog",
   "3.1": "psych",
   "4.1": "say", "4.2": "tell", "4.3": "say", "4.4": "say",
-  "5.1": "desid", "6.1": "dir", "7.1": "raise", "8.1": "percep", "9.1": "impl",
+  "3.2": "stim", "6.2": "stim",
+  "5.1": "desid", "6.1": "dir", "7.1": "raise", "7.2": "stim", "8.1": "percep", "9.1": "impl",
 };
 
 // Copular (be_*) predicates: features that cannot apply to an adjective. The factive
 // passive and the recipient ditransitive are verbal constructions — *be surprised*
 // IS the factive passive of *surprise*, coded on the verb's row. These cells are
 // fixed at 0 in the CSV (npm test checks), skipped by the Judge and shown as n/a.
+// Since Oct 2026 any table may mark a feature n/a with a null template (the psych
+// table's ECM, bare infinitive, small clause, raising and pro-complement, the raise
+// table's quotative …): daceInapplicable() is true for every such cell.
 window.DACE_COPULAR_NA = ["factive_passive", "ditransitive"];
 // Features that are lexical facts settled in the CSV, not judgements: the Judge
 // never shows them (phrasal = has a particle; be_copula = is a be-predicate).
@@ -28,8 +32,19 @@ window.DACE_UNJUDGED = ["phrasal", "be_copula"];
 // extraction) and stative (1 = stative, so the progressive is out). The Judge
 // records Acceptable as 0 for these; daceTestSentence stars them when on.
 window.DACE_INVERTED = ["weak_island", "stative"];
-window.daceInapplicable = function (verb, fk) {
-  return verb.startsWith("be_") && window.DACE_COPULAR_NA.includes(fk);
+// n/a for this predicate: a copular n/a cell, or a null template in its table.
+// levinClass and display are needed for the table lookup; without them (old
+// callers) only the copular rule applies.
+window.daceInapplicable = function (verb, fk, levinClass, display) {
+  if (levinClass === undefined && window.DACE_PREDICATES) {
+    const p = window.DACE_PREDICATES.find((x) => x.verb === verb);
+    if (p) { levinClass = p.levin_class; display = p.display; }
+  }
+  const disp = display || verb.replace(/_/g, " ");
+  if (verb.startsWith("be_") && window.DACE_COPULAR_NA.includes(fk) && window.daceFrameType(levinClass || "", disp) !== "stim") return true;
+  if (levinClass === undefined) return false;
+  const src = window.daceFrameSource(fk, levinClass, disp);
+  return !!src && src.tmpl === null;
 };
 
 // Predicates that need a direct object before their clause (*She fooled that he had
@@ -41,6 +56,8 @@ window.DACE_OBJECT_REQUIRED = new Set([
   "admonish", "chide", "deceive", "educate", "lecture", "pester", "tease",      // 4.1 Say
   "chastise", "congratulate", "inform", "insult", "notify", "rouse",            // 4.3 Confess
   "delude", "fool", "misinform", "mislead", "trick",                             // 4.4 Lie
+  // added after the LLM pilot (Oct 2026): the judge flagged every object-less frame
+  "apprise", "beseech", "bring_home", "console", "consult", "contact", "expose", "implicate", "update",
 ]);
 // Not here: Order-class verbs that need an object (force, exhort) keep the dir table,
 // whose clausal frames are infinitival with the object already in place.
@@ -84,7 +101,8 @@ window.DACE_IRREGULAR = {
 // (beg → begged, admit → admitted); British -l doubling (marvel → marvelled).
 window.DACE_DOUBLING = new Set(["admit", "permit", "omit", "regret", "prefer", "concur", "demur", "submit",
   "dispel", "infer", "repel", "commit", "refer", "deter", "occur", "incur", "upset", "abet", "equip", "remit",
-  "transmit", "quarrel", "signal", "marvel", "yodel", "carol", "counsel", "label", "level", "model", "travel"]);
+  "transmit", "quarrel", "signal", "marvel", "yodel", "carol", "counsel", "label", "level", "model", "travel",
+  "abhor", "recap", "rebut", "allot", "compel", "excel", "propel", "expel", "confer", "aver", "recur", "befit"]);
 function daceDouble(w) {
   if (DACE_DOUBLING.has(w)) return true;
   // one syllable, ends consonant-vowel-consonant, final consonant not w/x/y
@@ -107,10 +125,18 @@ function daceForms(display) {
   return { v, v3: fw(v, v3), ved: fw(v, ed), vn: fw(v, en), ving: fw(v, ing) };
 }
 window.daceForms = daceForms;
+// "[VD] him" with a particle verb puts the pronoun before the particle: tipped him
+// off, freaked her out (an "[X] him" / "[X] her" right after a verb slot).
+function daceObjectParticle(s) {
+  const PART = /^(in|out|off|up|on|down|over|away|across|through|about|around|home|clean|slip)$/;
+  return s.replace(/\b(\w+) (\w+)(<\/strong>)? (him|her)\b/g, (m, v, part, tag, obj) =>
+    PART.test(part) ? (tag ? `${v}${tag} ${obj} <strong>${part}</strong>` : `${v} ${obj} ${part}`) : m);
+}
 
 // --- frame templates ---
 window.DACE_FRAMES = {
   base: {
+    comp_that:        "She [VD] [that he had left].",
     that_omission:    "She [VD] (that) he had left.",
     comp_inf:         "She [VD] [to lock the door].",  // subject-control to-VP; ECM has its own frame
     ecm:              "She [VD] [there to be a problem].",  // expletive object: ECM (believe) vs object control (*order)
@@ -118,19 +144,23 @@ window.DACE_FRAMES = {
     comp_gerund:      "She [VD] [having left].",
     comp_small_clause:"She [VD] [him a fool].",
     np_comp_alt:      "She [VD] [the news].",
-    direct_speech:    "She [VD]: \u201cHe was late.\u201d",
+    // quotative inversion: a colon frame (She was pleased: "…") reads as an explanation
+    direct_speech:    "\u201cHe was late,\u201d she [VD].",
     subjunctive_comp: "She [VD] [that he leave].",
     comp_for_to:      "She [VD] [for him to leave].",
     comp_bare_inf:    "She [VD] [him leave].",
-    comp_exclamative: "She [VD] [what a linguist he is]!",
+    comp_exclamative: "She [VD] [what a linguist he is].",  // no matrix "!": it invites a direct-quote reading
     comp_poss_ing:    "She [VD] [his leaving].",
     extraposition:    "It [VD] her [that he had left].",
     raising:          "There [VD] to be a problem.",  // expletive subject: raising vs control
     ditransitive:     "She [VD] him [that he had left].",
-    factive_passive:  "It is [VN] [that he had left].",
-    neg_raising:      "She didn\u2019t [V] he\u2019d come \u2248 She [VD] he wouldn\u2019t come.",
-    weak_island:      "What did she [V] [that he bought ___]?",
-    pro_complement:   "She [VD] so.",
+    // the object (experiencer / recipient) promoted to subject, clause retained (§16)
+    factive_passive:  "She was [VN] [that he had left].",
+    neg_raising:      "She didn\u2019t [V] that he\u2019d come \u2248 She [VD] that he wouldn\u2019t come.",
+    // adjunct extraction (how), the gap inside the bracket: the sharper weak-island test
+    weak_island:      "How did she [V] [that he fixed it ___]?",
+    // a lead-in so that "so" is the clausal proform, not a degree or manner adverb
+    pro_complement:   "Had he left? \u2014 She [VD] so.",
     npi_licenser:     "She [VD] [that anyone left].",
     stative:          "She is [VG] that he is there.",
     factivity:        "She [VD] / didn\u2019t [V] [that he left] \u2014 does \u2018he left\u2019 survive negation?",
@@ -143,7 +173,7 @@ window.DACE_FRAMES = {
 
   // assertive report — like base, quotative emphasised
   say: {
-    direct_speech:    "She [VD]: \u201cHe was late.\u201d",
+    direct_speech:    "\u201cHe was late,\u201d she [VD].",
     comp_inf:         "She [VD] [to have seen him].",
     np_comp_alt:      "She [VD] [the decision].",
     derived_nominal:  "her [NOM] that he had left",
@@ -152,30 +182,33 @@ window.DACE_FRAMES = {
   // psych-causative — stimulus subject, experiencer object (*She depressed that…).
   // A clause, question or quote goes with the experiencer as subject, i.e. the
   // adjectival passive (as for the copular be_* predicates: She was depressed that…);
-  // the active keeps only the frames whose stimulus IS the subject (the news, the
-  // fact that…, his leaving), the subject-extraposition test and the ditransitive.
+  // the active keeps the frames whose stimulus IS the subject (the news, that he had
+  // left, his leaving), the subject-extraposition test, the progressive and the
+  // ditransitive. Null = n/a: the construction has no form with an experiencer
+  // subject (ECM, bare infinitive, small clause, raising) or no psych reading (so).
   psych: {
+    comp_that:        "[That he had left] [VD] her.",
     that_omission:    "She was [VN] (that) he had left.",
     comp_inf:         "She was [VN] [to find the room empty].",
-    ecm:              "She was [VN] [him to be honest].",
+    ecm:              null,
     comp_interrog:    "She was [VN] [whether he had left].",
     comp_gerund:      "[Leaving early] [VD] her.",
-    comp_small_clause:"She was [VN] [him a fool].",
+    comp_small_clause: null,
     np_comp_alt:      "[The news] [VD] her.",
-    direct_speech:    "She was [VN]: \u201cHe was late.\u201d",
+    direct_speech:    "\u201cHe was late,\u201d she was [VN].",
     subjunctive_comp: "She was [VN] [that he leave].",
     comp_for_to:      "She was [VN] [for him to leave].",
-    comp_bare_inf:    "She was [VN] [him leave].",
-    comp_exclamative: "She was [VN] [what a linguist he is]!",
+    comp_bare_inf:    null,
+    comp_exclamative: "She was [VN] [what a linguist he is].",
     comp_poss_ing:    "[His leaving] [VD] her.",
     extraposition:    "It [VD] her [that he had left].",
-    raising:          "There was [VN] to be a problem.",
+    raising:          null,
     factive_passive:  "She was [VN] [that he had left].",
-    neg_raising:      "She wasn\u2019t [VN] he\u2019d come \u2248 She was [VN] he wouldn\u2019t come.",
-    weak_island:      "What was she [VN] [that he bought ___]?",
-    pro_complement:   "She was [VN] so.",
+    neg_raising:      "She wasn\u2019t [VN] that he\u2019d come \u2248 She was [VN] that he wouldn\u2019t come.",
+    weak_island:      "How was she [VN] [that he fixed it ___]?",
+    pro_complement:   null,
     npi_licenser:     "She was [VN] [that anyone left].",
-    stative:          "She is being [VN] that he is there.",
+    stative:          "It is [VG] her that he is there.",  // the active: the passive's "is being V-ed" reads as agentive
     factivity:        "She was [VN] / wasn\u2019t [VN] [that he left] \u2014 does \u2018he left\u2019 survive negation?",
     veridicality:     "She was [VN] that p \u2014 does the matrix entail p?",
     content_noun_fact:"[The fact that he left] [VD] her.",
@@ -185,36 +218,41 @@ window.DACE_FRAMES = {
 
   // tell / report-to — agent + recipient + clause
   tell: {
+    comp_that:        "She [VD] him [that he had left].",
     that_omission:    "She [VD] him (that) the meeting was cancelled.",
     comp_inf:         "She [VD] him [to leave].",
     comp_interrog:    "She [VD] him [whether to come].",
     ditransitive:     "She [VD] him [that the meeting was cancelled].",
     factive_passive:  "He was [VN] [that the meeting was cancelled].",
-    direct_speech:    "She [VD] him: \u201cThe meeting is cancelled.\u201d",
+    direct_speech:    "\u201cThe meeting is cancelled,\u201d she [VD] him.",
     np_comp_alt:      "She [VD] him [the news].",
     subjunctive_comp: "She [VD] him [that he leave].",
     derived_nominal:  "her [NOM] to him that the meeting was cancelled",
     extraposition:    "It [VD] him [that the meeting was cancelled].",
-    pro_complement:   "She [VD] him so.",
+    pro_complement:   "Had he left? \u2014 She [VD] him so.",
     comp_gerund:      "She [VD] him [leaving].",
+    comp_poss_ing:    "She [VD] him [his leaving].",
+    comp_for_to:      null,  // no recipient-plus-for-clause construction to test
+    raising:          null,
     factivity:        "She [VD] him / didn\u2019t [V] him [that p] \u2014 does p survive negation?",
-    neg_raising:      "She didn\u2019t [V] him he\u2019d come \u2248 She [VD] him he wouldn\u2019t come.",
-    // the object stays wherever it isn't the thing tested (*What did she tell that he bought?)
-    weak_island:      "What did she [V] him [that he bought ___]?",
+    neg_raising:      "She didn\u2019t [V] him that he\u2019d come \u2248 She [VD] him that he wouldn\u2019t come.",
+    // the object stays wherever it isn't the thing tested (*How did she tell that he fixed it?)
+    weak_island:      "How did she [V] him [that he fixed it ___]?",
     npi_licenser:     "She [VD] him [that anyone had left].",
-    comp_exclamative: "She [VD] him [what a linguist he is]!",
+    comp_exclamative: "She [VD] him [what a linguist he is].",
     stative:          "She is [VG] him that he is there.",
     content_noun_fact:"She [VD] him [the fact that he left].",
   },
 
   // desiderative — subject-control infinitive primary
   desid: {
+    comp_that:        "She [VD] [that he would come].",
     that_omission:    "She [VD] (that) he would come.",
     comp_inf:         "She [VD] [to leave].",
     comp_for_to:      "She [VD] [for him to leave].",
     extraposition:    "It [VD] her [to leave].",
     ditransitive:     "She [VD] him [that he would come].",
-    factive_passive:  "She was [VN] [to leave].",
+    factive_passive:  "She was [VN] [that he would come].",
     derived_nominal:  "her [NOM] to leave",
     comp_interrog:    "She [VD] [whether to leave].",
     ecm:              "He was [VN] [to leave].",  // want-type verbs take expletive objects too; the passive tells them apart
@@ -222,38 +260,53 @@ window.DACE_FRAMES = {
 
   // directive — agent + addressee, mandative / object-control
   dir: {
+    comp_that:        "She [VD] [that he should leave].",
     that_omission:    "She [VD] (that) he leave at once.",
     comp_inf:         "She [VD] him [to leave].",
     subjunctive_comp: "She [VD] [that he leave].",
     ditransitive:     "She [VD] him [that he should leave].",
-    factive_passive:  "He was [VN] [to leave].",
+    factive_passive:  "He was [VN] [that he should leave].",
     np_comp_alt:      "She [VD] [his departure].",
     derived_nominal:  "her [NOM] that he leave",
     comp_interrog:    "She [VD] him [whether to leave].",
     extraposition:    "It [VD] him [to leave].",
-    direct_speech:    "She [VD] him: \u201cLeave at once.\u201d",
+    direct_speech:    "\u201cLeave at once,\u201d she [VD].",  // the quotative needs no addressee
   },
 
-  // raising-evidential — expletive subject, raising
+  // raising-evidential — expletive subject, raising. Null = no construction with an
+  // expletive subject exists, and a "She"-subject frame would fail for the wrong reason.
   raise: {
+    comp_that:        "It [VD] [that he is ill].",
     that_omission:    "It [VD] (that) he is ill.",
     extraposition:    "It [VD] [that he is ill].",
     comp_inf:         "He [VD] [to be ill].",
     comp_interrog:    "It [VD] [whether he is ill].",
     ditransitive:     "It [VD] her [that he is ill].",
-    factive_passive:  "He was [VN] [that he is ill].",
+    factive_passive:  null,
     ecm:              "It [VD] [him to be ill].",
-    neg_raising:      "It didn\u2019t [V] he was ill \u2248 It [VD] he wasn\u2019t ill.",
+    neg_raising:      "It didn\u2019t [V] that he was ill \u2248 It [VD] that he wasn\u2019t ill.",
     derived_nominal:  "the [NOM] that he is ill",
     stative:          "It is [VG] that he is ill.",
     factivity:        "It [VD] / didn\u2019t [V] [that he was ill] \u2014 no entailment of \u2018he is ill\u2019.",
     veridicality:     "It [VD] that p \u2014 does the matrix entail p?",
-    pro_complement:   "It [VD] so.",
+    pro_complement:   "Was he ill? \u2014 It [VD] so.",
     content_noun_fact:"[The fact that he is ill] [VD].",
+    weak_island:      "How did it [V] [that he fixed it ___]?",
+    npi_licenser:     "It [VD] [that anyone left].",
+    subjunctive_comp: "It [VD] [that he leave].",
+    comp_gerund:      null,
+    comp_poss_ing:    null,
+    comp_small_clause: null,
+    comp_bare_inf:    null,
+    comp_for_to:      null,
+    comp_exclamative: null,
+    np_comp_alt:      null,
+    direct_speech:    null,
   },
 
   // perception — perceiver + perceived event
   percep: {
+    comp_that:        "She [VD] [that he was nervous].",
     that_omission:    "She [VD] (that) he was nervous.",
     comp_bare_inf:    "She [VD] [him cross the road].",
     comp_small_clause: "She [VD] [him angry].",  // verbless AP small clause
@@ -262,39 +315,77 @@ window.DACE_FRAMES = {
     derived_nominal:  "her [NOM] that he was nervous",
     ditransitive:     "She [VD] her [that he was nervous].",
     factive_passive:  "He was [VN] [that he was nervous].",
-    pro_complement:   "She [VD] so.",
-    direct_speech:    "She [VD]: \u201cHe was nervous.\u201d",
+    pro_complement:   "Was he nervous? \u2014 She [VD] so.",
+    direct_speech:    "\u201cHe was nervous,\u201d she [VD].",
     extraposition:    "It [VD] her [that he was nervous].",
   },
 
   // implicative — infinitival, truth-entailing
   impl: {
+    comp_that:        "She [VD] [that she had escaped].",
     comp_inf:         "She [VD] [to escape].",
     that_omission:    "She [VD] (that) she would escape.",
     comp_interrog:    "She [VD] [whether to escape].",
     ditransitive:     "She [VD] him [that she had escaped].",
-    factive_passive:  "She was [VN] [to escape].",
+    factive_passive:  "She was [VN] [that she had escaped].",
     extraposition:    "It [VD] her [to escape].",
     stative:          "She is [VG] to escape.",
     veridicality:     "She [VD] to escape \u2014 entails she escaped (implicative).",
     derived_nominal:  "her [NOM] to escape",
   },
+
+  // stimulus adjectives (It was surprising / clear / important that…): the clause
+  // is the subject, so the adjective takes it as a clausal subject or extraposed
+  // with expletive it; it never has an experiencer subject. No fallback to base.
+  stim: {
+    comp_that:        "[That he had left] was [ADJ].",
+    that_omission:    "It was [ADJ] he had left.",
+    comp_inf:         "It was [ADJ] [to lock the door].",
+    ecm:              null,
+    comp_interrog:    "It was [ADJ] [whether he had left].",
+    comp_gerund:      "[Leaving early] was [ADJ].",
+    comp_small_clause: null,
+    np_comp_alt:      "[The news] was [ADJ].",
+    direct_speech:    null,
+    subjunctive_comp: "It was [ADJ] [that he leave].",
+    comp_for_to:      "It was [ADJ] [for him to leave].",
+    comp_bare_inf:    null,
+    comp_exclamative: "It was [ADJ] [what a linguist he is].",
+    comp_poss_ing:    "[His leaving] was [ADJ].",
+    extraposition:    "It was [ADJ] [that he had left].",
+    raising:          "There was [ADJ] to be a problem.",
+    ditransitive:     null,
+    factive_passive:  null,
+    neg_raising:      "It wasn\u2019t [ADJ] that he\u2019d come \u2248 It was [ADJ] that he wouldn\u2019t come.",
+    weak_island:      "How was it [ADJ] [that he fixed it ___]?",
+    pro_complement:   null,
+    npi_licenser:     "It was [ADJ] [that anyone left].",
+    stative:          null,
+    factivity:        "It was / wasn\u2019t [ADJ] [that he left] \u2014 does \u2018he left\u2019 survive negation?",
+    veridicality:     "It was [ADJ] that p, but p is false \u2014 contradiction?",
+    content_noun_fact:"[The fact that he left] was [ADJ].",
+    derived_nominal:  "the [NOM] that he left",
+    phrasal:          "It was [ADJ] [that he was there].",
+    be_copula:        "It is [ADJ] [that he was wrong].",
+  },
 };
 
 // Copular predicates (be glad, be certain …): the frames that hinge on a verbal
 // auxiliary are rewritten around the copula; [ADJ] is the bare adjective. Other
-// features use the class frames, where "is glad" simply fills the verb slot.
+// features use the class frames, where "was glad" simply fills the verb slot.
 window.DACE_FRAMES.copular = {
+  comp_that:        "She was [ADJ] [that he had left].",
   extraposition:    "It was [ADJ] [that he had left].",
-  neg_raising:      "She wasn\u2019t [ADJ] he\u2019d come \u2248 She was [ADJ] he wouldn\u2019t come.",
-  weak_island:      "What was she [ADJ] [that he bought ___]?",
+  neg_raising:      "She wasn\u2019t [ADJ] that he\u2019d come \u2248 She was [ADJ] that he wouldn\u2019t come.",
+  weak_island:      "How was she [ADJ] [that he fixed it ___]?",
   factivity:        "She was [ADJ] / wasn\u2019t [ADJ] [that he left] \u2014 does \u2018he left\u2019 survive negation?",
   veridicality:     "She was [ADJ] that p, but p is false \u2014 contradiction?",
   stative:          "She was being [ADJ] that he was there.",
   factive_passive:  null, // n/a — see DACE_COPULAR_NA
   ditransitive:     null,
   raising:          "There was [ADJ] to be a problem.",
-  ecm:              "She was [ADJ] [him to be honest].",
+  ecm:              null,  // an adjective has no ECM construction; for-to is the test
+  pro_complement:   "Had he left? \u2014 She was [ADJ] so.",
 };
 
 // --- frame items and versions ---
@@ -307,10 +398,15 @@ window.DACE_FRAMES.copular = {
 // Where a feature's template comes from for a predicate: { item, tmpl } — tmpl is
 // null for a copular n/a cell; the result is null if no table has a frame.
 window.daceFrameSource = function (fk, levinClass, display) {
+  const frameType = window.daceFrameType(levinClass, display);
+  // stimulus adjectives have their own complete table: no copular or base fallback
+  if (frameType === "stim") {
+    const t = DACE_FRAMES.stim[fk];
+    return t === undefined ? null : { item: fk + ":stim", tmpl: t };
+  }
   if (display.startsWith("be ") && fk in DACE_FRAMES.copular) {
     return { item: fk + ":copular", tmpl: DACE_FRAMES.copular[fk] };
   }
-  const frameType = window.daceFrameType(levinClass, display);
   const frames = DACE_FRAMES[frameType] || {};
   if (frames[fk] !== undefined) return { item: fk + ":" + frameType, tmpl: frames[fk] };
   if (DACE_FRAMES.base[fk] !== undefined) return { item: fk + ":base", tmpl: DACE_FRAMES.base[fk] };
@@ -336,7 +432,7 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
   const src = window.daceFrameSource(fk, levinClass, display);
   if (!src) return null;
   if (src.tmpl === null) {
-    return o.plain ? null : `<div class="test-line na">Not applicable to a copular predicate: this is a verbal construction.</div>`;
+    return o.plain ? null : `<div class="test-line na">Not applicable: this predicate's class has no form of the construction.</div>`;
   }
   let tmpl = src.tmpl;
   if (o.judge && fk === "that_omission") {
@@ -355,14 +451,14 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
 
   const b = (s, attrs) => o.plain ? s : `<strong${attrs || ""}>${s}</strong>`;
   function fill(s) {
-    return s
+    return daceObjectParticle(s
       .replace(/\[V3\]/g, b(forms.v3))
       .replace(/\[VD\]/g, b(forms.ved))
       .replace(/\[VN\]/g, b(forms.vn))
       .replace(/\[VG\]/g, b(forms.ving))
       .replace(/\[ADJ\]/g, b(forms.adj || forms.v))
       .replace(/\[NOM\]/g, nominal ? b(nominal, nomCandidate ? ' class="nom-candidate" title="candidate form"' : "") : o.judge ? "___" : "[nominal]")
-      .replace(/\[V\]/g, b(forms.v));
+      .replace(/\[V\]/g, b(forms.v)));
   }
   const bad = !o.judge && (DACE_INVERTED.includes(fk) ? !!on : !on);
   const star = bad ? (o.plain ? "*" : `<span class="bad">*</span>`) : "";
@@ -395,7 +491,7 @@ window.daceTestItem = function (fk, levinClass, display) {
 // Judge and the example line in the Explorer). Uses the that_omission frame, or the
 // first feature frame the predicate's class provides.
 window.daceDefaultExample = function (verb, display, levinClass) {
-  const tryFeatures = ["that_omission", "comp_inf", "direct_speech", "np_comp_alt", "extraposition"];
+  const tryFeatures = ["comp_that", "that_omission", "comp_inf", "direct_speech", "np_comp_alt", "extraposition"];
   for (const fk of tryFeatures) {
     const html = window.daceTestSentence(fk, 1, levinClass, display, null);
     if (html) {

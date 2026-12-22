@@ -120,6 +120,7 @@ function DetailBody({ p, accent, onFeatureClick }) {
         <div className="detail-title">
           <h2>{p.display}</h2>
           {p.verb !== p.display && <code className="detail-key">{p.verb}</code>}
+          {(p.gloss || p.sense) && <div className="detail-gloss">{p.gloss || window.DACE_SENSES[p.sense] || p.sense}</div>}
           {isEstimated(p) && <span className="detail-est" title="This predicate was imported from a source inventory (AHG 2017 appendix or a verb_classes.md members list). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation.">imported · est. features</span>}
         </div>
         <div className="detail-meta">

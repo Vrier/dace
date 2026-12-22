@@ -26,7 +26,7 @@ state or event.
 
 **Members of this class:** appreciate, be_aware, be_certain, be_conscious,
 be_convinced, be_sure, be_unaware, comprehend, forget, know, remember,
-understand, wot.
+understand.
 
 *(Corresponds to Levin §87.1 / VerbNet comprehend-87.)*
 
@@ -126,7 +126,7 @@ contemplate, credit, deem, derive, disbelieve, dismiss, doubt, evaluate, expect,
 fancy, figure, foresee, gather, gauge, generalize, guess, hallucinate, investigate,
 judge, make_out, measure, muse, ponder, posit, presuppose, reason, reason_out,
 reckon, recollect, reconsider, rediscover, ruminate, suppose, surmise, suspect,
-theorize, think, trow, trust, visualize, ween.
+theorize, think, trust, visualize.
 
 *(Corresponds to Levin §29.5 / VerbNet conjecture-29.5.)*
 
@@ -305,6 +305,8 @@ These verbs do not participate in the following alternations:
 ### 3.1 Amuse Verbs (Psych Causative)
 
 **Members of this class:** abash, affront, aggravate, agitate, alarm, alienate,
+bother, console.oe, freak_out.oe, grieve.oe, worry.oe (object-experiencer senses of
+verbs listed elsewhere: *It worried / grieved / consoled her that…*, *It freaked her out that…*),
 amaze, amuse, anger, anguish, annoy, antagonize, appall, appease, arouse,
 astonish, astound, awe, baffle, befuddle, bewilder, boggle, bore, bug, calm,
 captivate, chagrin, charm, cheer, chill, comfort, concern, confound, confuse,
@@ -368,6 +370,38 @@ These verbs do not participate in the following alternations:
 - Pro-complement alternation: \**It surprised her so.*
 
 ---
+
+### 3.2 Surprising Adjectives (Stimulus Psych Adjectives)
+
+**Members of this class:** be_amazing, be_annoying, be_depressing,
+be_disappointing, be_embarrassing, be_frustrating, be_odd, be_shocking,
+be_strange, be_surprising, be_upsetting.
+
+*(No Levin class: the evaluative and participial adjectives corresponding to the
+amuse verbs of §3.1. Added October 2026 after the LLM-judge pilot.)*
+
+Stimulus adjectives take the clause that describes the stimulus as their
+*subject* — in the neutral form extraposed with expletive *it*, or, more
+formally, as a clausal subject — and never have an experiencer subject:
+
+> It was surprising [that he had left]. / [That he had left] was surprising.  
+> \*She was surprising [that he had left].
+
+They are therefore judged on their own frame table (`stim` in `src/frames.js`),
+in which every frame has the clause, gerund, NP or *fact*-phrase in subject
+position or extraposed: the declarative (§1), that-omission (§1), the infinitival
+(§2: *It was surprising to find the room empty*), the for-to clause (§9), the
+wh-exclamative (§11), poss-ing (§12), extraposition (§13), raising (§14: *There
+was surprising to be a problem*, expected out), neg-raising (§17), the weak-island
+test (§18), NPI licensing (§20, *It was surprising that anyone left*) and the
+content noun (§24). The constructions that require a verb with an object or
+an experiencer subject — ECM, small clause, bare infinitive, direct speech, the
+ditransitive, the factive passive, the pro-complement and the progressive — do
+not apply and are fixed at 0.
+
+Like the amuse verbs they are factive and veridical, and like them they are
+weak islands and license NPIs in their complement.
+
 
 ## Part IV: Communicative Predicates
 
@@ -679,6 +713,27 @@ These verbs do not participate in the following alternations:
 
 ---
 
+### 6.2 Important Adjectives (Deontic Stimulus Adjectives)
+
+**Members of this class:** be_crucial, be_essential, be_imperative,
+be_important, be_necessary, be_vital.
+
+*(No Levin class. Added October 2026.)*
+
+The adjectival counterparts of the order verbs: non-factive evaluative adjectives
+whose clausal subject (extraposed with expletive *it*) describes a state of
+affairs to be brought about, and which select the mandative subjunctive:
+
+> It was important [that he leave]. / It was essential [for him to leave].  
+> It was necessary [to lock the door].
+
+They are judged on the stimulus-adjective frame table (§3.2): the declarative,
+that-omission, infinitival, interrogative (*It was important whether…*), gerund,
+NP, mandative subjunctive, for-to, poss-ing, extraposition, raising (expected
+out), neg-raising, weak island, NPI and content-noun frames apply; the verbal
+constructions do not and are fixed at 0.
+
+
 ## Part VII: Raising-Evidential Predicates
 
 ---
@@ -731,6 +786,31 @@ These verbs do not participate in the following alternations:
 - Pro-complement alternation: \**It seemed so.*
 
 ---
+
+### 7.2 Likely Adjectives (Epistemic Stimulus Adjectives)
+
+**Members of this class:** be_apparent, be_clear, be_evident, be_false,
+be_likely, be_obvious, be_plausible, be_possible, be_probable, be_true.
+
+*(No Levin class; cf. VerbNet seem-109 for the raising members. Added October
+2026.)*
+
+The adjectival counterparts of the seem verbs: epistemic and evidential
+adjectives whose clausal subject is extraposed with expletive *it* and which
+have no experiencer subject. Two subgroups differ in factivity: *clear*,
+*obvious*, *evident*, *apparent* and *true* entail their complement (and
+*false* entails its negation), whereas *likely*, *probable*, *possible* and
+*plausible* are non-veridical. The modal members raise (*There was likely to
+be a problem*) and neg-raise (*It wasn't likely that he'd come ≈ It was likely
+that he wouldn't come*); the factive members are responsive (*It was clear
+whether he had left*) and take wh-exclamatives (*It was obvious what a linguist
+he is*).
+
+> It was clear [that he had left]. / [That he had left] was clear.  
+> It was likely [that he had left]. / He was likely [to have left].
+
+They are judged on the stimulus-adjective frame table (§3.2).
+
 
 ## Part VIII: Perception Predicates
 
@@ -793,7 +873,9 @@ These verbs do not participate in the following alternations:
 
 ### 9.1 Manage Verbs (Implicative)
 
-**Members of this class:** bother, care, fail, happen, manage, try.
+**Members of this class:** bother.impl, care, fail, happen, manage, try.
+
+*bother.impl* is the implicative sense of *bother* (*She didn't bother to call*); its object-experiencer sense (*It bothered her that…*) is the amuse verb *bother* (§3.1). A key with a `.sense` suffix is a second row for a predicate whose senses take different frames.
 
 *(Corresponds to Levin §§95–96 / VerbNet succeed-74, try-61.)*
 

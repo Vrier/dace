@@ -18,6 +18,9 @@ window.DACE_GROUPS = [
 // feature key -> { label, group, def, eg, sec, url, kind }
 // kind: "binary" | "cat" (categorical) — categorical ones get value glossaries below.
 window.DACE_FEATURES = {
+  comp_that:        { label: "Declarative that-clause", group: "A", sec: 1, url: ALT + "#1-the-declarative-that-clause-complement",
+    def: "Takes a finite declarative <i>that</i>-clause complement — the baseline construction of the inventory, judged rather than assumed since Oct 2026.", eg: "She believed that he had left." ,
+    test: "<em>She [VERB]-ed [that he had left].</em> — finite declarative complement; for psych verbs the clause is the subject (<em>[That he had left] surprised her</em>)." },
   that_omission:    { label: "That-omission",        group: "A", sec: 1,  url: ALT + "#1-the-declarative-that-clause-complement",
     def: "The complementiser <i>that</i> may be dropped before the finite declarative complement.", eg: "She believed (that) he was innocent." ,
     test: "Insert / remove <i>that</i>: <em>She [VERB3] (that) he had left.</em> — is omission natural?" },
@@ -41,7 +44,7 @@ window.DACE_FEATURES = {
     test: "<em>She [VERB3] [the decision / the fact].</em> — replace clause with propositional NP." },
   direct_speech:    { label: "Direct speech",        group: "A", sec: 7,  url: ALT + "#7-the-quotative-direct-speech-alternation",
     def: "Quotative frame — admits a verbatim direct-speech complement.", eg: "\u201cI quit,\u201d she said." ,
-    test: "<em>She [VERB3]: \u201cHe was late.\u201d</em> — verbatim quoted string in place of that-clause." },
+    test: "<em>\u201cHe was late,\u201d she [VERB]-ed.</em> — quotative inversion: a verbatim quote in place of the that-clause." },
   subjunctive_comp: { label: "Mandative subj.",      group: "A", sec: 8,  url: ALT + "#8-the-mandative-subjunctive-complement",
     def: "Selects a mandative subjunctive complement (bare base verb).", eg: "She insisted that he be present." ,
     test: "<em>She [VERB3] [that he <b>leave</b>].</em> — bare base form (not inflected) in embedded clause." },
@@ -53,7 +56,7 @@ window.DACE_FEATURES = {
     test: "<em>She [VERB3] [him leave / him leaving].</em> — complete event vs. ongoing; aspectual contrast." },
   comp_exclamative: { label: "Wh-exclamative",       group: "A", sec: 11, url: ALT + "#11-the-embedded-wh-exclamative-complement",
     def: "Admits an embedded wh-exclamative complement.", eg: "You won't believe how tall he is." ,
-    test: "<em>She [VERB3] [what a linguist he is]!</em> — degree-evaluative wh-phrase; requires factive context." },
+    test: "<em>She [VERB]-ed [what a linguist he is].</em> — degree-evaluative wh-phrase; requires factive context." },
   comp_poss_ing:    { label: "Poss-ing",             group: "A", sec: 12, url: ALT + "#12-the-possessive-vs-accusative-gerund-poss-ing-acc-ing",
     def: "Allows a possessive (vs. accusative) subject on the gerund.", eg: "I resented his leaving." ,
     test: "<em>She [VERB3] [<b>his</b> leaving].</em> — genitive/possessive subject on gerund; contrast accusative." },
@@ -68,25 +71,25 @@ window.DACE_FEATURES = {
     def: "Takes an optional/obligatory recipient NP before the clause.", eg: "She told me that he left." ,
     test: "<em>She [VERB]-ed him [that he should leave].</em> — recipient NP between verb and clause." },
   factive_passive:  { label: "Factive passive",      group: "B", sec: 16, url: ALT + "#16-the-factive-passive",
-    def: "Allows the factive passive with expletive subject.", eg: "It is known that he left." ,
+    def: "Allows the passive that promotes the experiencer or recipient object to subject and keeps the clause.", eg: "She was surprised that he left. / He was told that it was over." ,
     test: "<em>She was [VERB]-ed [that he had left].</em> — experiencer/recipient promoted to subject; clause retained." },
   neg_raising:      { label: "Neg-raising",          group: "B", sec: 17, url: ALT + "#17-negative-raising",
     def: "Matrix negation is interpreted in the embedded clause.", eg: "I don't think he left \u2248 I think he didn't." ,
-    test: "<em>I don't [VERB] he'll come \u2248 I [VERB] he won't come.</em> — negation shifts to embedded clause." },
+    test: "<em>I don't [VERB] that he'll come \u2248 I [VERB] that he won't come.</em> — negation shifts to embedded clause." },
   weak_island:      { label: "Weak island / bridge", group: "B", sec: 18, url: ALT + "#18-weak-island-sensitivity-and-bridge-effects",
     def: "Resists long-distance extraction from its complement (1 = weak island; 0 = bridge verb, extraction fine).", eg: "*Who did she regret that he saw __? (vs. Who did she say that he saw __?)" ,
-    test: "<em>What did she [VERB] [that he bought ___]?</em> — wh-extraction from embedded clause; degradation = weak island." },
+    test: "<em>How did she [VERB] [that he fixed it ___]?</em> — adjunct wh-extraction from the embedded clause (the gap inside the bracket); degradation = weak island." },
 
   pro_complement:   { label: "Pro-complement (so/not)", group: "C", sec: 19, url: ALT + "#19-the-pro-complement-sonot-alternation",
     def: "Allows the proform <i>so</i>/<i>not</i> in place of the clause.", eg: "I think so. / I hope not." ,
-    test: "<em>She [VERB]s so. / She [VERB]s not.</em> — proform substitutes for entire embedded clause." },
+    test: "<em>Had he left? \u2014 She [VERB]-ed so.</em> — the proform stands for the whole embedded clause (the lead-in question supplies it)." },
   npi_licenser:     { label: "NPI licenser",         group: "C", sec: 20, url: ALT + "#20-npi-licensing",
     def: "Licenses negative-polarity items in its complement.", eg: "I doubt he has any money." ,
     test: "<em>She [VERB]s [that anyone left].</em> — strong NPI (<i>any</i>, <i>ever</i>) in complement." },
 
   stative:          { label: "Stative",              group: "D", sec: 21, url: ALT + "#21-the-stativeachievement-distinction",
     def: "Lexical aspect is stative rather than an achievement/event.", eg: "She knows the answer (state)." ,
-    test: "<em>*She is [VERB]-ing that he is there.</em> — progressive anomalous if stative; also: *<em>in ten minutes she [VERB]-ed</em>." },
+    test: "<em>*She is [VERB]-ing that he is there.</em> — progressive anomalous if stative (psych verbs in the active: <em>It is [VERB]-ing her that…</em>)." },
   factivity:        { label: "Factivity",            group: "D", sec: 22, url: ALT + "#22-factivity", kind: "cat",
     def: "Whether the predicate presupposes the truth of its complement." ,
     test: "<em>She [VERB]s / doesn't [VERB] [that he left].</em> — does \u2018he left\u2019 hold under negation / questioning?" },
@@ -151,6 +154,9 @@ window.DACE_CLASSES = {
     def: "Verbs of mental construction of a non-actual scenario (imagine, dream, pretend)." },
 };
 
+// sense suffixes a verb key may carry (worry.oe): the label shown with the predicate
+window.DACE_SENSES = { oe: "object-experiencer sense", se: "subject-experiencer sense", impl: "implicative sense", ev: "evidential sense" };
+
 // csv: the site's own copy of data/predicates.csv (copied into site/data/ by the build)
 window.DACE_LINKS = { alt: ALT, vc: VC, csv: "data/predicates.csv" };
 
@@ -159,6 +165,7 @@ window.DACE_LINKS = { alt: ALT, vc: VC, csv: "data/predicates.csv" };
 // bad sentence. For the two inverted features (DACE_INVERTED in frames.js: weak_island,
 // stative) an ACCEPTABLE sentence means the feature is ABSENT, and the pair says so.
 window.DACE_FEATURE_PAIRS = {
+  comp_that:        { good: "She believed that he had left.",           bad: "*She envied that he had left." },
   that_omission:    { good: "She thought he had left.",                 bad: "*She resented he had left." },
   comp_inf:         { good: "She expected to win.",                     bad: "*She doubted to win." },
   ecm:              { good: "She believed there to be a problem.",     bad: "*She hoped there to be a problem." },
@@ -175,10 +182,10 @@ window.DACE_FEATURE_PAIRS = {
   extraposition:    { good: "It surprised her that he had left.",       bad: "*It regretted her that he had left." },
   raising:          { good: "There seemed to be a problem.",            bad: "*There hoped to be a problem." },
   ditransitive:     { good: "She told him that it was over.",           bad: "*She said him that it was over." },
-  factive_passive:  { good: "She was surprised that he had left.",      bad: "*She was regretted that he had left." },
-  neg_raising:      { good: "I didn\u2019t think he left \u2248 I thought he didn\u2019t.", bad: "I didn\u2019t know he left \u2260 I knew he didn\u2019t." },
-  weak_island:      { good: "Who did she say that he saw __?  (bridge: feature value 0)", bad: "*Who did she regret that he saw __?  (island: feature value 1)" },
-  pro_complement:   { good: "I think so. / I hope not.",                bad: "*I regret so. / *I regret not." },
+  factive_passive:  { good: "He was told that the meeting was cancelled.", bad: "*He was known that he was guilty." },
+  neg_raising:      { good: "I didn\u2019t think that he left \u2248 I thought that he didn\u2019t.", bad: "I didn\u2019t know that he left \u2260 I knew that he didn\u2019t." },
+  weak_island:      { good: "How did she say that he fixed it __?  (bridge: feature value 0)", bad: "*How did she regret that he fixed it __?  (island: feature value 1)" },
+  pro_complement:   { good: "Had he left? \u2014 She thought so.",     bad: "*Had he left? \u2014 She regretted so." },
   npi_licenser:     { good: "I doubt he has any money.",                bad: "*I think he has any money." },
   stative:          { good: "discover: She is discovering the answer.  (eventive: feature value 0)", bad: "know: *She is knowing the answer.  (stative: feature value 1)" },
   content_noun_fact:{ good: "She regretted the fact that he had left.", bad: "*She thought the fact that he had left." },

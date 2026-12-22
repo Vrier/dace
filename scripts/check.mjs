@@ -73,7 +73,7 @@ check('data/predicates.csv — columns and allowed values', () => {
   const seen = new Set();
   records.forEach((r, i) => {
     const at = `line ${i + 2} (${r.verb})`;
-    if (!/^[a-z][a-z0-9_'-]*$/.test(r.verb)) P.push(`${at}: verb keys are lower case with underscores`);
+    if (!/^[a-z][a-z0-9_'-]*(\.[a-z]+)?$/.test(r.verb)) P.push(`${at}: verb keys are lower case with underscores (an optional .sense suffix: worry.oe)`);
     if (seen.has(r.verb)) P.push(`${at}: duplicate verb`);
     seen.add(r.verb);
     if (!sem.includes(r.semantic_class)) P.push(`${at}: unknown semantic_class "${r.semantic_class}"`);
@@ -173,11 +173,27 @@ check('CSV writer (src/csv-export.js) reproduces data/predicates.csv exactly', (
   return P;
 });
 
-check('copular predicates — inapplicable features (factive passive, ditransitive) are 0', () => {
-  // mirrors window.DACE_COPULAR_NA in src/frames.js
+check('n/a cells (copular factive passive / ditransitive, null frame templates) are 0', () => {
+  // mirrors daceInapplicable in src/frames.js: DACE_COPULAR_NA plus every null template
   const P = [];
-  for (const r of records) if (r.verb.startsWith('be_')) for (const fk of ['factive_passive', 'ditransitive']) {
-    if (r[fk] !== '0') P.push(`${r.verb}.${fk} = ${r[fk]} (must be 0: not applicable to a copular predicate)`);
+  const rules = frameRules(ROOT, data.frameV);
+  for (const p of predicates) for (const fk of binaryCols) {
+    if (rules.inapplicable(p.verb, fk, p) && String(p[fk]) !== '0') P.push(`${p.verb}.${fk} = ${p[fk]} (must be 0: the construction does not apply to this predicate's class)`);
+  }
+  return P;
+});
+
+check('data/glosses.csv — glosses name known predicates, once', () => {
+  const P = [], verbs = new Set(records.map((r) => r.verb)), seen = new Set();
+  const gp = path.join(ROOT, 'data/glosses.csv');
+  if (!fs.existsSync(gp)) return P;
+  const { header, records: g } = parseCSV(fs.readFileSync(gp, 'utf8'));
+  if (header.join() !== 'verb,gloss') P.push('columns must be verb,gloss');
+  for (const r of g) {
+    if (!verbs.has(r.verb)) P.push(`"${r.verb}" is not in predicates.csv`);
+    if (seen.has(r.verb)) P.push(`"${r.verb}" appears twice`);
+    seen.add(r.verb);
+    if (!r.gloss) P.push(`"${r.verb}" has an empty gloss`);
   }
   return P;
 });
@@ -211,7 +227,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 22400) P.push(`expected 22,400 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 22692) P.push(`expected 22,692 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -219,7 +235,7 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 22400) P.push(`${q.length} cells in the LLM judge's queue, expected 22,400`);
+  if (q.length !== 22692) P.push(`${q.length} cells in the LLM judge's queue, expected 22,692`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
     const allowed = Object.keys(W.daceCardButtons(c.feature));
@@ -278,7 +294,7 @@ check('data/cells.csv — one row per cell, agreeing with predicates.csv (if not
     if (!r || r.verb !== p.verb || r.feature !== fk) { P.push(`row ${i + 1}: expected ${at}, found ${r ? r.verb + '.' + r.feature : 'nothing'}`); return P; }
     if (r.value !== String(p[fk])) P.push(`${at}: cells.csv says ${r.value}, predicates.csv ${p[fk]}`);
     if (!STATUSES.includes(r.status)) P.push(`${at}: unknown status ${r.status}`);
-    const lexical = rules.unjudged.includes(fk), na = rules.inapplicable(p.verb, fk);
+    const lexical = rules.unjudged.includes(fk), na = rules.inapplicable(p.verb, fk, p);
     if (lexical !== (r.status === 'lexical')) P.push(`${at}: status ${r.status}, but the cell is ${lexical ? '' : 'not '}lexical`);
     if (na !== (r.status === 'na')) P.push(`${at}: status ${r.status}, but the cell is ${na ? '' : 'not '}n/a`);
     if (r.status === 'estimated' && !/features estimated/i.test(p.notes)) P.push(`${at}: estimated, but the row isn't marked "features estimated"`);
@@ -296,7 +312,7 @@ check('data/adjudications.csv — names judged cells with legal values', () => {
   rows.forEach((a, i) => {
     const at = `line ${i + 2} (${a.verb}.${a.feature})`;
     if (!verbs.has(a.verb) || !binaryCols.includes(a.feature)) P.push(`${at}: no such cell`);
-    else if (rules.unjudged.includes(a.feature) || rules.inapplicable(a.verb, a.feature)) P.push(`${at}: not a judged cell`);
+    else if (rules.unjudged.includes(a.feature) || rules.inapplicable(a.verb, a.feature, predicates.find((p) => p.verb === a.verb))) P.push(`${at}: not a judged cell`);
     if (!['0', '1', '5'].includes(a.value)) P.push(`${at}: value must be 0, 1 or 5`);
     if (!a.rationale) P.push(`${at}: give a rationale`);
     if (seen.has(a.verb + '|' + a.feature)) P.push(`${at}: listed twice`);
@@ -328,7 +344,7 @@ check('consolidation rules (scripts/lib/consolidate.mjs) on a fixture log', () =
     J('J01', 'know', 'np_comp_alt', 'acceptable'), J('J01', 'know', 'np_comp_alt', 'unacceptable', { repeat: '1' }),
     J('J01', 'know', 'extraposition', 'unacceptable'),
     J('J04', 'know', 'that_omission', 'unacceptable'), J('J04', 'know', 'ecm', 'acceptable'),
-    ...binaryCols.filter((fk) => !rules.unjudged.includes(fk) && !rules.inapplicable(est.verb, fk)).map((fk) => J('J01', est.verb, fk, 'marginal')),
+    ...binaryCols.filter((fk) => !rules.unjudged.includes(fk) && !rules.inapplicable(est.verb, fk, est)).map((fk) => J('J01', est.verb, fk, 'marginal')),
   ];
   const adjudications = [{ verb: 'know', feature: 'extraposition', value: '1', rationale: 'fixture', date: '2026-10-07' }];
   const run = (config, gold = {}) => consolidate({ data: { ...base, gold }, frames: rules, events, adjudications, config: { min_gold_seen: 1, ...config }, writeCsv });

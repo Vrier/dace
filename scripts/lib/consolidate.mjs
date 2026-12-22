@@ -42,7 +42,7 @@ const round2 = (x) => Math.round(x * 100) / 100;
 /**
  * data:      buildData() result (predicates, binaryCols, header, gold)
  * frames:    { item(fk, p) → item id or null, version(item) → number,
- *              unjudged: [...], inverted: [...], inapplicable(verb, fk) → bool }
+ *              unjudged: [...], inverted: [...], inapplicable(verb, fk, p) → bool }
  * events:    rows of events.csv (strings), oldest first
  * adjudications: rows of data/adjudications.csv
  * config:    data/consolidation.json, over DEFAULT_CONFIG
@@ -66,7 +66,7 @@ export function consolidate({ data, frames, events, adjudications, config, write
     e._i = i;
     const cell = key(e.verb, e.feature);
     if (e.kind === 'judge') {
-      if (e.repeat === '1') { repeats.push(e); return; }
+      if (Number(e.repeat) > 0) { repeats.push(e); return; }
       if (!latest.has(e.judge)) latest.set(e.judge, new Map());
       latest.get(e.judge).set(cell, e); // events arrive oldest first: later overwrites
     } else if (e.kind === 'note') {
@@ -97,7 +97,7 @@ export function consolidate({ data, frames, events, adjudications, config, write
   }
   for (const r of repeats) {
     // compare with the judge's latest non-repeat answer given before the repeat
-    const before = events.filter((e) => e._i < r._i && e.kind === 'judge' && e.repeat !== '1' && e.judge === r.judge && e.verb === r.verb && e.feature === r.feature);
+    const before = events.filter((e) => e._i < r._i && e.kind === 'judge' && !(Number(e.repeat) > 0) && e.judge === r.judge && e.verb === r.verb && e.feature === r.feature);
     const orig = before[before.length - 1];
     if (!orig || orig.response === 'clear' || !judgeInfo[r.judge]) continue;
     judgeInfo[r.judge].retest++;
@@ -143,11 +143,11 @@ export function consolidate({ data, frames, events, adjudications, config, write
     for (const fk of binaryCols) {
       const cell = key(p.verb, fk);
       const current = String(p[fk]);
-      const item = frames.unjudged.includes(fk) || frames.inapplicable(p.verb, fk) ? null : frames.item(fk, p);
+      const item = frames.unjudged.includes(fk) || frames.inapplicable(p.verb, fk, p) ? null : frames.item(fk, p);
       const frameV = item ? frames.version(item) : '';
       let status, value = current, n = 0, agreement = '';
       if (frames.unjudged.includes(fk)) status = 'lexical';
-      else if (frames.inapplicable(p.verb, fk)) status = 'na';
+      else if (frames.inapplicable(p.verb, fk, p)) status = 'na';
       else {
         const rs = usable.get(cell) || [];
         const votes = rs.map((r) => ({ ...r, value: responseValue(fk, r.response, frames.inverted) })).filter((r) => r.value !== null);
