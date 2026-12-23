@@ -201,7 +201,8 @@ const emptyFilters = () => ({
 });
 
 const AHG_COUNTS = (() => { const c = {}; window.DACE_PREDICATES.forEach((p) => { (p.ahg || []).forEach((m) => { c[m.c] = (c[m.c] || 0) + 1; }); }); return c; })();
-const LEVIN_COUNTS = (() => { const c = {}; window.DACE_PREDICATES.forEach((p) => { if (p.levin_class) c[p.levin_class] = (c[p.levin_class] || 0) + 1; }); return c; })();
+// the count of a class includes its subclasses
+const LEVIN_COUNTS = (() => { const c = {}; window.DACE_PREDICATES.forEach((p) => { for (const k of [p.levin_class, daceLevinParent(p.levin_class)]) if (k) c[k] = (c[k] || 0) + 1; }); return c; })();
 
 function ClassBar({ f, setF }) {
   const t = useTip();
@@ -237,7 +238,7 @@ function ClassBar({ f, setF }) {
           const col = DACE_LEVIN_COLORS[c];
           const lc = DACE_LEVIN_CLASSES[c];
           return (
-            <button key={c} className={"clspill" + (on ? " on" : "")}
+            <button key={c} className={"clspill" + (lc.parent ? " sub" : "") + (on ? " on" : "")}
               style={on ? { background: col, borderColor: col, color: "#fff" } : { borderColor: col }}
               onClick={() => toggleLevin(c)}
               onMouseEnter={(e) => t && t.show(e, <div className="ftip"><div className="ftip-head"><span className="ftip-name">{lc.short}</span></div><div className="ftip-def">{lc.def}</div></div>)}

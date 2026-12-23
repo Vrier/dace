@@ -42,7 +42,15 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#21-regret-verbs-factive-emotive",
     def: "Factive subject-experiencer verbs expressing an affective attitude toward a true fact. Diagnostic: gerund complement (regret lying).",
     levin: "Levin §31.2 / VerbNet admire-31.2",
-    members: ["abhor","be_annoyed","be_ashamed","be_delighted","be_disappointed","be_excited","be_glad","be_happy","be_horrified","be_hurt","be_irritated","be_outraged","be_pleased","be_proud","be_relieved","be_sad","be_satisfied","be_sorry","be_surprised","be_thankful","be_thrilled","be_upset","bemoan","bewail","bristle","deplore","despise","detest","dislike","enjoy","envy","exult","flip_out","freak_out","fuss","gloat","groan","grumble","hate","lament","like","loathe","love","marvel","mind","mourn","overlook","panic","pout","regret","rejoice","relish","resent","rue","savour","seethe","wail","welcome"] },
+    members: ["abhor","bemoan","bewail","bristle","deplore","despise","detest","dislike","enjoy","envy","exult","flip_out","freak_out","fuss","gloat","groan","grumble","hate","lament","like","loathe","love","marvel","mind","mourn","overlook","panic","pout","regret","rejoice","relish","resent","rue","savour","seethe","wail","welcome"] },
+
+  "2.1.1": { label: "Emotive Adjectives", sec: "§2.1.1", short: "Emotive Adjectives (2.1.1)", parent: "2.1",
+    fullName: "Emotive Adjectives (Factive)",
+    ahg: "emotive",
+    url: VC_L + "#211-emotive-adjectives-factive",
+    def: "A subclass of the regret verbs: adjectives of emotional reaction to a fact (be glad, be shocked, be furious). The experiencer is the subject and the complement is presupposed true.",
+    levin: "No Levin class; the adjectival counterparts of Levin §31.2 admire verbs",
+    members: ["be_abashed","be_aggrieved","be_aghast","be_amazed","be_annoyed","be_apoplectic","be_appalled","be_appreciative","be_ashamed","be_astonished","be_astounded","be_awed","be_bemused","be_bewildered","be_bitter","be_delighted","be_depressed","be_disappointed","be_disgruntled","be_disgusted","be_dismayed","be_displeased","be_distraught","be_ecstatic","be_elated","be_embarrassed","be_euphoric","be_excited","be_exhilarated","be_flabbergasted","be_frantic","be_glad","be_gleeful","be_gratified","be_happy","be_heartbroken","be_heartsick","be_horrified","be_hurt","be_indignant","be_irate","be_irritated","be_joyful","be_jubilant","be_livid","be_outraged","be_overjoyed","be_pained","be_peeved","be_pissed","be_pleased","be_proud","be_puzzled","be_regretful","be_relieved","be_resentful","be_sad","be_satisfied","be_shocked","be_sorry","be_surprised","be_thankful","be_thrilled","be_unfazed","be_unhappy","be_unimpressed","be_unsurprised","be_upset"] },
 
   "2.2": { label: "Fear", sec: "§2.2", short: "Fear (2.2)",
     fullName: "Fear Verbs (Non-Factive Emotive)",
@@ -73,8 +81,8 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "communicative",
     url: VC_L + "#41-say-verbs-assertive-report",
     def: "Non-factive assertive communicative verbs. A speaking agent communicates propositional content. Largest class. Diagnostic: quotative alternation (direct speech).",
-    levin: "Levin §37.7 / VerbNet say-37.7, manner_speaking-37.3",
-    members: ["add","address","adjudge","admonish","advertise","affirm","agree","allege","announce","answer","argue","articulate","assert","asseverate","attest","authorize","aver","avow","babble","bark","beam","bellow","bet","bicker","bitch","blog","blurt_out","boast","brag","bring_up","broadcast","cackle","certify","challenge","chant","charge","chatter","chide","choke_out","chronicle","circulate","claim","clarify","comment","communicate","compute","concede","confess","contend","contest","convey","corroborate","crow","cry","debate","deceive","declaim","declare","decree","denounce","deny","depict","describe","dictate","disagree","discuss","dispel","display","dispute","divulge","drawl","educate","elaborate","email","embellish","emphasize","endorse","ensure","envision","establish","estimate","exclaim","exhibit","explain","expose","express","fax","forecast","foretell","gab","get_around","get_out","giggle","go_around","gossip","grant","growl","grunt","guarantee","gush","hint","hiss","hold","holler","hoot","howl","hush_up","imply","indicate","indict","insinuate","insist","intercept","interject","intimate","jest","joke","lay_out","leak","lecture","log","maintain","mark","mention","moralize","mumble","murmur","mutter","narrate","negotiate","note","object","obsess","omit","opine","ordain","pester","petition","phone","picture","pinpoint","plead","post","praise","preach","predict","prejudge","presume","proclaim","profess","prophesy","propose","protest","publicize","publish","put_about","put_across","quarrel","question","quip","quote","radio","rant","rationalize","rave","read","reaffirm","reassert","recall","recant","recap","recommend","record","reiterate","reject","relate","remark","reminisce","repeat","reply","report","represent","repress","research","respond","restate","retort","rule","say","scream","scribble","select","shout","showcase","shriek","signify","simulate","sing","sketch","snap","snarl","snitch","snort","sob","specify","spell_out","splutter","spout","squeal","stammer","state","stipulate","stutter","submit","suggest","summarize","tease","test","testify","thunder","tweet","type","uncover","underestimate","underline","underscore","update","uphold","utter","venture","videotape","voice","volunteer","vote","wager","warrant","whimper","whisper","will","write","yell"] },
+    levin: "Levin §37.7 / VerbNet say-37.7",
+    members: ["add","add_in","address","adjudge","admonish","advertise","affirm","agree","allege","announce","answer","argue","articulate","assert","asseverate","attest","authorize","aver","avow","beam","bet","bicker","bitch","blog","blurt","blurt_out","boast","brag","bring_up","broadcast","burst_out","call_out","certify","challenge","charge","chide","chime_in","choke_out","chronicle","circulate","claim","clarify","comment","communicate","compute","concede","concur","confess","contend","contest","convey","correct","corroborate","counter","cry_out","debate","deceive","declaim","declare","denounce","deny","depict","describe","disagree","discuss","dispel","display","dispute","divulge","editorialize","educate","elaborate","email","embellish","emphasize","endorse","ensure","envision","establish","estimate","exclaim","exhibit","explain","expose","expostulate","express","fax","forecast","foretell","gab","get_around","get_out","go_around","gossip","grant","grouse","guarantee","gush","hazard","hint","hold","hush_up","impart","imply","indicate","indict","insinuate","insist","intercept","interject","intimate","jest","joke","josh","lay_out","leak","lecture","log","maintain","mark","mention","moralize","narrate","note","object","obsess","omit","opine","overemphasize","pester","philosophize","phone","picture","pinpoint","post","praise","preach","predict","prejudge","presume","proclaim","profess","pronounce","prophesy","protest","publicize","publish","put_about","put_across","put_in","quarrel","question","quip","quote","radio","ramble","rant","rationalize","rave","read","read_out","reaffirm","reassert","recall","recant","recap","recite","record","reflect","reiterate","reject","relate","relay","remark","reminisce","repeat","reply","report","represent","repress","research","respond","restate","retort","say","scribble","select","showcase","signify","simulate","sketch","snitch","soliloquize","specify","spell_out","spout","state","submit","suggest","summarize","tease","telegraph","test","testify","throw_in","tout","tweet","type","uncover","underestimate","underline","underscore","update","uphold","utter","venture","verbalize","videotape","voice","volunteer","wager","warrant","write"] },
 
   "4.2": { label: "Tell", sec: "§4.2", short: "Tell (4.2)",
     fullName: "Tell Verbs (Report-To)",
@@ -84,21 +92,29 @@ window.DACE_LEVIN_CLASSES = {
     levin: "Levin §37.1.1 / VerbNet tell-37.2, advise-37.9",
     members: ["advise","alert","assure","caution","confide","convince","demonstrate","forewarn","get_across","get_through","implore","instruct","persuade","pledge","promise","reassure","remind","signal","swear","tell","threaten","tip_off","vow","warn"] },
 
-  "4.3": { label: "Confess", sec: "§4.3", short: "Confess (4.3)",
+  "4.1.1": { label: "Confess", sec: "§4.1.1", short: "Confess (4.1.1)", parent: "4.1",
     fullName: "Confess Verbs (Concessive)",
     ahg: "communicative",
-    url: VC_L + "#43-confess-verbs-concessive",
-    def: "Factive communicative verbs. The speaker acknowledges the truth of a proposition — a concession, disclosure, or confirmation. Intersection of communicative and factive.",
+    url: VC_L + "#411-confess-verbs-concessive",
+    def: "A subclass of the say verbs: factive communicative verbs. The speaker acknowledges the truth of a proposition — a concession, disclosure, or confirmation. Intersection of communicative and factive.",
     levin: "Levin §37.10 / VerbNet confess-37.10",
     members: ["acknowledge","admit","apologize","approve","bear_out","blame","bless","bring_home","chastise","come_clean","conceal","confirm","congratulate","console","consult","contact","depose","detail","disapprove","disclose","document","fess_up","flaunt","forgive","gasp","give_away","grimace","inform","insult","let_on","let_out","let_slip","notify","own","own_up","pity","point_out","prove","reveal","rouse","share","show","stress","weep","whine"] },
 
-  "4.4": { label: "Lie", sec: "§4.4", short: "Lie (4.4)",
+  "4.1.2": { label: "Lie", sec: "§4.1.2", short: "Lie (4.1.2)", parent: "4.1",
     fullName: "Lie Verbs (Counter-Factive)",
     ahg: "communicative",
-    url: VC_L + "#44-lie-verbs-counter-factive",
-    def: "Counter-factive communicative verbs. The speaker presents a false proposition as true, or retracts a prior assertion. The complement is presupposed false.",
+    url: VC_L + "#412-lie-verbs-counter-factive",
+    def: "A subclass of the say verbs: counter-factive communicative verbs. The speaker presents a false proposition as true, or retracts a prior assertion. The complement is presupposed false.",
     levin: "No established Levin class; closest VerbNet say-37.7 counter-factive subset",
-    members: ["delude","fabricate","fake","feign","fool","lie","manufacture","misinform","mislead","retract","trick"] },
+    members: ["delude","fabricate","fake","feign","fib","fool","lie","manufacture","misinform","mislead","retract","trick"] },
+
+  "4.1.3": { label: "Manner of Speaking", sec: "§4.1.3", short: "Manner of Speaking (4.1.3)", parent: "4.1",
+    fullName: "Manner-of-Speaking Verbs",
+    ahg: "communicative",
+    url: VC_L + "#413-manner-of-speaking-verbs",
+    def: "A subclass of the say verbs: verbs that name the sound or manner of an utterance (mutter, shout, hiss). The quotative is their most natural frame; most also take a that-clause.",
+    levin: "Levin §37.3 / VerbNet manner_speaking-37.3",
+    members: ["babble","bark","bellow","boom","cackle","carol","chant","chatter","chirp","chortle","chuckle","cluck","coo","crow","cry","drawl","explode","giggle","growl","grunt","harrumph","hiss","holler","hoot","howl","mumble","murmur","mutter","rage","roar","scream","shout","shriek","sing","snap","snarl","sneer","snicker","sniff","snort","snuffle","sob","splutter","sputter","squall","squawk","squeak","squeal","stammer","stutter","thunder","trill","trumpet","twitter","warble","wheeze","whimper","whisper","whistle","whoop","yammer","yap","yell","yelp","yodel"] },
 
   "5.1": { label: "Want", sec: "§5.1", short: "Want (5.1)",
     fullName: "Want Verbs (Desiderative)",
@@ -114,7 +130,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#61-order-verbs-directive",
     def: "Non-factive directive verbs. The matrix subject attempts to bring about an action by the complement subject. Range: polite request to strong command to permission. Diagnostic: mandative subjunctive (ordered that he leave).",
     levin: "Levin §§58–67 / VerbNet order-60.1, ask-58.3, force-59",
-    members: ["allow","ask","beg","command","demand","direct","enjoin","exhort","force","mandate","order","permit","prescribe","request","require","urge"] },
+    members: ["allow","ask","beg","command","demand","direct","enjoin","exhort","force","mandate","order","permit","prescribe","request","require","urge","advocate","decree","dictate","negotiate","ordain","petition","plead","propose","recommend","rule","stipulate","vote","will"] },
 
   "6.2": { label: "Important", sec: "§6.2", short: "Important (6.2)",
     fullName: "Important Adjectives (Deontic Stimulus Adjectives)",
@@ -157,6 +173,11 @@ window.DACE_LEVIN_CLASSES = {
     members: ["bother.impl","care","fail","happen","manage","try"] },
 };
 
+// A subclass names its class in `parent`. Its members count as members of the class too:
+// daceLevinIn(code, selected) is true if the code, or the class it belongs to, is selected.
+window.daceLevinParent = (code) => (window.DACE_LEVIN_CLASSES[code] || {}).parent || null;
+window.daceLevinIn = (code, selected) => selected.has(code) || selected.has(window.daceLevinParent(code));
+
 // Build fast verb → levin_class lookup
 window.DACE_VERB_TO_LEVIN = {};
 Object.entries(window.DACE_LEVIN_CLASSES).forEach(([code, c]) => {
@@ -164,14 +185,14 @@ Object.entries(window.DACE_LEVIN_CLASSES).forEach(([code, c]) => {
 });
 
 // Ordered list of Levin class codes
-window.DACE_LEVIN_ORDER = ["1.1","1.2","1.3","1.4","2.1","2.2","3.1","3.2","4.1","4.2","4.3","4.4","5.1","6.1","6.2","7.1","7.2","8.1","9.1"];
+window.DACE_LEVIN_ORDER = ["1.1","1.2","1.3","1.4","2.1","2.1.1","2.2","3.1","3.2","4.1","4.1.1","4.1.2","4.1.3","4.2","5.1","6.1","6.2","7.1","7.2","8.1","9.1"];
 
 // Distinct colors for each Levin class (16 colors)
 window.DACE_LEVIN_COLORS = {
   "1.1":"#3b6ea5","1.2":"#2e8a6e","1.3":"#7a59b8","1.4":"#b88630",
-  "2.1":"#3f8f70","2.2":"#6b80c0",
+  "2.1":"#3f8f70","2.1.1":"#5aa98a","2.2":"#6b80c0",
   "3.1":"#c05070","3.2":"#d07a95",
-  "4.1":"#1f7a63","4.2":"#2a6f3a","4.3":"#7a6830","4.4":"#a03848",
+  "4.1":"#1f7a63","4.1.1":"#7a6830","4.1.2":"#a03848","4.1.3":"#3d9a84","4.2":"#2a6f3a",
   "5.1":"#c08030",
   "6.1":"#b03060","6.2":"#c86a90",
   "7.1":"#408888","7.2":"#6aa8a8",

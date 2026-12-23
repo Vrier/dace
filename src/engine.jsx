@@ -25,7 +25,7 @@ function predicateMatches(p, f) {
     const pool = (f.ahgClasses && f.ahgClasses.size) ? mems.filter((m) => f.ahgClasses.has(m.c)) : mems;
     if (!pool.some((m) => f.ahgRofi.has(m.r === 1 ? "allows" : "blocks"))) return false;
   }
-  if (f.levinClasses.size && !f.levinClasses.has(p.levin_class)) return false;
+  if (f.levinClasses.size && !daceLevinIn(p.levin_class, f.levinClasses)) return false;
   if (f.factivity.size && !f.factivity.has(p.factivity)) return false;
   if (f.veridicality.size && !f.veridicality.has(p.veridicality)) return false;
   if (f.ordering.size && !f.ordering.has(p.ordering)) return false;

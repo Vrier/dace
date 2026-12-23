@@ -244,9 +244,10 @@ function LevinClassCard({ code, items, onOpen }) {
   const lc = DACE_LEVIN_CLASSES[code];
   const color = DACE_LEVIN_COLORS[code];
   return (
-    <button className={"class-card" + (!items.length ? " disabled" : "")} disabled={!items.length}
+    <button className={"class-card" + (lc && lc.parent ? " sub" : "") + (!items.length ? " disabled" : "")} disabled={!items.length}
       onClick={() => items.length && onOpen({ type: "levin", key: code })} style={{ "--cc": color }}>
       <span className="class-card-bar" style={{ background: color }} />
+      {lc && lc.parent && <div className="class-card-parent">Subclass of {DACE_LEVIN_CLASSES[lc.parent].fullName || DACE_LEVIN_CLASSES[lc.parent].label}</div>}
       <div className="class-card-head">
         <span className="class-card-name">{lc ? (lc.fullName || lc.label) : code}</span>
         <span className="class-card-sec">{lc ? lc.sec : ""}</span>
@@ -313,7 +314,8 @@ function ClassesView({ rows, accent, onOpen }) {
 
   const levinBuckets = {};
   DACE_LEVIN_ORDER.forEach((c) => (levinBuckets[c] = []));
-  rows.forEach((p) => { if (p.levin_class && levinBuckets[p.levin_class]) levinBuckets[p.levin_class].push(p); });
+  // the members of a subclass are members of its class too
+  rows.forEach((p) => { for (const k of [p.levin_class, daceLevinParent(p.levin_class)]) if (k && levinBuckets[k]) levinBuckets[k].push(p); });
 
   if (openCls) {
     if (openCls.type === "ahg") {
@@ -333,7 +335,7 @@ function ClassesView({ rows, accent, onOpen }) {
           Semantic classes <span className="cmode-n">{CLASS_ORDER.length}</span>
         </button>
         <button className={"cmode-btn" + (mode === "levin" ? " on" : "")} onClick={() => setMode("levin")}>
-          Levin classes <span className="cmode-n">{DACE_LEVIN_ORDER.length}</span>
+          Levin classes <span className="cmode-n">{DACE_LEVIN_ORDER.filter((c) => !daceLevinParent(c)).length}</span>
         </button>
       </div>
       <div className="classes-grid">

@@ -242,11 +242,17 @@ The gerund alternation is characteristic of factive-emotive predicates (*regret*
 *resent*, *hate*, *enjoy*, *love*, *lament*), concessive communicative predicates
 (*admit*, *acknowledge*, *confess*), and non-directive communicative predicates
 (*suggest*, *recommend*, *propose*). It is absent with doxastic predicates
-(*believe*, *think*), psych-causative predicates (*surprise*, *annoy*), directive
-predicates (*order*, *demand*), and raising-evidential predicates (*seem*, *appear*).
+(*believe*, *think*), directive predicates (*order*, *demand*), and
+raising-evidential predicates (*seem*, *appear*).
 
-**Participating classes:** factive emotive (§2.1), concessive (§4.3), assertive
+**Participating classes:** factive emotive (§2.1), concessive (§4.1.1), assertive
 report (§4.1, partial).
+
+**Tested on:** the position of the clause. For most predicates that is the
+complement. For psych-causative predicates (§3.1) the stimulus is the subject, so
+the gerund is tested there (*[Leaving early] depressed her*) and counts.
+Adjectives are tested with their own preposition (*She was glad about [having
+left]*), since no adjective takes a bare gerund or noun phrase.
 
 ---
 
@@ -303,12 +309,16 @@ communicative predicates (*claim*, *deny*, *report*, *announce*, *admit*,
 *promise*) and cognitive predicates (*know*, *believe*, *doubt*, *suspect*,
 *expect*, *remember*).
 
-It is absent from psych-causative predicates and raising-evidential predicates,
-which require a full clausal complement.
+It is absent from raising-evidential predicates, which require a full clausal
+complement.
 
 **Participating classes:** assertive report (§4.1, partial), tell verbs (§4.2,
-partial), concessive (§4.3, partial), comprehend (§1.1, partial), conjecture
+partial), concessive (§4.1.1, partial), comprehend (§1.1, partial), conjecture
 (§1.3, partial).
+
+**Tested on:** the position of the clause, as for the gerund (§4): the subject for
+psych-causative predicates (*[The news] depressed her*), and after the
+adjective's own preposition for adjectives (*She was glad about [the news]*).
 
 ---
 
@@ -340,7 +350,7 @@ verbs (*claim*, *assert*, *declare*, *state*) and response verbs (*reply*,
 *realise* do not take the quotative alternation.
 
 **Participating classes:** assertive report (§4.1), tell verbs (§4.2), concessive
-(§4.3, partial).
+(§4.1.1, partial).
 
 **Test frame.** The Judge uses quotative inversion — *"He was late," she
 [VERB]-ed* — rather than a colon frame (*She [VERB]-ed: "He was late."*): with a
@@ -576,6 +586,10 @@ in terms of phrase-level category membership. Abney (1987, *The English Noun
 Phrase in its Sentential Aspect*, MIT dissertation) situates the contrast within
 DP-structure theory.
 
+**Tested on:** the position of the clause, as for the gerund (§4): the subject for
+psych-causative predicates (*[His leaving] depressed her*), and after the
+adjective's own preposition for adjectives (*She was proud of [his leaving]*).
+
 ---
 
 # Part B — Matrix structural alternations
@@ -626,8 +640,9 @@ raising evidential (§7.1, obligatory); marginally available elsewhere.
 
 **Tested on:** the psych-causative, stimulus-adjective and raising frames, the
 adjectives (*It was clear that…*), and a few verbs with an experiencer object
-(*worry*, *reassure*). Elsewhere the cell is not applicable. Extraposition from
-object position, as in (21), has no test sentence yet.
+(*worry*, *reassure*). Nine verbs coded for extraposition from object position
+are tested on that (*She admired it [that he had left]*; with *stand* and *bear*,
+*She couldn’t stand it [that he had left]*). Elsewhere the cell is not applicable.
 
 ---
 
@@ -693,7 +708,7 @@ predicates (*surprise*, *amuse*) in their basic active transitive frame, and
 doxastic predicates (*believe*, *think*).
 
 **Participating classes:** report-to (§4.2, defining alternation), partial
-in assertive report (§4.1), concessive (§4.3), and directive (§6.1).
+in assertive report (§4.1), concessive (§4.1.1), and directive (§6.1).
 
 The alternation is not applicable to copular predicates (*be glad*, *be aware*;
 §27): an adjective takes no recipient object, so their `ditransitive` cells are
@@ -984,7 +999,7 @@ achievement).
 
 **Stative classes:** comprehend (§1.1), conjecture/doxastic (§1.3), factive
 emotive (§2.1), non-factive emotive (§2.2), psych causative (§3.1), assertive
-report (§4.1), concessive (§4.3), report-to (§4.2), desiderative (§5.1),
+report (§4.1), concessive (§4.1.1), report-to (§4.2), desiderative (§5.1),
 raising evidential (§7.1).  
 **Achievement classes:** discover (§1.2), perception (§8.1, partial),
 implicative (§9.1).
@@ -1124,6 +1139,11 @@ primary diagnostic for factivity. Vendler (1972, *Res Cogitans*, Cornell UP)
 investigates the range of content nouns and their semantic constraints. Asher
 (1993, *Reference to Abstract Objects in Discourse*, Kluwer) provides a formal
 treatment of fact-NPs.
+
+**Tested on:** the position of the clause, as for the gerund (§4): the subject for
+psych-causative predicates (*[The fact that he left] depressed her*), and after
+the adjective's own preposition for adjectives (*She was glad about [the fact
+that he left]*).
 
 ---
 

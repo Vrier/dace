@@ -376,7 +376,15 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#21-regret-verbs-factive-emotive",
     def: "Factive subject-experiencer verbs expressing an affective attitude toward a true fact. Diagnostic: gerund complement (regret lying).",
     levin: "Levin §31.2 / VerbNet admire-31.2",
-    members: ["abhor","be_annoyed","be_ashamed","be_delighted","be_disappointed","be_excited","be_glad","be_happy","be_horrified","be_hurt","be_irritated","be_outraged","be_pleased","be_proud","be_relieved","be_sad","be_satisfied","be_sorry","be_surprised","be_thankful","be_thrilled","be_upset","bemoan","bewail","bristle","deplore","despise","detest","dislike","enjoy","envy","exult","flip_out","freak_out","fuss","gloat","groan","grumble","hate","lament","like","loathe","love","marvel","mind","mourn","overlook","panic","pout","regret","rejoice","relish","resent","rue","savour","seethe","wail","welcome"] },
+    members: ["abhor","bemoan","bewail","bristle","deplore","despise","detest","dislike","enjoy","envy","exult","flip_out","freak_out","fuss","gloat","groan","grumble","hate","lament","like","loathe","love","marvel","mind","mourn","overlook","panic","pout","regret","rejoice","relish","resent","rue","savour","seethe","wail","welcome"] },
+
+  "2.1.1": { label: "Emotive Adjectives", sec: "§2.1.1", short: "Emotive Adjectives (2.1.1)", parent: "2.1",
+    fullName: "Emotive Adjectives (Factive)",
+    ahg: "emotive",
+    url: VC_L + "#211-emotive-adjectives-factive",
+    def: "A subclass of the regret verbs: adjectives of emotional reaction to a fact (be glad, be shocked, be furious). The experiencer is the subject and the complement is presupposed true.",
+    levin: "No Levin class; the adjectival counterparts of Levin §31.2 admire verbs",
+    members: ["be_abashed","be_aggrieved","be_aghast","be_amazed","be_annoyed","be_apoplectic","be_appalled","be_appreciative","be_ashamed","be_astonished","be_astounded","be_awed","be_bemused","be_bewildered","be_bitter","be_delighted","be_depressed","be_disappointed","be_disgruntled","be_disgusted","be_dismayed","be_displeased","be_distraught","be_ecstatic","be_elated","be_embarrassed","be_euphoric","be_excited","be_exhilarated","be_flabbergasted","be_frantic","be_glad","be_gleeful","be_gratified","be_happy","be_heartbroken","be_heartsick","be_horrified","be_hurt","be_indignant","be_irate","be_irritated","be_joyful","be_jubilant","be_livid","be_outraged","be_overjoyed","be_pained","be_peeved","be_pissed","be_pleased","be_proud","be_puzzled","be_regretful","be_relieved","be_resentful","be_sad","be_satisfied","be_shocked","be_sorry","be_surprised","be_thankful","be_thrilled","be_unfazed","be_unhappy","be_unimpressed","be_unsurprised","be_upset"] },
 
   "2.2": { label: "Fear", sec: "§2.2", short: "Fear (2.2)",
     fullName: "Fear Verbs (Non-Factive Emotive)",
@@ -407,8 +415,8 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "communicative",
     url: VC_L + "#41-say-verbs-assertive-report",
     def: "Non-factive assertive communicative verbs. A speaking agent communicates propositional content. Largest class. Diagnostic: quotative alternation (direct speech).",
-    levin: "Levin §37.7 / VerbNet say-37.7, manner_speaking-37.3",
-    members: ["add","address","adjudge","admonish","advertise","affirm","agree","allege","announce","answer","argue","articulate","assert","asseverate","attest","authorize","aver","avow","babble","bark","beam","bellow","bet","bicker","bitch","blog","blurt_out","boast","brag","bring_up","broadcast","cackle","certify","challenge","chant","charge","chatter","chide","choke_out","chronicle","circulate","claim","clarify","comment","communicate","compute","concede","confess","contend","contest","convey","corroborate","crow","cry","debate","deceive","declaim","declare","decree","denounce","deny","depict","describe","dictate","disagree","discuss","dispel","display","dispute","divulge","drawl","educate","elaborate","email","embellish","emphasize","endorse","ensure","envision","establish","estimate","exclaim","exhibit","explain","expose","express","fax","forecast","foretell","gab","get_around","get_out","giggle","go_around","gossip","grant","growl","grunt","guarantee","gush","hint","hiss","hold","holler","hoot","howl","hush_up","imply","indicate","indict","insinuate","insist","intercept","interject","intimate","jest","joke","lay_out","leak","lecture","log","maintain","mark","mention","moralize","mumble","murmur","mutter","narrate","negotiate","note","object","obsess","omit","opine","ordain","pester","petition","phone","picture","pinpoint","plead","post","praise","preach","predict","prejudge","presume","proclaim","profess","prophesy","propose","protest","publicize","publish","put_about","put_across","quarrel","question","quip","quote","radio","rant","rationalize","rave","read","reaffirm","reassert","recall","recant","recap","recommend","record","reiterate","reject","relate","remark","reminisce","repeat","reply","report","represent","repress","research","respond","restate","retort","rule","say","scream","scribble","select","shout","showcase","shriek","signify","simulate","sing","sketch","snap","snarl","snitch","snort","sob","specify","spell_out","splutter","spout","squeal","stammer","state","stipulate","stutter","submit","suggest","summarize","tease","test","testify","thunder","tweet","type","uncover","underestimate","underline","underscore","update","uphold","utter","venture","videotape","voice","volunteer","vote","wager","warrant","whimper","whisper","will","write","yell"] },
+    levin: "Levin §37.7 / VerbNet say-37.7",
+    members: ["add","add_in","address","adjudge","admonish","advertise","affirm","agree","allege","announce","answer","argue","articulate","assert","asseverate","attest","authorize","aver","avow","beam","bet","bicker","bitch","blog","blurt","blurt_out","boast","brag","bring_up","broadcast","burst_out","call_out","certify","challenge","charge","chide","chime_in","choke_out","chronicle","circulate","claim","clarify","comment","communicate","compute","concede","concur","confess","contend","contest","convey","correct","corroborate","counter","cry_out","debate","deceive","declaim","declare","denounce","deny","depict","describe","disagree","discuss","dispel","display","dispute","divulge","editorialize","educate","elaborate","email","embellish","emphasize","endorse","ensure","envision","establish","estimate","exclaim","exhibit","explain","expose","expostulate","express","fax","forecast","foretell","gab","get_around","get_out","go_around","gossip","grant","grouse","guarantee","gush","hazard","hint","hold","hush_up","impart","imply","indicate","indict","insinuate","insist","intercept","interject","intimate","jest","joke","josh","lay_out","leak","lecture","log","maintain","mark","mention","moralize","narrate","note","object","obsess","omit","opine","overemphasize","pester","philosophize","phone","picture","pinpoint","post","praise","preach","predict","prejudge","presume","proclaim","profess","pronounce","prophesy","protest","publicize","publish","put_about","put_across","put_in","quarrel","question","quip","quote","radio","ramble","rant","rationalize","rave","read","read_out","reaffirm","reassert","recall","recant","recap","recite","record","reflect","reiterate","reject","relate","relay","remark","reminisce","repeat","reply","report","represent","repress","research","respond","restate","retort","say","scribble","select","showcase","signify","simulate","sketch","snitch","soliloquize","specify","spell_out","spout","state","submit","suggest","summarize","tease","telegraph","test","testify","throw_in","tout","tweet","type","uncover","underestimate","underline","underscore","update","uphold","utter","venture","verbalize","videotape","voice","volunteer","wager","warrant","write"] },
 
   "4.2": { label: "Tell", sec: "§4.2", short: "Tell (4.2)",
     fullName: "Tell Verbs (Report-To)",
@@ -418,21 +426,29 @@ window.DACE_LEVIN_CLASSES = {
     levin: "Levin §37.1.1 / VerbNet tell-37.2, advise-37.9",
     members: ["advise","alert","assure","caution","confide","convince","demonstrate","forewarn","get_across","get_through","implore","instruct","persuade","pledge","promise","reassure","remind","signal","swear","tell","threaten","tip_off","vow","warn"] },
 
-  "4.3": { label: "Confess", sec: "§4.3", short: "Confess (4.3)",
+  "4.1.1": { label: "Confess", sec: "§4.1.1", short: "Confess (4.1.1)", parent: "4.1",
     fullName: "Confess Verbs (Concessive)",
     ahg: "communicative",
-    url: VC_L + "#43-confess-verbs-concessive",
-    def: "Factive communicative verbs. The speaker acknowledges the truth of a proposition — a concession, disclosure, or confirmation. Intersection of communicative and factive.",
+    url: VC_L + "#411-confess-verbs-concessive",
+    def: "A subclass of the say verbs: factive communicative verbs. The speaker acknowledges the truth of a proposition — a concession, disclosure, or confirmation. Intersection of communicative and factive.",
     levin: "Levin §37.10 / VerbNet confess-37.10",
     members: ["acknowledge","admit","apologize","approve","bear_out","blame","bless","bring_home","chastise","come_clean","conceal","confirm","congratulate","console","consult","contact","depose","detail","disapprove","disclose","document","fess_up","flaunt","forgive","gasp","give_away","grimace","inform","insult","let_on","let_out","let_slip","notify","own","own_up","pity","point_out","prove","reveal","rouse","share","show","stress","weep","whine"] },
 
-  "4.4": { label: "Lie", sec: "§4.4", short: "Lie (4.4)",
+  "4.1.2": { label: "Lie", sec: "§4.1.2", short: "Lie (4.1.2)", parent: "4.1",
     fullName: "Lie Verbs (Counter-Factive)",
     ahg: "communicative",
-    url: VC_L + "#44-lie-verbs-counter-factive",
-    def: "Counter-factive communicative verbs. The speaker presents a false proposition as true, or retracts a prior assertion. The complement is presupposed false.",
+    url: VC_L + "#412-lie-verbs-counter-factive",
+    def: "A subclass of the say verbs: counter-factive communicative verbs. The speaker presents a false proposition as true, or retracts a prior assertion. The complement is presupposed false.",
     levin: "No established Levin class; closest VerbNet say-37.7 counter-factive subset",
-    members: ["delude","fabricate","fake","feign","fool","lie","manufacture","misinform","mislead","retract","trick"] },
+    members: ["delude","fabricate","fake","feign","fib","fool","lie","manufacture","misinform","mislead","retract","trick"] },
+
+  "4.1.3": { label: "Manner of Speaking", sec: "§4.1.3", short: "Manner of Speaking (4.1.3)", parent: "4.1",
+    fullName: "Manner-of-Speaking Verbs",
+    ahg: "communicative",
+    url: VC_L + "#413-manner-of-speaking-verbs",
+    def: "A subclass of the say verbs: verbs that name the sound or manner of an utterance (mutter, shout, hiss). The quotative is their most natural frame; most also take a that-clause.",
+    levin: "Levin §37.3 / VerbNet manner_speaking-37.3",
+    members: ["babble","bark","bellow","boom","cackle","carol","chant","chatter","chirp","chortle","chuckle","cluck","coo","crow","cry","drawl","explode","giggle","growl","grunt","harrumph","hiss","holler","hoot","howl","mumble","murmur","mutter","rage","roar","scream","shout","shriek","sing","snap","snarl","sneer","snicker","sniff","snort","snuffle","sob","splutter","sputter","squall","squawk","squeak","squeal","stammer","stutter","thunder","trill","trumpet","twitter","warble","wheeze","whimper","whisper","whistle","whoop","yammer","yap","yell","yelp","yodel"] },
 
   "5.1": { label: "Want", sec: "§5.1", short: "Want (5.1)",
     fullName: "Want Verbs (Desiderative)",
@@ -448,7 +464,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#61-order-verbs-directive",
     def: "Non-factive directive verbs. The matrix subject attempts to bring about an action by the complement subject. Range: polite request to strong command to permission. Diagnostic: mandative subjunctive (ordered that he leave).",
     levin: "Levin §§58–67 / VerbNet order-60.1, ask-58.3, force-59",
-    members: ["allow","ask","beg","command","demand","direct","enjoin","exhort","force","mandate","order","permit","prescribe","request","require","urge"] },
+    members: ["allow","ask","beg","command","demand","direct","enjoin","exhort","force","mandate","order","permit","prescribe","request","require","urge","advocate","decree","dictate","negotiate","ordain","petition","plead","propose","recommend","rule","stipulate","vote","will"] },
 
   "6.2": { label: "Important", sec: "§6.2", short: "Important (6.2)",
     fullName: "Important Adjectives (Deontic Stimulus Adjectives)",
@@ -491,6 +507,11 @@ window.DACE_LEVIN_CLASSES = {
     members: ["bother.impl","care","fail","happen","manage","try"] },
 };
 
+// A subclass names its class in `parent`. Its members count as members of the class too:
+// daceLevinIn(code, selected) is true if the code, or the class it belongs to, is selected.
+window.daceLevinParent = (code) => (window.DACE_LEVIN_CLASSES[code] || {}).parent || null;
+window.daceLevinIn = (code, selected) => selected.has(code) || selected.has(window.daceLevinParent(code));
+
 // Build fast verb → levin_class lookup
 window.DACE_VERB_TO_LEVIN = {};
 Object.entries(window.DACE_LEVIN_CLASSES).forEach(([code, c]) => {
@@ -498,14 +519,14 @@ Object.entries(window.DACE_LEVIN_CLASSES).forEach(([code, c]) => {
 });
 
 // Ordered list of Levin class codes
-window.DACE_LEVIN_ORDER = ["1.1","1.2","1.3","1.4","2.1","2.2","3.1","3.2","4.1","4.2","4.3","4.4","5.1","6.1","6.2","7.1","7.2","8.1","9.1"];
+window.DACE_LEVIN_ORDER = ["1.1","1.2","1.3","1.4","2.1","2.1.1","2.2","3.1","3.2","4.1","4.1.1","4.1.2","4.1.3","4.2","5.1","6.1","6.2","7.1","7.2","8.1","9.1"];
 
 // Distinct colors for each Levin class (16 colors)
 window.DACE_LEVIN_COLORS = {
   "1.1":"#3b6ea5","1.2":"#2e8a6e","1.3":"#7a59b8","1.4":"#b88630",
-  "2.1":"#3f8f70","2.2":"#6b80c0",
+  "2.1":"#3f8f70","2.1.1":"#5aa98a","2.2":"#6b80c0",
   "3.1":"#c05070","3.2":"#d07a95",
-  "4.1":"#1f7a63","4.2":"#2a6f3a","4.3":"#7a6830","4.4":"#a03848",
+  "4.1":"#1f7a63","4.1.1":"#7a6830","4.1.2":"#a03848","4.1.3":"#3d9a84","4.2":"#2a6f3a",
   "5.1":"#c08030",
   "6.1":"#b03060","6.2":"#c86a90",
   "7.1":"#408888","7.2":"#6aa8a8",
@@ -683,7 +704,7 @@ window.DACE_FRAME_TYPE = {
   "1.1": "cog", "1.2": "cog", "1.3": "cog", "1.4": "cog",
   "2.1": "cog", "2.2": "cog",
   "3.1": "psych",
-  "4.1": "say", "4.2": "tell", "4.3": "say", "4.4": "say",
+  "4.1": "say", "4.2": "tell",
   "3.2": "stim", "6.2": "stim",
   "5.1": "desid", "6.1": "dir", "7.1": "raise", "7.2": "stim", "8.1": "percep", "9.1": "impl",
 };
@@ -766,11 +787,7 @@ window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
 // so the test isn't spoiled by the missing object. Tell-class (4.2) verbs get that
 // table anyway; this set is for object-taking verbs in other classes.
 window.DACE_OBJECT_REQUIRED = new Set([
-  "admonish", "chide", "deceive", "educate", "lecture", "pester", "tease",      // 4.1 Say
-  "chastise", "congratulate", "inform", "insult", "notify", "rouse",            // 4.3 Confess
-  "delude", "fool", "misinform", "mislead", "trick",                             // 4.4 Lie
-  // added after the LLM pilot (Oct 2026): the judge flagged every object-less frame
-  "apprise", "beseech", "bring_home", "console", "consult", "contact", "expose", "implicate", "update",
+  "admonish", "apprise", "beseech", "bring_home", "chastise", "chide", "congratulate", "console", "consult", "contact", "deceive", "delude", "educate", "email", "expose", "fax", "fool", "implicate", "inform", "insult", "josh", "lecture", "misinform", "mislead", "notify", "pester", "phone", "radio", "rouse", "teach", "tease", "telegraph", "text", "trick", "update",
 ]);
 // Not here: Order-class verbs that need an object (force, exhort) keep the dir table,
 // whose clausal frames are infinitival with the object already in place.
@@ -793,20 +810,85 @@ window.dacePluralSubject = function (s) {
     .replace(/\b(They|they) (<strong>)?(was|is|wasn\u2019t|isn\u2019t)\b/g, (m, p, st, v) => p + " " + (st || "") + be[v])
     .replace(/\b(Was|was|Is|is) they\b/g, (m, v) => (be[v] || v) + " they").replace(/\/ wasn\u2019t\b/g, "/ weren\u2019t");
 };
+// Predicates whose clause looks forward (She pledged that he would leave; ?She pledged that
+// he had left): commissives and predictions. Wherever a template's fixed content is past
+// or present, they get it in the future, as an item of its own ("<item>+fut").
+window.DACE_FUTURE = new Set(["forecast", "foresee", "foretell", "pledge", "predict", "prognosticate", "project", "promise", "prophesy", "threaten", "vow"]);
+const DACE_FUTURE_RULES = [
+  [/Had he left\?/g, "Would he leave?"],
+  [/he had left/g, "he would leave"],
+  [/the buyer had left/g, "the buyer would leave"],
+  [/who had left/g, "who would leave"],
+  [/that anyone (had )?left/g, "that anyone would leave"],
+  [/the meeting was cancelled/g, "the meeting would be cancelled"],
+  [/\u201cThe meeting is cancelled,\u201d/g, "\u201cThe meeting will be cancelled,\u201d"],
+  [/\u201cHe was late,\u201d/g, "\u201cHe will be late,\u201d"],
+  [/to have seen him/g, "to see him"],
+  [/\[having left\]/g, "[leaving]"],
+  [/that he fixed it/g, "that he would fix it"],
+  [/that he is there/g, "that he will be there"],
+  [/that he left/g, "that he would leave"],
+];
+// The directive table has the same gap: its own frames have the mandative clause (that he
+// should leave), but the frames it takes from the base table had a past one (?She demanded
+// that anyone left). They get the mandative content, as items "<item>+mand".
+const DACE_MANDATIVE_RULES = [
+  [/Had he left\?/g, "Should he leave?"],
+  [/he had left/g, "he should leave"],
+  [/that anyone (had )?left/g, "that anyone should leave"],
+  [/\[having left\]/g, "[leaving]"],
+  [/that he fixed it/g, "that he should fix it"],
+  [/that he is there/g, "that he should be there"],
+  [/that he left/g, "that he should leave"],
+];
+const DACE_CONTENT_RULES = { fut: DACE_FUTURE_RULES, mand: DACE_MANDATIVE_RULES };
+window.daceContent = function (t, mode) {
+  if (t === null || t === undefined) return t;
+  if (typeof t === "object") return { active: window.daceContent(t.active, mode), passive: window.daceContent(t.passive, mode) };
+  return DACE_CONTENT_RULES[mode].reduce((x, [re, to]) => x.replace(re, to), t);
+};
+// Which content a predicate's clauses take: "fut" for the forward-looking verbs and the
+// desiderative table (whose own frames have it already), "mand" for the directive table.
+window.daceContentMode = function (levinClass, display) {
+  if (display.startsWith("be ")) return null;
+  if (DACE_FUTURE.has(display.replace(/ /g, "_"))) return "fut";
+  const type = window.daceFrameType(levinClass, display);
+  return type === "desid" ? "fut" : type === "dir" ? "mand" : null;
+};
+// The preposition an adjective takes before a noun phrase or gerund (glad about the news,
+// proud of his leaving). Used by the four copular frames that have no bare form; an
+// adjective with none would be n/a there. A first pass, to be checked.
+window.DACE_ADJ_PREP = {
+  about: "adamant angry anguished anxious apologetic apoplectic apprehensive bitter clueless concerned delirious depressed disgruntled distraught doubtful dubious ecstatic embarrassed emphatic euphoric excited explicit frantic fretful furious giddy glad gleeful happy heartbroken heartsick incorrect irate joyful jubilant livid mad maniacal nervous optimistic overconfident paranoid peeved pessimistic pissed pleased positive regretful remorseful resolute sad sanguine self-assured self-aware sorrowful sorry steadfast thrilled unabashed unanimous unconcerned uneasy unhappy uninformed upbeat upset uptight vehement wistful worried wrathful",
+  at: "abashed aggrieved aghast amazed amused annoyed appalled astonished astounded delighted disappointed disgusted dismayed displeased elated exultant flabbergasted horrified incredulous indignant irritated outraged overjoyed relieved shocked surprised unsurprised",
+  by: "awed befuddled bemused bewildered exhilarated gratified hurt mystified pained puzzled unfazed unimpressed",
+  for: "grateful impatient thankful ungrateful",
+  "in": "fortunate lucky",
+  of: "afraid appreciative ashamed aware certain cocksure cognizant confident conscious convinced despairing envious fearful frightened hopeful ignorant jealous leery mindful petrified proud resentful scared skeptical sure suspicious unaware uncertain unconvinced unsure wary well aware",
+  on: "insistent keen",
+  to: "oblivious",
+  "with": "dissatisfied satisfied",
+};
+const DACE_PREP_OF = {};
+for (const [prep, adjs] of Object.entries(DACE_ADJ_PREP)) for (const a of adjs.replace(/well aware/, "well_aware").split(" ")) DACE_PREP_OF[a.replace(/_/g, " ")] = prep;
+window.daceAdjPrep = (display) => DACE_PREP_OF[display.replace(/^be /, "")] || null;
 // Extraposition (It worried her that…) needs an experiencer object, so outside the psych,
 // stimulus and raising tables and the adjectives (It was clear that…) it is n/a, except
 // for these verbs, which have one although their class's table is another.
 window.DACE_EXTRAPOSITION_TABLES = new Set(["psych", "stim", "raise"]);
 window.DACE_EXTRAPOSING = new Set(["agonize", "console", "flip_out", "freak_out", "grieve", "gripe", "insult", "obsess", "panic", "reassure", "worry"]);
-// Coded 1 for extraposition from object position (She couldn't stand it that…), which no
-// frame tests yet. They stay judged, on the subject frame, until they have a frame of their own.
+// Verbs coded for extraposition from object position (She admired it that he had left).
+// They are judged on that frame (the "objx" table); stand and bear, in the sense of
+// tolerate, need can't or couldn't ("objx_neg").
 window.DACE_OBJECT_EXTRAPOSING = new Set(["admire", "adore", "bear", "cherish", "face", "respect", "stand", "tolerate", "value"]);
+window.DACE_NEEDS_COULDNT = new Set(["bear", "stand"]);
 window.daceFrameType = function (levinClass, display) {
   const key = display.replace(/ /g, "_");
   if (DACE_IMPERSONAL.has(key)) return "raise";
   if (DACE_OBJECT_REQUIRED.has(key)) return "tell";
   if (DACE_NO_BARE_OBJECT.has(key)) return "say";
-  return DACE_FRAME_TYPE[levinClass] || "base";
+  // a subclass (4.1.2) takes its class's table (4.1) unless it has one of its own
+  return DACE_FRAME_TYPE[levinClass] || DACE_FRAME_TYPE[String(levinClass).split(".").slice(0, 2).join(".")] || "base";
 };
 
 // Psych verbs that strongly prefer the passive — active marked (?) marginal
@@ -1187,7 +1269,21 @@ window.DACE_FRAMES.copular = {
   raising:          "There was [ADJ] to be a problem.",
   ecm:              null,  // an adjective has no ECM construction; for-to is the test
   pro_complement:   "Had he left? \u2014 She was [ADJ] so.",
+  // With the adjective's own preposition ([P], DACE_ADJ_PREP): an adjective takes no bare
+  // gerund or noun phrase (*She was glad the news), so until Dec 2026 these cards failed for all.
+  comp_gerund:      "She was [ADJ] [P] [having left].",
+  np_comp_alt:      "She was [ADJ] [P] [the news].",
+  comp_poss_ing:    "She was [ADJ] [P] [his leaving].",
+  content_noun_fact:"She was [ADJ] [P] [the fact that he left].",
 };
+// Directive verbs that take no addressee as object (She proposed to leave; *She proposed
+// him to leave): their infinitive is tested without one. The other frames of the directive
+// table have no object, or test for one (the ditransitive).
+window.DACE_NO_ADDRESSEE = new Set(["advocate", "decree", "demand", "dictate", "mandate", "negotiate", "ordain", "plead", "prescribe", "propose", "recommend", "rule", "stipulate", "vote"]);
+window.DACE_FRAMES.dir_bare = { comp_inf: "She [VD] [to leave].", comp_wh_inf: "She [VD] [who to invite]." };
+// Extraposition from object position (DACE_OBJECT_EXTRAPOSING)
+window.DACE_FRAMES.objx = { extraposition: "She [VD] it [that he had left]." };
+window.DACE_FRAMES.objx_neg = { extraposition: "She couldn\u2019t [V] it [that he had left]." };
 
 // --- frame items and versions ---
 // A frame ITEM is one template: "<feature>:<table>", where <table> is the frame type
@@ -1199,14 +1295,26 @@ window.DACE_FRAMES.copular = {
 // Where a feature's template comes from for a predicate: { item, tmpl } — tmpl is
 // null for a copular n/a cell; the result is null if no table has a frame.
 window.daceFrameSource = function (fk, levinClass, display) {
-  const src = daceFrameSourceOf(fk, levinClass, display);
-  if (!src || src.tmpl === null || !DACE_PLURAL_SUBJECT.has(display.replace(/ /g, "_"))) return src;
-  return { item: src.item + "+pl", tmpl: src.tmpl, plural: true };
+  const src = daceFrameSourceOf(fk, levinClass, display), key = display.replace(/ /g, "_");
+  if (!src || src.tmpl === null) return src;
+  if (DACE_PLURAL_SUBJECT.has(key)) return { item: src.item + (src.tmpl.includes && src.tmpl.includes("[P]") ? "+" + window.daceAdjPrep(display) : "") + "+pl", tmpl: src.tmpl, plural: true };
+  // an adjective's frame with its preposition is an item of its own, so that correcting
+  // the preposition asks the card again
+  if (typeof src.tmpl === "string" && src.tmpl.includes("[P]")) return { item: src.item + "+" + window.daceAdjPrep(display), tmpl: src.tmpl };
+  const mode = window.daceContentMode(levinClass, display);
+  if (mode) {
+    const t = window.daceContent(src.tmpl, mode);
+    if (JSON.stringify(t) !== JSON.stringify(src.tmpl)) return { item: src.item + "+" + mode, tmpl: t };
+  }
+  return src;
 };
 function daceFrameSourceOf(fk, levinClass, display) {
   const frameType = window.daceFrameType(levinClass, display);
-  if (fk === "extraposition" && !DACE_EXTRAPOSITION_TABLES.has(frameType) && !display.startsWith("be ")
-    && !DACE_EXTRAPOSING.has(display.replace(/ /g, "_")) && !DACE_OBJECT_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
+  if (fk === "extraposition" && DACE_OBJECT_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
+    const t = DACE_NEEDS_COULDNT.has(display.replace(/ /g, "_")) ? "objx_neg" : "objx";
+    return { item: "extraposition:" + t, tmpl: DACE_FRAMES[t].extraposition };
+  }
+  if (fk === "extraposition" && !DACE_EXTRAPOSITION_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
     return { item: "extraposition:" + frameType, tmpl: null };
   }
   // stimulus adjectives have their own complete table: no copular or base fallback
@@ -1215,7 +1323,12 @@ function daceFrameSourceOf(fk, levinClass, display) {
     return t === undefined ? null : { item: fk + ":stim", tmpl: t };
   }
   if (display.startsWith("be ") && fk in DACE_FRAMES.copular) {
-    return { item: fk + ":copular", tmpl: DACE_FRAMES.copular[fk] };
+    const t = DACE_FRAMES.copular[fk];
+    // the frames with the adjective's preposition are n/a for an adjective that has none
+    return { item: fk + ":copular", tmpl: t && t.includes("[P]") && !window.daceAdjPrep(display) ? null : t };
+  }
+  if (frameType === "dir" && fk in DACE_FRAMES.dir_bare && DACE_NO_ADDRESSEE.has(display.replace(/ /g, "_"))) {
+    return { item: fk + ":dir_bare", tmpl: DACE_FRAMES.dir_bare[fk] };
   }
   const frames = DACE_FRAMES[frameType] || {};
   if (frames[fk] !== undefined) return { item: fk + ":" + frameType, tmpl: frames[fk] };
@@ -1226,12 +1339,30 @@ function daceFrameSourceOf(fk, levinClass, display) {
 // Every template, keyed by item (n/a entries skipped) — what data/frames.lock.json hashes.
 window.daceFrameTemplates = function () {
   const out = {};
+  const preps = Object.keys(DACE_ADJ_PREP);
   for (const [table, frames] of Object.entries(DACE_FRAMES)) {
-    for (const [fk, tmpl] of Object.entries(frames)) if (tmpl !== null) out[fk + ":" + table] = tmpl;
+    for (const [fk, tmpl] of Object.entries(frames)) {
+      if (tmpl === null) continue;
+      // a frame with the adjective's preposition: one item for each preposition
+      if (typeof tmpl === "string" && tmpl.includes("[P]")) for (const prep of preps) out[fk + ":" + table + "+" + prep] = tmpl.replace("[P]", prep);
+      else out[fk + ":" + table] = tmpl;
+    }
+  }
+  // the future and mandative items, wherever the rules change a template of the tables
+  // those predicates use
+  for (const [mode, tables] of [["fut", ["base", "say", "tell", "desid"]], ["mand", ["base", "tell", "dir"]]]) {
+    for (const table of tables) for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) {
+      const t = window.daceContent(tmpl, mode);
+      if (tmpl !== null && JSON.stringify(t) !== JSON.stringify(tmpl)) out[fk + ":" + table + "+" + mode] = t;
+    }
   }
   // the plural-subject items: the adjectives that need them are unclassified, so base and copular
   if (DACE_PLURAL_SUBJECT.size) for (const table of ["base", "copular"]) {
-    for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) if (tmpl !== null) out[fk + ":" + table + "+pl"] = tmpl;
+    for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) {
+      if (tmpl === null) continue;
+      if (typeof tmpl === "string" && tmpl.includes("[P]")) { const prep = window.daceAdjPrep("be unanimous"); out[fk + ":" + table + "+" + prep + "+pl"] = tmpl.replace("[P]", prep); }
+      else out[fk + ":" + table + "+pl"] = tmpl;
+    }
   }
   return out;
 };
@@ -1271,6 +1402,7 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
       .replace(/\[VN\]/g, b(forms.vn))
       .replace(/\[VG\]/g, b(forms.ving))
       .replace(/\[ADJ\]/g, b(forms.adj || forms.v))
+      .replace(/\[P\]/g, window.daceAdjPrep(display) || "")
       .replace(/\[NOM\]/g, nominal ? b(nominal, nomCandidate ? ' class="nom-candidate" title="candidate form"' : "") : o.judge ? "___" : "[nominal]")
       .replace(/\[V\]/g, b(forms.v)));
   }

@@ -243,12 +243,19 @@ Run 3 finished on 23 Dec 2026 (82,076 cells; analysis in `notes/llm-run3-2026-12
 
 **Round 2 (lists to check, decisions, one re-run).**
 
-- [ ] About 15 verbs that need a person before the clause to the tell table.
-- [ ] A future clause for about 8 future-oriented verbs.
-- [ ] 13 mandative Say verbs to Order.
-- [ ] Two new classes: manner of speaking, emotive adjectives.
-- [ ] A frame for object extraposition (*She couldn't stand it that…*).
-- [ ] Decide: psych verbs' stimulus in subject position; adjectives' prepositions; Amuse; Confess and Lie.
+Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Thomas to check: `notes/round2-lists.md`.
+
+- [x] Subclasses: a class in `src/levin_classes.js` may name a `parent`. Confess (4.1.1) and Lie (4.1.2) are subclasses of Say (they were 4.3 and 4.4); new subclasses Manner of Speaking (4.1.3, 65) and Emotive Adjectives (2.1.1, 68). A subclass takes its class's frame table, and its members count as members of the class in the Explorer's filter, counts and cards.
+- [x] 59 unclassified communicative verbs classified: 30 to Manner of Speaking, 29 to Say; *fib* to Lie; *advocate* to Order.
+- [x] 8 verbs that need a person before the clause to the tell table: *email, fax, josh, phone, radio, teach, telegraph, text*.
+- [x] A future clause (`+fut` items) for 11 forward-looking verbs (`DACE_FUTURE`) and for the frames the desiderative table takes from the base table.
+- [x] 12 mandative Say verbs to Order (*ensure* stays: it rates 6 with the indicative). The frames the directive table takes from the base table get the mandative clause (`+mand` items). Directive verbs with no addressee (`DACE_NO_ADDRESSEE`) have their infinitive tested without an object.
+- [x] A frame for extraposition from object position (*She admired it that…*, *She couldn’t stand it that…*) for the nine verbs coded for it.
+- [x] Adjectives: the gerund, noun phrase, possessive gerund and content noun are tested with the adjective's own preposition (`DACE_ADJ_PREP`, one item per preposition).
+- [x] Psych verbs: the four column definitions say that the stimulus in subject position counts. Amuse is not divided: the factive passive column records whether the participle takes a clause.
+- [x] 1,652 cards changed and 16 went (29,063 → 29,047). No value changed.
+- [ ] Thomas checks the lists; then the push, the LLM page, and the re-run (about 520 requests for the changed cards).
+- [ ] Open: *be angry, be furious, be mad, be jealous* are coded non-factive and stay with the fear verbs; *confess* and *concede* are listed with the say verbs, outside the Confess subclass; four adjective anchors (*be sorry, be angry* + noun phrase, *be aware* + gerund, *be nervous* + possessive gerund) now test the preposition frame, so their October answer in `data/gold_candidates.csv` no longer describes the sentence.
 
 **Round 3 (values).**
 

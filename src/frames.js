@@ -12,7 +12,7 @@ window.DACE_FRAME_TYPE = {
   "1.1": "cog", "1.2": "cog", "1.3": "cog", "1.4": "cog",
   "2.1": "cog", "2.2": "cog",
   "3.1": "psych",
-  "4.1": "say", "4.2": "tell", "4.3": "say", "4.4": "say",
+  "4.1": "say", "4.2": "tell",
   "3.2": "stim", "6.2": "stim",
   "5.1": "desid", "6.1": "dir", "7.1": "raise", "7.2": "stim", "8.1": "percep", "9.1": "impl",
 };
@@ -95,11 +95,7 @@ window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
 // so the test isn't spoiled by the missing object. Tell-class (4.2) verbs get that
 // table anyway; this set is for object-taking verbs in other classes.
 window.DACE_OBJECT_REQUIRED = new Set([
-  "admonish", "chide", "deceive", "educate", "lecture", "pester", "tease",      // 4.1 Say
-  "chastise", "congratulate", "inform", "insult", "notify", "rouse",            // 4.3 Confess
-  "delude", "fool", "misinform", "mislead", "trick",                             // 4.4 Lie
-  // added after the LLM pilot (Oct 2026): the judge flagged every object-less frame
-  "apprise", "beseech", "bring_home", "console", "consult", "contact", "expose", "implicate", "update",
+  "admonish", "apprise", "beseech", "bring_home", "chastise", "chide", "congratulate", "console", "consult", "contact", "deceive", "delude", "educate", "email", "expose", "fax", "fool", "implicate", "inform", "insult", "josh", "lecture", "misinform", "mislead", "notify", "pester", "phone", "radio", "rouse", "teach", "tease", "telegraph", "text", "trick", "update",
 ]);
 // Not here: Order-class verbs that need an object (force, exhort) keep the dir table,
 // whose clausal frames are infinitival with the object already in place.
@@ -122,20 +118,85 @@ window.dacePluralSubject = function (s) {
     .replace(/\b(They|they) (<strong>)?(was|is|wasn\u2019t|isn\u2019t)\b/g, (m, p, st, v) => p + " " + (st || "") + be[v])
     .replace(/\b(Was|was|Is|is) they\b/g, (m, v) => (be[v] || v) + " they").replace(/\/ wasn\u2019t\b/g, "/ weren\u2019t");
 };
+// Predicates whose clause looks forward (She pledged that he would leave; ?She pledged that
+// he had left): commissives and predictions. Wherever a template's fixed content is past
+// or present, they get it in the future, as an item of its own ("<item>+fut").
+window.DACE_FUTURE = new Set(["forecast", "foresee", "foretell", "pledge", "predict", "prognosticate", "project", "promise", "prophesy", "threaten", "vow"]);
+const DACE_FUTURE_RULES = [
+  [/Had he left\?/g, "Would he leave?"],
+  [/he had left/g, "he would leave"],
+  [/the buyer had left/g, "the buyer would leave"],
+  [/who had left/g, "who would leave"],
+  [/that anyone (had )?left/g, "that anyone would leave"],
+  [/the meeting was cancelled/g, "the meeting would be cancelled"],
+  [/\u201cThe meeting is cancelled,\u201d/g, "\u201cThe meeting will be cancelled,\u201d"],
+  [/\u201cHe was late,\u201d/g, "\u201cHe will be late,\u201d"],
+  [/to have seen him/g, "to see him"],
+  [/\[having left\]/g, "[leaving]"],
+  [/that he fixed it/g, "that he would fix it"],
+  [/that he is there/g, "that he will be there"],
+  [/that he left/g, "that he would leave"],
+];
+// The directive table has the same gap: its own frames have the mandative clause (that he
+// should leave), but the frames it takes from the base table had a past one (?She demanded
+// that anyone left). They get the mandative content, as items "<item>+mand".
+const DACE_MANDATIVE_RULES = [
+  [/Had he left\?/g, "Should he leave?"],
+  [/he had left/g, "he should leave"],
+  [/that anyone (had )?left/g, "that anyone should leave"],
+  [/\[having left\]/g, "[leaving]"],
+  [/that he fixed it/g, "that he should fix it"],
+  [/that he is there/g, "that he should be there"],
+  [/that he left/g, "that he should leave"],
+];
+const DACE_CONTENT_RULES = { fut: DACE_FUTURE_RULES, mand: DACE_MANDATIVE_RULES };
+window.daceContent = function (t, mode) {
+  if (t === null || t === undefined) return t;
+  if (typeof t === "object") return { active: window.daceContent(t.active, mode), passive: window.daceContent(t.passive, mode) };
+  return DACE_CONTENT_RULES[mode].reduce((x, [re, to]) => x.replace(re, to), t);
+};
+// Which content a predicate's clauses take: "fut" for the forward-looking verbs and the
+// desiderative table (whose own frames have it already), "mand" for the directive table.
+window.daceContentMode = function (levinClass, display) {
+  if (display.startsWith("be ")) return null;
+  if (DACE_FUTURE.has(display.replace(/ /g, "_"))) return "fut";
+  const type = window.daceFrameType(levinClass, display);
+  return type === "desid" ? "fut" : type === "dir" ? "mand" : null;
+};
+// The preposition an adjective takes before a noun phrase or gerund (glad about the news,
+// proud of his leaving). Used by the four copular frames that have no bare form; an
+// adjective with none would be n/a there. A first pass, to be checked.
+window.DACE_ADJ_PREP = {
+  about: "adamant angry anguished anxious apologetic apoplectic apprehensive bitter clueless concerned delirious depressed disgruntled distraught doubtful dubious ecstatic embarrassed emphatic euphoric excited explicit frantic fretful furious giddy glad gleeful happy heartbroken heartsick incorrect irate joyful jubilant livid mad maniacal nervous optimistic overconfident paranoid peeved pessimistic pissed pleased positive regretful remorseful resolute sad sanguine self-assured self-aware sorrowful sorry steadfast thrilled unabashed unanimous unconcerned uneasy unhappy uninformed upbeat upset uptight vehement wistful worried wrathful",
+  at: "abashed aggrieved aghast amazed amused annoyed appalled astonished astounded delighted disappointed disgusted dismayed displeased elated exultant flabbergasted horrified incredulous indignant irritated outraged overjoyed relieved shocked surprised unsurprised",
+  by: "awed befuddled bemused bewildered exhilarated gratified hurt mystified pained puzzled unfazed unimpressed",
+  for: "grateful impatient thankful ungrateful",
+  "in": "fortunate lucky",
+  of: "afraid appreciative ashamed aware certain cocksure cognizant confident conscious convinced despairing envious fearful frightened hopeful ignorant jealous leery mindful petrified proud resentful scared skeptical sure suspicious unaware uncertain unconvinced unsure wary well aware",
+  on: "insistent keen",
+  to: "oblivious",
+  "with": "dissatisfied satisfied",
+};
+const DACE_PREP_OF = {};
+for (const [prep, adjs] of Object.entries(DACE_ADJ_PREP)) for (const a of adjs.replace(/well aware/, "well_aware").split(" ")) DACE_PREP_OF[a.replace(/_/g, " ")] = prep;
+window.daceAdjPrep = (display) => DACE_PREP_OF[display.replace(/^be /, "")] || null;
 // Extraposition (It worried her that…) needs an experiencer object, so outside the psych,
 // stimulus and raising tables and the adjectives (It was clear that…) it is n/a, except
 // for these verbs, which have one although their class's table is another.
 window.DACE_EXTRAPOSITION_TABLES = new Set(["psych", "stim", "raise"]);
 window.DACE_EXTRAPOSING = new Set(["agonize", "console", "flip_out", "freak_out", "grieve", "gripe", "insult", "obsess", "panic", "reassure", "worry"]);
-// Coded 1 for extraposition from object position (She couldn't stand it that…), which no
-// frame tests yet. They stay judged, on the subject frame, until they have a frame of their own.
+// Verbs coded for extraposition from object position (She admired it that he had left).
+// They are judged on that frame (the "objx" table); stand and bear, in the sense of
+// tolerate, need can't or couldn't ("objx_neg").
 window.DACE_OBJECT_EXTRAPOSING = new Set(["admire", "adore", "bear", "cherish", "face", "respect", "stand", "tolerate", "value"]);
+window.DACE_NEEDS_COULDNT = new Set(["bear", "stand"]);
 window.daceFrameType = function (levinClass, display) {
   const key = display.replace(/ /g, "_");
   if (DACE_IMPERSONAL.has(key)) return "raise";
   if (DACE_OBJECT_REQUIRED.has(key)) return "tell";
   if (DACE_NO_BARE_OBJECT.has(key)) return "say";
-  return DACE_FRAME_TYPE[levinClass] || "base";
+  // a subclass (4.1.2) takes its class's table (4.1) unless it has one of its own
+  return DACE_FRAME_TYPE[levinClass] || DACE_FRAME_TYPE[String(levinClass).split(".").slice(0, 2).join(".")] || "base";
 };
 
 // Psych verbs that strongly prefer the passive — active marked (?) marginal
@@ -516,7 +577,21 @@ window.DACE_FRAMES.copular = {
   raising:          "There was [ADJ] to be a problem.",
   ecm:              null,  // an adjective has no ECM construction; for-to is the test
   pro_complement:   "Had he left? \u2014 She was [ADJ] so.",
+  // With the adjective's own preposition ([P], DACE_ADJ_PREP): an adjective takes no bare
+  // gerund or noun phrase (*She was glad the news), so until Dec 2026 these cards failed for all.
+  comp_gerund:      "She was [ADJ] [P] [having left].",
+  np_comp_alt:      "She was [ADJ] [P] [the news].",
+  comp_poss_ing:    "She was [ADJ] [P] [his leaving].",
+  content_noun_fact:"She was [ADJ] [P] [the fact that he left].",
 };
+// Directive verbs that take no addressee as object (She proposed to leave; *She proposed
+// him to leave): their infinitive is tested without one. The other frames of the directive
+// table have no object, or test for one (the ditransitive).
+window.DACE_NO_ADDRESSEE = new Set(["advocate", "decree", "demand", "dictate", "mandate", "negotiate", "ordain", "plead", "prescribe", "propose", "recommend", "rule", "stipulate", "vote"]);
+window.DACE_FRAMES.dir_bare = { comp_inf: "She [VD] [to leave].", comp_wh_inf: "She [VD] [who to invite]." };
+// Extraposition from object position (DACE_OBJECT_EXTRAPOSING)
+window.DACE_FRAMES.objx = { extraposition: "She [VD] it [that he had left]." };
+window.DACE_FRAMES.objx_neg = { extraposition: "She couldn\u2019t [V] it [that he had left]." };
 
 // --- frame items and versions ---
 // A frame ITEM is one template: "<feature>:<table>", where <table> is the frame type
@@ -528,14 +603,26 @@ window.DACE_FRAMES.copular = {
 // Where a feature's template comes from for a predicate: { item, tmpl } — tmpl is
 // null for a copular n/a cell; the result is null if no table has a frame.
 window.daceFrameSource = function (fk, levinClass, display) {
-  const src = daceFrameSourceOf(fk, levinClass, display);
-  if (!src || src.tmpl === null || !DACE_PLURAL_SUBJECT.has(display.replace(/ /g, "_"))) return src;
-  return { item: src.item + "+pl", tmpl: src.tmpl, plural: true };
+  const src = daceFrameSourceOf(fk, levinClass, display), key = display.replace(/ /g, "_");
+  if (!src || src.tmpl === null) return src;
+  if (DACE_PLURAL_SUBJECT.has(key)) return { item: src.item + (src.tmpl.includes && src.tmpl.includes("[P]") ? "+" + window.daceAdjPrep(display) : "") + "+pl", tmpl: src.tmpl, plural: true };
+  // an adjective's frame with its preposition is an item of its own, so that correcting
+  // the preposition asks the card again
+  if (typeof src.tmpl === "string" && src.tmpl.includes("[P]")) return { item: src.item + "+" + window.daceAdjPrep(display), tmpl: src.tmpl };
+  const mode = window.daceContentMode(levinClass, display);
+  if (mode) {
+    const t = window.daceContent(src.tmpl, mode);
+    if (JSON.stringify(t) !== JSON.stringify(src.tmpl)) return { item: src.item + "+" + mode, tmpl: t };
+  }
+  return src;
 };
 function daceFrameSourceOf(fk, levinClass, display) {
   const frameType = window.daceFrameType(levinClass, display);
-  if (fk === "extraposition" && !DACE_EXTRAPOSITION_TABLES.has(frameType) && !display.startsWith("be ")
-    && !DACE_EXTRAPOSING.has(display.replace(/ /g, "_")) && !DACE_OBJECT_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
+  if (fk === "extraposition" && DACE_OBJECT_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
+    const t = DACE_NEEDS_COULDNT.has(display.replace(/ /g, "_")) ? "objx_neg" : "objx";
+    return { item: "extraposition:" + t, tmpl: DACE_FRAMES[t].extraposition };
+  }
+  if (fk === "extraposition" && !DACE_EXTRAPOSITION_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
     return { item: "extraposition:" + frameType, tmpl: null };
   }
   // stimulus adjectives have their own complete table: no copular or base fallback
@@ -544,7 +631,12 @@ function daceFrameSourceOf(fk, levinClass, display) {
     return t === undefined ? null : { item: fk + ":stim", tmpl: t };
   }
   if (display.startsWith("be ") && fk in DACE_FRAMES.copular) {
-    return { item: fk + ":copular", tmpl: DACE_FRAMES.copular[fk] };
+    const t = DACE_FRAMES.copular[fk];
+    // the frames with the adjective's preposition are n/a for an adjective that has none
+    return { item: fk + ":copular", tmpl: t && t.includes("[P]") && !window.daceAdjPrep(display) ? null : t };
+  }
+  if (frameType === "dir" && fk in DACE_FRAMES.dir_bare && DACE_NO_ADDRESSEE.has(display.replace(/ /g, "_"))) {
+    return { item: fk + ":dir_bare", tmpl: DACE_FRAMES.dir_bare[fk] };
   }
   const frames = DACE_FRAMES[frameType] || {};
   if (frames[fk] !== undefined) return { item: fk + ":" + frameType, tmpl: frames[fk] };
@@ -555,12 +647,30 @@ function daceFrameSourceOf(fk, levinClass, display) {
 // Every template, keyed by item (n/a entries skipped) — what data/frames.lock.json hashes.
 window.daceFrameTemplates = function () {
   const out = {};
+  const preps = Object.keys(DACE_ADJ_PREP);
   for (const [table, frames] of Object.entries(DACE_FRAMES)) {
-    for (const [fk, tmpl] of Object.entries(frames)) if (tmpl !== null) out[fk + ":" + table] = tmpl;
+    for (const [fk, tmpl] of Object.entries(frames)) {
+      if (tmpl === null) continue;
+      // a frame with the adjective's preposition: one item for each preposition
+      if (typeof tmpl === "string" && tmpl.includes("[P]")) for (const prep of preps) out[fk + ":" + table + "+" + prep] = tmpl.replace("[P]", prep);
+      else out[fk + ":" + table] = tmpl;
+    }
+  }
+  // the future and mandative items, wherever the rules change a template of the tables
+  // those predicates use
+  for (const [mode, tables] of [["fut", ["base", "say", "tell", "desid"]], ["mand", ["base", "tell", "dir"]]]) {
+    for (const table of tables) for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) {
+      const t = window.daceContent(tmpl, mode);
+      if (tmpl !== null && JSON.stringify(t) !== JSON.stringify(tmpl)) out[fk + ":" + table + "+" + mode] = t;
+    }
   }
   // the plural-subject items: the adjectives that need them are unclassified, so base and copular
   if (DACE_PLURAL_SUBJECT.size) for (const table of ["base", "copular"]) {
-    for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) if (tmpl !== null) out[fk + ":" + table + "+pl"] = tmpl;
+    for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) {
+      if (tmpl === null) continue;
+      if (typeof tmpl === "string" && tmpl.includes("[P]")) { const prep = window.daceAdjPrep("be unanimous"); out[fk + ":" + table + "+" + prep + "+pl"] = tmpl.replace("[P]", prep); }
+      else out[fk + ":" + table + "+pl"] = tmpl;
+    }
   }
   return out;
 };
@@ -600,6 +710,7 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
       .replace(/\[VN\]/g, b(forms.vn))
       .replace(/\[VG\]/g, b(forms.ving))
       .replace(/\[ADJ\]/g, b(forms.adj || forms.v))
+      .replace(/\[P\]/g, window.daceAdjPrep(display) || "")
       .replace(/\[NOM\]/g, nominal ? b(nominal, nomCandidate ? ' class="nom-candidate" title="candidate form"' : "") : o.judge ? "___" : "[nominal]")
       .replace(/\[V\]/g, b(forms.v)));
   }

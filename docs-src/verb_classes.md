@@ -222,14 +222,12 @@ them in coding emotive predicates as expressing an ordering of preference by def
 
 ### 2.1 Regret Verbs (Factive Emotive)
 
-**Members of this class:** abhor, be_annoyed, be_ashamed, be_delighted,
-be_disappointed, be_excited, be_glad, be_happy, be_horrified, be_hurt,
-be_irritated, be_outraged, be_pleased, be_proud, be_relieved, be_sad,
-be_satisfied, be_sorry, be_surprised, be_thankful, be_thrilled, be_upset,
-bemoan, bewail, bristle, deplore, despise, detest, dislike, enjoy, envy, exult,
-flip_out, freak_out, fuss, gloat, groan, grumble, hate, lament, like, loathe,
-love, marvel, mind, mourn, overlook, panic, pout, regret, rejoice, relish, resent,
-rue, savour, seethe, wail, welcome.
+**Members of this class:** abhor, bemoan, bewail, bristle, deplore, despise,
+detest, dislike, enjoy, envy, exult, flip_out, freak_out, fuss, gloat, groan,
+grumble, hate, lament, like, loathe, love, marvel, mind, mourn, overlook, panic,
+pout, regret, rejoice, relish, resent, rue, savour, seethe, wail, welcome.
+
+The adjectives of this class are listed as a subclass, §2.1.1.
 
 *(Corresponds to Levin §31.2 subject-experiencer / VerbNet admire-31.2.)*
 
@@ -269,6 +267,46 @@ These verbs do not participate in the following alternations:
 - Quotative alternation: generally \**She regretted 'I had lied.'*
 - Factive passive: \**She was regretted that she had lied.*
 - Pro-complement alternation: \**She regretted so.*
+
+---
+
+#### 2.1.1 Emotive Adjectives (Factive)
+
+*A subclass of the regret verbs.*
+
+**Members of this class:** be_abashed, be_aggrieved, be_aghast, be_amazed,
+be_annoyed, be_apoplectic, be_appalled, be_appreciative, be_ashamed,
+be_astonished, be_astounded, be_awed, be_bemused, be_bewildered, be_bitter,
+be_delighted, be_depressed, be_disappointed, be_disgruntled, be_disgusted,
+be_dismayed, be_displeased, be_distraught, be_ecstatic, be_elated,
+be_embarrassed, be_euphoric, be_excited, be_exhilarated, be_flabbergasted,
+be_frantic, be_glad, be_gleeful, be_gratified, be_happy, be_heartbroken,
+be_heartsick, be_horrified, be_hurt, be_indignant, be_irate, be_irritated,
+be_joyful, be_jubilant, be_livid, be_outraged, be_overjoyed, be_pained,
+be_peeved, be_pissed, be_pleased, be_proud, be_puzzled, be_regretful,
+be_relieved, be_resentful, be_sad, be_satisfied, be_shocked, be_sorry,
+be_surprised, be_thankful, be_thrilled, be_unfazed, be_unhappy, be_unimpressed,
+be_unsurprised, be_upset.
+
+*(No Levin class: Levin (1993) classifies verbs. These are the adjectival
+counterparts of the admire verbs, §31.2, and many are participles of amuse verbs,
+§3.1.)*
+
+Emotive adjectives predicate an emotional reaction of their subject to a fact:
+*She was glad / shocked / livid [that he had left]*. Like the regret verbs they
+are factive and their experiencer is the subject. They are listed apart because
+their frames differ from a verb's. A noun phrase or gerund needs the adjective's
+own preposition (*glad about the news*, *shocked at his leaving*, never \**glad
+the news*), and the verbal constructions (the factive passive, the ditransitive)
+do not apply. The alternations test the noun phrase, the gerund, the possessive
+gerund and the content noun with that preposition.
+
+In the three-model run of December 2026 every member was rated natural with a
+that-clause, most without *that*, none with a *whether*-question, and about a
+third with an infinitive (*She was overjoyed [to see him]*).
+
+Adjectives of emotion that do not presuppose their complement (*be afraid*, *be
+worried*) are with the fear verbs, §2.2.
 
 ---
 
@@ -358,6 +396,11 @@ object:
 
 > It surprised/*annoyed/*delighted her [that he had won].
 
+Members differ in whether the participle takes the clause itself: *She was
+surprised [that he had left]* is natural, *She was bored [that he had left]* is
+not. The class is not divided on this. The factive passive column (§16 of
+`alternations.md`) records it for each verb.
+
 The clausal-subject variant (*That he had won surprised her*) is possible but
 stylistically marked. Amuse verbs also participate in the **factive passive**, in
 which the experiencer object is promoted to subject and the that-clause is
@@ -428,36 +471,38 @@ always an agent and the embedded clause denotes the content of the speech act.
 
 ### 4.1 Say Verbs (Assertive Report)
 
-**Members of this class:** add, address, adjudge, admonish, advertise, affirm,
-agree, allege, announce, answer, argue, articulate, assert, asseverate, attest,
-authorize, aver, avow, babble, bark, beam, bellow, bet, bicker, bitch, blog,
-blurt_out, boast, brag, bring_up, broadcast, cackle, certify, challenge, chant,
-charge, chatter, chide, choke_out, chronicle, circulate, claim, clarify, comment,
-communicate, compute, concede, confess, contend, contest, convey, corroborate,
-crow, cry, debate, deceive, declaim, declare, decree, denounce, deny, depict,
-describe, dictate, disagree, discuss, dispel, display, dispute, divulge, drawl,
-educate, elaborate, email, embellish, emphasize, endorse, ensure, envision,
-establish, estimate, exclaim, exhibit, explain, expose, express, fax, forecast,
-foretell, gab, get_around, get_out, giggle, go_around, gossip, grant, growl,
-grunt, guarantee, gush, hint, hiss, hold, holler, hoot, howl, hush_up, imply,
-indicate, indict, insinuate, insist, intercept, interject, intimate, jest, joke,
-lay_out, leak, lecture, log, maintain, mark, mention, moralize, mumble, murmur,
-mutter, narrate, negotiate, note, object, obsess, omit, opine, ordain, pester,
-petition, phone, picture, pinpoint, plead, post, praise, preach, predict,
-prejudge, presume, proclaim, profess, prophesy, propose, protest, publicize,
-publish, put_about, put_across, quarrel, question, quip, quote, radio, rant,
-rationalize, rave, read, reaffirm, reassert, recall, recant, recap, recommend,
-record, reiterate, reject, relate, remark, reminisce, repeat, reply, report,
-represent, repress, research, respond, restate, retort, rule, say, scream,
-scribble, select, shout, showcase, shriek, signify, simulate, sing, sketch,
-snap, snarl, snitch, snort, sob, specify, spell_out, splutter, spout, squeal,
-stammer, state, stipulate, stutter, submit, suggest, summarize, tease, test,
-testify, thunder, tweet, type, uncover, underestimate, underline, underscore,
-update, uphold, utter, venture, videotape, voice, volunteer, vote, wager, warrant,
-whimper, whisper, will, write, yell.
+**Members of this class:** add, add_in, address, adjudge, admonish, advertise,
+affirm, agree, allege, announce, answer, argue, articulate, assert, asseverate,
+attest, authorize, aver, avow, beam, bet, bicker, bitch, blog, blurt, blurt_out,
+boast, brag, bring_up, broadcast, burst_out, call_out, certify, challenge,
+charge, chide, chime_in, choke_out, chronicle, circulate, claim, clarify,
+comment, communicate, compute, concede, concur, confess, contend, contest,
+convey, correct, corroborate, counter, cry_out, debate, deceive, declaim,
+declare, denounce, deny, depict, describe, disagree, discuss, dispel, display,
+dispute, divulge, editorialize, educate, elaborate, email, embellish, emphasize,
+endorse, ensure, envision, establish, estimate, exclaim, exhibit, explain,
+expose, expostulate, express, fax, forecast, foretell, gab, get_around, get_out,
+go_around, gossip, grant, grouse, guarantee, gush, hazard, hint, hold, hush_up,
+impart, imply, indicate, indict, insinuate, insist, intercept, interject,
+intimate, jest, joke, josh, lay_out, leak, lecture, log, maintain, mark,
+mention, moralize, narrate, note, object, obsess, omit, opine, overemphasize,
+pester, philosophize, phone, picture, pinpoint, post, praise, preach, predict,
+prejudge, presume, proclaim, profess, pronounce, prophesy, protest, publicize,
+publish, put_about, put_across, put_in, quarrel, question, quip, quote, radio,
+ramble, rant, rationalize, rave, read, read_out, reaffirm, reassert, recall,
+recant, recap, recite, record, reflect, reiterate, reject, relate, relay,
+remark, reminisce, repeat, reply, report, represent, repress, research, respond,
+restate, retort, say, scribble, select, showcase, signify, simulate, sketch,
+snitch, soliloquize, specify, spell_out, spout, state, submit, suggest,
+summarize, tease, telegraph, test, testify, throw_in, tout, tweet, type,
+uncover, underestimate, underline, underscore, update, uphold, utter, venture,
+verbalize, videotape, voice, volunteer, wager, warrant, write.
+
+Three subclasses are listed after the class: confess verbs (§4.1.1), lie verbs
+(§4.1.2) and manner-of-speaking verbs (§4.1.3). Their members are say verbs too.
 
 *(Corresponds to Levin §37.7 and related subclasses / VerbNet say-37.7,
-manner_speaking-37.3, lecture-37.11, complain-37.8, chit_chat-37.6.)*
+lecture-37.11, complain-37.8, chit_chat-37.6.)*
 
 Say verbs form the largest class in this inventory. They share the ability to
 take a finite declarative complement describing the propositional content of an
@@ -465,22 +510,23 @@ assertion or utterance. The subject is a speaking agent and the embedded clause
 describes the content of what is asserted, claimed, reported, or stated. These
 predicates are non-factive: saying or claiming that *p* does not presuppose *p*.
 
-The class contains several recognisable subgroups defined by further manner or
-illocutionary distinctions: manner-of-speaking verbs (*whisper*, *shout*,
-*mutter*, *growl*, *bark*), assertion verbs (*assert*, *claim*, *declare*,
+The class contains several recognisable subgroups defined by further
+illocutionary distinctions: assertion verbs (*assert*, *claim*, *declare*,
 *maintain*, *contend*), reporting verbs (*report*, *note*, *mention*,
 *describe*, *chronicle*), and verbs of opinion expression (*suggest*, *hint*,
 *imply*, *intimate*). Despite internal variation, all share the core complement
-pattern and non-factive semantics.
+pattern and non-factive semantics. Three further groups are set apart as
+subclasses: by what they presuppose (confess verbs, §4.1.1; lie verbs, §4.1.2) or
+by what they describe (manner-of-speaking verbs, §4.1.3).
 
 The majority of say verbs participate in the **quotative alternation**, taking a
 directly quoted string in place of the that-clause. This property distinguishes
 the entire communicative domain from all non-communicative clause-embedding
 predicates (cognitive, emotive, psych-causative).
 
-A subset takes the mandative subjunctive complement (*insist*, *stipulate*,
-*decree*, *ordain*, *recommend*, *propose*, *suggest*), indicating a directive or
-preferential rather than purely assertive speech act.
+A few take the mandative subjunctive complement as well as the indicative
+(*insist*, *suggest*). Verbs for which the mandative clause is the basic one
+(*recommend*, *propose*, *stipulate*, *decree*) are order verbs (§6.1).
 
 These verbs participate in the following alternations:
 
@@ -497,6 +543,140 @@ These verbs do not participate in the following alternations:
 - Raising alternation: \**She seemed to have said.*
 - Factive passive: \**He was said that he was late (as experiencer passive).*
 - Pro-complement alternation: \**She said so (as pro-complement substitution).*
+
+---
+
+#### 4.1.1 Confess Verbs (Concessive)
+
+*A subclass of the say verbs.*
+
+**Members of this class:** acknowledge, admit, apologize, approve, bear_out,
+blame, bless, bring_home, chastise, come_clean, conceal, confirm, congratulate,
+console, consult, contact, depose, detail, disapprove, disclose, document,
+fess_up, flaunt, forgive, gasp, give_away, grimace, inform, insult, let_on,
+let_out, let_slip, notify, own, own_up, pity, point_out, prove, reveal, rouse,
+share, show, stress, weep, whine.
+
+*(Corresponds to Levin §37.10 / VerbNet confess-37.10.)*
+
+Confess verbs describe a communicative act in which the speaker acknowledges the
+truth of a proposition. Unlike the say verbs (§4.1), these predicates are factive:
+if one admits that *p*, confesses that *p*, or reveals that *p*, then *p* is
+presupposed to be true. The class thus occupies the intersection of communicative
+and factive predicates.
+
+The term *concessive* reflects the most typical pragmatic profile of these verbs:
+the speaker's acknowledgment of the truth of *p* is often presented as a
+concession, disclosure, or confirmation that the proposition — which may have been
+previously unknown, doubted, or contested — is indeed the case. Verbs of
+inadvertent disclosure (*let_on*, *let_slip*, *give_away*) are included in this
+class because they also carry a factive presupposition and describe an act of
+(unintentional) communication.
+
+Confess verbs are a subclass, and no longer a class beside the say verbs (as they
+were until December 2026), because what sets them apart is factivity alone. In
+the alternations they pattern with the say verbs: a classifier trained on the
+three-model ratings of December 2026 placed 33 of the 45 members with the say
+verbs and recognised 4% of them as a group.
+
+Some verbs in the class also participate in the gerund complement alternation:
+
+> She admitted [that she had lied] / She admitted [lying].  
+> She acknowledged [that she had been wrong] / She acknowledged [being wrong].
+
+These verbs participate in the following alternations:
+
+- **Declarative complement** (§1): *She admitted [that she had been wrong].*
+- **Gerund complement** (§4, partial): *She admitted [being wrong].*
+- **NP complement alternation** (§6, partial): *She admitted [the error].*
+- **Quotative alternation** (§10, partial): *She admitted ['I was wrong.'].*
+- **Stative/achievement** (§14): stative.
+
+These verbs do not participate in the following alternations:
+
+- Interrogative complement (majority): \**She admitted whether she had been wrong.*
+- Raising alternation: \**She admitted to have been wrong (as raising).*
+- Pro-complement alternation: \**She admitted so.*
+- Factive passive (majority): \**She was admitted that she had been wrong.*
+
+---
+
+#### 4.1.2 Lie Verbs (Counter-Factive)
+
+*A subclass of the say verbs.*
+
+**Members of this class:** delude, fabricate, fake, feign, fib, fool, lie,
+manufacture, misinform, mislead, retract, trick.
+
+*(No established Levin class; closest to VerbNet say-37.7 counter-factive subset.)*
+
+Lie verbs describe a communicative act in which the speaker or agent presents a
+proposition as true while it is false, or retracts a previously asserted
+proposition. These predicates are counter-factive or anti-veridical: *She lied
+that he was innocent* or *She misled them that the project had succeeded* both
+presuppose the falsity of the complement proposition.
+
+The class is small and relatively heterogeneous. Some members (*retract*) involve
+withdrawal of a previously asserted proposition rather than a primary false
+assertion. Others (*feign*, *fake*) describe the enactment of a false appearance
+rather than a propositional lie. What unites the class is the negation of the
+embedded proposition in the commitment space of the speaker.
+
+As with the confess verbs, the distinction is one of meaning. The alternations do
+not separate lie verbs from say verbs, so they are a subclass.
+
+These verbs participate in the following alternations:
+
+- **Declarative complement** (§1, partial): *She lied [that he had been there].*
+- **Stative/achievement** (§14): stative.
+
+These verbs do not participate in the following alternations:
+
+- Interrogative complement: \**She lied whether he had been there.*
+- Raising alternation: \**She lied to have been there.*
+- Recipient alternation: generally absent.
+- Pro-complement alternation: \**She lied so.*
+- Factive passive: \**She was lied that he had been there.*
+
+---
+
+#### 4.1.3 Manner-of-Speaking Verbs
+
+*A subclass of the say verbs.*
+
+**Members of this class:** babble, bark, bellow, boom, cackle, carol, chant,
+chatter, chirp, chortle, chuckle, cluck, coo, crow, cry, drawl, explode, giggle,
+growl, grunt, harrumph, hiss, holler, hoot, howl, mumble, murmur, mutter, rage,
+roar, scream, shout, shriek, sing, snap, snarl, sneer, snicker, sniff, snort,
+snuffle, sob, splutter, sputter, squall, squawk, squeak, squeal, stammer,
+stutter, thunder, trill, trumpet, twitter, warble, wheeze, whimper, whisper,
+whistle, whoop, yammer, yap, yell, yelp, yodel.
+
+*(Corresponds to Levin §37.3 / VerbNet manner_speaking-37.3, with verbs of
+non-verbal expression that report speech in the same way: chuckle, giggle, sneer,
+snort, sob. Membership was drawn up in December 2026 and is still to be checked
+against Levin's list.)*
+
+Manner-of-speaking verbs name the sound or manner of an utterance and say nothing
+of its force: one can whisper, bellow or stammer an assertion, a question or a
+command. Zwicky (1971) first described them as a class. Their that-clause differs
+from that of *say*: *that* is hard to omit (?*She whispered he had left*; Stowell
+1981) and the clause resists extraction (Erteschik-Shir 1973).
+
+The three-model run of December 2026 agrees. All 65 members were rated natural in
+the quotative frame, 54 with a that-clause, and 4 without *that*.
+
+These verbs participate in the following alternations:
+
+- **Quotative alternation** (§10): *“He was late,” she muttered.*
+- **Declarative complement** (§1, majority): *She muttered [that he was late].*
+- **NP complement alternation** (§6, partial): *She muttered [an apology].*
+
+These verbs do not participate in the following alternations:
+
+- That-omission (majority): ?*She muttered he was late.*
+- Interrogative complement: \**She muttered whether he was late.*
+- Raising alternation, factive passive, pro-complement alternation: as for the say verbs.
 
 ---
 
@@ -554,87 +734,6 @@ These verbs do not participate in the following alternations:
 
 ---
 
-### 4.3 Confess Verbs (Concessive)
-
-**Members of this class:** acknowledge, admit, apologize, approve, bear_out,
-blame, bless, bring_home, chastise, come_clean, conceal, confirm, congratulate,
-console, consult, contact, depose, detail, disapprove, disclose, document,
-fess_up, flaunt, forgive, gasp, give_away, grimace, inform, insult, let_on,
-let_out, let_slip, notify, own, own_up, pity, point_out, prove, reveal, rouse,
-share, show, stress, weep, whine.
-
-*(Corresponds to Levin §37.10 / VerbNet confess-37.10.)*
-
-Confess verbs describe a communicative act in which the speaker acknowledges the
-truth of a proposition. Unlike the say verbs (§4.1), these predicates are factive:
-if one admits that *p*, confesses that *p*, or reveals that *p*, then *p* is
-presupposed to be true. The class thus occupies the intersection of communicative
-and factive predicates.
-
-The term *concessive* reflects the most typical pragmatic profile of these verbs:
-the speaker's acknowledgment of the truth of *p* is often presented as a
-concession, disclosure, or confirmation that the proposition — which may have been
-previously unknown, doubted, or contested — is indeed the case. Verbs of
-inadvertent disclosure (*let_on*, *let_slip*, *give_away*) are included in this
-class because they also carry a factive presupposition and describe an act of
-(unintentional) communication.
-
-Some verbs in the class also participate in the gerund complement alternation:
-
-> She admitted [that she had lied] / She admitted [lying].  
-> She acknowledged [that she had been wrong] / She acknowledged [being wrong].
-
-These verbs participate in the following alternations:
-
-- **Declarative complement** (§1): *She admitted [that she had been wrong].*
-- **Gerund complement** (§4, partial): *She admitted [being wrong].*
-- **NP complement alternation** (§6, partial): *She admitted [the error].*
-- **Quotative alternation** (§10, partial): *She admitted ['I was wrong.'].*
-- **Stative/achievement** (§14): stative.
-
-These verbs do not participate in the following alternations:
-
-- Interrogative complement (majority): \**She admitted whether she had been wrong.*
-- Raising alternation: \**She admitted to have been wrong (as raising).*
-- Pro-complement alternation: \**She admitted so.*
-- Factive passive (majority): \**She was admitted that she had been wrong.*
-
----
-
-### 4.4 Lie Verbs (Counter-Factive)
-
-**Members of this class:** delude, fabricate, fake, feign, fool, lie, manufacture,
-misinform, mislead, retract, trick.
-
-*(No established Levin class; closest to VerbNet say-37.7 counter-factive subset.)*
-
-Lie verbs describe a communicative act in which the speaker or agent presents a
-proposition as true while it is false, or retracts a previously asserted
-proposition. These predicates are counter-factive or anti-veridical: *She lied
-that he was innocent* or *She misled them that the project had succeeded* both
-presuppose the falsity of the complement proposition.
-
-The class is small and relatively heterogeneous. Some members (*retract*) involve
-withdrawal of a previously asserted proposition rather than a primary false
-assertion. Others (*feign*, *fake*) describe the enactment of a false appearance
-rather than a propositional lie. What unites the class is the negation of the
-embedded proposition in the commitment space of the speaker.
-
-These verbs participate in the following alternations:
-
-- **Declarative complement** (§1, partial): *She lied [that he had been there].*
-- **Stative/achievement** (§14): stative.
-
-These verbs do not participate in the following alternations:
-
-- Interrogative complement: \**She lied whether he had been there.*
-- Raising alternation: \**She lied to have been there.*
-- Recipient alternation: generally absent.
-- Pro-complement alternation: \**She lied so.*
-- Factive passive: \**She was lied that he had been there.*
-
----
-
 ## Part V: Desiderative Predicates
 
 ---
@@ -682,8 +781,10 @@ These verbs do not participate in the following alternations:
 
 ### 6.1 Order Verbs (Directive)
 
-**Members of this class:** allow, ask, beg, command, demand, direct, enjoin,
-exhort, force, mandate, order, permit, prescribe, request, require, urge.
+**Members of this class:** advocate, allow, ask, beg, command, decree, demand,
+dictate, direct, enjoin, exhort, force, mandate, negotiate, ordain, order,
+permit, petition, plead, prescribe, propose, recommend, request, require, rule,
+stipulate, urge, vote, will.
 
 *(Corresponds to Levin §§58–67 / VerbNet order-60.1, ask-58.3, beg-58.2,
 force-59, allow-64, urge-58.1.)*
@@ -694,6 +795,13 @@ The directive predicates encode a range of illocutionary force from polite reque
 (*ask*, *beg*, *request*) through strong directive (*order*, *command*, *require*)
 to permissive or prohibitive acts (*allow*, *permit*). They are non-factive: no
 directive predicate presupposes that the directed action occurs.
+
+Thirteen verbs joined the class in December 2026, twelve of them from the say
+verbs: *advocate, decree, dictate, negotiate, ordain, petition, plead, propose,
+recommend, rule, stipulate, vote, will*. They name acts of proposing or laying
+down what is to be done, with no addressee as object (*She recommended that he
+leave*, against *She ordered him to leave*). The three models rated eleven of
+them natural with the mandative clause and four with a past indicative one.
 
 The defining syntactic diagnostic for this class is the **mandative subjunctive
 complement**: the embedded verb appears in the bare (non-finite) form rather than
@@ -937,12 +1045,14 @@ These verbs do not participate in the following alternations:
 | Conjecture (§1.3) | no | no | partial | — | — | — | — | **yes** | yes |
 | Imagine (§1.4) | counter | no | partial | — | — | — | — | — | yes |
 | Regret (§2.1) | yes | — | **yes** | — | — | — | — | — | yes |
+| – Emotive adjectives (§2.1.1) | yes | — | with a preposition | — | — | — | n/a | — | yes |
 | Fear (§2.2) | no | — | partial | — | — | — | — | — | yes |
 | Amuse (§3.1) | yes | — | — | — | — | **yes** | **yes** | — | yes |
 | Say (§4.1) | no | partial | partial | **yes** | — | — | — | — | yes |
+| – Confess (§4.1.1) | yes | — | partial | partial | — | — | — | — | yes |
+| – Lie (§4.1.2) | counter | — | — | — | — | — | — | — | yes |
+| – Manner of speaking (§4.1.3) | no | — | — | **yes** | — | — | — | — | no |
 | Tell (§4.2) | no | partial | — | partial | — | — | **yes** | — | yes |
-| Confess (§4.3) | yes | — | partial | partial | — | — | — | — | yes |
-| Lie (§4.4) | counter | — | — | — | — | — | — | — | yes |
 | Want (§5.1) | no | — | — | — | — | — | — | — | yes |
 | Order (§6.1) | no | — | — | partial | — | — | — | — | yes |
 | Seem (§7.1) | no | — | — | — | **yes** | **yes** | — | — | yes |
@@ -950,4 +1060,5 @@ These verbs do not participate in the following alternations:
 | Manage (§9.1) | impl. | — | — | — | — | — | — | — | no |
 
 *Boldface indicates a defining or uniquely diagnostic property for the class.*
-*Dashes indicate non-participation.*
+*Dashes indicate non-participation. A row that begins with a dash is a subclass
+of the class above it.*

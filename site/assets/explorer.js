@@ -143,7 +143,7 @@ function predicateMatches(p, f) {
     const pool = f.ahgClasses && f.ahgClasses.size ? mems.filter((m) => f.ahgClasses.has(m.c)) : mems;
     if (!pool.some((m) => f.ahgRofi.has(m.r === 1 ? "allows" : "blocks"))) return false;
   }
-  if (f.levinClasses.size && !f.levinClasses.has(p.levin_class)) return false;
+  if (f.levinClasses.size && !daceLevinIn(p.levin_class, f.levinClasses)) return false;
   if (f.factivity.size && !f.factivity.has(p.factivity)) return false;
   if (f.veridicality.size && !f.veridicality.has(p.veridicality)) return false;
   if (f.ordering.size && !f.ordering.has(p.ordering)) return false;
@@ -623,12 +623,13 @@ function LevinClassCard({ code, items, onOpen }) {
   return /* @__PURE__ */ React.createElement(
     "button",
     {
-      className: "class-card" + (!items.length ? " disabled" : ""),
+      className: "class-card" + (lc && lc.parent ? " sub" : "") + (!items.length ? " disabled" : ""),
       disabled: !items.length,
       onClick: () => items.length && onOpen({ type: "levin", key: code }),
       style: { "--cc": color }
     },
     /* @__PURE__ */ React.createElement("span", { className: "class-card-bar", style: { background: color } }),
+    lc && lc.parent && /* @__PURE__ */ React.createElement("div", { className: "class-card-parent" }, "Subclass of ", DACE_LEVIN_CLASSES[lc.parent].fullName || DACE_LEVIN_CLASSES[lc.parent].label),
     /* @__PURE__ */ React.createElement("div", { className: "class-card-head" }, /* @__PURE__ */ React.createElement("span", { className: "class-card-name" }, lc ? lc.fullName || lc.label : code), /* @__PURE__ */ React.createElement("span", { className: "class-card-sec" }, lc ? lc.sec : ""), /* @__PURE__ */ React.createElement("span", { className: "class-card-n" }, items.length)),
     /* @__PURE__ */ React.createElement("div", { className: "class-card-def" }, lc ? lc.def : ""),
     /* @__PURE__ */ React.createElement("div", { className: "class-card-meta" }, lc ? lc.levin : ""),
@@ -665,7 +666,7 @@ function ClassesView({ rows, accent, onOpen }) {
   const levinBuckets = {};
   DACE_LEVIN_ORDER.forEach((c) => levinBuckets[c] = []);
   rows.forEach((p) => {
-    if (p.levin_class && levinBuckets[p.levin_class]) levinBuckets[p.levin_class].push(p);
+    for (const k of [p.levin_class, daceLevinParent(p.levin_class)]) if (k && levinBuckets[k]) levinBuckets[k].push(p);
   });
   if (openCls) {
     if (openCls.type === "ahg") {
@@ -674,7 +675,7 @@ function ClassesView({ rows, accent, onOpen }) {
     const items = openCls.type === "sem" ? semBuckets[openCls.key] || [] : levinBuckets[openCls.key] || [];
     return /* @__PURE__ */ React.createElement(ClassOpenPanel, { open: openCls, items, onBack: () => setOpenCls(null), onOpen });
   }
-  return /* @__PURE__ */ React.createElement("div", { className: "classes-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "classes-mode-bar" }, /* @__PURE__ */ React.createElement("button", { className: "cmode-btn" + (mode === "ahg" ? " on" : ""), onClick: () => setMode("ahg") }, "AHG classes ", /* @__PURE__ */ React.createElement("span", { className: "cmode-n" }, DACE_AHG_ORDER.length)), /* @__PURE__ */ React.createElement("button", { className: "cmode-btn" + (mode === "sem" ? " on" : ""), onClick: () => setMode("sem") }, "Semantic classes ", /* @__PURE__ */ React.createElement("span", { className: "cmode-n" }, CLASS_ORDER.length)), /* @__PURE__ */ React.createElement("button", { className: "cmode-btn" + (mode === "levin" ? " on" : ""), onClick: () => setMode("levin") }, "Levin classes ", /* @__PURE__ */ React.createElement("span", { className: "cmode-n" }, DACE_LEVIN_ORDER.length))), /* @__PURE__ */ React.createElement("div", { className: "classes-grid" }, mode === "ahg" && DACE_AHG_ORDER.map((cls) => /* @__PURE__ */ React.createElement(AhgGenuineCard, { key: cls, cls, items: ahgBuckets[cls], onOpen: setOpenCls })), mode === "sem" && CLASS_ORDER.map((cls) => /* @__PURE__ */ React.createElement(SemClassCard, { key: cls, cls, items: semBuckets[cls], onOpen: setOpenCls })), mode === "levin" && DACE_LEVIN_ORDER.map((code) => /* @__PURE__ */ React.createElement(LevinClassCard, { key: code, code, items: levinBuckets[code], onOpen: setOpenCls }))));
+  return /* @__PURE__ */ React.createElement("div", { className: "classes-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "classes-mode-bar" }, /* @__PURE__ */ React.createElement("button", { className: "cmode-btn" + (mode === "ahg" ? " on" : ""), onClick: () => setMode("ahg") }, "AHG classes ", /* @__PURE__ */ React.createElement("span", { className: "cmode-n" }, DACE_AHG_ORDER.length)), /* @__PURE__ */ React.createElement("button", { className: "cmode-btn" + (mode === "sem" ? " on" : ""), onClick: () => setMode("sem") }, "Semantic classes ", /* @__PURE__ */ React.createElement("span", { className: "cmode-n" }, CLASS_ORDER.length)), /* @__PURE__ */ React.createElement("button", { className: "cmode-btn" + (mode === "levin" ? " on" : ""), onClick: () => setMode("levin") }, "Levin classes ", /* @__PURE__ */ React.createElement("span", { className: "cmode-n" }, DACE_LEVIN_ORDER.filter((c) => !daceLevinParent(c)).length))), /* @__PURE__ */ React.createElement("div", { className: "classes-grid" }, mode === "ahg" && DACE_AHG_ORDER.map((cls) => /* @__PURE__ */ React.createElement(AhgGenuineCard, { key: cls, cls, items: ahgBuckets[cls], onOpen: setOpenCls })), mode === "sem" && CLASS_ORDER.map((cls) => /* @__PURE__ */ React.createElement(SemClassCard, { key: cls, cls, items: semBuckets[cls], onOpen: setOpenCls })), mode === "levin" && DACE_LEVIN_ORDER.map((code) => /* @__PURE__ */ React.createElement(LevinClassCard, { key: code, code, items: levinBuckets[code], onOpen: setOpenCls }))));
 }
 Object.assign(window, { TableView, ListView, ClassesView, FCODES });
 
@@ -888,7 +889,7 @@ const AHG_COUNTS = (() => {
 const LEVIN_COUNTS = (() => {
   const c = {};
   window.DACE_PREDICATES.forEach((p) => {
-    if (p.levin_class) c[p.levin_class] = (c[p.levin_class] || 0) + 1;
+    for (const k of [p.levin_class, daceLevinParent(p.levin_class)]) if (k) c[k] = (c[k] || 0) + 1;
   });
   return c;
 })();
@@ -930,7 +931,7 @@ function ClassBar({ f, setF }) {
       "button",
       {
         key: c,
-        className: "clspill" + (on ? " on" : ""),
+        className: "clspill" + (lc.parent ? " sub" : "") + (on ? " on" : ""),
         style: on ? { background: col, borderColor: col, color: "#fff" } : { borderColor: col },
         onClick: () => toggleLevin(c),
         onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, lc.short)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def" }, lc.def))),
