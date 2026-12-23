@@ -84,5 +84,6 @@ window.daceCardQuestion = function (fk, display) {
   if (fk === "stative") return q + " It puts " + v + " in the progressive. (High = eventive, low = stative.)";
   if (fk === "pro_complement") return q + " In the reply, <i>so</i> stands for the clause the question raises (as in <i>I think so</i>), not for a degree or a manner.";
   if (fk === "comp_wh") return q + " Read the <i>who</i>-clause as a question, not as “the person who …”.";
+  if (fk === "comp_wh_inf") return q + " Read <i>who to invite</i> as a question about which person to invite.";
   return q + daceReadModal(fk);
 };

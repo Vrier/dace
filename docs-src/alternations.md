@@ -122,8 +122,10 @@ These predicates embed only declarative complements:
 >      b.  \*She believed [whether he was innocent].  
 >      c.  \*She believed [who was innocent].
 
-DACE tests two kinds of question separately, because some predicates accept one and not
-the other: a polar question with *whether* and a constituent question with *who*.
+DACE tests three kinds of question separately, because some predicates accept one and not
+another: a finite polar question with *whether*, a finite constituent question with *who*,
+and an infinitival question with *who to*. The division between finite and infinitival
+questions matches the one between that-clauses (§1) and infinitives (§2).
 
 ### Whether-questions
 
@@ -139,13 +141,17 @@ Among communicative predicates, responsiveness is restricted to informational
 predicates (*show*, *explain*, *tell*, *demonstrate*) as opposed to pure assertion
 predicates (*say*, *claim*, *assert*), which are anti-responsive.
 
+**Tests.** *She [VERB]-ed [whether he had left].* The question is always finite, and it is
+modelled on the that-clause used for the same class: *She asked [whether he should leave]*
+beside *She asked [that he should leave]*.
+
 *Whether* does not occur with psych-causative predicates (*surprise*, *annoy*),
 emotive predicates (*regret*, *love*), most desiderative predicates (*want*, *wish*),
 or most directive predicates (*order*, *demand*).
 
 ### Who-questions
 
-The `comp_wh` column records the constituent question, tested with *who*:
+The `comp_wh` column records the finite constituent question, tested with *who*:
 
 > She was surprised [who had left].  
 > \*She was surprised [whether he had left].
@@ -159,8 +165,7 @@ with *believe*, which rejects both.
 
 **Tests.** *She [VERB]-ed [who had left].* In every class the sentence is the one used
 for *whether* with only the question changed, so the two ratings can be compared
-directly. Where the *whether*-sentence has an infinitive, so does this one (*She told him
-[whether to come]*, *She told him [who to invite]*).
+directly.
 
 The *who*-clause has to be read as a question. *She liked who he had brought* is fine if it
 means that she liked the person he had brought; that is a free relative, not a question,
@@ -172,12 +177,36 @@ complement as fact should accept constituent questions, whereas *hope* and *fear
 reject all questions; §37 sets out the claim. They leave the ban on *whether* under *be
 surprised* to other accounts, such as Romero (2015).
 
-The column is new and has no values yet: it stays blank, and is not shown in the Explorer,
-until it has been judged.
+### Infinitival questions
 
-**Literature.** Romero (2015, *SALT* 25) on *surprise*, *disappoint* and *annoy*; Cremers &
+The `comp_wh_inf` column records the question whose verb is an infinitive:
+
+> She knew [who had left].  
+> She knew [who to invite].
+
+> She was surprised [who had left].  
+> \*She was surprised [who to invite].
+
+An infinitival question always has a modal meaning, although it contains no modal verb
+(Bhatt 1999). *She knew who to invite* means that she knew who she should, or could,
+invite. A finite question need not have such a meaning, so a predicate that accepts one
+kind may reject the other.
+
+**Tests.** *She [VERB]-ed [who to invite]*, with an object for predicates that take one
+(*She told him [who to invite]*). DACE tests only *who to* and not *whether to*, on the
+assumption that a predicate which accepts one accepts the other.
+
+**What it shows.** Whether a predicate can take a question about what to do. It separates
+*decide* and *know* from *be surprised*, and it can be set beside the infinitival
+complement (§2): *want* takes *to leave* but not *who to invite*.
+
+**How the three are coded.** The *who* and infinitival columns are new and have no values
+yet: they stay blank, and are not shown in the Explorer, until they have been judged.
+
+**Literature.** Bhatt (1999, *Covert Modality in Non-finite Contexts*, PhD dissertation,
+University of Pennsylvania) on infinitival questions; Romero (2015, *SALT* 25) on *surprise*, *disappoint* and *annoy*; Cremers &
 Chemla (2017, *Natural Language Semantics* 25) for experiments on questions under emotive
-factives; Uegaki & Sudo (2019, *Natural Language Semantics* 27).
+factives; Uegaki & Sudo (2019, *Natural Language Semantics* 27) on *hope* and *fear*.
 
 **Participating classes (§3 as a whole):** comprehend (§1.1, responsive), discover
 (§1.2, responsive), perception (§8.1), communicative responsive subsets of report-to
@@ -1582,8 +1611,8 @@ value in the Explorer.
 questions. A preferential predicate that is not veridical should reject them (*\*She
 hoped who had won*), and one that is veridical may accept them (*She was surprised who
 had won*). It is disputed: White (2021) presents evidence that *hope* and *fear* do take
-questions. The column to test it with is `comp_wh` (§3), which uses *who* and has still to
-be judged. `comp_interrog` will not do for the veridical predicates: it uses *whether*,
+questions. The column to test it with is `comp_wh` (§3), which uses a finite question with
+*who* (*She hoped who would come*) and has still to be judged. `comp_interrog` will not do for the veridical predicates: it uses *whether*,
 which predicates like *be surprised* resist even though they accept *who* or *what*
 (Romero 2015).
 

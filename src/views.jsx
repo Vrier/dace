@@ -1,6 +1,6 @@
 // views.jsx — Table, List+Detail, Classes (AHG / Levin toggle)
 const FCODES = {
-  comp_that: "that-S", that_omission: "(that)", comp_inf: "inf", ecm: "ecm", comp_interrog: "whe", comp_wh: "who",
+  comp_that: "that-S", that_omission: "(that)", comp_inf: "inf", ecm: "ecm", comp_interrog: "whe", comp_wh: "who", comp_wh_inf: "who-to",
   comp_gerund: "ger", comp_small_clause: "SC", np_comp_alt: "NP", direct_speech: "quot",
   subjunctive_comp: "subj", comp_for_to: "for-to", comp_bare_inf: "bare", comp_exclamative: "excl",
   comp_poss_ing: "poss", extraposition: "extr", raising: "rais", ditransitive: "ditr",

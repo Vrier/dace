@@ -457,6 +457,7 @@ const FCODES = {
   ecm: "ecm",
   comp_interrog: "whe",
   comp_wh: "who",
+  comp_wh_inf: "who-to",
   comp_gerund: "ger",
   comp_small_clause: "SC",
   np_comp_alt: "NP",

@@ -21,7 +21,7 @@ export function loadSite(files) {
   return w;
 }
 
-// the Judge's 28,873 cells (Dec 2026: 973 predicates, 26 features plus the nine modal ones where in
+// the Judge's 29,846 cells (Dec 2026: 973 predicates, 27 features plus the nine modal ones where in
 // scope, minus the n/a cells), in predicates.csv order (judge-app.jsx QUEUE)
 export function judgeQueue(W) {
   const q = [];
