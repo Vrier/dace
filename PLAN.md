@@ -254,12 +254,22 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 - [x] Adjectives: the gerund, noun phrase, possessive gerund and content noun are tested with the adjective's own preposition (`DACE_ADJ_PREP`, one item per preposition).
 - [x] Psych verbs: the four column definitions say that the stimulus in subject position counts. Amuse is not divided: the factive passive column records whether the participle takes a clause.
 - [x] 1,652 cards changed and 16 went (29,063 → 29,047). No value changed.
-- [ ] Thomas checks the lists; then the push, the LLM page, and the re-run (about 520 requests for the changed cards).
-- [ ] Open: *be angry, be furious, be mad, be jealous* are coded non-factive and stay with the fear verbs; *confess* and *concede* are listed with the say verbs, outside the Confess subclass; four adjective anchors (*be sorry, be angry* + noun phrase, *be aware* + gerund, *be nervous* + possessive gerund) now test the preposition frame, so their October answer in `data/gold_candidates.csv` no longer describes the sentence.
+- [x] Pushed on 23 Dec 2026 (`b8ab4e2`) and the LLM page updated. The lists went live as first passes.
+- [ ] Thomas checks the lists (`notes/round2-lists.md`).
+- [ ] Open: four adjective anchors (*be sorry, be angry* + noun phrase, *be aware* + gerund, *be nervous* + possessive gerund) now test the preposition frame, so their October answer in `data/gold_candidates.csv` no longer describes the sentence.
+
+**After round 2 (23 Dec 2026, Thomas's decisions and the simple recodes).**
+
+- [x] *be angry, be furious, be mad, be jealous* are factive: recoded (factive, veridical) and moved from Fear to Emotive Adjectives (72).
+- [x] *confess* and *concede* moved from Say to the Confess subclass (47). *confess* is still coded non-factive.
+- [x] The raising column covers the passive (§14). Outside the raising and implicative tables the card is *There was [VN] to be a problem* (item `raising:passive`, 559 predicates); four verbs that raise in the active keep the active frame (`DACE_ACTIVE_RAISING`). 27 textbook passive raisers are coded 1 from the literature, before any rating.
+- [x] *show* has its participle *shown*. Its factive passive was rated by the models as *was showed*; that one rating is stale.
+- [x] The simple recodes: 194 values, each in `notes/recodes-2026-12.csv` with its basis. 158 are cells in thirteen short columns where all three models were at one end (6 or 7, or 1 or 2) and the coding at the other; five such cells are held back for Thomas (`notes/recodes-2026-12-held.csv`). The large columns wait for the cut-offs.
 
 **Round 3 (values).**
 
-- [ ] Short hand recodes (small clause first); derived nominals; cut-offs; first pass; `ordering` for the *might*-only predicates.
+- [x] Short hand recodes (above).
+- [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 
 ### Later
 

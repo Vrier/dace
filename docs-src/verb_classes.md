@@ -114,7 +114,7 @@ These verbs do not participate in the following alternations:
 - Recipient alternation: \**She discovered him that the safe was empty.*
 - Quotative alternation: \**She realised 'The keys were gone.'*
 - Pro-complement alternation: \**She realised so.*
-- Raising alternation: \**He discovered to be absent.*
+- Raising alternation in the active: \**He discovered to be absent.* Some members raise in the passive (*He was found to be absent*; §14).
 
 ---
 
@@ -165,7 +165,7 @@ These verbs participate in the following alternations:
 These verbs do not participate in the following alternations:
 
 - Interrogative complement: \**She believed whether he was there.*
-- Raising alternation: \**He believed to be guilty.*
+- Raising alternation in the active: \**He believed to be guilty.* Many members raise in the passive (*He was believed to be guilty*; §14).
 - Factive passive: \**He was believed that he was guilty.*
 - Quotative alternation: \**She believed 'He was guilty.'*
 
@@ -275,18 +275,18 @@ These verbs do not participate in the following alternations:
 *A subclass of the regret verbs.*
 
 **Members of this class:** be_abashed, be_aggrieved, be_aghast, be_amazed,
-be_annoyed, be_apoplectic, be_appalled, be_appreciative, be_ashamed,
+be_angry, be_annoyed, be_apoplectic, be_appalled, be_appreciative, be_ashamed,
 be_astonished, be_astounded, be_awed, be_bemused, be_bewildered, be_bitter,
 be_delighted, be_depressed, be_disappointed, be_disgruntled, be_disgusted,
 be_dismayed, be_displeased, be_distraught, be_ecstatic, be_elated,
 be_embarrassed, be_euphoric, be_excited, be_exhilarated, be_flabbergasted,
-be_frantic, be_glad, be_gleeful, be_gratified, be_happy, be_heartbroken,
-be_heartsick, be_horrified, be_hurt, be_indignant, be_irate, be_irritated,
-be_joyful, be_jubilant, be_livid, be_outraged, be_overjoyed, be_pained,
-be_peeved, be_pissed, be_pleased, be_proud, be_puzzled, be_regretful,
-be_relieved, be_resentful, be_sad, be_satisfied, be_shocked, be_sorry,
-be_surprised, be_thankful, be_thrilled, be_unfazed, be_unhappy, be_unimpressed,
-be_unsurprised, be_upset.
+be_frantic, be_furious, be_glad, be_gleeful, be_gratified, be_happy,
+be_heartbroken, be_heartsick, be_horrified, be_hurt, be_indignant, be_irate,
+be_irritated, be_jealous, be_joyful, be_jubilant, be_livid, be_mad, be_outraged,
+be_overjoyed, be_pained, be_peeved, be_pissed, be_pleased, be_proud, be_puzzled,
+be_regretful, be_relieved, be_resentful, be_sad, be_satisfied, be_shocked,
+be_sorry, be_surprised, be_thankful, be_thrilled, be_unfazed, be_unhappy,
+be_unimpressed, be_unsurprised, be_upset.
 
 *(No Levin class: Levin (1993) classifies verbs. These are the adjectival
 counterparts of the admire verbs, §31.2, and many are participles of amuse verbs,
@@ -312,9 +312,9 @@ worried*) are with the fear verbs, §2.2.
 
 ### 2.2 Fear Verbs (Non-Factive Emotive)
 
-**Members of this class:** agonize, be_afraid, be_angry, be_furious, be_jealous,
-be_mad, be_worried, celebrate, complain, cringe, despair, disdain, disregard,
-dread, fear, fret, fume, grieve, moan, pray, scoff, sigh, worry.
+**Members of this class:** agonize, be_afraid, be_worried, celebrate, complain,
+cringe, despair, disdain, disregard, dread, fear, fret, fume, grieve, moan,
+pray, scoff, sigh, worry.
 
 *(Corresponds partially to Levin §31.2 non-factive subset.)*
 
@@ -476,27 +476,27 @@ affirm, agree, allege, announce, answer, argue, articulate, assert, asseverate,
 attest, authorize, aver, avow, beam, bet, bicker, bitch, blog, blurt, blurt_out,
 boast, brag, bring_up, broadcast, burst_out, call_out, certify, challenge,
 charge, chide, chime_in, choke_out, chronicle, circulate, claim, clarify,
-comment, communicate, compute, concede, concur, confess, contend, contest,
-convey, correct, corroborate, counter, cry_out, debate, deceive, declaim,
-declare, denounce, deny, depict, describe, disagree, discuss, dispel, display,
-dispute, divulge, editorialize, educate, elaborate, email, embellish, emphasize,
-endorse, ensure, envision, establish, estimate, exclaim, exhibit, explain,
-expose, expostulate, express, fax, forecast, foretell, gab, get_around, get_out,
-go_around, gossip, grant, grouse, guarantee, gush, hazard, hint, hold, hush_up,
-impart, imply, indicate, indict, insinuate, insist, intercept, interject,
-intimate, jest, joke, josh, lay_out, leak, lecture, log, maintain, mark,
-mention, moralize, narrate, note, object, obsess, omit, opine, overemphasize,
-pester, philosophize, phone, picture, pinpoint, post, praise, preach, predict,
-prejudge, presume, proclaim, profess, pronounce, prophesy, protest, publicize,
-publish, put_about, put_across, put_in, quarrel, question, quip, quote, radio,
-ramble, rant, rationalize, rave, read, read_out, reaffirm, reassert, recall,
-recant, recap, recite, record, reflect, reiterate, reject, relate, relay,
-remark, reminisce, repeat, reply, report, represent, repress, research, respond,
-restate, retort, say, scribble, select, showcase, signify, simulate, sketch,
-snitch, soliloquize, specify, spell_out, spout, state, submit, suggest,
-summarize, tease, telegraph, test, testify, throw_in, tout, tweet, type,
-uncover, underestimate, underline, underscore, update, uphold, utter, venture,
-verbalize, videotape, voice, volunteer, wager, warrant, write.
+comment, communicate, compute, concur, contend, contest, convey, correct,
+corroborate, counter, cry_out, debate, deceive, declaim, declare, denounce,
+deny, depict, describe, disagree, discuss, dispel, display, dispute, divulge,
+editorialize, educate, elaborate, email, embellish, emphasize, endorse, ensure,
+envision, establish, estimate, exclaim, exhibit, explain, expose, expostulate,
+express, fax, forecast, foretell, gab, get_around, get_out, go_around, gossip,
+grant, grouse, guarantee, gush, hazard, hint, hold, hush_up, impart, imply,
+indicate, indict, insinuate, insist, intercept, interject, intimate, jest, joke,
+josh, lay_out, leak, lecture, log, maintain, mark, mention, moralize, narrate,
+note, object, obsess, omit, opine, overemphasize, pester, philosophize, phone,
+picture, pinpoint, post, praise, preach, predict, prejudge, presume, proclaim,
+profess, pronounce, prophesy, protest, publicize, publish, put_about,
+put_across, put_in, quarrel, question, quip, quote, radio, ramble, rant,
+rationalize, rave, read, read_out, reaffirm, reassert, recall, recant, recap,
+recite, record, reflect, reiterate, reject, relate, relay, remark, reminisce,
+repeat, reply, report, represent, repress, research, respond, restate, retort,
+say, scribble, select, showcase, signify, simulate, sketch, snitch, soliloquize,
+specify, spell_out, spout, state, submit, suggest, summarize, tease, telegraph,
+test, testify, throw_in, tout, tweet, type, uncover, underestimate, underline,
+underscore, update, uphold, utter, venture, verbalize, videotape, voice,
+volunteer, wager, warrant, write.
 
 Three subclasses are listed after the class: confess verbs (§4.1.1), lie verbs
 (§4.1.2) and manner-of-speaking verbs (§4.1.3). Their members are say verbs too.
@@ -540,7 +540,7 @@ These verbs do not participate in the following alternations:
 
 - Interrogative complement (majority): \**She said whether he was late.*
 - Recipient alternation (majority): \**She said him that he was late.*
-- Raising alternation: \**She seemed to have said.*
+- Raising alternation in the active. Some members raise in the passive (*He was said to be ill*; §14).
 - Factive passive: \**He was said that he was late (as experiencer passive).*
 - Pro-complement alternation: \**She said so (as pro-complement substitution).*
 
@@ -551,11 +551,11 @@ These verbs do not participate in the following alternations:
 *A subclass of the say verbs.*
 
 **Members of this class:** acknowledge, admit, apologize, approve, bear_out,
-blame, bless, bring_home, chastise, come_clean, conceal, confirm, congratulate,
-console, consult, contact, depose, detail, disapprove, disclose, document,
-fess_up, flaunt, forgive, gasp, give_away, grimace, inform, insult, let_on,
-let_out, let_slip, notify, own, own_up, pity, point_out, prove, reveal, rouse,
-share, show, stress, weep, whine.
+blame, bless, bring_home, chastise, come_clean, conceal, concede, confess,
+confirm, congratulate, console, consult, contact, depose, detail, disapprove,
+disclose, document, fess_up, flaunt, forgive, gasp, give_away, grimace, inform,
+insult, let_on, let_out, let_slip, notify, own, own_up, pity, point_out, prove,
+reveal, rouse, share, show, stress, weep, whine.
 
 *(Corresponds to Levin §37.10 / VerbNet confess-37.10.)*
 
@@ -595,7 +595,7 @@ These verbs participate in the following alternations:
 These verbs do not participate in the following alternations:
 
 - Interrogative complement (majority): \**She admitted whether she had been wrong.*
-- Raising alternation: \**She admitted to have been wrong (as raising).*
+- Raising alternation in the active: \**She admitted to have been wrong (as raising).* Some members raise in the passive (*He was acknowledged to be wrong*; §14).
 - Pro-complement alternation: \**She admitted so.*
 - Factive passive (majority): \**She was admitted that she had been wrong.*
 
@@ -873,17 +873,19 @@ predicate conveys the speaker's or narrator's epistemic stance toward an embedde
 proposition, typically based on perceptual, inferential, or textual evidence.
 These predicates are non-factive: *It seems that p* does not entail *p*.
 
-Seem verbs are uniquely defined in this inventory by the **raising alternation**:
+Seem verbs are defined in this inventory by the **raising alternation** in the active:
 the subject of the finite complement can be raised to become the matrix subject,
 with the embedded predicate reduced to an infinitive:
 
 > It seems [that he is ill].  →  He seems [to be ill].  
 > It turned out [that she was wrong].  →  She turned out [to be wrong].
 
-This alternation is exclusively available to these predicates among all
-clause-embedding predicates in this inventory. The impossibility of raising with
-cognitive or emotive predicates (*\*He knew to be there / \*She regretted to have
-lied*) is a sharp diagnostic for the raising-evidential class.
+In the active this alternation is available to these predicates and a few others
+(*prove*, *continue*). The impossibility of active raising with cognitive or emotive
+predicates (*\*He knew to be there / \*She regretted to have lied*) is a sharp
+diagnostic for the raising-evidential class. Verbs with a subject of their own may
+raise in the passive (*He was known to be there*; §14 of `alternations.md`), which
+the raising column also records.
 
 The matrix subject in the finite construction is invariably expletive *it*,
 confirming that the predicate assigns no semantic role to a matrix-subject argument.
@@ -982,7 +984,7 @@ These verbs participate in the following alternations:
 
 These verbs do not participate in the following alternations:
 
-- Raising alternation: \**She noticed to be nervous.*
+- Raising alternation in the active: \**She noticed to be nervous.* Some members raise in the passive (*He was seen to be nervous*; §14).
 - Recipient alternation: \**She noticed him that he was nervous.*
 - Quotative alternation: \**She saw 'He was nervous.'*
 - Factive passive: \**He was seen that he was nervous (as experiencer passive).*
@@ -1041,14 +1043,14 @@ These verbs do not participate in the following alternations:
 | Class | Factive | Responsive | Gerund | Quotative | Raising | Extraposition | Factive Passive | Pro-Comp | Stative |
 |---|---|---|---|---|---|---|---|---|---|
 | Comprehend (§1.1) | yes | yes | — | — | partial | — | — | — | yes |
-| Discover (§1.2) | semi | yes | — | — | — | — | — | — | no |
-| Conjecture (§1.3) | no | no | partial | — | — | — | — | **yes** | yes |
+| Discover (§1.2) | semi | yes | — | — | passive, partial | — | — | — | no |
+| Conjecture (§1.3) | no | no | partial | — | passive, partial | — | — | **yes** | yes |
 | Imagine (§1.4) | counter | no | partial | — | — | — | — | — | yes |
 | Regret (§2.1) | yes | — | **yes** | — | — | — | — | — | yes |
 | – Emotive adjectives (§2.1.1) | yes | — | with a preposition | — | — | — | n/a | — | yes |
 | Fear (§2.2) | no | — | partial | — | — | — | — | — | yes |
 | Amuse (§3.1) | yes | — | — | — | — | **yes** | **yes** | — | yes |
-| Say (§4.1) | no | partial | partial | **yes** | — | — | — | — | yes |
+| Say (§4.1) | no | partial | partial | **yes** | passive, partial | — | — | — | yes |
 | – Confess (§4.1.1) | yes | — | partial | partial | — | — | — | — | yes |
 | – Lie (§4.1.2) | counter | — | — | — | — | — | — | — | yes |
 | – Manner of speaking (§4.1.3) | no | — | — | **yes** | — | — | — | — | no |
@@ -1056,7 +1058,7 @@ These verbs do not participate in the following alternations:
 | Want (§5.1) | no | — | — | — | — | — | — | — | yes |
 | Order (§6.1) | no | — | — | partial | — | — | — | — | yes |
 | Seem (§7.1) | no | — | — | — | **yes** | **yes** | — | — | yes |
-| See (§8.1) | semi | **yes** | — | — | — | — | — | — | mixed |
+| See (§8.1) | semi | **yes** | — | — | passive, partial | — | — | — | mixed |
 | Manage (§9.1) | impl. | — | — | — | — | — | — | — | no |
 
 *Boldface indicates a defining or uniquely diagnostic property for the class.*

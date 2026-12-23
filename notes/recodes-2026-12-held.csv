@@ -1,0 +1,6 @@
+verb,feature,coded,models_say,why_held,opus,sonnet,haiku,sentence
+resolve,ecm,0,1,the frame tests the adjectival passive (He was resolved to leave),6.0,6.0,6.0,He was resolved [to leave].
+be_doubtful,extraposition,0,1,"It was doubtful that… is another sense (uncertain, not doubting)",6.0,7.0,6.0,It was doubtful [that he had left].
+be_suspicious,extraposition,0,1,It was suspicious that… is another sense (arousing suspicion),7.0,6.0,6.0,It was suspicious [that he had left].
+guess,neg_raising,1,0,a neg-raiser in some varieties (I don't guess so),2.0,1.0,2.0,She didn’t guess that he’d come ≈ She guessed that he wouldn’t come.
+move,subjunctive_comp,1,0,parliamentary move takes the subjunctive (I move that the meeting be adjourned),2.0,1.0,2.0,She was moved [that he leave].

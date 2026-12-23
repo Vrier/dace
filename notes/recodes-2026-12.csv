@@ -1,0 +1,195 @@
+verb,feature,old,new,basis,opus,sonnet,haiku,sentence
+be_certain,comp_exclamative,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She was certain [what a linguist he is].
+be_convinced,comp_exclamative,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She was convinced [what a linguist he is].
+conclude,comp_exclamative,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She concluded [what a linguist he is].
+watch,comp_exclamative,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,She watched [what a linguist he is].
+exclaim,comp_exclamative,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She exclaimed [what a linguist he is].
+tell,comp_exclamative,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She told him [what a linguist he is].
+be_anxious,comp_for_to,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was anxious [for him to leave].
+be_happy,comp_for_to,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was happy [for him to leave].
+be_impatient,comp_for_to,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was impatient [for him to leave].
+be_keen,comp_for_to,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,She was keen [for him to leave].
+intend,comp_for_to,0,1,all three models at 6 or 7 (run 3),7.0,6.0,7.0,She intended [for him to leave].
+plan,comp_for_to,0,1,all three models at 6 or 7 (run 3),6.0,7.0,6.0,She planned [for him to leave].
+plead,comp_for_to,0,1,all three models at 6 or 7 (run 3),7.0,6.0,6.0,She pleaded [for him to leave].
+advise,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She advised [him a fool].
+alert,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She alerted [him a fool].
+approve,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,1.0,She approved [him a fool].
+authorize,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She authorized [him a fool].
+bet,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She bet [him a fool].
+challenge,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She challenged [him a fool].
+charge,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She charged [him a fool].
+consult,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She consulted [him a fool].
+contact,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She contacted [him a fool].
+convince,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She convinced [him a fool].
+deceive,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She deceived [him a fool].
+dictate,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She dictated [him a fool].
+educate,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She educated [him a fool].
+email,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She emailed [him a fool].
+fax,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She faxed [him a fool].
+identify,comp_small_clause,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She identified [him a fool].
+implore,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She implored [him a fool].
+inform,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She informed [him a fool].
+instruct,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She instructed [him a fool].
+lecture,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She lectured [him a fool].
+like,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She liked [him a fool].
+mislead,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She misled [him a fool].
+notify,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She notified [him a fool].
+persuade,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She persuaded [him a fool].
+point_out,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She pointed out [him a fool].
+promise,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She promised [him a fool].
+propose,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She proposed [him a fool].
+radio,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She radioed [him a fool].
+remind,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She reminded [him a fool].
+signal,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She signalled [him a fool].
+specify,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She specified [him a fool].
+stress,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She stressed [him a fool].
+trick,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She tricked [him a fool].
+trust,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She trusted [him a fool].
+tweet,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,1.0,She tweeted [him a fool].
+volunteer,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She volunteered [him a fool].
+wager,comp_small_clause,1,0,all three models at 1 or 2 (run 3),1.0,2.0,1.0,She wagered [him a fool].
+will,comp_small_clause,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,She willed [him a fool].
+adjudge,comp_small_clause,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She adjudged [him a fool].
+consider,comp_small_clause,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,She considered [him a fool].
+declare,comp_small_clause,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,She declared [him a fool].
+deem,comp_small_clause,0,1,all three models at 6 or 7 (run 3),7.0,6.0,7.0,She deemed [him a fool].
+judge,comp_small_clause,0,1,all three models at 6 or 7 (run 3),6.0,6.0,7.0,She judged [him a fool].
+proclaim,comp_small_clause,0,1,all three models at 6 or 7 (run 3),7.0,6.0,7.0,She proclaimed [him a fool].
+pronounce,comp_small_clause,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She pronounced [him a fool].
+prove,comp_small_clause,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She proved [him a fool].
+think,comp_small_clause,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She thought [him a fool].
+clear,direct_speech,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,"“He was late,” she cleared."
+intercept,direct_speech,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,"“He was late,” she intercepted."
+unveil,direct_speech,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,"“He was late,” she unveiled."
+argue,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,"“He was late,” she argued."
+assure,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“The meeting is cancelled,” she assured him."
+charge,direct_speech,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,"“He was late,” she charged."
+conclude,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she concluded."
+confirm,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,"“He was late,” she confirmed."
+direct,direct_speech,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,"“Leave at once,” she directed."
+exhort,direct_speech,0,1,all three models at 6 or 7 (run 3),6.0,6.0,7.0,"“Leave at once,” she exhorted."
+fume,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she fumed."
+fuss,direct_speech,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,"“He was late,” she fussed."
+marvel,direct_speech,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,"“He was late,” she marvelled."
+mumble,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she mumbled."
+muse,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she mused."
+remind,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“The meeting is cancelled,” she reminded him."
+repeat,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,"“He was late,” she repeated."
+reveal,direct_speech,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,"“He was late,” she revealed."
+scoff,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,"“He was late,” she scoffed."
+sigh,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she sighed."
+tell,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,"“The meeting is cancelled,” she told him."
+think,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she thought."
+tweet,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she tweeted."
+type,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,6.0,6.0,"“He was late,” she typed."
+volunteer,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,"“He was late,” she volunteered."
+write,direct_speech,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,"“He was late,” she wrote."
+confide,ditransitive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She confided him [that he had left].
+get_across,ditransitive,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She got him across [that he had left].
+request,ditransitive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She requested him [that he should leave].
+swear,ditransitive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She swore him [that he had left].
+bet,ditransitive,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She bet him [that he had left].
+hear,ecm,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She heard [there to be a problem].
+watch,ecm,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She watched [there to be a problem].
+witness,ecm,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She witnessed [there to be a problem].
+be_fortunate,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,It was fortunate [that he had left].
+be_lucky,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,It was lucky [that he had left].
+be_sad,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,It was sad [that he had left].
+bother,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,It bothered her [that he had left].
+disappoint,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,It disappointed her [that he had left].
+freak_out,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,It freaked her out [that he had left].
+grieve,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,6.0,7.0,It grieved her [that he had left].
+reassure,extraposition,0,1,all three models at 6 or 7 (run 3),6.0,7.0,6.0,It reassured him [that the meeting was cancelled].
+relieve,extraposition,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,It relieved her [that he had left].
+worry,extraposition,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,It worried her [that he had left].
+absorb,factive_passive,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She was absorbed [that he had left].
+calm,factive_passive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,She was calmed [that he had left].
+captivate,factive_passive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She was captivated [that he had left].
+catch,factive_passive,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She was caught [that he had left].
+galvanize,factive_passive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,She was galvanized [that he had left].
+get,factive_passive,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She was got [that he had left].
+jade,factive_passive,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,She was jaded [that he had left].
+respect,factive_passive,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She was respected [that he had left].
+smell,factive_passive,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,She was smelled [that he had left].
+bother,factive_passive,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,She was bothered [that he had left].
+disappoint,factive_passive,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was disappointed [that he had left].
+freak_out,factive_passive,0,1,all three models at 6 or 7 (run 3),7.0,6.0,6.0,She was freaked out [that he had left].
+relieve,factive_passive,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,She was relieved [that he had left].
+worry,factive_passive,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was worried [that he had left].
+conjecture,neg_raising,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She didn’t conjecture that he’d come ≈ She conjectured that he wouldn’t come.
+make_out,neg_raising,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She didn’t make out that he’d come ≈ She made out that he wouldn’t come.
+reason,neg_raising,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,She didn’t reason that he’d come ≈ She reasoned that he wouldn’t come.
+daydream,npi_licenser,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,She daydreamed [that anyone left].
+feign,npi_licenser,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,She feigned [that anyone left].
+lie,npi_licenser,1,0,all three models at 1 or 2 (run 3),2.0,1.0,2.0,She lied [that anyone left].
+appall,npi_licenser,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She was appalled [that anyone left].
+be_amazed,npi_licenser,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She was amazed [that anyone left].
+be_astonished,npi_licenser,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She was astonished [that anyone left].
+be_surprised,npi_licenser,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She was surprised [that anyone left].
+shock,npi_licenser,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,She was shocked [that anyone left].
+surprise,npi_licenser,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was surprised [that anyone left].
+assess,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,1.0,2.0,Had he left? — She assessed so.
+be_confident,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,Had he left? — She was confident so.
+be_skeptical,pro_complement,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,Had he left? — She was skeptical so.
+be_uncertain,pro_complement,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,Had he left? — She was uncertain so.
+consider,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,Had he left? — She considered so.
+credit,pro_complement,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,Had he left? — She credited so.
+disbelieve,pro_complement,1,0,all three models at 1 or 2 (run 3),1.0,1.0,2.0,Had he left? — She disbelieved so.
+gauge,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,Had he left? — She gauged so.
+hallucinate,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,1.0,1.0,Had he left? — She hallucinated so.
+make_out,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,Had he left? — She made out so.
+muse,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,Had he left? — She mused so.
+posit,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,Had he left? — She posited so.
+recollect,pro_complement,1,0,all three models at 1 or 2 (run 3),2.0,2.0,2.0,Had he left? — She recollected so.
+rediscover,pro_complement,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,Had he left? — She rediscovered so.
+visualize,pro_complement,1,0,all three models at 1 or 2 (run 3),1.0,2.0,2.0,Had he left? — She visualized so.
+appear,pro_complement,0,1,all three models at 6 or 7 (run 3),7.0,6.0,6.0,Was he ill? — It appeared so.
+imagine,pro_complement,0,1,all three models at 6 or 7 (run 3),6.0,6.0,6.0,Had he left? — She imagined so.
+presume,pro_complement,0,1,all three models at 6 or 7 (run 3),7.0,6.0,6.0,Had he left? — She presumed so.
+say,pro_complement,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,Had he left? — She said so.
+seem,pro_complement,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,Was he ill? — It seemed so.
+tell,pro_complement,0,1,all three models at 6 or 7 (run 3),6.0,6.0,7.0,Had he left? — She told him so.
+be_probable,raising,1,0,all three models at 1 or 2 (run 3),2.0,2.0,1.0,There was probable to be a problem.
+follow,raising,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,There followed to be a problem.
+mean,raising,1,0,all three models at 1 or 2 (run 3),1.0,1.0,1.0,There meant to be a problem.
+continue,raising,0,1,all three models at 6 or 7 (run 3),7.0,7.0,7.0,There continued to be a problem.
+force,subjunctive_comp,1,0,all three models at 1 or 2 (run 3),2.0,1.0,2.0,She forced [that he leave].
+be_adamant,subjunctive_comp,0,1,all three models at 6 or 7 (run 3),7.0,6.0,6.0,She was adamant [that he leave].
+be_insistent,subjunctive_comp,0,1,all three models at 6 or 7 (run 3),7.0,7.0,6.0,She was insistent [that he leave].
+acknowledge,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+allege,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+assume,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+believe,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+claim,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+consider,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+declare,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+deem,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+discover,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+estimate,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+expect,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+feel,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+find,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+hold,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+judge,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+know,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+predict,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+presume,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+reckon,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+report,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+say,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+see,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+show,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+suppose,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+suspect,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+think,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+understand,raising,0,1,raises in the passive (Postal 1974); the column covers the passive since 23 Dec 2026; not rated yet,,,,There was … to be a problem.
+prove,raising,0,1,raises in the active; models 7 (median) on There proved to be a problem,,,,There proved to be a problem.
+be_angry,factivity,non-factive,factive,"Thomas, 23 Dec 2026: these are factive",,,,
+be_angry,veridicality,non-veridical,veridical,"Thomas, 23 Dec 2026: these are factive",,,,
+be_furious,factivity,non-factive,factive,"Thomas, 23 Dec 2026: these are factive",,,,
+be_furious,veridicality,non-veridical,veridical,"Thomas, 23 Dec 2026: these are factive",,,,
+be_jealous,factivity,non-factive,factive,"Thomas, 23 Dec 2026: these are factive",,,,
+be_jealous,veridicality,non-veridical,veridical,"Thomas, 23 Dec 2026: these are factive",,,,
+be_mad,factivity,non-factive,factive,"Thomas, 23 Dec 2026: these are factive",,,,
+be_mad,veridicality,non-veridical,veridical,"Thomas, 23 Dec 2026: these are factive",,,,

@@ -17,7 +17,7 @@ First passes by Claude, built on branch `round2-fixes`. Strike or move anything;
 
 - 21 were Regret members already: be annoyed, be ashamed, be delighted, be disappointed, be excited, be glad, be happy, be horrified, be hurt, be irritated, be outraged, be pleased, be proud, be relieved, be sad, be satisfied, be sorry, be surprised, be thankful, be thrilled, be upset.
 - 47 were unclassified (all coded factive): be abashed, be aggrieved, be aghast, be amazed, be apoplectic, be appalled, be appreciative, be astonished, be astounded, be awed, be bemused, be bewildered, be bitter, be depressed, be disgruntled, be disgusted, be dismayed, be displeased, be distraught, be ecstatic, be elated, be embarrassed, be euphoric, be exhilarated, be flabbergasted, be frantic, be gleeful, be gratified, be heartbroken, be heartsick, be indignant, be irate, be joyful, be jubilant, be livid, be overjoyed, be pained, be peeved, be pissed, be puzzled, be regretful, be resentful, be shocked, be unfazed, be unhappy, be unimpressed, be unsurprised.
-- Not moved: *be angry, be furious, be mad, be jealous* stay with Fear, because they are coded non-factive. If that coding is wrong they belong here.
+- Added on 23 Dec 2026, after Thomas judged them factive: *be angry, be furious, be mad, be jealous* (from Fear; recoded factive and veridical). The subclass has 72.
 
 **Unclassified to Say: 29.** add in, blurt, burst out, call out, chime in, concur, correct, counter, cry out, editorialize, expostulate, grouse, hazard, impart, josh, overemphasize, philosophize, pronounce, put in, ramble, read out, recite, reflect, relay, soliloquize, telegraph, throw in, tout, verbalize.
 
@@ -25,7 +25,7 @@ First passes by Claude, built on branch `round2-fixes`. Strike or move anything;
 
 **Still unclassified: 120.** Among them the gesture verbs (*gesticulate, gesture, sign, wave*), *cite, criticize, unveil*, and the adjectives of insistence (*be adamant, be emphatic, be insistent, be steadfast, be vehement*).
 
-**Noticed, not changed:** *confess* and *concede* are listed with the Say verbs, outside the Confess subclass.
+**Changed on 23 Dec 2026 (Thomas):** *confess* and *concede* moved from Say into the Confess subclass (47). *confess* is still coded non-factive.
 
 ## 2. Frames
 

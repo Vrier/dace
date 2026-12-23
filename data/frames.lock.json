@@ -333,6 +333,7 @@
   "raising:desid": {"v":1,"hash":"af4fa912a4cf","retired":true},
   "raising:dir": {"v":1,"hash":"36340c10766d","retired":true},
   "raising:impl": {"v":1,"hash":"5a7e46e64c48","retired":true},
+  "raising:passive": {"v":1,"hash":"da52b55001cc"},
   "raising:percep": {"v":1,"hash":"6f3416d98a3b","retired":true},
   "raising:psych": {"v":2,"hash":"da52b55001cc","retired":true},
   "raising:raise": {"v":1,"hash":"b61a2f825dfe","retired":true},

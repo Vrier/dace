@@ -667,8 +667,8 @@ subjects, which lack independent reference:
 > (27) a.  It seems that there is a problem.  →  There seems to be a problem.  
 >      b.  It seems that the cat is out of the bag.  →  The cat seems to be out of the bag.
 
-The raising alternation is not available to any other class in this inventory.
-Cognitive and emotive predicates do not raise:
+Predicates with an agent or experiencer subject of their own do not raise in the
+active:
 
 > (28) a.  She knew that he was ill.  
 >      b.  \*He knew to be ill.  *(ungrammatical as raising)*
@@ -676,8 +676,26 @@ Cognitive and emotive predicates do not raise:
 > (29) a.  She regretted that he was late.  
 >      b.  \*He regretted to be late.  *(ungrammatical as raising)*
 
-**Participating classes:** raising evidential (§7.1) exclusively; *be_certain*
-and *be_sure* (§1.1) participate marginally (*She is certain to win*).
+Many of them raise in the passive, where no such subject is left (Postal 1974,
+*On Raising*, MIT Press):
+
+> (29′) a.  It is said [that he is ill].  →  He is said [to be ill].  
+>       b.  There was believed to be a problem.  
+>       c.  \*There was regretted to be a problem.
+
+The column covers both since December 2026. Passive raising is the passive of
+the ECM frame (§2: *They believed him to be ill*), and it reaches further: *say*,
+*allege* and *think* raise in the passive though they are poor in the active ECM
+frame (\**They said him to be ill*).
+
+**Participating classes:** raising evidential (§7.1) in the active, with *prove*
+and *continue*; *be_certain*, *be_sure* and *be_likely* (*She is certain to win*);
+in the passive, the conjecture verbs (§1.3) and many say verbs (§4.1).
+
+**Tested on:** *There [VERB]-ed to be a problem* for the raising and implicative
+tables and four verbs that raise in the active (*prove, continue, fail, figure*);
+*There was [VERB]-ed to be a problem* for every other verb; *There was [ADJ] to be a
+problem* for adjectives. Not applicable to the psych-causative and tell tables.
 
 ---
 

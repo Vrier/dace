@@ -214,7 +214,7 @@ window.DACE_IRREGULAR = {
   go: ["went", "gone"], hear: ["heard", "heard"], hold: ["held", "held"], hurt: ["hurt", "hurt"],
   know: ["knew", "known"], lay: ["laid", "laid"], let: ["let", "let"], lie: ["lied", "lied"],
   make: ["made", "made"], mean: ["meant", "meant"], mislead: ["misled", "misled"], overhear: ["overheard", "overheard"],
-  put: ["put", "put"], read: ["read", "read"], say: ["said", "said"], see: ["saw", "seen"],
+  put: ["put", "put"], read: ["read", "read"], say: ["said", "said"], see: ["saw", "seen"], show: ["showed", "shown"],
   sing: ["sang", "sung"], sink: ["sank", "sunk"], spellbind: ["spellbound", "spellbound"], stand: ["stood", "stood"],
   swear: ["swore", "sworn"], take: ["took", "taken"], teach: ["taught", "taught"], tell: ["told", "told"],
   think: ["thought", "thought"], throw: ["threw", "thrown"], understand: ["understood", "understood"],
@@ -589,6 +589,14 @@ window.DACE_FRAMES.copular = {
 // table have no object, or test for one (the ditransitive).
 window.DACE_NO_ADDRESSEE = new Set(["advocate", "decree", "demand", "dictate", "mandate", "negotiate", "ordain", "plead", "prescribe", "propose", "recommend", "rule", "stipulate", "vote"]);
 window.DACE_FRAMES.dir_bare = { comp_inf: "She [VD] [to leave].", comp_wh_inf: "She [VD] [who to invite]." };
+// Raising (§14) covers the passive since Dec 2026: a verb whose subject is an agent or
+// experiencer cannot raise in the active (*There said to be a problem), but many raise
+// when passive (There was said to be a problem). So outside the raising and implicative
+// tables the raising card is the passive one, except for the few verbs that raise in the
+// active (There proved / continued to be a problem).
+window.DACE_ACTIVE_RAISING = new Set(["continue", "fail", "figure", "prove"]);
+window.DACE_PASSIVE_RAISING_TABLES = new Set(["base", "cog", "say", "dir", "desid", "percep"]);
+window.DACE_FRAMES.passive = { raising: "There was [VN] to be a problem." };
 // Extraposition from object position (DACE_OBJECT_EXTRAPOSING)
 window.DACE_FRAMES.objx = { extraposition: "She [VD] it [that he had left]." };
 window.DACE_FRAMES.objx_neg = { extraposition: "She couldn\u2019t [V] it [that he had left]." };
@@ -634,6 +642,9 @@ function daceFrameSourceOf(fk, levinClass, display) {
     const t = DACE_FRAMES.copular[fk];
     // the frames with the adjective's preposition are n/a for an adjective that has none
     return { item: fk + ":copular", tmpl: t && t.includes("[P]") && !window.daceAdjPrep(display) ? null : t };
+  }
+  if (fk === "raising" && DACE_PASSIVE_RAISING_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_ACTIVE_RAISING.has(display.replace(/ /g, "_"))) {
+    return { item: "raising:passive", tmpl: DACE_FRAMES.passive.raising };
   }
   if (frameType === "dir" && fk in DACE_FRAMES.dir_bare && DACE_NO_ADDRESSEE.has(display.replace(/ /g, "_"))) {
     return { item: fk + ":dir_bare", tmpl: DACE_FRAMES.dir_bare[fk] };

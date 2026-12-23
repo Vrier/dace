@@ -74,8 +74,8 @@ window.DACE_FEATURES = {
     def: "Alternates a clausal subject with an expletive-<i>it</i> matrix.", eg: "It surprised me that she came." ,
     test: "<em>It [VERB]-ed her [that he had come].</em> — expletive <i>it</i> subject; clausal subject extraposed." },
   raising:          { label: "Raising",              group: "B", sec: 14, url: ALT + "#14-the-raising-alternation",
-    def: "Subject-to-subject raising — impersonal vs. raised-subject frame.", eg: "It seems he left / He seems to have left." ,
-    test: "<em>He [VERB]s [to be ill].</em> — raised subject; also: <em>There [VERB]s to be a problem.</em>" },
+    def: "Subject-to-subject raising: the subject belongs to the infinitive, not to the predicate. In the active for <i>seem</i>-type predicates, in the passive for verbs with a subject of their own.", eg: "He seems to have left. / He is said to have left." ,
+    test: "<em>There [VERB]ed to be a problem.</em> — expletive subject, active; for a verb with an agent or experiencer subject, the passive: <em>There was [VERB]ed to be a problem.</em>" },
   ditransitive:     { label: "Ditransitive",         group: "B", sec: 15, url: ALT + "#15-the-recipient-ditransitive-alternation",
     def: "Takes an optional/obligatory recipient NP before the clause.", eg: "She told me that he left." ,
     test: "<em>She [VERB]-ed him [that he should leave].</em> — recipient NP between verb and clause." },
@@ -384,7 +384,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#211-emotive-adjectives-factive",
     def: "A subclass of the regret verbs: adjectives of emotional reaction to a fact (be glad, be shocked, be furious). The experiencer is the subject and the complement is presupposed true.",
     levin: "No Levin class; the adjectival counterparts of Levin §31.2 admire verbs",
-    members: ["be_abashed","be_aggrieved","be_aghast","be_amazed","be_annoyed","be_apoplectic","be_appalled","be_appreciative","be_ashamed","be_astonished","be_astounded","be_awed","be_bemused","be_bewildered","be_bitter","be_delighted","be_depressed","be_disappointed","be_disgruntled","be_disgusted","be_dismayed","be_displeased","be_distraught","be_ecstatic","be_elated","be_embarrassed","be_euphoric","be_excited","be_exhilarated","be_flabbergasted","be_frantic","be_glad","be_gleeful","be_gratified","be_happy","be_heartbroken","be_heartsick","be_horrified","be_hurt","be_indignant","be_irate","be_irritated","be_joyful","be_jubilant","be_livid","be_outraged","be_overjoyed","be_pained","be_peeved","be_pissed","be_pleased","be_proud","be_puzzled","be_regretful","be_relieved","be_resentful","be_sad","be_satisfied","be_shocked","be_sorry","be_surprised","be_thankful","be_thrilled","be_unfazed","be_unhappy","be_unimpressed","be_unsurprised","be_upset"] },
+    members: ["be_abashed","be_aggrieved","be_aghast","be_amazed","be_angry","be_annoyed","be_apoplectic","be_appalled","be_appreciative","be_ashamed","be_astonished","be_astounded","be_awed","be_bemused","be_bewildered","be_bitter","be_delighted","be_depressed","be_disappointed","be_disgruntled","be_disgusted","be_dismayed","be_displeased","be_distraught","be_ecstatic","be_elated","be_embarrassed","be_euphoric","be_excited","be_exhilarated","be_flabbergasted","be_frantic","be_furious","be_glad","be_gleeful","be_gratified","be_happy","be_heartbroken","be_heartsick","be_horrified","be_hurt","be_indignant","be_irate","be_irritated","be_jealous","be_joyful","be_jubilant","be_livid","be_mad","be_outraged","be_overjoyed","be_pained","be_peeved","be_pissed","be_pleased","be_proud","be_puzzled","be_regretful","be_relieved","be_resentful","be_sad","be_satisfied","be_shocked","be_sorry","be_surprised","be_thankful","be_thrilled","be_unfazed","be_unhappy","be_unimpressed","be_unsurprised","be_upset"] },
 
   "2.2": { label: "Fear", sec: "§2.2", short: "Fear (2.2)",
     fullName: "Fear Verbs (Non-Factive Emotive)",
@@ -392,7 +392,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#22-fear-verbs-non-factive-emotive",
     def: "Non-factive subject-experiencer emotive verbs. The subject has a prospective or evaluatively uncommitted affective attitude toward a proposition that may not obtain.",
     levin: "Levin §31.2 (non-factive subset)",
-    members: ["agonize","be_afraid","be_angry","be_furious","be_jealous","be_mad","be_worried","celebrate","complain","cringe","despair","disdain","disregard","dread","fear","fret","fume","grieve","moan","pray","scoff","sigh","worry"] },
+    members: ["agonize","be_afraid","be_worried","celebrate","complain","cringe","despair","disdain","disregard","dread","fear","fret","fume","grieve","moan","pray","scoff","sigh","worry"] },
 
   "3.1": { label: "Amuse", sec: "§3.1", short: "Amuse (3.1)",
     fullName: "Amuse Verbs (Psych Causative)",
@@ -416,7 +416,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#41-say-verbs-assertive-report",
     def: "Non-factive assertive communicative verbs. A speaking agent communicates propositional content. Largest class. Diagnostic: quotative alternation (direct speech).",
     levin: "Levin §37.7 / VerbNet say-37.7",
-    members: ["add","add_in","address","adjudge","admonish","advertise","affirm","agree","allege","announce","answer","argue","articulate","assert","asseverate","attest","authorize","aver","avow","beam","bet","bicker","bitch","blog","blurt","blurt_out","boast","brag","bring_up","broadcast","burst_out","call_out","certify","challenge","charge","chide","chime_in","choke_out","chronicle","circulate","claim","clarify","comment","communicate","compute","concede","concur","confess","contend","contest","convey","correct","corroborate","counter","cry_out","debate","deceive","declaim","declare","denounce","deny","depict","describe","disagree","discuss","dispel","display","dispute","divulge","editorialize","educate","elaborate","email","embellish","emphasize","endorse","ensure","envision","establish","estimate","exclaim","exhibit","explain","expose","expostulate","express","fax","forecast","foretell","gab","get_around","get_out","go_around","gossip","grant","grouse","guarantee","gush","hazard","hint","hold","hush_up","impart","imply","indicate","indict","insinuate","insist","intercept","interject","intimate","jest","joke","josh","lay_out","leak","lecture","log","maintain","mark","mention","moralize","narrate","note","object","obsess","omit","opine","overemphasize","pester","philosophize","phone","picture","pinpoint","post","praise","preach","predict","prejudge","presume","proclaim","profess","pronounce","prophesy","protest","publicize","publish","put_about","put_across","put_in","quarrel","question","quip","quote","radio","ramble","rant","rationalize","rave","read","read_out","reaffirm","reassert","recall","recant","recap","recite","record","reflect","reiterate","reject","relate","relay","remark","reminisce","repeat","reply","report","represent","repress","research","respond","restate","retort","say","scribble","select","showcase","signify","simulate","sketch","snitch","soliloquize","specify","spell_out","spout","state","submit","suggest","summarize","tease","telegraph","test","testify","throw_in","tout","tweet","type","uncover","underestimate","underline","underscore","update","uphold","utter","venture","verbalize","videotape","voice","volunteer","wager","warrant","write"] },
+    members: ["add","add_in","address","adjudge","admonish","advertise","affirm","agree","allege","announce","answer","argue","articulate","assert","asseverate","attest","authorize","aver","avow","beam","bet","bicker","bitch","blog","blurt","blurt_out","boast","brag","bring_up","broadcast","burst_out","call_out","certify","challenge","charge","chide","chime_in","choke_out","chronicle","circulate","claim","clarify","comment","communicate","compute","concur","contend","contest","convey","correct","corroborate","counter","cry_out","debate","deceive","declaim","declare","denounce","deny","depict","describe","disagree","discuss","dispel","display","dispute","divulge","editorialize","educate","elaborate","email","embellish","emphasize","endorse","ensure","envision","establish","estimate","exclaim","exhibit","explain","expose","expostulate","express","fax","forecast","foretell","gab","get_around","get_out","go_around","gossip","grant","grouse","guarantee","gush","hazard","hint","hold","hush_up","impart","imply","indicate","indict","insinuate","insist","intercept","interject","intimate","jest","joke","josh","lay_out","leak","lecture","log","maintain","mark","mention","moralize","narrate","note","object","obsess","omit","opine","overemphasize","pester","philosophize","phone","picture","pinpoint","post","praise","preach","predict","prejudge","presume","proclaim","profess","pronounce","prophesy","protest","publicize","publish","put_about","put_across","put_in","quarrel","question","quip","quote","radio","ramble","rant","rationalize","rave","read","read_out","reaffirm","reassert","recall","recant","recap","recite","record","reflect","reiterate","reject","relate","relay","remark","reminisce","repeat","reply","report","represent","repress","research","respond","restate","retort","say","scribble","select","showcase","signify","simulate","sketch","snitch","soliloquize","specify","spell_out","spout","state","submit","suggest","summarize","tease","telegraph","test","testify","throw_in","tout","tweet","type","uncover","underestimate","underline","underscore","update","uphold","utter","venture","verbalize","videotape","voice","volunteer","wager","warrant","write"] },
 
   "4.2": { label: "Tell", sec: "§4.2", short: "Tell (4.2)",
     fullName: "Tell Verbs (Report-To)",
@@ -432,7 +432,7 @@ window.DACE_LEVIN_CLASSES = {
     url: VC_L + "#411-confess-verbs-concessive",
     def: "A subclass of the say verbs: factive communicative verbs. The speaker acknowledges the truth of a proposition — a concession, disclosure, or confirmation. Intersection of communicative and factive.",
     levin: "Levin §37.10 / VerbNet confess-37.10",
-    members: ["acknowledge","admit","apologize","approve","bear_out","blame","bless","bring_home","chastise","come_clean","conceal","confirm","congratulate","console","consult","contact","depose","detail","disapprove","disclose","document","fess_up","flaunt","forgive","gasp","give_away","grimace","inform","insult","let_on","let_out","let_slip","notify","own","own_up","pity","point_out","prove","reveal","rouse","share","show","stress","weep","whine"] },
+    members: ["acknowledge","admit","apologize","approve","bear_out","blame","bless","bring_home","chastise","come_clean","conceal","concede","confess","confirm","congratulate","console","consult","contact","depose","detail","disapprove","disclose","document","fess_up","flaunt","forgive","gasp","give_away","grimace","inform","insult","let_on","let_out","let_slip","notify","own","own_up","pity","point_out","prove","reveal","rouse","share","show","stress","weep","whine"] },
 
   "4.1.2": { label: "Lie", sec: "§4.1.2", short: "Lie (4.1.2)", parent: "4.1",
     fullName: "Lie Verbs (Counter-Factive)",
@@ -906,7 +906,7 @@ window.DACE_IRREGULAR = {
   go: ["went", "gone"], hear: ["heard", "heard"], hold: ["held", "held"], hurt: ["hurt", "hurt"],
   know: ["knew", "known"], lay: ["laid", "laid"], let: ["let", "let"], lie: ["lied", "lied"],
   make: ["made", "made"], mean: ["meant", "meant"], mislead: ["misled", "misled"], overhear: ["overheard", "overheard"],
-  put: ["put", "put"], read: ["read", "read"], say: ["said", "said"], see: ["saw", "seen"],
+  put: ["put", "put"], read: ["read", "read"], say: ["said", "said"], see: ["saw", "seen"], show: ["showed", "shown"],
   sing: ["sang", "sung"], sink: ["sank", "sunk"], spellbind: ["spellbound", "spellbound"], stand: ["stood", "stood"],
   swear: ["swore", "sworn"], take: ["took", "taken"], teach: ["taught", "taught"], tell: ["told", "told"],
   think: ["thought", "thought"], throw: ["threw", "thrown"], understand: ["understood", "understood"],
@@ -1281,6 +1281,14 @@ window.DACE_FRAMES.copular = {
 // table have no object, or test for one (the ditransitive).
 window.DACE_NO_ADDRESSEE = new Set(["advocate", "decree", "demand", "dictate", "mandate", "negotiate", "ordain", "plead", "prescribe", "propose", "recommend", "rule", "stipulate", "vote"]);
 window.DACE_FRAMES.dir_bare = { comp_inf: "She [VD] [to leave].", comp_wh_inf: "She [VD] [who to invite]." };
+// Raising (§14) covers the passive since Dec 2026: a verb whose subject is an agent or
+// experiencer cannot raise in the active (*There said to be a problem), but many raise
+// when passive (There was said to be a problem). So outside the raising and implicative
+// tables the raising card is the passive one, except for the few verbs that raise in the
+// active (There proved / continued to be a problem).
+window.DACE_ACTIVE_RAISING = new Set(["continue", "fail", "figure", "prove"]);
+window.DACE_PASSIVE_RAISING_TABLES = new Set(["base", "cog", "say", "dir", "desid", "percep"]);
+window.DACE_FRAMES.passive = { raising: "There was [VN] to be a problem." };
 // Extraposition from object position (DACE_OBJECT_EXTRAPOSING)
 window.DACE_FRAMES.objx = { extraposition: "She [VD] it [that he had left]." };
 window.DACE_FRAMES.objx_neg = { extraposition: "She couldn\u2019t [V] it [that he had left]." };
@@ -1326,6 +1334,9 @@ function daceFrameSourceOf(fk, levinClass, display) {
     const t = DACE_FRAMES.copular[fk];
     // the frames with the adjective's preposition are n/a for an adjective that has none
     return { item: fk + ":copular", tmpl: t && t.includes("[P]") && !window.daceAdjPrep(display) ? null : t };
+  }
+  if (fk === "raising" && DACE_PASSIVE_RAISING_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_ACTIVE_RAISING.has(display.replace(/ /g, "_"))) {
+    return { item: "raising:passive", tmpl: DACE_FRAMES.passive.raising };
   }
   if (frameType === "dir" && fk in DACE_FRAMES.dir_bare && DACE_NO_ADDRESSEE.has(display.replace(/ /g, "_"))) {
     return { item: fk + ":dir_bare", tmpl: DACE_FRAMES.dir_bare[fk] };
