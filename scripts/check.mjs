@@ -80,8 +80,8 @@ check('data/predicates.csv — columns and allowed values', () => {
     if (!fac.includes(r.factivity)) P.push(`${at}: unknown factivity "${r.factivity}"`);
     if (!ver.includes(r.veridicality)) P.push(`${at}: unknown veridicality "${r.veridicality}"`);
     if (r.ordering !== '' && !ord.includes(r.ordering)) P.push(`${at}: unknown ordering "${r.ordering}" (blank = not coded yet)`);
-    // blank = not judged yet: only the modal features, which have no hand coding (§§28–35)
-    for (const k of binaryCols) if (!['0', '1', '5'].includes(r[k]) && !(r[k] === '' && lex.DACE_FEATURES[k].group === 'F')) P.push(`${at}: ${k} must be 0, 1 or 5 (marginal), not "${r[k]}"`);
+    // blank = not judged yet: only the modal features (§§28–35) and comp_wh (§3), which have no hand coding
+    for (const k of binaryCols) if (!['0', '1', '5'].includes(r[k]) && !(r[k] === '' && (lex.DACE_FEATURES[k].group === 'F' || lex.DACE_FEATURES[k].blank))) P.push(`${at}: ${k} must be 0, 1 or 5 (marginal), not "${r[k]}"`);
     if (r.ahg_class === '') {
       if (r.ahg_rofi || r.ahg_factive || r.ahg_alt_classes || r.ahg_subclass) P.push(`${at}: AHG columns filled but ahg_class is empty`);
     } else {
@@ -245,7 +245,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 27900) P.push(`expected 27,900 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 28873) P.push(`expected 28,873 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -253,7 +253,7 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 27900) P.push(`${q.length} cells in the LLM judge's queue, expected 27,900`);
+  if (q.length !== 28873) P.push(`${q.length} cells in the LLM judge's queue, expected 28,873`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
     const scale = W.daceCardScale(c.feature);

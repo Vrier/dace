@@ -87,6 +87,12 @@ These predicates embed only declarative complements:</p>
 <blockquote>
 <p>(9)  a.  She believed [that he was innocent].<br>b.  *She believed [whether he was innocent].<br>c.  *She believed [who was innocent].</p>
 </blockquote>
+<p>DACE tests two kinds of question separately, because some predicates accept one and not
+the other: a polar question with <em>whether</em> and a constituent question with <em>who</em>.</p>
+<h3 id="whether-questions">Whether-questions</h3>
+<p>The <code>comp_interrog</code> column records the polar question: <em>She [VERB]-ed [whether he had
+left].</em> This is the narrower of the two tests. A predicate that accepts <em>whether</em> asks
+about, or settles, which of two answers is true.</p>
 <p>The responsive/anti-responsive distinction is strongly correlated with factivity
 and semantic class. Factive and semi-factive cognitive predicates (<em>know</em>,
 <em>discover</em>, <em>realise</em>, <em>notice</em>) are typically responsive. Non-factive doxastic
@@ -94,12 +100,41 @@ predicates (<em>believe</em>, <em>think</em>, <em>suppose</em>, <em>reckon</em>)
 Among communicative predicates, responsiveness is restricted to informational
 predicates (<em>show</em>, <em>explain</em>, <em>tell</em>, <em>demonstrate</em>) as opposed to pure assertion
 predicates (<em>say</em>, <em>claim</em>, <em>assert</em>), which are anti-responsive.</p>
-<p>The interrogative complement does not occur with psych-causative predicates
-(<em>surprise</em>, <em>annoy</em>), emotive predicates (<em>regret</em>, <em>love</em>), desiderative
-predicates (<em>want</em>, <em>wish</em>), or directive predicates (<em>order</em>, <em>demand</em>).</p>
-<p><strong>Participating classes:</strong> comprehend (§1.1, responsive), discover (§1.2,
-responsive), perception (§8.1), communicative responsive subsets of report-to
-(§4.2) and assertive report (§4.1).</p>
+<p><em>Whether</em> does not occur with psych-causative predicates (<em>surprise</em>, <em>annoy</em>),
+emotive predicates (<em>regret</em>, <em>love</em>), most desiderative predicates (<em>want</em>, <em>wish</em>),
+or most directive predicates (<em>order</em>, <em>demand</em>).</p>
+<h3 id="who-questions">Who-questions</h3>
+<p>The <code>comp_wh</code> column records the constituent question, tested with <em>who</em>:</p>
+<blockquote>
+<p>She was surprised [who had left].<br>*She was surprised [whether he had left].</p>
+</blockquote>
+<blockquote>
+<p>She knew [who had left].<br>She knew [whether he had left].</p>
+</blockquote>
+<p>Predicates like <em>be surprised</em> are the reason for the second column. They reject
+<em>whether</em> but accept <em>who</em> and <em>what</em>, so a test with <em>whether</em> alone would class them
+with <em>believe</em>, which rejects both.</p>
+<p><strong>Tests.</strong> <em>She [VERB]-ed [who had left].</em> In every class the sentence is the one used
+for <em>whether</em> with only the question changed, so the two ratings can be compared
+directly. Where the <em>whether</em>-sentence has an infinitive, so does this one (<em>She told him
+[whether to come]</em>, <em>She told him [who to invite]</em>).</p>
+<p>The <em>who</em>-clause has to be read as a question. <em>She liked who he had brought</em> is fine if it
+means that she liked the person he had brought; that is a free relative, not a question,
+and it does not count. A question can be paraphrased with an answer: <em>She was surprised
+who had left</em> means that, for the people who had left, it surprised her that it was them.</p>
+<p><strong>What it shows.</strong> Uegaki &amp; Sudo (2019) argue that emotive predicates which take their
+complement as fact should accept constituent questions, whereas <em>hope</em> and <em>fear</em> should
+reject all questions; §37 sets out the claim. They leave the ban on <em>whether</em> under <em>be
+surprised</em> to other accounts, such as Romero (2015).</p>
+<p>The column is new and has no values yet: it stays blank, and is not shown in the Explorer,
+until it has been judged.</p>
+<p><strong>Literature.</strong> Romero (2015, <em>SALT</em> 25) on <em>surprise</em>, <em>disappoint</em> and <em>annoy</em>; Cremers &amp;
+Chemla (2017, <em>Natural Language Semantics</em> 25) for experiments on questions under emotive
+factives; Uegaki &amp; Sudo (2019, <em>Natural Language Semantics</em> 27).</p>
+<p><strong>Participating classes (§3 as a whole):</strong> comprehend (§1.1, responsive), discover
+(§1.2, responsive), perception (§8.1), communicative responsive subsets of report-to
+(§4.2) and assertive report (§4.1). Regret (§2.1), amuse (§3.1) and surprising (§3.2)
+predicates may accept <em>who</em> but not <em>whether</em>.</p>
 <hr>
 <h2 id="4-the-gerund-complement-alternation">4. The Gerund Complement Alternation</h2>
 <p>Several classes of clause-embedding predicates allow alternation between a finite
@@ -1170,9 +1205,10 @@ value in the Explorer.</p>
 questions. A preferential predicate that is not veridical should reject them (<em>*She
 hoped who had won</em>), and one that is veridical may accept them (<em>She was surprised who
 had won</em>). It is disputed: White (2021) presents evidence that <em>hope</em> and <em>fear</em> do take
-questions. DACE cannot yet test the claim about veridical predicates. The frame for
-<code>comp_interrog</code> (§3) uses <em>whether</em>, and predicates like <em>be surprised</em> resist <em>whether</em>
-even though they accept <em>who</em> or <em>what</em> (Romero 2015).</p>
+questions. The column to test it with is <code>comp_wh</code> (§3), which uses <em>who</em> and has still to
+be judged. <code>comp_interrog</code> will not do for the veridical predicates: it uses <em>whether</em>,
+which predicates like <em>be surprised</em> resist even though they accept <em>who</em> or <em>what</em>
+(Romero 2015).</p>
 <p><strong>Participating classes:</strong> <em>preference</em> — regret (§2.1), fear (§2.2), amuse (§3.1),
 surprising (§3.2), want (§5.1), order (§6.1) and important (§6.2) predicates.</p>
 <p><strong>Literature.</strong> Heim (1992, <em>Journal of Semantics</em> 9:3) analyses desire as a

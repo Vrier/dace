@@ -58,7 +58,13 @@ window.DACE_CARD_LABEL = {
   harm_poss: "Meaning with and without might", harm_nec: "Meaning with and without had to",
   harm_deon_must: "Meaning with and without must", harm_deon_should: "Meaning with and without should",
 };
+// The whether card keeps the heading it was first rated under, though the Explorer now
+// calls the feature Whether-question (comp_wh is the who-question beside it).
+window.DACE_CARD_HEAD = {
+  comp_interrog: { label: "Interrogative", sec: 3, def: "Responsive predicate — takes an embedded question alongside a declarative." },
+};
 window.daceCardHead = function (fk) {
+  if (window.DACE_CARD_HEAD[fk]) return window.DACE_CARD_HEAD[fk];
   const f = window.DACE_FEATURES[fk] || {}, own = window.DACE_CARD_LABEL[fk];
   return own ? { label: own, sec: null, def: "" } : { label: f.label || fk, sec: f.sec || null, def: f.def || "" };
 };
@@ -77,5 +83,6 @@ window.daceCardQuestion = function (fk, display) {
   if (fk === "weak_island") return q + " Read <i>how</i> as asking about the fixing (the gap is inside the bracket), not about the matrix predicate. (High = bridge verb, low = weak island.)";
   if (fk === "stative") return q + " It puts " + v + " in the progressive. (High = eventive, low = stative.)";
   if (fk === "pro_complement") return q + " In the reply, <i>so</i> stands for the clause the question raises (as in <i>I think so</i>), not for a degree or a manner.";
+  if (fk === "comp_wh") return q + " Read the <i>who</i>-clause as a question, not as “the person who …”.";
   return q + daceReadModal(fk);
 };

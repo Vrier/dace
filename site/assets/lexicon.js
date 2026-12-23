@@ -33,9 +33,12 @@ window.DACE_FEATURES = {
   ecm:              { label: "ECM",                  group: "A", sec: 2,  url: ALT + "#2-the-infinitival-complement-alternation",
     def: "Exceptional Case Marking: the embedded subject surfaces as accusative in the matrix (raising-to-object).", eg: "She believes him to be honest." ,
     test: "<em>She [VERB3] him to be honest.</em> — accusative subject of infinitive, no theta-role from matrix." },
-  comp_interrog:    { label: "Interrogative",        group: "A", sec: 3,  url: ALT + "#3-the-interrogative-complement-alternation",
-    def: "Responsive predicate — takes an embedded question alongside a declarative.", eg: "She knows whether he left." ,
-    test: "<em>She [VERB3] [whether / who / where he went].</em> — replace declarative with wh-clause." },
+  comp_interrog:    { label: "Whether-question",     group: "A", sec: 3,  url: ALT + "#whether-questions",
+    def: "Takes an embedded <i>whether</i>-question alongside a declarative.", eg: "She knows whether he left." ,
+    test: "<em>She [VERB]-ed [whether he had left].</em> — replace the declarative with a <i>whether</i>-clause." },
+  comp_wh:          { label: "Who-question",         group: "A", sec: 3,  url: ALT + "#who-questions", blank: true,  // blank: may be unjudged (npm test)
+    def: "Takes an embedded question introduced by a <i>wh</i>-word, tested with <i>who</i>.", eg: "She was surprised who had left." ,
+    test: "<em>She [VERB]-ed [who had left].</em> — replace the declarative with a <i>who</i>-clause, read as a question and not as \u2018the person who had left\u2019." },
   comp_gerund:      { label: "Gerund",               group: "A", sec: 4,  url: ALT + "#4-the-gerund-complement-alternation",
     def: "Alternates a finite clause with an <i>-ing</i> gerundive complement.", eg: "He regretted leaving early." ,
     test: "<em>She [VERB3] [leaving early].</em> — replace that-clause with -ing gerund form." },
@@ -231,6 +234,7 @@ window.DACE_FEATURE_PAIRS = {
   comp_inf:         { good: "She expected to win.",                     bad: "*She doubted to win." },
   ecm:              { good: "She believed there to be a problem.",     bad: "*She hoped there to be a problem." },
   comp_interrog:    { good: "She knew whether he had left.",            bad: "*She believed whether he had left." },
+  comp_wh:          { good: "She knew who had left.",                   bad: "*She believed who had left." },
   comp_gerund:      { good: "She regretted leaving early.",             bad: "*She thought leaving early." },
   comp_small_clause:{ good: "She considered him a fool.",               bad: "*She knew him a fool." },
   np_comp_alt:      { good: "She announced the decision.",              bad: "*She thought the decision." },
@@ -824,6 +828,7 @@ window.DACE_FRAMES = {
     comp_inf:         "She [VD] [to lock the door].",  // subject-control to-VP; ECM has its own frame
     ecm:              "She [VD] [there to be a problem].",  // expletive object: ECM (believe) vs object control (*order)
     comp_interrog:    "She [VD] [whether he had left].",
+    comp_wh:          "She [VD] [who had left].",
     comp_gerund:      "She [VD] [having left].",
     comp_small_clause:"She [VD] [him a fool].",
     np_comp_alt:      "She [VD] [the news].",
@@ -885,6 +890,7 @@ window.DACE_FRAMES = {
     comp_inf:         "She was [VN] [to find the room empty].",
     ecm:              null,
     comp_interrog:    "She was [VN] [whether he had left].",
+    comp_wh:          "She was [VN] [who had left].",
     comp_gerund:      "[Leaving early] [VD] her.",
     comp_small_clause: null,
     np_comp_alt:      "[The news] [VD] her.",
@@ -925,6 +931,7 @@ window.DACE_FRAMES = {
     that_omission:    "She [VD] him (that) the meeting was cancelled.",
     comp_inf:         "She [VD] him [to leave].",
     comp_interrog:    "She [VD] him [whether to come].",
+    comp_wh:          "She [VD] him [who to invite].",
     ditransitive:     "She [VD] him [that the meeting was cancelled].",
     factive_passive:  "He was [VN] [that the meeting was cancelled].",
     direct_speech:    "\u201cThe meeting is cancelled,\u201d she [VD] him.",
@@ -968,6 +975,7 @@ window.DACE_FRAMES = {
     factive_passive:  "She was [VN] [that he would come].",
     derived_nominal:  "her [NOM] to leave",
     comp_interrog:    "She [VD] [whether to leave].",
+    comp_wh:          "She [VD] [who to invite].",
     ecm:              "He was [VN] [to leave].",  // want-type verbs take expletive objects too; the passive tells them apart
   },
 
@@ -982,6 +990,7 @@ window.DACE_FRAMES = {
     np_comp_alt:      "She [VD] [his departure].",
     derived_nominal:  "her [NOM] that he leave",
     comp_interrog:    "She [VD] him [whether to leave].",
+    comp_wh:          "She [VD] him [who to invite].",
     extraposition:    "It [VD] him [to leave].",
     direct_speech:    "\u201cLeave at once,\u201d she [VD].",  // the quotative needs no addressee
   },
@@ -994,6 +1003,7 @@ window.DACE_FRAMES = {
     extraposition:    "It [VD] [that he is ill].",
     comp_inf:         "He [VD] [to be ill].",
     comp_interrog:    "It [VD] [whether he is ill].",
+    comp_wh:          "It [VD] [who is ill].",
     ditransitive:     "It [VD] her [that he is ill].",
     factive_passive:  null,
     ecm:              "It [VD] [him to be ill].",
@@ -1033,6 +1043,7 @@ window.DACE_FRAMES = {
     comp_bare_inf:    "She [VD] [him cross the road].",
     comp_small_clause: "She [VD] [him angry].",  // verbless AP small clause
     comp_interrog:    "She [VD] [whether he was nervous].",
+    comp_wh:          "She [VD] [who was nervous].",
     np_comp_alt:      "She [VD] [the news].",
     derived_nominal:  "her [NOM] that he was nervous",
     ditransitive:     "She [VD] her [that he was nervous].",
@@ -1048,6 +1059,7 @@ window.DACE_FRAMES = {
     comp_inf:         "She [VD] [to escape].",
     that_omission:    "She [VD] (that) she would escape.",
     comp_interrog:    "She [VD] [whether to escape].",
+    comp_wh:          "She [VD] [who to invite].",
     ditransitive:     "She [VD] him [that she had escaped].",
     factive_passive:  "She was [VN] [that she had escaped].",
     extraposition:    "It [VD] her [to escape].",
@@ -1065,6 +1077,7 @@ window.DACE_FRAMES = {
     comp_inf:         "It was [ADJ] [to lock the door].",
     ecm:              null,
     comp_interrog:    "It was [ADJ] [whether he had left].",
+    comp_wh:          "It was [ADJ] [who had left].",
     comp_gerund:      "[Leaving early] was [ADJ].",
     comp_small_clause: null,
     np_comp_alt:      "[The news] was [ADJ].",
@@ -1299,7 +1312,13 @@ window.DACE_CARD_LABEL = {
   harm_poss: "Meaning with and without might", harm_nec: "Meaning with and without had to",
   harm_deon_must: "Meaning with and without must", harm_deon_should: "Meaning with and without should",
 };
+// The whether card keeps the heading it was first rated under, though the Explorer now
+// calls the feature Whether-question (comp_wh is the who-question beside it).
+window.DACE_CARD_HEAD = {
+  comp_interrog: { label: "Interrogative", sec: 3, def: "Responsive predicate — takes an embedded question alongside a declarative." },
+};
 window.daceCardHead = function (fk) {
+  if (window.DACE_CARD_HEAD[fk]) return window.DACE_CARD_HEAD[fk];
   const f = window.DACE_FEATURES[fk] || {}, own = window.DACE_CARD_LABEL[fk];
   return own ? { label: own, sec: null, def: "" } : { label: f.label || fk, sec: f.sec || null, def: f.def || "" };
 };
@@ -1318,6 +1337,7 @@ window.daceCardQuestion = function (fk, display) {
   if (fk === "weak_island") return q + " Read <i>how</i> as asking about the fixing (the gap is inside the bracket), not about the matrix predicate. (High = bridge verb, low = weak island.)";
   if (fk === "stative") return q + " It puts " + v + " in the progressive. (High = eventive, low = stative.)";
   if (fk === "pro_complement") return q + " In the reply, <i>so</i> stands for the clause the question raises (as in <i>I think so</i>), not for a degree or a manner.";
+  if (fk === "comp_wh") return q + " Read the <i>who</i>-clause as a question, not as “the person who …”.";
   return q + daceReadModal(fk);
 };
 

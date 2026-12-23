@@ -161,6 +161,7 @@ window.DACE_FRAMES = {
     comp_inf:         "She [VD] [to lock the door].",  // subject-control to-VP; ECM has its own frame
     ecm:              "She [VD] [there to be a problem].",  // expletive object: ECM (believe) vs object control (*order)
     comp_interrog:    "She [VD] [whether he had left].",
+    comp_wh:          "She [VD] [who had left].",
     comp_gerund:      "She [VD] [having left].",
     comp_small_clause:"She [VD] [him a fool].",
     np_comp_alt:      "She [VD] [the news].",
@@ -222,6 +223,7 @@ window.DACE_FRAMES = {
     comp_inf:         "She was [VN] [to find the room empty].",
     ecm:              null,
     comp_interrog:    "She was [VN] [whether he had left].",
+    comp_wh:          "She was [VN] [who had left].",
     comp_gerund:      "[Leaving early] [VD] her.",
     comp_small_clause: null,
     np_comp_alt:      "[The news] [VD] her.",
@@ -262,6 +264,7 @@ window.DACE_FRAMES = {
     that_omission:    "She [VD] him (that) the meeting was cancelled.",
     comp_inf:         "She [VD] him [to leave].",
     comp_interrog:    "She [VD] him [whether to come].",
+    comp_wh:          "She [VD] him [who to invite].",
     ditransitive:     "She [VD] him [that the meeting was cancelled].",
     factive_passive:  "He was [VN] [that the meeting was cancelled].",
     direct_speech:    "\u201cThe meeting is cancelled,\u201d she [VD] him.",
@@ -305,6 +308,7 @@ window.DACE_FRAMES = {
     factive_passive:  "She was [VN] [that he would come].",
     derived_nominal:  "her [NOM] to leave",
     comp_interrog:    "She [VD] [whether to leave].",
+    comp_wh:          "She [VD] [who to invite].",
     ecm:              "He was [VN] [to leave].",  // want-type verbs take expletive objects too; the passive tells them apart
   },
 
@@ -319,6 +323,7 @@ window.DACE_FRAMES = {
     np_comp_alt:      "She [VD] [his departure].",
     derived_nominal:  "her [NOM] that he leave",
     comp_interrog:    "She [VD] him [whether to leave].",
+    comp_wh:          "She [VD] him [who to invite].",
     extraposition:    "It [VD] him [to leave].",
     direct_speech:    "\u201cLeave at once,\u201d she [VD].",  // the quotative needs no addressee
   },
@@ -331,6 +336,7 @@ window.DACE_FRAMES = {
     extraposition:    "It [VD] [that he is ill].",
     comp_inf:         "He [VD] [to be ill].",
     comp_interrog:    "It [VD] [whether he is ill].",
+    comp_wh:          "It [VD] [who is ill].",
     ditransitive:     "It [VD] her [that he is ill].",
     factive_passive:  null,
     ecm:              "It [VD] [him to be ill].",
@@ -370,6 +376,7 @@ window.DACE_FRAMES = {
     comp_bare_inf:    "She [VD] [him cross the road].",
     comp_small_clause: "She [VD] [him angry].",  // verbless AP small clause
     comp_interrog:    "She [VD] [whether he was nervous].",
+    comp_wh:          "She [VD] [who was nervous].",
     np_comp_alt:      "She [VD] [the news].",
     derived_nominal:  "her [NOM] that he was nervous",
     ditransitive:     "She [VD] her [that he was nervous].",
@@ -385,6 +392,7 @@ window.DACE_FRAMES = {
     comp_inf:         "She [VD] [to escape].",
     that_omission:    "She [VD] (that) she would escape.",
     comp_interrog:    "She [VD] [whether to escape].",
+    comp_wh:          "She [VD] [who to invite].",
     ditransitive:     "She [VD] him [that she had escaped].",
     factive_passive:  "She was [VN] [that she had escaped].",
     extraposition:    "It [VD] her [to escape].",
@@ -402,6 +410,7 @@ window.DACE_FRAMES = {
     comp_inf:         "It was [ADJ] [to lock the door].",
     ecm:              null,
     comp_interrog:    "It was [ADJ] [whether he had left].",
+    comp_wh:          "It was [ADJ] [who had left].",
     comp_gerund:      "[Leaving early] was [ADJ].",
     comp_small_clause: null,
     np_comp_alt:      "[The news] was [ADJ].",
