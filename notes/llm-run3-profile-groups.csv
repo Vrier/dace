@@ -1,0 +1,974 @@
+verb,profile_group,levin_class,semantic_class
+abash,"psych B (faze, enthrall)",3.1,psych
+abhor,"psych B (faze, enthrall)",2.1,emotive
+absorb,"content + NP (publicize, highlight)",-,cognitive
+accept,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+acknowledge,"find out / reveal (notice, reveal, observe)",4.3,communicative
+add,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+add_in,"content + NP (publicize, highlight)",-,communicative
+address,"NP only (cite, depict, chronicle)",4.1,communicative
+adjudge,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+admire,"NP only (cite, depict, chronicle)",-,emotive
+admit,"find out / reveal (notice, reveal, observe)",4.3,communicative
+admonish,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+adore,"psych B (faze, enthrall)",-,emotive
+advertise,"content + NP (publicize, highlight)",4.1,communicative
+advise,"assertive (opine, contend, testify)",4.2,communicative
+advocate,"mandative (require, decree, beg)",-,communicative
+affirm,"content + NP (publicize, highlight)",4.1,communicative
+affront,"psych B (faze, enthrall)",3.1,psych
+aggravate,"psych A (exasperate, vex)",3.1,psych
+agitate,"psych B (faze, enthrall)",3.1,psych
+agonize,"no finite clause (fool, congratulate, diagnose)",2.2,emotive
+agree,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+alarm,"psych A (exasperate, vex)",3.1,psych
+alert,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.2,communicative
+alienate,"psych B (faze, enthrall)",3.1,psych
+allege,"assertive (opine, contend, testify)",4.1,communicative
+allow,"mandative (require, decree, beg)",6.1,directive
+amaze,"psych A (exasperate, vex)",3.1,psych
+amuse,"psych A (exasperate, vex)",3.1,psych
+anger,"psych A (exasperate, vex)",3.1,psych
+anguish,"psych B (faze, enthrall)",3.1,psych
+announce,"find out / reveal (notice, reveal, observe)",4.1,communicative
+annoy,"psych A (exasperate, vex)",3.1,psych
+answer,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+antagonize,"psych B (faze, enthrall)",3.1,psych
+anticipate,"content + NP (publicize, highlight)",5.1,desiderative
+apologize,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+appall,"psych A (exasperate, vex)",3.1,psych
+appear,"neg-raising (think, seem, suppose)",7.1,evidential
+appease,"psych B (faze, enthrall)",3.1,psych
+appreciate,"content + NP (publicize, highlight)",1.1,cognitive
+apprise,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+approve,"NP only (cite, depict, chronicle)",4.3,communicative
+argue,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+arouse,"NP only (cite, depict, chronicle)",3.1,psych
+articulate,"content + NP (publicize, highlight)",4.1,communicative
+ascertain,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+ask,"mandative (require, decree, beg)",6.1,directive
+assert,"assertive (opine, contend, testify)",4.1,communicative
+assess,"content + NP (publicize, highlight)",1.3,cognitive
+asseverate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+assume,"assertive (opine, contend, testify)",1.3,cognitive
+assure,"assertive (opine, contend, testify)",4.2,communicative
+astonish,"psych A (exasperate, vex)",3.1,psych
+astound,"psych A (exasperate, vex)",3.1,psych
+attest,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+authorize,"NP only (cite, depict, chronicle)",4.1,communicative
+aver,"assertive (opine, contend, testify)",4.1,communicative
+avow,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+awe,"psych B (faze, enthrall)",3.1,psych
+babble,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+baffle,"psych A (exasperate, vex)",3.1,psych
+bark,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+be_abashed,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_adamant,"manner of speaking, full clause (mutter, hiss)",-,emotive
+be_afraid,emotive adjectives (be upset),2.2,emotive
+be_aggrieved,emotive adjectives (be upset),-,emotive
+be_aghast,emotive adjectives (be upset),-,emotive
+be_amazed,emotive adjectives (be upset),-,emotive
+be_amazing,"psych A (exasperate, vex)",3.2,psych
+be_amused,emotive adjectives (be upset),-,emotive
+be_angry,emotive adjectives (be upset),2.2,emotive
+be_anguished,emotive adjectives (be upset),-,emotive
+be_annoyed,emotive adjectives (be upset),2.1,emotive
+be_annoying,"psych A (exasperate, vex)",3.2,psych
+be_anxious,"mandative (require, decree, beg)",-,emotive
+be_apologetic,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_apoplectic,emotive adjectives (be upset),-,emotive
+be_appalled,emotive adjectives (be upset),-,emotive
+be_apparent,"find out / reveal (notice, reveal, observe)",7.2,evidential
+be_appreciative,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_apprehensive,emotive adjectives (be upset),-,emotive
+be_ashamed,emotive adjectives (be upset),2.1,emotive
+be_astonished,emotive adjectives (be upset),-,emotive
+be_astounded,emotive adjectives (be upset),-,emotive
+be_aware,"find out / reveal (notice, reveal, observe)",1.1,cognitive
+be_awed,emotive adjectives (be upset),-,emotive
+be_befuddled,emotive adjectives (be upset),-,emotive
+be_bemused,emotive adjectives (be upset),-,emotive
+be_bewildered,emotive adjectives (be upset),-,emotive
+be_bitter,emotive adjectives (be upset),-,emotive
+be_certain,"assertive (opine, contend, testify)",1.1,cognitive
+be_clear,"find out / reveal (notice, reveal, observe)",7.2,evidential
+be_clueless,"no finite clause (fool, congratulate, diagnose)",-,cognitive
+be_cocksure,"assertive (opine, contend, testify)",-,cognitive
+be_cognizant,emotive adjectives (be upset),-,cognitive
+be_concerned,emotive adjectives (be upset),-,emotive
+be_confident,emotive adjectives (be upset),1.3,cognitive
+be_conscious,emotive adjectives (be upset),1.1,cognitive
+be_convinced,"assertive (opine, contend, testify)",1.1,cognitive
+be_crucial,"mandative (require, decree, beg)",6.2,directive
+be_delighted,emotive adjectives (be upset),2.1,emotive
+be_delirious,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_depressed,emotive adjectives (be upset),-,emotive
+be_depressing,"psych A (exasperate, vex)",3.2,psych
+be_despairing,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_disappointed,emotive adjectives (be upset),2.1,emotive
+be_disappointing,"psych A (exasperate, vex)",3.2,psych
+be_disgruntled,emotive adjectives (be upset),-,emotive
+be_disgusted,emotive adjectives (be upset),-,emotive
+be_dismayed,emotive adjectives (be upset),-,emotive
+be_displeased,emotive adjectives (be upset),-,emotive
+be_dissatisfied,emotive adjectives (be upset),-,emotive
+be_distraught,emotive adjectives (be upset),-,emotive
+be_doubtful,emotive adjectives (be upset),-,cognitive
+be_dubious,emotive adjectives (be upset),-,cognitive
+be_ecstatic,emotive adjectives (be upset),-,emotive
+be_elated,emotive adjectives (be upset),-,emotive
+be_embarrassed,emotive adjectives (be upset),-,emotive
+be_embarrassing,"psych A (exasperate, vex)",3.2,psych
+be_emphatic,"manner of speaking, full clause (mutter, hiss)",-,communicative
+be_envious,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_essential,"mandative (require, decree, beg)",6.2,directive
+be_euphoric,emotive adjectives (be upset),-,emotive
+be_evident,"find out / reveal (notice, reveal, observe)",7.2,evidential
+be_excited,emotive adjectives (be upset),2.1,emotive
+be_exhilarated,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_explicit,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+be_exultant,emotive adjectives (be upset),-,emotive
+be_false,"neg-raising (think, seem, suppose)",7.2,evidential
+be_fearful,emotive adjectives (be upset),-,emotive
+be_flabbergasted,emotive adjectives (be upset),-,emotive
+be_fortunate,emotive adjectives (be upset),-,emotive
+be_frantic,emotive adjectives (be upset),-,emotive
+be_fretful,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_frightened,emotive adjectives (be upset),-,emotive
+be_frustrating,"psych A (exasperate, vex)",3.2,psych
+be_furious,emotive adjectives (be upset),2.2,emotive
+be_giddy,emotive adjectives (be upset),-,emotive
+be_glad,emotive adjectives (be upset),2.1,emotive
+be_gleeful,emotive adjectives (be upset),-,emotive
+be_grateful,emotive adjectives (be upset),-,emotive
+be_gratified,emotive adjectives (be upset),-,emotive
+be_happy,emotive adjectives (be upset),2.1,emotive
+be_heartbroken,emotive adjectives (be upset),-,emotive
+be_heartsick,emotive adjectives (be upset),-,emotive
+be_hopeful,emotive adjectives (be upset),-,emotive
+be_horrified,emotive adjectives (be upset),2.1,emotive
+be_hurt,emotive adjectives (be upset),2.1,emotive
+be_ignorant,"no finite clause (fool, congratulate, diagnose)",-,cognitive
+be_impatient,"mandative (require, decree, beg)",-,emotive
+be_imperative,"mandative (require, decree, beg)",6.2,directive
+be_important,"mandative (require, decree, beg)",6.2,directive
+be_incorrect,"no finite clause (fool, congratulate, diagnose)",-,communicative
+be_incredulous,emotive adjectives (be upset),-,emotive
+be_indignant,emotive adjectives (be upset),-,emotive
+be_insistent,"manner of speaking, full clause (mutter, hiss)",-,communicative
+be_irate,emotive adjectives (be upset),-,emotive
+be_irritated,emotive adjectives (be upset),2.1,emotive
+be_jealous,emotive adjectives (be upset),2.2,emotive
+be_joyful,emotive adjectives (be upset),-,emotive
+be_jubilant,emotive adjectives (be upset),-,emotive
+be_keen,"mandative (require, decree, beg)",-,emotive
+be_leery,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_likely,"neg-raising (think, seem, suppose)",7.2,evidential
+be_livid,emotive adjectives (be upset),-,emotive
+be_lucky,emotive adjectives (be upset),-,emotive
+be_mad,emotive adjectives (be upset),2.2,emotive
+be_maniacal,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_mindful,emotive adjectives (be upset),-,cognitive
+be_mystified,emotive adjectives (be upset),-,cognitive
+be_necessary,"mandative (require, decree, beg)",6.2,directive
+be_nervous,emotive adjectives (be upset),-,emotive
+be_oblivious,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_obvious,"find out / reveal (notice, reveal, observe)",7.2,evidential
+be_odd,"psych A (exasperate, vex)",3.2,psych
+be_optimistic,emotive adjectives (be upset),-,emotive
+be_outraged,emotive adjectives (be upset),2.1,emotive
+be_overconfident,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_overjoyed,emotive adjectives (be upset),-,emotive
+be_pained,emotive adjectives (be upset),-,emotive
+be_paranoid,emotive adjectives (be upset),-,cognitive
+be_peeved,emotive adjectives (be upset),-,emotive
+be_pessimistic,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_petrified,emotive adjectives (be upset),-,emotive
+be_pissed,emotive adjectives (be upset),-,emotive
+be_plausible,"psych A (exasperate, vex)",7.2,evidential
+be_pleased,emotive adjectives (be upset),2.1,emotive
+be_positive,"assertive (opine, contend, testify)",-,cognitive
+be_possible,"psych A (exasperate, vex)",7.2,evidential
+be_probable,"neg-raising (think, seem, suppose)",7.2,evidential
+be_proud,emotive adjectives (be upset),2.1,emotive
+be_puzzled,emotive adjectives (be upset),-,cognitive
+be_regretful,emotive adjectives (be upset),-,emotive
+be_relieved,emotive adjectives (be upset),2.1,emotive
+be_remorseful,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_resentful,emotive adjectives (be upset),-,emotive
+be_resolute,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_sad,emotive adjectives (be upset),2.1,emotive
+be_sanguine,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_satisfied,emotive adjectives (be upset),2.1,emotive
+be_scared,emotive adjectives (be upset),-,emotive
+be_self-assured,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_self-aware,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_shocked,emotive adjectives (be upset),-,emotive
+be_shocking,"psych A (exasperate, vex)",3.2,psych
+be_skeptical,emotive adjectives (be upset),1.3,cognitive
+be_sorrowful,emotive adjectives (be upset),-,emotive
+be_sorry,emotive adjectives (be upset),2.1,emotive
+be_steadfast,"no finite clause (fool, congratulate, diagnose)",-,communicative
+be_strange,"psych A (exasperate, vex)",3.2,psych
+be_sure,"assertive (opine, contend, testify)",1.1,cognitive
+be_surprised,emotive adjectives (be upset),2.1,emotive
+be_surprising,"psych A (exasperate, vex)",3.2,psych
+be_suspicious,emotive adjectives (be upset),-,emotive
+be_thankful,emotive adjectives (be upset),2.1,emotive
+be_thrilled,emotive adjectives (be upset),2.1,emotive
+be_true,"assertive (opine, contend, testify)",7.2,evidential
+be_unabashed,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_unanimous,"no finite clause (fool, congratulate, diagnose)",-,communicative
+be_unaware,emotive adjectives (be upset),1.1,cognitive
+be_uncertain,emotive adjectives (be upset),1.3,cognitive
+be_unconcerned,emotive adjectives (be upset),-,emotive
+be_unconvinced,emotive adjectives (be upset),-,cognitive
+be_uneasy,emotive adjectives (be upset),-,emotive
+be_unfazed,emotive adjectives (be upset),-,emotive
+be_ungrateful,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_unhappy,emotive adjectives (be upset),-,emotive
+be_unimpressed,emotive adjectives (be upset),-,emotive
+be_uninformed,"no finite clause (fool, congratulate, diagnose)",-,cognitive
+be_unsure,emotive adjectives (be upset),-,cognitive
+be_unsurprised,emotive adjectives (be upset),-,cognitive
+be_upbeat,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_upset,emotive adjectives (be upset),2.1,emotive
+be_upsetting,"psych A (exasperate, vex)",3.2,psych
+be_uptight,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_vehement,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+be_vital,"mandative (require, decree, beg)",6.2,directive
+be_wary,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_well_aware,"find out / reveal (notice, reveal, observe)",-,cognitive
+be_wistful,"no finite clause (fool, congratulate, diagnose)",-,emotive
+be_worried,emotive adjectives (be upset),2.2,emotive
+be_wrathful,"no finite clause (fool, congratulate, diagnose)",-,emotive
+beam,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+bear,"NP only (cite, depict, chronicle)",-,emotive
+bear_out,"NP only (cite, depict, chronicle)",4.3,communicative
+befuddle,"psych A (exasperate, vex)",3.1,psych
+beg,"mandative (require, decree, beg)",6.1,directive
+believe,"neg-raising (think, seem, suppose)",1.3,cognitive
+bellow,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+bemoan,"content + NP (publicize, highlight)",2.1,emotive
+beseech,"no finite clause (fool, congratulate, diagnose)",-,communicative
+bet,"assertive (opine, contend, testify)",4.1,communicative
+betray,"NP only (cite, depict, chronicle)",-,evidential
+bewail,"content + NP (publicize, highlight)",2.1,emotive
+bewilder,"psych A (exasperate, vex)",3.1,psych
+bicker,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+bitch,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+blame,"NP only (cite, depict, chronicle)",4.3,communicative
+bless,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+blog,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+blurt,"manner of speaking, full clause (mutter, hiss)",-,communicative
+blurt_out,"find out / reveal (notice, reveal, observe)",4.1,communicative
+boast,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+boggle,"psych B (faze, enthrall)",3.1,psych
+boom,"manner of speaking, full clause (mutter, hiss)",-,communicative
+bore,"psych B (faze, enthrall)",3.1,psych
+bother,"psych A (exasperate, vex)",3.1,psych
+bother.impl,"no finite clause (fool, congratulate, diagnose)",9.1,cognitive
+brag,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+bring_home,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+bring_up,"content + NP (publicize, highlight)",4.1,communicative
+bristle,"no finite clause (fool, congratulate, diagnose)",2.1,emotive
+broadcast,"content + NP (publicize, highlight)",4.1,communicative
+bug,"psych A (exasperate, vex)",3.1,psych
+burst_out,"no finite clause (fool, congratulate, diagnose)",-,communicative
+cackle,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+calculate,"assertive (opine, contend, testify)",1.3,cognitive
+call,"no finite clause (fool, congratulate, diagnose)",-,communicative
+call_out,"manner of speaking, full clause (mutter, hiss)",-,communicative
+calm,"psych B (faze, enthrall)",3.1,psych
+captivate,"psych B (faze, enthrall)",3.1,psych
+care,"no finite clause (fool, congratulate, diagnose)",9.1,emotive
+carol,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+catch,"NP only (cite, depict, chronicle)",-,cognitive
+catch_on,"quote + progressive, weak that-clause (sneer, harrumph, rave)",1.2,cognitive
+categorize,"NP only (cite, depict, chronicle)",1.3,cognitive
+caution,"manner of speaking, full clause (mutter, hiss)",4.2,communicative
+celebrate,"psych B (faze, enthrall)",2.2,emotive
+certify,"content + NP (publicize, highlight)",4.1,communicative
+chagrin,"psych A (exasperate, vex)",3.1,psych
+challenge,"NP only (cite, depict, chronicle)",4.1,communicative
+chant,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+charge,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+charm,"psych B (faze, enthrall)",3.1,psych
+chastise,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+chatter,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+check,"content + NP (publicize, highlight)",1.2,cognitive
+cheer,"psych B (faze, enthrall)",3.1,psych
+cherish,"NP only (cite, depict, chronicle)",-,emotive
+chide,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+chill,"psych B (faze, enthrall)",3.1,psych
+chime_in,"manner of speaking, full clause (mutter, hiss)",-,communicative
+chirp,"manner of speaking, full clause (mutter, hiss)",-,communicative
+choke_out,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+chortle,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+chronicle,"NP only (cite, depict, chronicle)",4.1,communicative
+chuckle,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+circulate,"NP only (cite, depict, chronicle)",4.1,communicative
+cite,"NP only (cite, depict, chronicle)",-,communicative
+claim,"assertive (opine, contend, testify)",4.1,communicative
+clarify,"find out / reveal (notice, reveal, observe)",4.1,communicative
+clear,"no finite clause (fool, congratulate, diagnose)",-,communicative
+cluck,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+come_clean,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+comfort,"psych B (faze, enthrall)",3.1,psych
+command,"mandative (require, decree, beg)",6.1,directive
+comment,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+communicate,"content + NP (publicize, highlight)",4.1,communicative
+complain,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+comprehend,"content + NP (publicize, highlight)",1.1,cognitive
+compute,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+conceal,"content + NP (publicize, highlight)",4.3,communicative
+concede,"find out / reveal (notice, reveal, observe)",4.1,communicative
+conceive,"no finite clause (fool, congratulate, diagnose)",1.3,cognitive
+concern,"psych A (exasperate, vex)",3.1,psych
+conclude,"assertive (opine, contend, testify)",1.2,cognitive
+concur,"assertive (opine, contend, testify)",-,communicative
+confess,"find out / reveal (notice, reveal, observe)",4.1,communicative
+confide,"find out / reveal (notice, reveal, observe)",4.2,communicative
+confirm,"find out / reveal (notice, reveal, observe)",4.3,communicative
+confound,"psych A (exasperate, vex)",3.1,psych
+confuse,"psych A (exasperate, vex)",3.1,psych
+congratulate,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+conjecture,"assertive (opine, contend, testify)",1.3,cognitive
+consent,"mandative (require, decree, beg)",5.1,desiderative
+consider,"find out / reveal (notice, reveal, observe)",1.3,cognitive
+console,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+console.oe,"no finite clause (fool, congratulate, diagnose)",3.1,psych
+consult,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+contact,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+contemplate,"content + NP (publicize, highlight)",1.3,cognitive
+contend,"assertive (opine, contend, testify)",4.1,communicative
+content,"psych B (faze, enthrall)",3.1,psych
+contest,"content + NP (publicize, highlight)",4.1,communicative
+continue,"no finite clause (fool, congratulate, diagnose)",-,communicative
+convey,"content + NP (publicize, highlight)",4.1,communicative
+convince,"assertive (opine, contend, testify)",4.2,communicative
+coo,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+correct,"no finite clause (fool, congratulate, diagnose)",-,communicative
+corroborate,"content + NP (publicize, highlight)",4.1,communicative
+cotton_on,"quote + progressive, weak that-clause (sneer, harrumph, rave)",1.2,cognitive
+counter,"manner of speaking, full clause (mutter, hiss)",-,communicative
+credit,"NP only (cite, depict, chronicle)",1.3,cognitive
+cringe,"no finite clause (fool, congratulate, diagnose)",2.2,emotive
+criticize,"NP only (cite, depict, chronicle)",-,communicative
+crow,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+crush,"psych A (exasperate, vex)",3.1,psych
+cry,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+cry_out,"manner of speaking, full clause (mutter, hiss)",-,communicative
+daunt,"psych B (faze, enthrall)",3.1,psych
+daydream,"quote + progressive, weak that-clause (sneer, harrumph, rave)",1.4,cognitive
+daze,"psych B (faze, enthrall)",3.1,psych
+dazzle,"psych B (faze, enthrall)",3.1,psych
+debate,"NP only (cite, depict, chronicle)",4.1,communicative
+deceive,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+decide,"assertive (opine, contend, testify)",5.1,desiderative
+declaim,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+declare,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+decree,"mandative (require, decree, beg)",4.1,communicative
+deduce,"assertive (opine, contend, testify)",1.2,cognitive
+deem,"no finite clause (fool, congratulate, diagnose)",1.3,cognitive
+deject,"psych B (faze, enthrall)",3.1,psych
+delight,"psych A (exasperate, vex)",3.1,psych
+delude,"no finite clause (fool, congratulate, diagnose)",4.4,communicative
+demand,"mandative (require, decree, beg)",6.1,directive
+demonstrate,"find out / reveal (notice, reveal, observe)",4.2,communicative
+demoralize,"psych A (exasperate, vex)",3.1,psych
+demur,"no finite clause (fool, congratulate, diagnose)",-,communicative
+denounce,"NP only (cite, depict, chronicle)",4.1,communicative
+deny,"psych A (exasperate, vex)",4.1,communicative
+depict,"NP only (cite, depict, chronicle)",4.1,communicative
+deplore,"psych B (faze, enthrall)",2.1,emotive
+depose,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+depress,"psych A (exasperate, vex)",3.1,psych
+derive,"no finite clause (fool, congratulate, diagnose)",1.3,cognitive
+describe,"NP only (cite, depict, chronicle)",4.1,communicative
+desire,"mandative (require, decree, beg)",5.1,desiderative
+despair,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+despise,"psych B (faze, enthrall)",2.1,emotive
+detail,"NP only (cite, depict, chronicle)",4.3,communicative
+detect,"content + NP (publicize, highlight)",1.2,cognitive
+determine,"assertive (opine, contend, testify)",1.2,cognitive
+detest,"psych B (faze, enthrall)",2.1,emotive
+devastate,"psych A (exasperate, vex)",3.1,psych
+diagnose,"no finite clause (fool, congratulate, diagnose)",1.2,cognitive
+dictate,"mandative (require, decree, beg)",4.1,communicative
+direct,"mandative (require, decree, beg)",6.1,directive
+disagree,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+disappoint,"psych A (exasperate, vex)",3.1,communicative
+disapprove,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+disarm,"psych B (faze, enthrall)",3.1,psych
+disbelieve,"NP only (cite, depict, chronicle)",1.3,cognitive
+discern,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+disclose,"find out / reveal (notice, reveal, observe)",4.3,communicative
+discomfit,"psych A (exasperate, vex)",3.1,psych
+disconcert,"psych A (exasperate, vex)",3.1,psych
+discourage,"psych A (exasperate, vex)",3.1,psych
+discover,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+discuss,"content + NP (publicize, highlight)",4.1,communicative
+disdain,"NP only (cite, depict, chronicle)",2.2,emotive
+disgrace,"psych B (faze, enthrall)",3.1,psych
+disgruntle,"psych B (faze, enthrall)",3.1,psych
+disgust,"psych A (exasperate, vex)",3.1,psych
+dishearten,"psych A (exasperate, vex)",3.1,psych
+disillusion,"psych B (faze, enthrall)",3.1,psych
+dislike,"psych B (faze, enthrall)",2.1,emotive
+dismay,"psych A (exasperate, vex)",3.1,psych
+dismiss,"NP only (cite, depict, chronicle)",1.3,cognitive
+dispel,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+dispirit,"psych A (exasperate, vex)",3.1,psych
+display,"NP only (cite, depict, chronicle)",4.1,communicative
+displease,"psych A (exasperate, vex)",3.1,psych
+dispute,"content + NP (publicize, highlight)",4.1,communicative
+disquiet,"psych A (exasperate, vex)",3.1,psych
+disregard,"content + NP (publicize, highlight)",2.2,emotive
+dissatisfy,"psych B (faze, enthrall)",3.1,communicative
+distress,"psych A (exasperate, vex)",3.1,psych
+disturb,"psych A (exasperate, vex)",3.1,psych
+divine,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+divulge,"find out / reveal (notice, reveal, observe)",4.1,communicative
+document,"content + NP (publicize, highlight)",4.3,communicative
+doubt,"content + NP (publicize, highlight)",1.3,cognitive
+drawl,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+dread,"psych B (faze, enthrall)",2.2,emotive
+dream,"assertive (opine, contend, testify)",1.4,imaginative
+dumbfound,"psych A (exasperate, vex)",3.1,psych
+dupe,"NP only (cite, depict, chronicle)",3.1,psych
+editorialize,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+educate,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+elaborate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+elate,"psych A (exasperate, vex)",3.1,psych
+electrify,"psych B (faze, enthrall)",3.1,psych
+email,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+embarrass,"psych A (exasperate, vex)",3.1,psych
+embellish,"NP only (cite, depict, chronicle)",4.1,communicative
+embitter,"psych B (faze, enthrall)",3.1,psych
+embolden,"psych B (faze, enthrall)",3.1,psych
+emerge,"assertive (opine, contend, testify)",7.1,evidential
+emphasize,"find out / reveal (notice, reveal, observe)",4.1,communicative
+enchant,"psych B (faze, enthrall)",3.1,psych
+encourage,"psych A (exasperate, vex)",3.1,psych
+endorse,"NP only (cite, depict, chronicle)",4.1,communicative
+enjoin,"mandative (require, decree, beg)",6.1,directive
+enjoy,"NP only (cite, depict, chronicle)",2.1,emotive
+enrage,"psych A (exasperate, vex)",3.1,psych
+enrapture,"psych B (faze, enthrall)",3.1,psych
+ensure,"mandative (require, decree, beg)",4.1,communicative
+entertain,"no finite clause (fool, congratulate, diagnose)",3.1,psych
+enthrall,"psych B (faze, enthrall)",3.1,psych
+enthuse,"no finite clause (fool, congratulate, diagnose)",3.1,psych
+entrance,"psych B (faze, enthrall)",3.1,psych
+envisage,"neg-raising (think, seem, suppose)",-,cognitive
+envision,"assertive (opine, contend, testify)",4.1,communicative
+envy,"NP only (cite, depict, chronicle)",2.1,emotive
+establish,"find out / reveal (notice, reveal, observe)",4.1,communicative
+estimate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+evaluate,"NP only (cite, depict, chronicle)",1.3,cognitive
+exasperate,"psych A (exasperate, vex)",3.1,psych
+excite,"psych A (exasperate, vex)",3.1,psych
+exclaim,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+exhibit,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+exhilarate,"psych B (faze, enthrall)",3.1,psych
+exhort,"mandative (require, decree, beg)",6.1,directive
+expect,"neg-raising (think, seem, suppose)",1.3,cognitive
+explain,"find out / reveal (notice, reveal, observe)",4.1,communicative
+explode,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+expose,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+expostulate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+express,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+exult,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+fabricate,"NP only (cite, depict, chronicle)",4.4,communicative
+face,"NP only (cite, depict, chronicle)",-,emotive
+fail,"no finite clause (fool, congratulate, diagnose)",9.1,cognitive
+fake,"NP only (cite, depict, chronicle)",4.4,communicative
+fancy,"neg-raising (think, seem, suppose)",1.3,cognitive
+fantasize,"quote + progressive, weak that-clause (sneer, harrumph, rave)",1.4,imaginative
+fascinate,"psych B (faze, enthrall)",3.1,psych
+fathom,"NP only (cite, depict, chronicle)",1.2,cognitive
+fax,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+faze,"psych B (faze, enthrall)",3.1,psych
+fear,"psych A (exasperate, vex)",2.2,emotive
+feel,"neg-raising (think, seem, suppose)",8.1,perception
+feign,"psych B (faze, enthrall)",4.4,communicative
+fess_up,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+fib,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+figure,"neg-raising (think, seem, suppose)",1.3,cognitive
+figure_out,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+find,"assertive (opine, contend, testify)",1.2,cognitive
+find_out,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+flabbergast,"psych A (exasperate, vex)",3.1,psych
+flatter,"psych B (faze, enthrall)",3.1,psych
+flaunt,"NP only (cite, depict, chronicle)",4.3,communicative
+flip_out,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+floor,"psych A (exasperate, vex)",3.1,psych
+fluster,"psych A (exasperate, vex)",3.1,psych
+follow,"quote + progressive, weak that-clause (sneer, harrumph, rave)",7.1,evidential
+fool,"no finite clause (fool, congratulate, diagnose)",4.4,communicative
+force,"no finite clause (fool, congratulate, diagnose)",6.1,directive
+forecast,"NP only (cite, depict, chronicle)",4.1,communicative
+foresee,"NP only (cite, depict, chronicle)",1.3,cognitive
+foretell,"NP only (cite, depict, chronicle)",4.1,communicative
+forewarn,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.2,communicative
+forget,"find out / reveal (notice, reveal, observe)",1.1,cognitive
+forgive,"NP only (cite, depict, chronicle)",4.3,communicative
+freak_out,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+freak_out.oe,"psych A (exasperate, vex)",3.1,psych
+fret,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+frighten,"psych A (exasperate, vex)",3.1,psych
+frown,"no finite clause (fool, congratulate, diagnose)",-,communicative
+frustrate,"psych A (exasperate, vex)",3.1,psych
+fume,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+fuss,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+gab,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+gall,"psych A (exasperate, vex)",3.1,psych
+galvanize,"psych B (faze, enthrall)",3.1,psych
+gasp,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+gather,"assertive (opine, contend, testify)",1.3,cognitive
+gauge,"NP only (cite, depict, chronicle)",1.3,cognitive
+generalize,"no finite clause (fool, congratulate, diagnose)",1.3,cognitive
+gesticulate,"mandative (require, decree, beg)",-,communicative
+gesture,"mandative (require, decree, beg)",-,communicative
+get,"content + NP (publicize, highlight)",-,cognitive
+get_across,"content + NP (publicize, highlight)",4.2,communicative
+get_around,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+get_out,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+get_through,"no finite clause (fool, congratulate, diagnose)",4.2,communicative
+giggle,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+give_away,"content + NP (publicize, highlight)",4.3,communicative
+gladden,"psych B (faze, enthrall)",3.1,psych
+glare,"no finite clause (fool, congratulate, diagnose)",-,communicative
+glimpse,"NP only (cite, depict, chronicle)",-,cognitive
+gloat,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+go_around,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+gossip,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+grant,"assertive (opine, contend, testify)",4.1,communicative
+grasp,"content + NP (publicize, highlight)",1.2,cognitive
+gratify,"psych A (exasperate, vex)",3.1,psych
+grieve,"psych B (faze, enthrall)",2.2,emotive
+grieve.oe,"psych A (exasperate, vex)",3.1,psych
+grimace,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+grin,"no finite clause (fool, congratulate, diagnose)",-,communicative
+gripe,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+groan,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+grouse,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+growl,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+grumble,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+grunt,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+guarantee,"assertive (opine, contend, testify)",4.1,communicative
+guess,"assertive (opine, contend, testify)",1.3,cognitive
+gush,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+hallucinate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",1.3,cognitive
+happen,"no finite clause (fool, congratulate, diagnose)",9.1,evidential
+harrumph,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+hate,"psych A (exasperate, vex)",2.1,emotive
+haunt,"psych B (faze, enthrall)",3.1,psych
+hazard,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+hear,"find out / reveal (notice, reveal, observe)",8.1,perception
+hearten,"psych A (exasperate, vex)",3.1,psych
+highlight,"content + NP (publicize, highlight)",-,evidential
+hint,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+hiss,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+hold,"assertive (opine, contend, testify)",4.1,communicative
+holler,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+hoot,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+hope,"assertive (opine, contend, testify)",5.1,desiderative
+horrify,"psych A (exasperate, vex)",3.1,psych
+howl,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+humble,"psych B (faze, enthrall)",3.1,psych
+hurt,"psych A (exasperate, vex)",3.1,psych
+hush_up,"NP only (cite, depict, chronicle)",4.1,communicative
+hypothesize,"assertive (opine, contend, testify)",-,communicative
+identify,"NP only (cite, depict, chronicle)",1.2,cognitive
+ignore,"content + NP (publicize, highlight)",1.2,cognitive
+illustrate,"content + NP (publicize, highlight)",-,evidential
+imagine,"neg-raising (think, seem, suppose)",1.4,imaginative
+impart,"NP only (cite, depict, chronicle)",-,communicative
+implicate,"no finite clause (fool, congratulate, diagnose)",-,evidential
+implore,"no finite clause (fool, congratulate, diagnose)",4.2,communicative
+imply,"assertive (opine, contend, testify)",4.1,communicative
+impress,"psych B (faze, enthrall)",3.1,psych
+incense,"psych A (exasperate, vex)",3.1,psych
+indicate,"find out / reveal (notice, reveal, observe)",4.1,communicative
+indict,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+infer,"assertive (opine, contend, testify)",1.2,cognitive
+inform,"manner of speaking, full clause (mutter, hiss)",4.3,communicative
+infuriate,"psych A (exasperate, vex)",3.1,psych
+insinuate,"assertive (opine, contend, testify)",4.1,communicative
+insist,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+inspire,"psych B (faze, enthrall)",3.1,psych
+instruct,"mandative (require, decree, beg)",4.2,communicative
+insult,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+intend,"mandative (require, decree, beg)",5.1,desiderative
+intercept,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+interest,"psych B (faze, enthrall)",3.1,psych
+interject,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+internalize,"content + NP (publicize, highlight)",-,cognitive
+intimate,"assertive (opine, contend, testify)",4.1,communicative
+intimidate,"psych B (faze, enthrall)",3.1,psych
+intrigue,"psych A (exasperate, vex)",3.1,psych
+intuit,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+investigate,"NP only (cite, depict, chronicle)",1.3,cognitive
+invigorate,"psych B (faze, enthrall)",3.1,psych
+irk,"psych A (exasperate, vex)",3.1,psych
+irritate,"psych A (exasperate, vex)",3.1,psych
+jade,"psych B (faze, enthrall)",3.1,psych
+jar,"psych B (faze, enthrall)",3.1,psych
+jest,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+joke,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+josh,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+judge,"assertive (opine, contend, testify)",1.3,cognitive
+know,"find out / reveal (notice, reveal, observe)",1.1,cognitive
+kvetch,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+lament,"content + NP (publicize, highlight)",2.1,emotive
+laugh,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+lay_out,"content + NP (publicize, highlight)",4.1,communicative
+leak,"content + NP (publicize, highlight)",4.1,communicative
+learn,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+lecture,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+let_on,"assertive (opine, contend, testify)",4.3,communicative
+let_out,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+let_slip,"find out / reveal (notice, reveal, observe)",4.3,communicative
+lie,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.4,communicative
+like,"psych B (faze, enthrall)",2.1,emotive
+loathe,"psych B (faze, enthrall)",2.1,emotive
+log,"content + NP (publicize, highlight)",4.1,communicative
+love,"psych A (exasperate, vex)",2.1,emotive
+madden,"psych A (exasperate, vex)",3.1,psych
+maintain,"assertive (opine, contend, testify)",4.1,communicative
+make_out,"assertive (opine, contend, testify)",1.3,cognitive
+manage,"no finite clause (fool, congratulate, diagnose)",9.1,cognitive
+mandate,"mandative (require, decree, beg)",6.1,directive
+manifest,"no finite clause (fool, congratulate, diagnose)",-,evidential
+manufacture,"NP only (cite, depict, chronicle)",4.4,communicative
+mark,"NP only (cite, depict, chronicle)",4.1,communicative
+marvel,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+mean,"assertive (opine, contend, testify)",7.1,evidential
+measure,"no finite clause (fool, congratulate, diagnose)",1.3,cognitive
+mention,"find out / reveal (notice, reveal, observe)",4.1,communicative
+mesmerize,"psych B (faze, enthrall)",3.1,psych
+miff,"psych A (exasperate, vex)",3.1,psych
+mind,"psych B (faze, enthrall)",2.1,emotive
+misinform,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.4,communicative
+mislead,"no finite clause (fool, congratulate, diagnose)",4.4,communicative
+miss,"content + NP (publicize, highlight)",1.2,cognitive
+moan,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+moralize,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+mortify,"psych A (exasperate, vex)",3.1,psych
+mourn,"psych B (faze, enthrall)",2.1,emotive
+move,"psych B (faze, enthrall)",3.1,psych
+mumble,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+murmur,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+muse,"manner of speaking, full clause (mutter, hiss)",1.3,cognitive
+mutter,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+mystify,"psych A (exasperate, vex)",3.1,psych
+narrate,"NP only (cite, depict, chronicle)",4.1,communicative
+nauseate,"psych B (faze, enthrall)",3.1,psych
+negotiate,"mandative (require, decree, beg)",4.1,communicative
+nettle,"psych A (exasperate, vex)",3.1,psych
+nonplus,"psych A (exasperate, vex)",3.1,psych
+note,"find out / reveal (notice, reveal, observe)",4.1,communicative
+notice,"find out / reveal (notice, reveal, observe)",8.1,perception
+notify,"assertive (opine, contend, testify)",4.3,communicative
+object,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+observe,"find out / reveal (notice, reveal, observe)",8.1,perception
+obsess,"no finite clause (fool, congratulate, diagnose)",4.1,emotive
+offend,"psych A (exasperate, vex)",3.1,psych
+omit,"content + NP (publicize, highlight)",4.1,communicative
+opine,"assertive (opine, contend, testify)",4.1,communicative
+ordain,"mandative (require, decree, beg)",4.1,communicative
+order,"mandative (require, decree, beg)",6.1,directive
+outrage,"psych A (exasperate, vex)",3.1,psych
+overemphasize,"content + NP (publicize, highlight)",-,communicative
+overhear,"content + NP (publicize, highlight)",8.1,perception
+overlook,"content + NP (publicize, highlight)",2.1,emotive
+overwhelm,"psych B (faze, enthrall)",3.1,psych
+own,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+own_up,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+pain,"psych A (exasperate, vex)",3.1,psych
+panic,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+perceive,"find out / reveal (notice, reveal, observe)",8.1,perception
+permit,"mandative (require, decree, beg)",6.1,directive
+perplex,"psych A (exasperate, vex)",3.1,psych
+persuade,"assertive (opine, contend, testify)",4.2,communicative
+pester,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+petition,"mandative (require, decree, beg)",4.1,communicative
+petrify,"psych A (exasperate, vex)",3.1,psych
+philosophize,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+phone,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+pick_up,"content + NP (publicize, highlight)",1.2,cognitive
+picture,"NP only (cite, depict, chronicle)",4.1,communicative
+piece_together,"content + NP (publicize, highlight)",1.2,cognitive
+pinpoint,"NP only (cite, depict, chronicle)",4.1,communicative
+pity,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+plan,"mandative (require, decree, beg)",5.1,desiderative
+plead,"mandative (require, decree, beg)",4.1,communicative
+please,"psych A (exasperate, vex)",3.1,psych
+pledge,"no finite clause (fool, congratulate, diagnose)",4.2,communicative
+point_out,"find out / reveal (notice, reveal, observe)",4.3,communicative
+ponder,"content + NP (publicize, highlight)",1.3,cognitive
+posit,"assertive (opine, contend, testify)",1.3,cognitive
+post,"assertive (opine, contend, testify)",4.1,communicative
+postulate,"assertive (opine, contend, testify)",-,cognitive
+pout,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+praise,"NP only (cite, depict, chronicle)",4.1,communicative
+pray,"mandative (require, decree, beg)",2.2,emotive
+preach,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+predict,"assertive (opine, contend, testify)",4.1,communicative
+prefer,"mandative (require, decree, beg)",5.1,desiderative
+prejudge,"NP only (cite, depict, chronicle)",4.1,communicative
+prescribe,"mandative (require, decree, beg)",6.1,directive
+presume,"neg-raising (think, seem, suppose)",4.1,cognitive
+presuppose,"content + NP (publicize, highlight)",1.3,cognitive
+pretend,"assertive (opine, contend, testify)",1.4,imaginative
+proclaim,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+profess,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+prognosticate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,cognitive
+project,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,cognitive
+promise,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.2,communicative
+pronounce,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+prophesy,"assertive (opine, contend, testify)",4.1,communicative
+propose,"mandative (require, decree, beg)",4.1,communicative
+protest,"content + NP (publicize, highlight)",4.1,communicative
+prove,"find out / reveal (notice, reveal, observe)",4.3,communicative
+publicize,"content + NP (publicize, highlight)",4.1,communicative
+publish,"NP only (cite, depict, chronicle)",4.1,communicative
+put_about,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+put_across,"content + NP (publicize, highlight)",4.1,communicative
+put_in,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+puzzle,"psych A (exasperate, vex)",3.1,psych
+quarrel,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+question,"content + NP (publicize, highlight)",4.1,communicative
+quip,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+quote,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+radio,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+rage,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+ramble,"no finite clause (fool, congratulate, diagnose)",-,communicative
+rankle,"psych B (faze, enthrall)",3.1,psych
+rant,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+rationalize,"content + NP (publicize, highlight)",4.1,communicative
+rave,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+read,"NP only (cite, depict, chronicle)",4.1,communicative
+read_out,"content + NP (publicize, highlight)",-,communicative
+reaffirm,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+realize,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+reason,"assertive (opine, contend, testify)",1.3,cognitive
+reason_out,"assertive (opine, contend, testify)",1.3,cognitive
+reassert,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+reassure,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.2,communicative
+recall,"find out / reveal (notice, reveal, observe)",4.1,communicative
+recant,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+recap,"NP only (cite, depict, chronicle)",4.1,communicative
+recite,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+reckon,"neg-raising (think, seem, suppose)",1.3,cognitive
+recognize,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+recollect,"find out / reveal (notice, reveal, observe)",1.3,cognitive
+recommend,"mandative (require, decree, beg)",4.1,communicative
+reconsider,"NP only (cite, depict, chronicle)",1.3,cognitive
+record,"content + NP (publicize, highlight)",4.1,communicative
+rediscover,"content + NP (publicize, highlight)",1.3,cognitive
+reflect,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+register,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+regret,"psych A (exasperate, vex)",2.1,emotive
+reiterate,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+reject,"NP only (cite, depict, chronicle)",4.1,communicative
+rejoice,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+relate,"content + NP (publicize, highlight)",4.1,communicative
+relay,"find out / reveal (notice, reveal, observe)",-,communicative
+relieve,"psych A (exasperate, vex)",3.1,communicative
+relish,"psych B (faze, enthrall)",2.1,emotive
+remark,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+remember,"find out / reveal (notice, reveal, observe)",1.1,cognitive
+remind,"manner of speaking, full clause (mutter, hiss)",4.2,communicative
+reminisce,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+remonstrate,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+repeat,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+repel,"psych B (faze, enthrall)",3.1,psych
+reply,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+report,"find out / reveal (notice, reveal, observe)",4.1,communicative
+represent,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+repress,"NP only (cite, depict, chronicle)",4.1,communicative
+request,"mandative (require, decree, beg)",6.1,directive
+require,"mandative (require, decree, beg)",6.1,directive
+research,"NP only (cite, depict, chronicle)",4.1,communicative
+resent,"psych B (faze, enthrall)",2.1,emotive
+resolve,"mandative (require, decree, beg)",5.1,desiderative
+respect,"NP only (cite, depict, chronicle)",-,emotive
+respond,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+restate,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+retort,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+retract,"NP only (cite, depict, chronicle)",4.4,communicative
+reveal,"find out / reveal (notice, reveal, observe)",4.3,communicative
+revolt,"psych B (faze, enthrall)",3.1,psych
+rile,"psych A (exasperate, vex)",3.1,psych
+roar,"manner of speaking, full clause (mutter, hiss)",-,communicative
+rouse,"no finite clause (fool, congratulate, diagnose)",4.3,communicative
+rue,"psych B (faze, enthrall)",2.1,emotive
+rule,"mandative (require, decree, beg)",4.1,communicative
+rumble,"NP only (cite, depict, chronicle)",1.2,cognitive
+ruminate,"no finite clause (fool, congratulate, diagnose)",1.3,cognitive
+sadden,"psych A (exasperate, vex)",3.1,psych
+satisfy,"psych A (exasperate, vex)",3.1,psych
+savour,"NP only (cite, depict, chronicle)",2.1,emotive
+say,"assertive (opine, contend, testify)",4.1,communicative
+scare,"psych A (exasperate, vex)",3.1,psych
+scoff,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+scream,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+scribble,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+see,"find out / reveal (notice, reveal, observe)",8.1,perception
+seem,"neg-raising (think, seem, suppose)",7.1,evidential
+seethe,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.1,emotive
+select,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+sense,"find out / reveal (notice, reveal, observe)",8.1,perception
+shame,"psych B (faze, enthrall)",3.1,psych
+share,"find out / reveal (notice, reveal, observe)",4.3,communicative
+shock,"psych A (exasperate, vex)",3.1,psych
+shout,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+show,"find out / reveal (notice, reveal, observe)",4.3,communicative
+showcase,"NP only (cite, depict, chronicle)",4.1,communicative
+shriek,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+shrug,"no finite clause (fool, congratulate, diagnose)",-,communicative
+sicken,"psych A (exasperate, vex)",3.1,psych
+sigh,"quote + progressive, weak that-clause (sneer, harrumph, rave)",2.2,emotive
+sign,"manner of speaking, full clause (mutter, hiss)",-,communicative
+signal,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.2,communicative
+signify,"NP only (cite, depict, chronicle)",4.1,communicative
+simulate,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+sing,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+sink_in,"no finite clause (fool, congratulate, diagnose)",1.2,cognitive
+sketch,"NP only (cite, depict, chronicle)",4.1,communicative
+smell,"no finite clause (fool, congratulate, diagnose)",-,cognitive
+smirk,"no finite clause (fool, congratulate, diagnose)",-,communicative
+snap,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+snarl,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+sneer,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+snicker,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+sniff,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+snitch,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+snort,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+snuffle,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+sob,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+soliloquize,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+soothe,"psych B (faze, enthrall)",3.1,psych
+specify,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+speculate,"assertive (opine, contend, testify)",-,communicative
+spell_out,"content + NP (publicize, highlight)",4.1,communicative
+spellbind,"psych B (faze, enthrall)",3.1,psych
+splutter,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+spook,"psych A (exasperate, vex)",3.1,psych
+spot,"content + NP (publicize, highlight)",8.1,perception
+spout,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+sputter,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+squall,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+squawk,"manner of speaking, full clause (mutter, hiss)",-,communicative
+squeak,"manner of speaking, full clause (mutter, hiss)",-,communicative
+squeal,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+stammer,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+stand,"no finite clause (fool, congratulate, diagnose)",-,emotive
+startle,"psych A (exasperate, vex)",3.1,psych
+state,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+stimulate,"NP only (cite, depict, chronicle)",3.1,psych
+stipulate,"mandative (require, decree, beg)",4.1,communicative
+stress,"manner of speaking, full clause (mutter, hiss)",4.3,communicative
+stun,"psych A (exasperate, vex)",3.1,psych
+stupefy,"psych A (exasperate, vex)",3.1,psych
+stutter,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+submit,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+suggest,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+summarize,"NP only (cite, depict, chronicle)",4.1,communicative
+suppose,"neg-raising (think, seem, suppose)",1.3,cognitive
+surmise,"assertive (opine, contend, testify)",1.3,cognitive
+surprise,"psych A (exasperate, vex)",3.1,psych
+suspect,"assertive (opine, contend, testify)",1.3,cognitive
+suss_out,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+swear,"assertive (opine, contend, testify)",4.2,communicative
+take_in,"content + NP (publicize, highlight)",1.2,cognitive
+tantalize,"psych B (faze, enthrall)",3.1,psych
+teach,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,evidential
+tease,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+telegraph,"manner of speaking, full clause (mutter, hiss)",-,communicative
+tell,"find out / reveal (notice, reveal, observe)",4.2,communicative
+terrify,"psych A (exasperate, vex)",3.1,psych
+test,"NP only (cite, depict, chronicle)",4.1,communicative
+testify,"assertive (opine, contend, testify)",4.1,communicative
+text,"manner of speaking, full clause (mutter, hiss)",-,communicative
+theorize,"assertive (opine, contend, testify)",1.3,cognitive
+think,"neg-raising (think, seem, suppose)",1.3,cognitive
+threaten,"no finite clause (fool, congratulate, diagnose)",4.2,communicative
+thrill,"psych A (exasperate, vex)",3.1,psych
+throw_in,"manner of speaking, full clause (mutter, hiss)",-,communicative
+thunder,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+tip_off,"assertive (opine, contend, testify)",4.2,communicative
+tire,"psych B (faze, enthrall)",3.1,psych
+tolerate,"NP only (cite, depict, chronicle)",-,emotive
+torment,"psych B (faze, enthrall)",3.1,psych
+torture,"psych B (faze, enthrall)",3.1,psych
+tout,"NP only (cite, depict, chronicle)",-,communicative
+transpire,"assertive (opine, contend, testify)",7.1,evidential
+traumatize,"psych B (faze, enthrall)",3.1,psych
+trick,"no finite clause (fool, congratulate, diagnose)",4.4,communicative
+trill,"manner of speaking, full clause (mutter, hiss)",-,communicative
+trouble,"psych A (exasperate, vex)",3.1,psych
+trumpet,"content + NP (publicize, highlight)",-,communicative
+trust,"assertive (opine, contend, testify)",1.3,cognitive
+try,"no finite clause (fool, congratulate, diagnose)",9.1,cognitive
+turn_out,"neg-raising (think, seem, suppose)",7.1,evidential
+tweet,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+twig,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+twitter,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+type,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+uncover,"content + NP (publicize, highlight)",4.1,communicative
+underestimate,"NP only (cite, depict, chronicle)",4.1,communicative
+underline,"content + NP (publicize, highlight)",4.1,communicative
+underscore,"content + NP (publicize, highlight)",4.1,communicative
+understand,"find out / reveal (notice, reveal, observe)",1.1,cognitive
+unnerve,"psych A (exasperate, vex)",3.1,psych
+unsettle,"psych A (exasperate, vex)",3.1,psych
+unveil,"NP only (cite, depict, chronicle)",-,communicative
+update,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.1,communicative
+uphold,"NP only (cite, depict, chronicle)",4.1,communicative
+upset,"psych A (exasperate, vex)",3.1,psych
+urge,"mandative (require, decree, beg)",6.1,directive
+utter,"no finite clause (fool, congratulate, diagnose)",4.1,communicative
+value,"NP only (cite, depict, chronicle)",-,emotive
+venture,"assertive (opine, contend, testify)",4.1,communicative
+verbalize,"content + NP (publicize, highlight)",-,communicative
+verify,"content + NP (publicize, highlight)",1.2,cognitive
+vex,"psych A (exasperate, vex)",3.1,psych
+videotape,"NP only (cite, depict, chronicle)",4.1,communicative
+visualize,"NP only (cite, depict, chronicle)",1.3,cognitive
+voice,"NP only (cite, depict, chronicle)",4.1,communicative
+volunteer,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+vote,"mandative (require, decree, beg)",4.1,communicative
+vow,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.2,communicative
+wager,"assertive (opine, contend, testify)",4.1,communicative
+wail,"manner of speaking, full clause (mutter, hiss)",2.1,emotive
+want,"no finite clause (fool, congratulate, diagnose)",5.1,desiderative
+warble,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+warn,"manner of speaking, full clause (mutter, hiss)",4.2,communicative
+warrant,"NP only (cite, depict, chronicle)",4.1,communicative
+watch,"no finite clause (fool, congratulate, diagnose)",8.1,perception
+wave,"mandative (require, decree, beg)",-,communicative
+weep,"quote + progressive, weak that-clause (sneer, harrumph, rave)",4.3,communicative
+welcome,"NP only (cite, depict, chronicle)",2.1,emotive
+wheeze,"manner of speaking, full clause (mutter, hiss)",-,communicative
+whimper,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+whine,"manner of speaking, full clause (mutter, hiss)",4.3,communicative
+whisper,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+whistle,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+whoop,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+will,"mandative (require, decree, beg)",4.1,communicative
+wish,"mandative (require, decree, beg)",5.1,desiderative
+witness,"NP only (cite, depict, chronicle)",8.1,perception
+work_out,"find out / reveal (notice, reveal, observe)",1.2,cognitive
+worry,"assertive (opine, contend, testify)",2.2,emotive
+worry.oe,"psych A (exasperate, vex)",3.1,psych
+wow,"psych B (faze, enthrall)",3.1,psych
+write,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+yammer,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+yap,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+yell,"manner of speaking, full clause (mutter, hiss)",4.1,communicative
+yelp,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative
+yodel,"quote + progressive, weak that-clause (sneer, harrumph, rave)",-,communicative

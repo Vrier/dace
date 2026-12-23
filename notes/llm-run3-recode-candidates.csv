@@ -1,0 +1,1662 @@
+verb,feature,coded,status,opus,sonnet,haiku,median,finding,class,sentence
+be_certain,comp_exclamative,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was certain [what a linguist he is].
+be_convinced,comp_exclamative,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was convinced [what a linguist he is].
+conclude,comp_exclamative,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She concluded [what a linguist he is].
+watch,comp_exclamative,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",8.1,She watched [what a linguist he is].
+exclaim,comp_exclamative,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She exclaimed [what a linguist he is].
+tell,comp_exclamative,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She told him [what a linguist he is].
+be_anxious,comp_for_to,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She was anxious [for him to leave].
+be_happy,comp_for_to,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was happy [for him to leave].
+be_impatient,comp_for_to,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She was impatient [for him to leave].
+be_keen,comp_for_to,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,She was keen [for him to leave].
+intend,comp_for_to,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",5.1,She intended [for him to leave].
+plan,comp_for_to,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",5.1,She planned [for him to leave].
+plead,comp_for_to,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She pleaded [for him to leave].
+be_adamant,comp_gerund,1.0,estimated,2.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was adamant [having left].
+be_aggrieved,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was aggrieved [having left].
+be_aghast,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was aghast [having left].
+be_amazed,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was amazed [having left].
+be_amused,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was amused [having left].
+be_anxious,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was anxious [having left].
+be_apologetic,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was apologetic [having left].
+be_apoplectic,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was apoplectic [having left].
+be_appalled,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was appalled [having left].
+be_appreciative,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was appreciative [having left].
+be_apprehensive,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was apprehensive [having left].
+be_astonished,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was astonished [having left].
+be_astounded,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was astounded [having left].
+be_awed,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was awed [having left].
+be_befuddled,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was befuddled [having left].
+be_bewildered,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was bewildered [having left].
+be_concerned,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was concerned [having left].
+be_despairing,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was despairing [having left].
+be_envious,comp_gerund,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was envious [having left].
+be_fearful,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was fearful [having left].
+be_flabbergasted,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was flabbergasted [having left].
+be_frightened,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was frightened [having left].
+be_grateful,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was grateful [having left].
+be_gratified,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was gratified [having left].
+be_hopeful,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was hopeful [having left].
+be_impatient,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was impatient [having left].
+be_incredulous,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was incredulous [having left].
+be_indignant,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was indignant [having left].
+be_irate,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was irate [having left].
+be_keen,comp_gerund,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was keen [having left].
+be_leery,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was leery [having left].
+be_livid,comp_gerund,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was livid [having left].
+be_maniacal,comp_gerund,1.0,estimated,2.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was maniacal [having left].
+be_oblivious,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was oblivious [having left].
+be_optimistic,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was optimistic [having left].
+be_overconfident,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was overconfident [having left].
+be_peeved,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was peeved [having left].
+be_pessimistic,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was pessimistic [having left].
+be_petrified,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was petrified [having left].
+be_pissed,comp_gerund,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was pissed [having left].
+be_resentful,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was resentful [having left].
+be_resolute,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was resolute [having left].
+be_sanguine,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was sanguine [having left].
+be_scared,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was scared [having left].
+be_self-assured,comp_gerund,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was self-assured [having left].
+be_self-aware,comp_gerund,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was self-aware [having left].
+be_shocked,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was shocked [having left].
+be_suspicious,comp_gerund,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was suspicious [having left].
+be_unconcerned,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was unconcerned [having left].
+be_unfazed,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was unfazed [having left].
+be_upbeat,comp_gerund,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was upbeat [having left].
+be_uptight,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was uptight [having left].
+be_wary,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was wary [having left].
+be_wrathful,comp_gerund,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was wrathful [having left].
+bother.impl,comp_gerund,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",9.1,She bothered [having left].
+fess_up,comp_gerund,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She fessed up [having left].
+fume,comp_gerund,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,She fumed [having left].
+marvel,comp_gerund,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She marvelled [having left].
+obsess,comp_gerund,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She obsessed [having left].
+own_up,comp_gerund,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She owned up [having left].
+propose,comp_gerund,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She proposed [having left].
+stand,comp_gerund,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She stood [having left].
+try,comp_gerund,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",9.1,She tried [having left].
+videotape,comp_gerund,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She videotaped [having left].
+wail,comp_gerund,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She wailed [having left].
+alarm,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] alarmed her.
+amuse,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] amused her.
+anger,comp_gerund,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] angered her.
+annoy,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] annoyed her.
+bother,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] bothered her.
+bug,comp_gerund,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[Leaving early] bugged her.
+calm,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] calmed her.
+confuse,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] confused her.
+crush,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] crushed her.
+delight,comp_gerund,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] delighted her.
+demoralize,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] demoralized her.
+depress,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] depressed her.
+devastate,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] devastated her.
+disappoint,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] disappointed her.
+discomfit,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] discomfited her.
+disgust,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] disgusted her.
+dishearten,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] disheartened her.
+dismay,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] dismayed her.
+dispirit,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] dispirited her.
+displease,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] displeased her.
+distress,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] distressed her.
+embarrass,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] embarrassed her.
+embolden,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] emboldened her.
+enrage,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] enraged her.
+exasperate,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] exasperated her.
+excite,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] excited her.
+exhilarate,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] exhilarated her.
+fluster,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] flustered her.
+freak_out.oe,comp_gerund,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[Leaving early] freaked her out.
+frighten,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] frightened her.
+frustrate,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] frustrated her.
+gall,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] galled her.
+haunt,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] haunted her.
+horrify,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] horrified her.
+infuriate,comp_gerund,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] infuriated her.
+interest,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] interested her.
+invigorate,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] invigorated her.
+irk,comp_gerund,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] irked her.
+irritate,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] irritated her.
+madden,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] maddened her.
+mention,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She mentioned [having left].
+mortify,comp_gerund,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[Leaving early] mortified her.
+nettle,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] nettled her.
+pain,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] pained her.
+petrify,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] petrified her.
+please,comp_gerund,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] pleased her.
+report,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She reported [having left].
+rile,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] riled her.
+rue,comp_gerund,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",2.1,She rued [having left].
+sadden,comp_gerund,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] saddened her.
+satisfy,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] satisfied her.
+scare,comp_gerund,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] scared her.
+terrify,comp_gerund,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[Leaving early] terrified her.
+thrill,comp_gerund,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] thrilled her.
+trouble,comp_gerund,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] troubled her.
+unnerve,comp_gerund,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[Leaving early] unnerved her.
+unsettle,comp_gerund,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[Leaving early] unsettled her.
+upset,comp_gerund,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[Leaving early] upset her.
+vex,comp_gerund,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[Leaving early] vexed her.
+worry.oe,comp_gerund,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[Leaving early] worried her.
+address,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She addressed [to have seen him].
+advertise,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She advertised [to have seen him].
+agonize,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,She agonized [to lock the door].
+approve,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She approved [to have seen him].
+ascertain,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.2,She ascertained [to lock the door].
+assess,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,She assessed [to lock the door].
+authorize,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She authorized [to have seen him].
+bellow,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She bellowed [to have seen him].
+bet,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She bet [to have seen him].
+bicker,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She bickered [to have seen him].
+bitch,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She bitched [to have seen him].
+bless,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She blessed [to have seen him].
+broadcast,comp_inf,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She broadcast [to have seen him].
+calculate,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She calculated [to lock the door].
+categorize,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,She categorized [to lock the door].
+challenge,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She challenged [to have seen him].
+chant,comp_inf,1.0,hand-coded,2.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She chanted [to have seen him].
+charge,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She charged [to have seen him].
+chastise,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She chastised him [to leave].
+chronicle,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She chronicled [to have seen him].
+clarify,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She clarified [to have seen him].
+communicate,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She communicated [to have seen him].
+complain,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",2.2,She complained [to lock the door].
+conceive,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She conceived [to lock the door].
+congratulate,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She congratulated him [to leave].
+console,comp_inf,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",4.3,She consoled him [to leave].
+console.oe,comp_inf,1.0,estimated,2.0,1.0,2.0,2.0,"coded fine, all three <=2",3.1,She consoled him [to leave].
+consult,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She consulted him [to leave].
+cry,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She cried [to have seen him].
+daydream,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.4,She daydreamed [to lock the door].
+deceive,comp_inf,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",4.1,She deceived him [to leave].
+demand,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",6.1,She demanded him [to leave].
+demonstrate,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She demonstrated [to have seen him].
+depict,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She depicted [to have seen him].
+describe,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She described [to have seen him].
+despair,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,She despaired [to lock the door].
+diagnose,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.2,She diagnosed [to lock the door].
+dictate,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She dictated [to have seen him].
+disclose,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.3,She disclosed [to have seen him].
+document,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She documented [to have seen him].
+dupe,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was duped [to find the room empty].
+email,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She emailed [to have seen him].
+endorse,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She endorsed [to have seen him].
+envision,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She envisioned [to have seen him].
+envy,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",2.1,She envied [to lock the door].
+estimate,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She estimated [to have seen him].
+exclaim,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She exclaimed [to have seen him].
+fax,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She faxed [to have seen him].
+fess_up,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She fessed up [to have seen him].
+find,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.2,She found [to lock the door].
+forecast,comp_inf,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She forecast [to have seen him].
+foresee,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.3,She foresaw [to lock the door].
+foretell,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She foretold [to have seen him].
+freak_out,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",2.1,She freaked out [to lock the door].
+fret,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,She fretted [to lock the door].
+hint,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She hinted [to have seen him].
+holler,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She hollered [to have seen him].
+identify,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.2,She identified [to lock the door].
+imagine,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",1.4,She imagined [to lock the door].
+imply,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She implied [to have seen him].
+indicate,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She indicated [to have seen him].
+insinuate,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She insinuated [to have seen him].
+judge,comp_inf,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She judged [to lock the door].
+mark,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She marked [to have seen him].
+moan,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,She moaned [to lock the door].
+note,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She noted [to have seen him].
+ordain,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She ordained [to have seen him].
+overhear,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",8.1,She overheard [to lock the door].
+perceive,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",8.1,She perceived [to lock the door].
+pinpoint,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She pinpointed [to have seen him].
+point_out,comp_inf,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She pointed out [to have seen him].
+ponder,comp_inf,1.0,hand-coded,2.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,She pondered [to lock the door].
+posit,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,She posited [to lock the door].
+praise,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She praised [to have seen him].
+preach,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She preached [to have seen him].
+prophesy,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She prophesied [to have seen him].
+propose,comp_inf,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",4.1,She proposed [to have seen him].
+question,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She questioned [to have seen him].
+quote,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She quoted [to have seen him].
+radio,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She radioed [to have seen him].
+rant,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She ranted [to have seen him].
+rule,comp_inf,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She ruled [to have seen him].
+scream,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She screamed [to have seen him].
+select,comp_inf,1.0,estimated,2.0,1.0,2.0,2.0,"coded fine, all three <=2",4.1,She selected [to have seen him].
+shout,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She shouted [to have seen him].
+signify,comp_inf,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She signified [to have seen him].
+specify,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She specified [to have seen him].
+stipulate,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She stipulated [to have seen him].
+stress,comp_inf,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She stressed [to have seen him].
+test,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She tested [to have seen him].
+theorize,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,She theorized [to lock the door].
+tweet,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She tweeted [to have seen him].
+uphold,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She upheld [to have seen him].
+verify,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.2,She verified [to lock the door].
+vote,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She voted [to have seen him].
+wager,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She wagered [to have seen him].
+whine,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She whined [to have seen him].
+will,comp_inf,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She willed [to have seen him].
+witness,comp_inf,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",8.1,She witnessed [to lock the door].
+yell,comp_inf,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She yelled [to have seen him].
+admonish,comp_inf,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",4.1,She admonished him [to leave].
+be_afraid,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,She was afraid [to lock the door].
+be_anxious,comp_inf,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,She was anxious [to lock the door].
+be_ashamed,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was ashamed [to lock the door].
+be_certain,comp_inf,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",1.1,She was certain [to lock the door].
+be_convinced,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.1,She was convinced [to lock the door].
+be_delighted,comp_inf,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",2.1,She was delighted [to lock the door].
+be_excited,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was excited [to lock the door].
+be_glad,comp_inf,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.1,She was glad [to lock the door].
+be_happy,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was happy [to lock the door].
+be_impatient,comp_inf,0.0,estimated,7.0,6.0,7.0,7.0,"coded out, all three >=6",-,She was impatient [to lock the door].
+be_keen,comp_inf,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,She was keen [to lock the door].
+be_pleased,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was pleased [to lock the door].
+be_possible,comp_inf,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",7.2,It was possible [to lock the door].
+be_scared,comp_inf,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She was scared [to lock the door].
+be_sure,comp_inf,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",1.1,She was sure [to lock the door].
+beseech,comp_inf,0.0,estimated,7.0,6.0,6.0,6.0,"coded out, all three >=6",-,She besought him [to leave].
+bewilder,comp_inf,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,She was bewildered [to find the room empty].
+chagrin,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was chagrined [to find the room empty].
+claim,comp_inf,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She claimed [to have seen him].
+confuse,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was confused [to find the room empty].
+continue,comp_inf,0.0,estimated,6.0,7.0,7.0,7.0,"coded out, all three >=6",-,She continued [to lock the door].
+crush,comp_inf,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was crushed [to find the room empty].
+devastate,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was devastated [to find the room empty].
+disconcert,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was disconcerted [to find the room empty].
+disdain,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.2,She disdained [to lock the door].
+dismay,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was dismayed [to find the room empty].
+displease,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was displeased [to find the room empty].
+disquiet,comp_inf,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was disquieted [to find the room empty].
+distress,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was distressed [to find the room empty].
+dumbfound,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was dumbfounded [to find the room empty].
+enchant,comp_inf,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,She was enchanted [to find the room empty].
+enjoin,comp_inf,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",6.1,She enjoined him [to leave].
+exasperate,comp_inf,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was exasperated [to find the room empty].
+flabbergast,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was flabbergasted [to find the room empty].
+floor,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was floored [to find the room empty].
+gladden,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was gladdened [to find the room empty].
+learn,comp_inf,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",1.2,She learned [to lock the door].
+madden,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was maddened [to find the room empty].
+miff,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was miffed [to find the room empty].
+nettle,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was nettled [to find the room empty].
+puzzle,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was puzzled [to find the room empty].
+sadden,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was saddened [to find the room empty].
+stupefy,comp_inf,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was stupefied [to find the room empty].
+unnerve,comp_inf,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was unnerved [to find the room empty].
+vex,comp_inf,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was vexed [to find the room empty].
+absorb,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She absorbed [whether he had left].
+advocate,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She advocated [whether he had left].
+be_conscious,comp_interrog,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was conscious [whether he had left].
+be_convinced,comp_interrog,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was convinced [whether he had left].
+be_essential,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",6.2,It was essential [whether he had left].
+be_imperative,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",6.2,It was imperative [whether he had left].
+be_necessary,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",6.2,It was necessary [whether he had left].
+blurt,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She blurted [whether he had left].
+burst_out,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She burst out [whether he had left].
+carol,comp_interrog,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She carolled [whether he had left].
+chirp,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She chirped [whether he had left].
+chortle,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She chortled [whether he had left].
+chuckle,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She chuckled [whether he had left].
+cite,comp_interrog,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She cited [whether he had left].
+clear,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She cleared [whether he had left].
+cluck,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She clucked [whether he had left].
+concur,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She concurred [whether he had left].
+continue,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She continued [whether he had left].
+coo,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She cooed [whether he had left].
+correct,comp_interrog,1.0,estimated,2.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She corrected [whether he had left].
+cotton_on,comp_interrog,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She cottoned on [whether he had left].
+counter,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She countered [whether he had left].
+criticize,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She criticized [whether he had left].
+cry_out,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She cried out [whether he had left].
+demur,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She demurred [whether he had left].
+editorialize,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She editorialized [whether he had left].
+envisage,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She envisaged [whether he had left].
+explode,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She exploded [whether he had left].
+expostulate,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She expostulated [whether he had left].
+feel,comp_interrog,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",8.1,She felt [whether he was nervous].
+fib,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She fibbed [whether he had left].
+frown,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She frowned [whether he had left].
+gesticulate,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She gesticulated [whether he had left].
+gesture,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She gestured [whether he had left].
+get,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She got [whether he had left].
+glare,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She glared [whether he had left].
+glimpse,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She glimpsed [whether he had left].
+grimace,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She grimaced [whether he had left].
+grin,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She grinned [whether he had left].
+gripe,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She griped [whether he had left].
+harrumph,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She harrumphed [whether he had left].
+hazard,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She hazarded [whether he had left].
+implicate,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She implicated him [whether to come].
+internalize,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She internalized [whether he had left].
+josh,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She joshed [whether he had left].
+kvetch,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She kvetched [whether he had left].
+laugh,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She laughed [whether he had left].
+manifest,comp_interrog,1.0,estimated,2.0,1.0,2.0,2.0,"coded fine, all three <=2",-,She manifested [whether he had left].
+postulate,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She postulated [whether he had left].
+project,comp_interrog,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She projected [whether he had left].
+pronounce,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She pronounced [whether he had left].
+put_in,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She put in [whether he had left].
+rage,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She raged [whether he had left].
+ramble,comp_interrog,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She rambled [whether he had left].
+remonstrate,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She remonstrated [whether he had left].
+roar,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She roared [whether he had left].
+smirk,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She smirked [whether he had left].
+sneer,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She sneered [whether he had left].
+snicker,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She snickered [whether he had left].
+sniff,comp_interrog,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She sniffed [whether he had left].
+snuffle,comp_interrog,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She snuffled [whether he had left].
+sputter,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She sputtered [whether he had left].
+squall,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She squalled [whether he had left].
+teach,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She taught [whether he had left].
+tout,comp_interrog,1.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,She touted [whether he had left].
+trill,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She trilled [whether he had left].
+trumpet,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She trumpeted [whether he had left].
+unveil,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She unveiled [whether he had left].
+warble,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She warbled [whether he had left].
+watch,comp_interrog,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",8.1,She watched [whether he was nervous].
+wave,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She waved [whether he had left].
+wheeze,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She wheezed [whether he had left].
+whistle,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She whistled [whether he had left].
+whoop,comp_interrog,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She whooped [whether he had left].
+witness,comp_interrog,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",8.1,She witnessed [whether he was nervous].
+yammer,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She yammered [whether he had left].
+yap,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She yapped [whether he had left].
+yelp,comp_interrog,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She yelped [whether he had left].
+yodel,comp_interrog,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She yodelled [whether he had left].
+be_doubtful,comp_interrog,0.0,estimated,6.0,6.0,7.0,6.0,"coded out, all three >=6",-,She was doubtful [whether he had left].
+be_uncertain,comp_interrog,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",1.3,She was uncertain [whether he had left].
+be_unsure,comp_interrog,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,She was unsure [whether he had left].
+consider,comp_interrog,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",1.3,She considered [whether he had left].
+establish,comp_interrog,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She established [whether he had left].
+investigate,comp_interrog,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.3,She investigated [whether he had left].
+ponder,comp_interrog,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",1.3,She pondered [whether he had left].
+question,comp_interrog,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She questioned [whether he had left].
+exult,comp_poss_ing,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She exulted [his leaving].
+fume,comp_poss_ing,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",2.2,She fumed [his leaving].
+gloat,comp_poss_ing,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She gloated [his leaving].
+own_up,comp_poss_ing,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She owned up [his leaving].
+recant,comp_poss_ing,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She recanted [his leaving].
+wail,comp_poss_ing,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She wailed [his leaving].
+accept,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",1.2,She accepted [his leaving].
+advocate,comp_poss_ing,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She advocated [his leaving].
+aggravate,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] aggravated her.
+agitate,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] agitated her.
+alarm,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] alarmed her.
+alienate,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] alienated her.
+amaze,comp_poss_ing,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] amazed her.
+amuse,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] amused her.
+anger,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] angered her.
+annoy,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] annoyed her.
+antagonize,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] antagonized her.
+anticipate,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",5.1,She anticipated [his leaving].
+appall,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] appalled her.
+appreciate,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.1,She appreciated [his leaving].
+astonish,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] astonished her.
+astound,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[His leaving] astounded her.
+baffle,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] baffled her.
+befuddle,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] befuddled her.
+bewilder,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] bewildered her.
+bore,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] bored her.
+bother,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] bothered her.
+bring_up,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She brought up [his leaving].
+bug,comp_poss_ing,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] bugged her.
+calm,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] calmed her.
+celebrate,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.2,She celebrated [his leaving].
+chagrin,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] chagrined her.
+cheer,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] cheered her.
+comfort,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] comforted her.
+concern,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] concerned her.
+confound,comp_poss_ing,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] confounded her.
+confuse,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] confused her.
+criticize,comp_poss_ing,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She criticized [his leaving].
+crush,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] crushed her.
+delight,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] delighted her.
+demoralize,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] demoralized her.
+depress,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] depressed her.
+devastate,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] devastated her.
+disappoint,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[His leaving] disappointed her.
+discomfit,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] discomfited her.
+disconcert,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] disconcerted her.
+discourage,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] discouraged her.
+discuss,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She discussed [his leaving].
+disgust,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[His leaving] disgusted her.
+dishearten,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] disheartened her.
+dismay,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] dismayed her.
+dispirit,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] dispirited her.
+displease,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] displeased her.
+disquiet,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] disquieted her.
+distress,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[His leaving] distressed her.
+disturb,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] disturbed her.
+dumbfound,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] dumbfounded her.
+embarrass,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] embarrassed her.
+embitter,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] embittered her.
+embolden,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] emboldened her.
+encourage,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] encouraged her.
+enrage,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] enraged her.
+exasperate,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] exasperated her.
+excite,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] excited her.
+exhilarate,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] exhilarated her.
+fascinate,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] fascinated her.
+flabbergast,comp_poss_ing,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] flabbergasted her.
+floor,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] floored her.
+fluster,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] flustered her.
+freak_out.oe,comp_poss_ing,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[His leaving] freaked her out.
+frighten,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] frightened her.
+frustrate,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] frustrated her.
+gall,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] galled her.
+galvanize,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] galvanized her.
+gladden,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] gladdened her.
+gratify,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] gratified her.
+grieve.oe,comp_poss_ing,0.0,estimated,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] grieved her.
+haunt,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] haunted her.
+hearten,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] heartened her.
+horrify,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] horrified her.
+hurt,comp_poss_ing,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[His leaving] hurt her.
+incense,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] incensed her.
+infuriate,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] infuriated her.
+interest,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] interested her.
+intrigue,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] intrigued her.
+invigorate,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] invigorated her.
+irk,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] irked her.
+irritate,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] irritated her.
+jar,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] jarred her.
+madden,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] maddened her.
+mention,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",4.1,She mentioned [his leaving].
+miff,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] miffed her.
+mortify,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] mortified her.
+move,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] moved her.
+mystify,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] mystified her.
+nauseate,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] nauseated her.
+nettle,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] nettled her.
+nonplus,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] nonplused her.
+offend,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] offended her.
+outrage,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] outraged her.
+overwhelm,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] overwhelmed her.
+pain,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] pained her.
+perplex,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] perplexed her.
+petrify,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] petrified her.
+please,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] pleased her.
+protest,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She protested [his leaving].
+puzzle,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] puzzled her.
+rankle,comp_poss_ing,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] rankled her.
+rationalize,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She rationalized [his leaving].
+relieve,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] relieved her.
+revolt,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] revolted her.
+rile,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] riled her.
+rue,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",2.1,She rued [his leaving].
+sadden,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] saddened her.
+scare,comp_poss_ing,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] scared her.
+shame,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] shamed her.
+shock,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] shocked her.
+sicken,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] sickened her.
+spook,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] spooked her.
+startle,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] startled her.
+stun,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] stunned her.
+stupefy,comp_poss_ing,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[His leaving] stupefied her.
+surprise,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] surprised her.
+terrify,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] terrified her.
+thrill,comp_poss_ing,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] thrilled her.
+tolerate,comp_poss_ing,0.0,estimated,6.0,6.0,7.0,6.0,"coded out, all three >=6",-,She tolerated [his leaving].
+torment,comp_poss_ing,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] tormented her.
+torture,comp_poss_ing,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[His leaving] tortured her.
+traumatize,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] traumatized her.
+trouble,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] troubled her.
+unnerve,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] unnerved her.
+unsettle,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] unsettled her.
+upset,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] upset her.
+vex,comp_poss_ing,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] vexed her.
+worry.oe,comp_poss_ing,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[His leaving] worried her.
+advise,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.2,She advised [him a fool].
+alert,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.2,She alerted [him a fool].
+approve,comp_small_clause,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.3,She approved [him a fool].
+authorize,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She authorized [him a fool].
+bet,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She bet [him a fool].
+challenge,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She challenged [him a fool].
+charge,comp_small_clause,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She charged [him a fool].
+consult,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She consulted [him a fool].
+contact,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She contacted [him a fool].
+convince,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.2,She convinced [him a fool].
+deceive,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She deceived [him a fool].
+dictate,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She dictated [him a fool].
+educate,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She educated [him a fool].
+email,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She emailed [him a fool].
+fax,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She faxed [him a fool].
+identify,comp_small_clause,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She identified [him a fool].
+implore,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.2,She implored [him a fool].
+inform,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She informed [him a fool].
+instruct,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.2,She instructed [him a fool].
+lecture,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She lectured [him a fool].
+like,comp_small_clause,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She liked [him a fool].
+mislead,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.4,She misled [him a fool].
+notify,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She notified [him a fool].
+persuade,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.2,She persuaded [him a fool].
+point_out,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She pointed out [him a fool].
+promise,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.2,She promised [him a fool].
+propose,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She proposed [him a fool].
+radio,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She radioed [him a fool].
+remind,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.2,She reminded [him a fool].
+signal,comp_small_clause,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She signalled [him a fool].
+specify,comp_small_clause,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She specified [him a fool].
+stress,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She stressed [him a fool].
+trick,comp_small_clause,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.4,She tricked [him a fool].
+trust,comp_small_clause,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She trusted [him a fool].
+tweet,comp_small_clause,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She tweeted [him a fool].
+volunteer,comp_small_clause,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She volunteered [him a fool].
+wager,comp_small_clause,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",4.1,She wagered [him a fool].
+will,comp_small_clause,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She willed [him a fool].
+adjudge,comp_small_clause,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She adjudged [him a fool].
+consider,comp_small_clause,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",1.3,She considered [him a fool].
+declare,comp_small_clause,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She declared [him a fool].
+deem,comp_small_clause,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",1.3,She deemed [him a fool].
+judge,comp_small_clause,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",1.3,She judged [him a fool].
+proclaim,comp_small_clause,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",4.1,She proclaimed [him a fool].
+pronounce,comp_small_clause,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She pronounced [him a fool].
+prove,comp_small_clause,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She proved [him a fool].
+think,comp_small_clause,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She thought [him a fool].
+authorize,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She authorized [that he had left].
+be_keen,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was keen [that he had left].
+be_maniacal,comp_that,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was maniacal [that he had left].
+be_unanimous,comp_that,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was unanimous [that he had left].
+bear,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She bore [that he had left].
+beseech,comp_that,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She besought him [that he had left].
+bicker,comp_that,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She bickered [that he had left].
+blame,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She blamed [that he had left].
+bless,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She blessed [that he had left].
+bother.impl,comp_that,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",9.1,She bothered [that she had escaped].
+bring_home,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She brought him home [that he had left].
+categorize,comp_that,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,She categorized [that he had left].
+clear,comp_that,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She cleared [that he had left].
+consult,comp_that,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She consulted him [that he had left].
+contact,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She contacted him [that he had left].
+criticize,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She criticized [that he had left].
+debate,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She debated [that he had left].
+denounce,comp_that,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She denounced [that he had left].
+depict,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She depicted [that he had left].
+dispel,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She dispelled [that he had left].
+display,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She displayed [that he had left].
+educate,comp_that,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She educated him [that he had left].
+embellish,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She embellished [that he had left].
+endorse,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She endorsed [that he had left].
+envy,comp_that,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",2.1,She envied [that he had left].
+evaluate,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She evaluated [that he had left].
+exhibit,comp_that,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She exhibited [that he had left].
+fail,comp_that,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",9.1,She failed [that she had escaped].
+force,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",6.1,She forced [that he should leave].
+frown,comp_that,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She frowned [that he had left].
+get_around,comp_that,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She got around [that he had left].
+get_through,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She got through [that he had left].
+glare,comp_that,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She glared [that he had left].
+go_around,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She went around [that he had left].
+grimace,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She grimaced [that he had left].
+happen,comp_that,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",9.1,She happened [that she had escaped].
+implicate,comp_that,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She implicated him [that he had left].
+indict,comp_that,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She indicted [that he had left].
+insult,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She insulted him [that he had left].
+intercept,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She intercepted [that he had left].
+investigate,comp_that,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",1.3,She investigated [that he had left].
+manage,comp_that,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",9.1,She managed [that she had escaped].
+manufacture,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.4,She manufactured [that he had left].
+negotiate,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She negotiated [that he had left].
+pester,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She pestered him [that he had left].
+pity,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She pitied [that he had left].
+praise,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She praised [that he had left].
+quarrel,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She quarrelled [that he had left].
+research,comp_that,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She researched [that he had left].
+rouse,comp_that,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She roused him [that he had left].
+select,comp_that,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She selected [that he had left].
+showcase,comp_that,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.1,She showcased [that he had left].
+sink_in,comp_that,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.2,She sank in [that he had left].
+stand,comp_that,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She stood [that he had left].
+try,comp_that,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",9.1,She tried [that she had escaped].
+underestimate,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She underestimated [that he had left].
+videotape,comp_that,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She videotaped [that he had left].
+want,comp_that,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",5.1,She wanted [that he would come].
+watch,comp_that,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",8.1,She watched [that he was nervous].
+apologize,content_noun_fact,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.3,She apologized [the fact that he left].
+be_abashed,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was abashed [the fact that he left].
+be_aggrieved,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was aggrieved [the fact that he left].
+be_aghast,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was aghast [the fact that he left].
+be_amazed,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was amazed [the fact that he left].
+be_amused,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was amused [the fact that he left].
+be_anguished,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was anguished [the fact that he left].
+be_annoyed,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was annoyed [the fact that he left].
+be_apologetic,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was apologetic [the fact that he left].
+be_apoplectic,content_noun_fact,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was apoplectic [the fact that he left].
+be_appalled,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was appalled [the fact that he left].
+be_appreciative,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was appreciative [the fact that he left].
+be_ashamed,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was ashamed [the fact that he left].
+be_astonished,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was astonished [the fact that he left].
+be_astounded,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was astounded [the fact that he left].
+be_awed,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was awed [the fact that he left].
+be_befuddled,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was befuddled [the fact that he left].
+be_bemused,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was bemused [the fact that he left].
+be_bewildered,content_noun_fact,1.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,She was bewildered [the fact that he left].
+be_bitter,content_noun_fact,1.0,estimated,2.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was bitter [the fact that he left].
+be_certain,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was certain [the fact that he left].
+be_conscious,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was conscious [the fact that he left].
+be_convinced,content_noun_fact,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",1.1,She was convinced [the fact that he left].
+be_delighted,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was delighted [the fact that he left].
+be_delirious,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was delirious [the fact that he left].
+be_depressed,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was depressed [the fact that he left].
+be_despairing,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was despairing [the fact that he left].
+be_disappointed,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was disappointed [the fact that he left].
+be_disgruntled,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was disgruntled [the fact that he left].
+be_disgusted,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was disgusted [the fact that he left].
+be_dismayed,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was dismayed [the fact that he left].
+be_displeased,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was displeased [the fact that he left].
+be_dissatisfied,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was dissatisfied [the fact that he left].
+be_distraught,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was distraught [the fact that he left].
+be_ecstatic,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was ecstatic [the fact that he left].
+be_elated,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was elated [the fact that he left].
+be_embarrassed,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was embarrassed [the fact that he left].
+be_envious,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was envious [the fact that he left].
+be_euphoric,content_noun_fact,1.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,She was euphoric [the fact that he left].
+be_exhilarated,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was exhilarated [the fact that he left].
+be_exultant,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was exultant [the fact that he left].
+be_flabbergasted,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was flabbergasted [the fact that he left].
+be_fortunate,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was fortunate [the fact that he left].
+be_frantic,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was frantic [the fact that he left].
+be_frightened,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was frightened [the fact that he left].
+be_giddy,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was giddy [the fact that he left].
+be_gleeful,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was gleeful [the fact that he left].
+be_grateful,content_noun_fact,1.0,estimated,2.0,1.0,2.0,2.0,"coded fine, all three <=2",-,She was grateful [the fact that he left].
+be_happy,content_noun_fact,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",2.1,She was happy [the fact that he left].
+be_heartbroken,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was heartbroken [the fact that he left].
+be_heartsick,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was heartsick [the fact that he left].
+be_horrified,content_noun_fact,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",2.1,She was horrified [the fact that he left].
+be_hurt,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was hurt [the fact that he left].
+be_ignorant,content_noun_fact,1.0,estimated,2.0,1.0,2.0,2.0,"coded fine, all three <=2",-,She was ignorant [the fact that he left].
+be_incredulous,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was incredulous [the fact that he left].
+be_irate,content_noun_fact,1.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,She was irate [the fact that he left].
+be_joyful,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was joyful [the fact that he left].
+be_jubilant,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was jubilant [the fact that he left].
+be_livid,content_noun_fact,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was livid [the fact that he left].
+be_lucky,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was lucky [the fact that he left].
+be_mindful,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was mindful [the fact that he left].
+be_mystified,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was mystified [the fact that he left].
+be_nervous,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was nervous [the fact that he left].
+be_outraged,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was outraged [the fact that he left].
+be_overjoyed,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was overjoyed [the fact that he left].
+be_pained,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was pained [the fact that he left].
+be_peeved,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was peeved [the fact that he left].
+be_pissed,content_noun_fact,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was pissed [the fact that he left].
+be_proud,content_noun_fact,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",2.1,She was proud [the fact that he left].
+be_puzzled,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was puzzled [the fact that he left].
+be_regretful,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was regretful [the fact that he left].
+be_relieved,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was relieved [the fact that he left].
+be_remorseful,content_noun_fact,1.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,She was remorseful [the fact that he left].
+be_resentful,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was resentful [the fact that he left].
+be_sad,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was sad [the fact that he left].
+be_satisfied,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was satisfied [the fact that he left].
+be_scared,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was scared [the fact that he left].
+be_shocked,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was shocked [the fact that he left].
+be_sorrowful,content_noun_fact,1.0,estimated,2.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was sorrowful [the fact that he left].
+be_sorry,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was sorry [the fact that he left].
+be_surprised,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was surprised [the fact that he left].
+be_thrilled,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She was thrilled [the fact that he left].
+be_unaware,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.1,She was unaware [the fact that he left].
+be_unconcerned,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was unconcerned [the fact that he left].
+be_uneasy,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was uneasy [the fact that he left].
+be_unfazed,content_noun_fact,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was unfazed [the fact that he left].
+be_unhappy,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was unhappy [the fact that he left].
+be_unimpressed,content_noun_fact,1.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was unimpressed [the fact that he left].
+be_uptight,content_noun_fact,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was uptight [the fact that he left].
+be_wistful,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was wistful [the fact that he left].
+be_wrathful,content_noun_fact,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was wrathful [the fact that he left].
+catch_on,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She caught on [the fact that he left].
+come_clean,content_noun_fact,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She came clean [the fact that he left].
+conclude,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She concluded [the fact that he left].
+console,content_noun_fact,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She consoled him [the fact that he left].
+cotton_on,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She cottoned on [the fact that he left].
+exult,content_noun_fact,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",2.1,She exulted [the fact that he left].
+flip_out,content_noun_fact,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",2.1,She flipped out [the fact that he left].
+freak_out,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She freaked out [the fact that he left].
+fuss,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She fussed [the fact that he left].
+gasp,content_noun_fact,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She gasped [the fact that he left].
+gloat,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She gloated [the fact that he left].
+groan,content_noun_fact,1.0,hand-coded,1.0,2.0,1.0,1.0,"coded fine, all three <=2",2.1,She groaned [the fact that he left].
+grumble,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She grumbled [the fact that he left].
+marvel,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She marvelled [the fact that he left].
+own_up,content_noun_fact,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She owned up [the fact that he left].
+panic,content_noun_fact,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",2.1,She panicked [the fact that he left].
+pout,content_noun_fact,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",2.1,She pouted [the fact that he left].
+rejoice,content_noun_fact,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.1,She rejoiced [the fact that he left].
+seethe,content_noun_fact,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",2.1,She seethed [the fact that he left].
+smell,content_noun_fact,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She smelled [the fact that he left].
+weep,content_noun_fact,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.3,She wept [the fact that he left].
+whine,content_noun_fact,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.3,She whined [the fact that he left].
+affront,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] affronted her.
+agitate,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] agitated her.
+alarm,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] alarmed her.
+amaze,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] amazed her.
+anger,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] angered her.
+annoy,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] annoyed her.
+appall,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] appalled her.
+astonish,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] astonished her.
+astound,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] astounded her.
+baffle,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] baffled her.
+befuddle,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] befuddled her.
+bewilder,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] bewildered her.
+blurt_out,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She blurted out [the fact that he left].
+bother,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] bothered her.
+bring_up,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She brought up [the fact that he left].
+celebrate,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",2.2,She celebrated [the fact that he left].
+chagrin,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] chagrined her.
+cheer,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] cheered her.
+chill,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] chilled her.
+comfort,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] comforted her.
+communicate,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She communicated [the fact that he left].
+concede,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She conceded [the fact that he left].
+concern,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] concerned her.
+confound,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] confounded her.
+confuse,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] confused her.
+consider,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She considered [the fact that he left].
+convey,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She conveyed [the fact that he left].
+crush,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] crushed her.
+delight,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] delighted her.
+demoralize,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] demoralized her.
+depress,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] depressed her.
+devastate,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] devastated her.
+discomfit,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] discomfited her.
+disconcert,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] disconcerted her.
+discourage,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] discouraged her.
+disgust,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] disgusted her.
+dishearten,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] disheartened her.
+disillusion,content_noun_fact,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] disillusioned her.
+dismay,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] dismayed her.
+dispirit,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] dispirited her.
+displease,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] displeased her.
+dispute,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She disputed [the fact that he left].
+disquiet,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] disquieted her.
+disregard,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,She disregarded [the fact that he left].
+distress,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] distressed her.
+disturb,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] disturbed her.
+divulge,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She divulged [the fact that he left].
+dumbfound,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] dumbfounded her.
+embarrass,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] embarrassed her.
+embitter,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] embittered her.
+embolden,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] emboldened her.
+encourage,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] encouraged her.
+enrage,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] enraged her.
+exasperate,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] exasperated her.
+excite,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] excited her.
+exhilarate,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] exhilarated her.
+fascinate,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] fascinated her.
+flabbergast,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] flabbergasted her.
+floor,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] floored her.
+fluster,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] flustered her.
+freak_out.oe,content_noun_fact,0.0,estimated,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] freaked her out.
+frustrate,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] frustrated her.
+gall,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] galled her.
+gladden,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] gladdened her.
+gratify,content_noun_fact,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] gratified her.
+grieve.oe,content_noun_fact,0.0,estimated,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] grieved her.
+haunt,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] haunted her.
+hearten,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] heartened her.
+highlight,content_noun_fact,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She highlighted [the fact that he left].
+horrify,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] horrified her.
+humble,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] humbled her.
+hurt,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] hurt her.
+hush_up,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She hushed up [the fact that he left].
+impress,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] impressed her.
+incense,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] incensed her.
+infuriate,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] infuriated her.
+interest,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] interested her.
+intrigue,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] intrigued her.
+irk,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] irked her.
+irritate,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] irritated her.
+leak,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She leaked [the fact that he left].
+madden,content_noun_fact,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] maddened her.
+miff,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] miffed her.
+mortify,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] mortified her.
+move,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] moved her.
+mystify,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] mystified her.
+nauseate,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] nauseated her.
+nettle,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] nettled her.
+nonplus,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] nonplused her.
+offend,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] offended her.
+omit,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She omitted [the fact that he left].
+outrage,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] outraged her.
+overemphasize,content_noun_fact,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She overemphasized [the fact that he left].
+overwhelm,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] overwhelmed her.
+pain,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] pained her.
+perplex,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] perplexed her.
+please,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] pleased her.
+publicize,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She publicized [the fact that he left].
+puzzle,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] puzzled her.
+rankle,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] rankled her.
+recall,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She recalled [the fact that he left].
+reiterate,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She reiterated [the fact that he left].
+relay,content_noun_fact,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She relayed [the fact that he left].
+restate,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She restated [the fact that he left].
+revolt,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] revolted her.
+rile,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] riled her.
+sadden,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] saddened her.
+scare,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] scared her.
+shock,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] shocked her.
+sicken,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] sickened her.
+soothe,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] soothed her.
+spook,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] spooked her.
+startle,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] startled her.
+stun,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] stunned her.
+stupefy,content_noun_fact,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] stupefied her.
+surprise,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] surprised her.
+terrify,content_noun_fact,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] terrified her.
+thrill,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] thrilled her.
+torment,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] tormented her.
+traumatize,content_noun_fact,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The fact that he left] traumatized her.
+trouble,content_noun_fact,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] troubled her.
+trumpet,content_noun_fact,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She trumpeted [the fact that he left].
+uncover,content_noun_fact,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She uncovered [the fact that he left].
+unnerve,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] unnerved her.
+unsettle,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] unsettled her.
+upset,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] upset her.
+vex,content_noun_fact,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] vexed her.
+worry.oe,content_noun_fact,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The fact that he left] worried her.
+abash,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",3.1,her ___ that he had left
+confuse,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",3.1,her ___ that he had left
+counter,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: ",-,her ___ that he left
+disgust,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",3.1,her ___ that he had left
+gratify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",3.1,her ___ that he had left
+grieve,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",2.2,her ___ that he left
+perplex,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",3.1,her ___ that he had left
+rage,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: ",-,her ___ that he left
+reckon,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",1.3,her ___ that he left
+rule,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",4.1,her ___ that he had left
+utter,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: ",4.1,her ___ that he had left
+affirm,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: affirmation",4.1,her ___ that he had left
+aggravate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: aggravation",3.1,her ___ that he had left
+alarm,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: alarm",3.1,her ___ that he had left
+alert,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: alert",4.2,her ___ to him that the meeting was cancelled
+allege,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: allegation",4.1,her ___ that he had left
+amaze,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: amazement",3.1,her ___ that he had left
+be_amazed,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: amazement",-,her ___ that he left
+be_amazing,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: amazement",3.2,the ___ that he left
+amuse,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: amusement",3.1,her ___ that he had left
+be_amused,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: amusement",-,her ___ that he left
+anger,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: anger",3.1,her ___ that he had left
+be_angry,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: anger",2.2,her ___ that he left
+anguish,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: anguish",3.1,her ___ that he had left
+be_anguished,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: anguish",-,her ___ that he left
+annoy,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: annoyance",3.1,her ___ that he had left
+be_annoyed,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: annoyance",2.1,her ___ that he left
+be_anxious,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: anxiety",-,her ___ that he left
+appear,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: appearance",7.1,the ___ that he is ill
+be_appreciative,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: appreciation",-,her ___ that he left
+be_apprehensive,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: apprehension",-,her ___ that he left
+assess,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: assessment",1.3,her ___ that he left
+asseverate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: asseveration",4.1,her ___ that he had left
+assure,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: assurance",4.2,her ___ to him that the meeting was cancelled
+astonish,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: astonishment",3.1,her ___ that he had left
+be_astonished,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: astonishment",-,her ___ that he left
+attest,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: attestation",4.1,her ___ that he had left
+aver,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: averment",4.1,her ___ that he had left
+be_well_aware,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: awareness",-,her ___ that he left
+baffle,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: bafflement",3.1,her ___ that he had left
+befuddle,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: befuddlement",3.1,her ___ that he had left
+be_bemused,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: bemusement",-,her ___ that he left
+bet,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: bet",4.1,her ___ that he had left
+be_bewildered,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: bewilderment",-,her ___ that he left
+bewilder,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: bewilderment",3.1,her ___ that he had left
+be_bitter,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: bitterness",-,her ___ that he left
+boast,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: boast",4.1,her ___ that he had left
+brag,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: brag",4.1,her ___ that he had left
+certify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: certification",4.1,her ___ that he had left
+chagrin,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: chagrin",3.1,her ___ that he had left
+charge,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: charge",4.1,her ___ that he had left
+clarify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: clarification",4.1,her ___ that he had left
+be_cognizant,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: cognizance",-,her ___ that he left
+comment,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: comment",4.1,her ___ that he had left
+communicate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: communication",4.1,her ___ that he had left
+be_concerned,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: concern",-,her ___ that he left
+concern,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: concern",3.1,her ___ that he had left
+confess,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: confession",4.1,her ___ that he had left
+consent,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: consent",5.1,her ___ to leave
+content,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: contentment",3.1,her ___ that he had left
+corroborate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: corroboration",4.1,her ___ that he had left
+criticize,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: criticism",-,her ___ that he left
+daydream,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: daydream",1.4,her ___ that he left
+deject,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: dejection",3.1,her ___ that he had left
+be_delighted,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: delight",2.1,her ___ that he left
+delight,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: delight",3.1,her ___ that he had left
+demonstrate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: demonstration",4.2,her ___ that he had left
+direct,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: direction",6.1,her ___ that he leave
+be_disappointed,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disappointment",2.1,her ___ that he left
+disappoint,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disappointment",3.1,her ___ that he had left
+disapprove,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disapproval",4.3,her ___ that he had left
+disbelieve,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disbelief",1.3,her ___ that he left
+disclose,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disclosure",4.3,her ___ that he had left
+be_disgruntled,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: disgruntlement",-,her ___ that he left
+disgruntle,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disgruntlement",3.1,her ___ that he had left
+be_disgusted,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: disgust",-,her ___ that he left
+be_dismayed,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: dismay",-,her ___ that he left
+dismay,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: dismay",3.1,her ___ that he had left
+be_displeased,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: displeasure",-,her ___ that he left
+displease,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: displeasure",3.1,her ___ that he had left
+disquiet,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: disquiet",3.1,her ___ that he had left
+be_dissatisfied,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: dissatisfaction",-,her ___ that he left
+dissatisfy,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: dissatisfaction",3.1,her ___ that he had left
+distress,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: distress",3.1,her ___ that he had left
+be_doubtful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: doubt",-,her ___ that he left
+elate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: elation",3.1,her ___ that he had left
+email,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: email",4.1,her ___ that he had left
+be_embarrassed,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: embarrassment",-,her ___ that he left
+embarrass,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: embarrassment",3.1,her ___ that he had left
+be_emphatic,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: emphasis",-,her ___ that he left
+be_evident,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: evidence",7.2,the ___ that he left
+exasperate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: exasperation",3.1,her ___ that he had left
+be_excited,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: excitement",2.1,her ___ that he left
+excite,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: excitement",3.1,her ___ that he had left
+be_exhilarated,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: exhilaration",-,her ___ that he left
+exhort,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: exhortation",6.1,her ___ that he leave
+expostulate,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: expostulation",-,her ___ that he left
+be_exultant,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: exultation",-,her ___ that he left
+fabricate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: fabrication",4.4,her ___ that he had left
+fail,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: failure",9.1,her ___ to escape
+fancy,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: fancy",1.3,her ___ that he left
+fantasize,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: fantasy",1.4,her ___ that he left
+forecast,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: forecast",4.1,her ___ that he had left
+forewarn,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: forewarning",4.2,her ___ to him that the meeting was cancelled
+frustrate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: frustration",3.1,her ___ that he had left
+be_furious,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: fury",2.2,her ___ that he left
+generalize,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: generalization",1.3,her ___ that he left
+be_gleeful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: glee",-,her ___ that he left
+be_gratified,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: gratification",-,her ___ that he left
+be_grateful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: gratitude",-,her ___ that he left
+grieve.oe,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: grief",3.1,her ___ that he had left
+be_aggrieved,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: grievance",-,her ___ that he left
+gripe,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: gripe",-,her ___ that he left
+grouse,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: grouse",-,her ___ that he left
+grumble,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: grumble",2.1,her ___ that he left
+hallucinate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: hallucination",1.3,her ___ that he left
+hint,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: hint",4.1,her ___ that he had left
+be_hopeful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: hope",-,her ___ that he left
+be_horrified,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: horror",2.1,her ___ that he left
+horrify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: horror",3.1,her ___ that he had left
+hypothesize,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: hypothesis",-,her ___ that he left
+be_ignorant,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: ignorance",-,her ___ that he left
+implicate,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: implication",-,her ___ to him that the meeting was cancelled
+impress,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: impression",3.1,her ___ that he had left
+be_incredulous,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: incredulity",-,her ___ that he left
+be_indignant,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: indignation",-,her ___ that he left
+infuriate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: infuriation",3.1,her ___ that he had left
+enjoin,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: injunction",6.1,her ___ that he leave
+insinuate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: insinuation",4.1,her ___ that he had left
+be_insistent,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: insistence",-,her ___ that he left
+be_irritated,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: irritation",2.1,her ___ that he left
+irritate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: irritation",3.1,her ___ that he had left
+be_jealous,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: jealousy",2.2,her ___ that he left
+be_joyful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: joy",-,her ___ that he left
+be_jubilant,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: jubilation",-,her ___ that he left
+leak,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: leak",4.1,her ___ that he had left
+lie,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: lie",4.4,her ___ that he had left
+mandate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: mandate",6.1,her ___ that he leave
+moan,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: moan",2.2,her ___ that he left
+mortify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: mortification",3.1,her ___ that he had left
+murmur,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: murmur",4.1,her ___ that he had left
+muse,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: musing",1.3,her ___ that he left
+be_mystified,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: mystification",-,her ___ that he left
+notify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: notification",4.3,her ___ to him that the meeting was cancelled
+be_optimistic,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: optimism",-,her ___ that he left
+be_outraged,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: outrage",2.1,her ___ that he left
+outrage,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: outrage",3.1,her ___ that he had left
+be_overconfident,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: overconfidence",-,her ___ that he left
+panic,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: panic",2.1,her ___ that he left
+be_paranoid,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: paranoia",-,her ___ that he left
+plan,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: plan",5.1,her ___ to leave
+please,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: pleasure",3.1,her ___ that he had left
+postulate,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: postulate/postulation",-,her ___ that he left
+pray,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: prayer",2.2,her ___ that he left
+prejudge,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: prejudgment",4.1,her ___ that he had left
+prescribe,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: prescription",6.1,her ___ that he leave
+presuppose,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: presupposition",1.3,her ___ that he left
+prognosticate,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: prognostication",-,her ___ that he left
+project,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: projection",-,her ___ that he left
+pronounce,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: pronouncement",-,her ___ that he left
+prophesy,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: prophecy",4.1,her ___ that he had left
+be_puzzled,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: puzzlement",-,her ___ that he left
+puzzle,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: puzzlement",3.1,her ___ that he had left
+quip,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: quip",4.1,her ___ that he had left
+rant,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: rant",4.1,her ___ that he had left
+rationalize,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: rationalization",4.1,her ___ that he had left
+reaffirm,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: reaffirmation",4.1,her ___ that he had left
+reassert,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: reassertion",4.1,her ___ that he had left
+reassure,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: reassurance",4.2,her ___ to him that the meeting was cancelled
+recollect,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: recollection",1.3,her ___ that he left
+rediscover,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: rediscovery",1.3,her ___ that he left
+reflect,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: reflection",-,her ___ that he left
+be_regretful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: regret",-,her ___ that he left
+reiterate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: reiteration",4.1,her ___ that he had left
+relieve,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: relief",3.1,her ___ that he had left
+remark,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: remark",4.1,her ___ that he had left
+remind,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: reminder",4.2,her ___ to him that the meeting was cancelled
+remonstrate,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: remonstrance",-,her ___ that he left
+reply,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: reply",4.1,her ___ that he had left
+be_resentful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: resentment",-,her ___ that he left
+resent,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: resentment",2.1,her ___ that he left
+resolve,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: resolution/resolve",5.1,her ___ to leave
+respond,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: response",4.1,her ___ that he had left
+restate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: restatement",4.1,her ___ that he had left
+retort,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: retort",4.1,her ___ that he had left
+satisfy,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: satisfaction",3.1,her ___ that he had left
+shame,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: shame",3.1,her ___ that he had left
+be_shocked,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: shock",-,her ___ that he left
+be_shocking,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: shock",3.2,the ___ that he left
+shock,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: shock",3.1,her ___ that he had left
+signal,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: signal",4.2,her ___ to him that the meeting was cancelled
+be_skeptical,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: skepticism",1.3,her ___ that he left
+be_sorrowful,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: sorrow",-,her ___ that he left
+speculate,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: speculation",-,her ___ that he left
+stipulate,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: stipulation",4.1,her ___ that he had left
+submit,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: submission",4.1,her ___ that he had left
+surmise,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: surmise",1.3,her ___ that he left
+surprise,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: surprise",3.1,her ___ that he had left
+be_suspicious,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: suspicion",-,her ___ that he left
+testify,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: testimony",4.1,her ___ that he had left
+text,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: text",-,her ___ that he left
+be_thankful,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: thankfulness",2.1,her ___ that he left
+theorize,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: theory",1.3,her ___ that he left
+tip_off,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: tip-off",4.2,her ___ to him that the meeting was cancelled
+tweet,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: tweet",4.1,her ___ that he had left
+be_unhappy,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: unhappiness",-,her ___ that he left
+update,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: update",4.1,her ___ to him that the meeting was cancelled
+upset,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: upset",3.1,her ___ that he had left
+vex,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: vexation",3.1,her ___ that he had left
+wager,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: wager",4.1,her ___ that he had left
+whine,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: whine",4.3,her ___ that he had left
+whisper,derived_nominal,0.0,hand-coded,yes,yes,yes,,"coded no, all three yes: whisper",4.1,her ___ that he had left
+worry.oe,derived_nominal,0.0,estimated,yes,yes,yes,,"coded no, all three yes: worry",3.1,her ___ that he had left
+abhor,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",2.1,her ___ that he left
+anticipate,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",5.1,her ___ to leave
+be_depressing,derived_nominal,1.0,estimated,no,no,no,,"coded yes, all three no",3.2,the ___ that he left
+be_important,derived_nominal,1.0,estimated,no,no,no,,"coded yes, all three no",6.2,the ___ that he left
+be_necessary,derived_nominal,1.0,estimated,no,no,no,,"coded yes, all three no",6.2,the ___ that he left
+be_plausible,derived_nominal,1.0,estimated,no,no,no,,"coded yes, all three no",7.2,the ___ that he left
+bemoan,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",2.1,her ___ that he left
+bewail,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",2.1,her ___ that he left
+consider,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",1.3,her ___ that he left
+credit,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",1.3,her ___ that he left
+deem,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",1.3,her ___ that he left
+fathom,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",1.2,her ___ that he left
+grasp,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",1.2,her ___ that he left
+imagine,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",1.4,her ___ that he left
+maintain,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",4.1,her ___ that he had left
+notice,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",8.1,her ___ that he was nervous
+recant,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",4.1,her ___ that he had left
+transpire,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",7.1,the ___ that he is ill
+venture,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",4.1,her ___ that he had left
+welcome,derived_nominal,1.0,hand-coded,no,no,no,,"coded yes, all three no",2.1,her ___ that he left
+advocate,direct_speech,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,"“He was late,” she advocated."
+clear,direct_speech,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,"“He was late,” she cleared."
+intercept,direct_speech,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,"“He was late,” she intercepted."
+recommend,direct_speech,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,"“He was late,” she recommended."
+unveil,direct_speech,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,"“He was late,” she unveiled."
+argue,direct_speech,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she argued."
+assure,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.2,"“The meeting is cancelled,” she assured him."
+charge,direct_speech,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,"“He was late,” she charged."
+conclude,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.2,"“He was late,” she concluded."
+confirm,direct_speech,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.3,"“He was late,” she confirmed."
+decide,direct_speech,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",5.1,"“He was late,” she decided."
+direct,direct_speech,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",6.1,"“Leave at once,” she directed."
+exhort,direct_speech,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",6.1,"“Leave at once,” she exhorted."
+fume,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,"“He was late,” she fumed."
+fuss,direct_speech,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,"“He was late,” she fussed."
+marvel,direct_speech,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,"“He was late,” she marvelled."
+mumble,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she mumbled."
+muse,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.3,"“He was late,” she mused."
+radio,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she radioed."
+remind,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.2,"“The meeting is cancelled,” she reminded him."
+repeat,direct_speech,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she repeated."
+reveal,direct_speech,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,"“He was late,” she revealed."
+scoff,direct_speech,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.2,"“He was late,” she scoffed."
+sigh,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,"“He was late,” she sighed."
+tell,direct_speech,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.2,"“The meeting is cancelled,” she told him."
+think,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.3,"“He was late,” she thought."
+tweet,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she tweeted."
+type,direct_speech,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,"“He was late,” she typed."
+volunteer,direct_speech,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she volunteered."
+write,direct_speech,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,"“He was late,” she wrote."
+confide,ditransitive,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She confided him [that he had left].
+get_across,ditransitive,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.2,She got him across [that he had left].
+request,ditransitive,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",6.1,She requested him [that he should leave].
+swear,ditransitive,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She swore him [that he had left].
+vow,ditransitive,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She vowed him [that he had left].
+bet,ditransitive,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She bet him [that he had left].
+email,ditransitive,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",4.1,She emailed him [that he had left].
+text,ditransitive,0.0,estimated,6.0,7.0,7.0,7.0,"coded out, all three >=6",-,She texted him [that he had left].
+hear,ecm,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",8.1,She heard [there to be a problem].
+watch,ecm,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",8.1,She watched [there to be a problem].
+witness,ecm,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",8.1,She witnessed [there to be a problem].
+resolve,ecm,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",5.1,He was resolved [to leave].
+respect,extraposition,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,It respected her [that he had left].
+be_doubtful,extraposition,0.0,estimated,6.0,7.0,6.0,6.0,"coded out, all three >=6",-,It was doubtful [that he had left].
+be_fortunate,extraposition,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,It was fortunate [that he had left].
+be_lucky,extraposition,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,It was lucky [that he had left].
+be_sad,extraposition,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,It was sad [that he had left].
+be_suspicious,extraposition,0.0,estimated,7.0,6.0,6.0,6.0,"coded out, all three >=6",-,It was suspicious [that he had left].
+bother,extraposition,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,It bothered her [that he had left].
+disappoint,extraposition,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,It disappointed her [that he had left].
+freak_out,extraposition,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,It freaked her out [that he had left].
+grieve,extraposition,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.2,It grieved her [that he had left].
+reassure,extraposition,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",4.2,It reassured him [that the meeting was cancelled].
+relieve,extraposition,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,It relieved her [that he had left].
+worry,extraposition,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.2,It worried her [that he had left].
+absorb,factive_passive,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was absorbed [that he had left].
+calm,factive_passive,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was calmed [that he had left].
+captivate,factive_passive,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was captivated [that he had left].
+catch,factive_passive,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was caught [that he had left].
+galvanize,factive_passive,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was galvanized [that he had left].
+get,factive_passive,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was got [that he had left].
+jade,factive_passive,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was jaded [that he had left].
+respect,factive_passive,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,She was respected [that he had left].
+smell,factive_passive,1.0,estimated,1.0,1.0,1.0,1.0,"coded fine, all three <=2",-,She was smelled [that he had left].
+bother,factive_passive,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,She was bothered [that he had left].
+disappoint,factive_passive,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was disappointed [that he had left].
+freak_out,factive_passive,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was freaked out [that he had left].
+relieve,factive_passive,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,She was relieved [that he had left].
+worry,factive_passive,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,She was worried [that he had left].
+conjecture,neg_raising,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She didn’t conjecture that he’d come ≈ She conjectured that he wouldn’t come.
+guess,neg_raising,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",1.3,She didn’t guess that he’d come ≈ She guessed that he wouldn’t come.
+make_out,neg_raising,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She didn’t make out that he’d come ≈ She made out that he wouldn’t come.
+reason,neg_raising,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She didn’t reason that he’d come ≈ She reasoned that he wouldn’t come.
+assume,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She assumed [the news].
+conclude,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She concluded [the news].
+contend,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She contended [the decision].
+depose,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She deposed [the decision].
+hint,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She hinted [the decision].
+insist,np_comp_alt,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.1,She insisted [the decision].
+phone,np_comp_alt,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She phoned [the decision].
+rouse,np_comp_alt,1.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",4.3,She roused him [the news].
+suppose,np_comp_alt,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,She supposed [the news].
+swear,np_comp_alt,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.2,She swore [the decision].
+testify,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She testified [the decision].
+vow,np_comp_alt,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.2,She vowed [the decision].
+absorb,np_comp_alt,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She absorbed [the news].
+address,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She addressed [the decision].
+affirm,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She affirmed [the decision].
+agitate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] agitated her.
+alarm,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] alarmed her.
+allow,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",6.1,She allowed [his departure].
+amaze,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] amazed her.
+amuse,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] amused her.
+anger,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] angered her.
+annoy,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] annoyed her.
+anticipate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",5.1,She anticipated [the news].
+appall,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] appalled her.
+appease,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] appeased her.
+appreciate,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",1.1,She appreciated [the news].
+approve,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.3,She approved [the decision].
+assess,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She assessed [the news].
+astonish,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] astonished her.
+astound,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] astounded her.
+awe,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] awed her.
+baffle,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] baffled her.
+befuddle,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] befuddled her.
+bemoan,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.1,She bemoaned [the news].
+bewail,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.1,She bewailed [the news].
+bewilder,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] bewildered her.
+blame,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She blamed [the decision].
+blurt_out,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She blurted out [the decision].
+bore,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] bored her.
+bother,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] bothered her.
+broadcast,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She broadcast [the decision].
+bug,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] bugged her.
+calm,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] calmed her.
+captivate,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] captivated her.
+celebrate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.2,She celebrated [the news].
+chagrin,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] chagrined her.
+challenge,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She challenged [the decision].
+charm,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] charmed her.
+check,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.2,She checked [the news].
+cheer,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] cheered her.
+chill,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] chilled her.
+clarify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She clarified [the decision].
+comfort,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] comforted her.
+communicate,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She communicated [the decision].
+comprehend,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.1,She comprehended [the news].
+conceal,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.3,She concealed [the decision].
+concern,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] concerned her.
+confound,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] confounded her.
+confuse,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] confused her.
+consider,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She considered [the news].
+contemplate,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",1.3,She contemplated [the news].
+contest,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She contested [the decision].
+convey,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She conveyed [the decision].
+criticize,np_comp_alt,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She criticized [the news].
+crush,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] crushed her.
+daunt,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] daunted her.
+daze,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] dazed her.
+debate,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",4.1,She debated [the decision].
+delight,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] delighted her.
+demoralize,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] demoralized her.
+denounce,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She denounced [the decision].
+depress,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] depressed her.
+describe,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She described [the decision].
+detest,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",2.1,She detested [the news].
+devastate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] devastated her.
+disappoint,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] disappointed her.
+disarm,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] disarmed her.
+disbelieve,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She disbelieved [the news].
+discomfit,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] discomfited her.
+disconcert,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] disconcerted her.
+discourage,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] discouraged her.
+discuss,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She discussed [the decision].
+disgust,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] disgusted her.
+dishearten,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] disheartened her.
+disillusion,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] disillusioned her.
+dislike,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.1,She disliked [the news].
+dismay,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] dismayed her.
+dismiss,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.3,She dismissed [the news].
+dispirit,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] dispirited her.
+displease,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] displeased her.
+dispute,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She disputed [the decision].
+disquiet,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] disquieted her.
+disregard,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.2,She disregarded [the news].
+distress,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] distressed her.
+disturb,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] disturbed her.
+divulge,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She divulged [the decision].
+document,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.3,She documented [the decision].
+dread,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,She dreaded [the news].
+dumbfound,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] dumbfounded her.
+elate,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] elated her.
+electrify,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] electrified her.
+embarrass,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] embarrassed her.
+embitter,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] embittered her.
+embolden,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] emboldened her.
+emphasize,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She emphasized [the decision].
+enchant,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] enchanted her.
+encourage,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] encouraged her.
+endorse,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She endorsed [the decision].
+enjoy,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.1,She enjoyed [the news].
+enrage,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] enraged her.
+enrapture,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] enraptured her.
+enthrall,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] enthralled her.
+evaluate,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",1.3,She evaluated [the news].
+exasperate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] exasperated her.
+excite,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] excited her.
+exhilarate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] exhilarated her.
+explain,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She explained [the decision].
+face,np_comp_alt,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She faced [the news].
+fascinate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] fascinated her.
+fax,np_comp_alt,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",4.1,She faxed [the decision].
+flabbergast,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] flabbergasted her.
+floor,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] floored her.
+fluster,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] flustered her.
+freak_out.oe,np_comp_alt,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] freaked her out.
+frighten,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] frightened her.
+frustrate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] frustrated her.
+gall,np_comp_alt,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] galled her.
+galvanize,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] galvanized her.
+gladden,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] gladdened her.
+gratify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] gratified her.
+grieve.oe,np_comp_alt,0.0,estimated,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] grieved her.
+hate,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",2.1,She hated [the news].
+haunt,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] haunted her.
+hearten,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] heartened her.
+highlight,np_comp_alt,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She highlighted [the news].
+horrify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] horrified her.
+humble,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] humbled her.
+hurt,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] hurt her.
+hush_up,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She hushed up [the decision].
+ignore,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",1.2,She ignored [the news].
+impart,np_comp_alt,0.0,estimated,6.0,6.0,7.0,6.0,"coded out, all three >=6",-,She imparted [the news].
+impress,np_comp_alt,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] impressed her.
+incense,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] incensed her.
+infuriate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] infuriated her.
+inspire,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] inspired her.
+interest,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] interested her.
+intimidate,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] intimidated her.
+intrigue,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] intrigued her.
+invigorate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] invigorated her.
+irk,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] irked her.
+irritate,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] irritated her.
+jar,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] jarred her.
+leak,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She leaked [the decision].
+like,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.1,She liked [the news].
+loathe,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",2.1,She loathed [the news].
+love,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.1,She loved [the news].
+madden,np_comp_alt,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] maddened her.
+mandate,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",6.1,She mandated [his departure].
+mention,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She mentioned [the decision].
+mesmerize,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] mesmerized her.
+miff,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] miffed her.
+miss,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",1.2,She missed [the news].
+mortify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] mortified her.
+move,np_comp_alt,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] moved her.
+mystify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] mystified her.
+nauseate,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] nauseated her.
+nettle,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] nettled her.
+nonplus,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] nonplused her.
+note,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She noted [the decision].
+offend,np_comp_alt,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] offended her.
+omit,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She omitted [the decision].
+outrage,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] outraged her.
+overhear,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",8.1,She overheard [the news].
+overlook,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She overlooked [the news].
+overwhelm,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] overwhelmed her.
+pain,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] pained her.
+permit,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",6.1,She permitted [his departure].
+perplex,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] perplexed her.
+petrify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] petrified her.
+please,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] pleased her.
+ponder,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.3,She pondered [the news].
+praise,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She praised [the decision].
+prejudge,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She prejudged [the decision].
+proclaim,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She proclaimed [the decision].
+protest,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She protested [the decision].
+publicize,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She publicized [the decision].
+puzzle,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] puzzled her.
+question,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She questioned [the decision].
+rankle,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] rankled her.
+rationalize,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She rationalized [the decision].
+read_out,np_comp_alt,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She read out [the news].
+reaffirm,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She reaffirmed [the decision].
+recall,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She recalled [the decision].
+recap,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She recapped [the decision].
+record,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She recorded [the decision].
+reiterate,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She reiterated [the decision].
+relay,np_comp_alt,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,She relayed [the news].
+relieve,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] relieved her.
+relish,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.1,She relished [the news].
+repel,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] repelled her.
+require,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",6.1,She required [his departure].
+resent,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She resented [the news].
+restate,np_comp_alt,0.0,hand-coded,6.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She restated [the decision].
+revolt,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] revolted her.
+rile,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] riled her.
+sadden,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] saddened her.
+satisfy,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] satisfied her.
+savour,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She savoured [the news].
+scare,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] scared her.
+shock,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] shocked her.
+sicken,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] sickened her.
+soothe,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] soothed her.
+spook,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] spooked her.
+startle,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] startled her.
+stun,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] stunned her.
+stupefy,np_comp_alt,0.0,hand-coded,7.0,6.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] stupefied her.
+summarize,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She summarized [the decision].
+surprise,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] surprised her.
+take_in,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",1.2,She took in [the news].
+tell,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.2,She told him [the news].
+terrify,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] terrified her.
+thrill,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] thrilled her.
+torment,np_comp_alt,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,[The news] tormented her.
+traumatize,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] traumatized her.
+trouble,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] troubled her.
+trumpet,np_comp_alt,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She trumpeted [the news].
+trust,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She trusted [the news].
+unnerve,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] unnerved her.
+unsettle,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] unsettled her.
+uphold,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,She upheld [the decision].
+upset,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] upset her.
+vex,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",3.1,[The news] vexed her.
+want,np_comp_alt,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",5.1,She wanted [the news].
+watch,np_comp_alt,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",8.1,She watched [the news].
+welcome,np_comp_alt,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",2.1,She welcomed [the news].
+worry.oe,np_comp_alt,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,[The news] worried her.
+wow,np_comp_alt,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",3.1,[The news] wowed her.
+daydream,npi_licenser,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.4,She daydreamed [that anyone left].
+feign,npi_licenser,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.4,She feigned [that anyone left].
+lie,npi_licenser,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",4.4,She lied [that anyone left].
+appall,npi_licenser,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was appalled [that anyone left].
+be_amazed,npi_licenser,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She was amazed [that anyone left].
+be_astonished,npi_licenser,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She was astonished [that anyone left].
+be_surprised,npi_licenser,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was surprised [that anyone left].
+shock,npi_licenser,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,She was shocked [that anyone left].
+surprise,npi_licenser,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,She was surprised [that anyone left].
+assess,pro_complement,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She assessed so.
+be_confident,pro_complement,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She was confident so.
+be_skeptical,pro_complement,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.3,Had he left? — She was skeptical so.
+be_uncertain,pro_complement,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,Had he left? — She was uncertain so.
+consider,pro_complement,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She considered so.
+credit,pro_complement,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.3,Had he left? — She credited so.
+disbelieve,pro_complement,1.0,hand-coded,1.0,1.0,2.0,1.0,"coded fine, all three <=2",1.3,Had he left? — She disbelieved so.
+gauge,pro_complement,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She gauged so.
+hallucinate,pro_complement,1.0,hand-coded,2.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,Had he left? — She hallucinated so.
+make_out,pro_complement,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She made out so.
+muse,pro_complement,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She mused so.
+posit,pro_complement,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She posited so.
+recollect,pro_complement,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She recollected so.
+rediscover,pro_complement,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",1.3,Had he left? — She rediscovered so.
+visualize,pro_complement,1.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,Had he left? — She visualized so.
+appear,pro_complement,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",7.1,Was he ill? — It appeared so.
+imagine,pro_complement,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.4,Had he left? — She imagined so.
+presume,pro_complement,0.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,Had he left? — She presumed so.
+say,pro_complement,0.0,hand-coded,7.0,7.0,7.0,7.0,"coded out, all three >=6",4.1,Had he left? — She said so.
+seem,pro_complement,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",7.1,Was he ill? — It seemed so.
+tell,pro_complement,0.0,hand-coded,6.0,6.0,7.0,6.0,"coded out, all three >=6",4.2,Had he left? — She told him so.
+be_probable,raising,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",7.2,There was probable to be a problem.
+follow,raising,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",7.1,There followed to be a problem.
+mean,raising,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",7.1,There meant to be a problem.
+continue,raising,0.0,estimated,7.0,7.0,7.0,7.0,"coded out, all three >=6",-,There continued to be a problem.
+care,stative,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",9.1,She is caring to escape.
+allege,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is alleging that he is there.
+argue,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is arguing that he is there.
+asseverate,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is asseverating that he is there.
+assure,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She is assuring him that he is there.
+babble,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is babbling that he is there.
+bellow,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is bellowing that he is there.
+bemoan,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She is bemoaning that he is there.
+bet,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is betting that he is there.
+bitch,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is bitching that he is there.
+boast,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is boasting that he is there.
+brag,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is bragging that he is there.
+broadcast,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is broadcasting that he is there.
+bug,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,It is bugging her that he is there.
+caution,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She is cautioning him that he is there.
+complain,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,She is complaining that he is there.
+confess,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is confessing that he is there.
+confirm,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She is confirming that he is there.
+convince,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She is convincing him that he is there.
+crow,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is crowing that he is there.
+deny,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is denying that he is there.
+emphasize,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is emphasizing that he is there.
+exclaim,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is exclaiming that he is there.
+freak_out.oe,stative,1.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",3.1,It is freaking her out that he is there.
+fret,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.2,She is fretting that he is there.
+fume,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",2.2,She is fuming that he is there.
+gloat,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She is gloating that he is there.
+grumble,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She is grumbling that he is there.
+guess,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She is guessing that he is there.
+hint,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is hinting that he is there.
+holler,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is hollering that he is there.
+hope,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",5.1,She is hoping that he is there.
+imagine,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.4,She is imagining that he is there.
+indicate,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is indicating that he is there.
+inform,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She is informing him that he is there.
+insinuate,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is insinuating that he is there.
+insist,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is insisting that he is there.
+intimate,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is intimating that he is there.
+joke,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is joking that he is there.
+lament,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She is lamenting that he is there.
+make_out,stative,1.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",1.3,She is making out that he is there.
+mumble,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is mumbling that he is there.
+mutter,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is muttering that he is there.
+object,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is objecting that he is there.
+point_out,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She is pointing out that he is there.
+pray,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.2,She is praying that he is there.
+pretend,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",1.4,She is pretending that he is there.
+radio,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is radioing that he is there.
+reaffirm,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is reaffirming that he is there.
+reassert,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is reasserting that he is there.
+reassure,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She is reassuring him that he is there.
+reiterate,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is reiterating that he is there.
+rejoice,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She is rejoicing that he is there.
+repeat,stative,1.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",4.1,She is repeating that he is there.
+report,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is reporting that he is there.
+restate,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is restating that he is there.
+rile,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,It is riling her that he is there.
+say,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is saying that he is there.
+scream,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is screaming that he is there.
+shout,stative,1.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",4.1,She is shouting that he is there.
+stress,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She is stressing that he is there.
+suggest,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is suggesting that he is there.
+tell,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She is telling him that he is there.
+testify,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is testifying that he is there.
+theorize,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",1.3,She is theorizing that he is there.
+tweet,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is tweeting that he is there.
+underscore,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is underscoring that he is there.
+upset,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",3.1,It is upsetting her that he is there.
+wail,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She is wailing that he is there.
+warn,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.2,She is warning him that he is there.
+whine,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.3,She is whining that he is there.
+whisper,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is whispering that he is there.
+write,stative,1.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is writing that he is there.
+yell,stative,1.0,hand-coded,7.0,6.0,6.0,6.0,"coded out, all three >=6",4.1,She is yelling that he is there.
+force,subjunctive_comp,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",6.1,She forced [that he leave].
+move,subjunctive_comp,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",3.1,She was moved [that he leave].
+advocate,subjunctive_comp,0.0,estimated,6.0,6.0,6.0,6.0,"coded out, all three >=6",-,She advocated [that he leave].
+be_adamant,subjunctive_comp,0.0,estimated,7.0,6.0,6.0,6.0,"coded out, all three >=6",-,She was adamant [that he leave].
+be_insistent,subjunctive_comp,0.0,estimated,7.0,7.0,6.0,7.0,"coded out, all three >=6",-,She was insistent [that he leave].
+alienate,that_omission,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was alienated he had left.
+antagonize,that_omission,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",3.1,She was antagonized he had left.
+arouse,that_omission,1.0,hand-coded,2.0,1.0,2.0,2.0,"coded fine, all three <=2",3.1,She was aroused he had left.
+be_despairing,that_omission,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She was despairing he had left.
+be_steadfast,that_omission,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She was steadfast he had left.
+calm,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was calmed he had left.
+captivate,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was captivated he had left.
+care,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",9.1,She cared she would escape.
+celebrate,that_omission,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",2.2,She celebrated he had left.
+come_clean,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She came clean he had left.
+disarm,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was disarmed he had left.
+disgrace,that_omission,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was disgraced he had left.
+disregard,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,She disregarded he had left.
+explode,that_omission,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She exploded he had left.
+express,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She expressed he had left.
+galvanize,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was galvanized he had left.
+gesticulate,that_omission,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She gesticulated he had left.
+give_away,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She gave away he had left.
+identify,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She identified he had left.
+ignore,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.2,She ignored he had left.
+impart,that_omission,1.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,She imparted he had left.
+inspire,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was inspired he had left.
+intimidate,that_omission,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was intimidated he had left.
+jade,that_omission,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",3.1,She was jaded he had left.
+laugh,that_omission,1.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,She laughed he had left.
+omit,that_omission,1.0,hand-coded,1.0,1.0,1.0,1.0,"coded fine, all three <=2",4.1,She omitted he had left.
+own_up,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.3,She owned up he had left.
+question,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,She questioned he had left.
+spellbind,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was spellbound he had left.
+tantalize,that_omission,1.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,She was tantalized he had left.
+torture,that_omission,1.0,hand-coded,2.0,1.0,1.0,1.0,"coded fine, all three <=2",3.1,She was tortured he had left.
+weep,that_omission,1.0,hand-coded,2.0,2.0,1.0,2.0,"coded fine, all three <=2",4.3,She wept he had left.
+be_delighted,that_omission,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was delighted he had left.
+be_disappointed,that_omission,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was disappointed he had left.
+be_glad,that_omission,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was glad he had left.
+be_pleased,that_omission,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was pleased he had left.
+be_relieved,that_omission,0.0,hand-coded,6.0,7.0,6.0,6.0,"coded out, all three >=6",2.1,She was relieved he had left.
+be_sorry,that_omission,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was sorry he had left.
+be_surprised,that_omission,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was surprised he had left.
+be_thrilled,that_omission,0.0,hand-coded,7.0,7.0,6.0,7.0,"coded out, all three >=6",2.1,She was thrilled he had left.
+be_upset,that_omission,0.0,hand-coded,6.0,6.0,6.0,6.0,"coded out, all three >=6",2.1,She was upset he had left.
+ask,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",6.1,How did she ask [that he fixed it ___]?
+be_abashed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she abashed [that he fixed it ___]?
+be_aggrieved,weak_island,0.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,How was she aggrieved [that he fixed it ___]?
+be_aghast,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she aghast [that he fixed it ___]?
+be_amazed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she amazed [that he fixed it ___]?
+be_amused,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she amused [that he fixed it ___]?
+be_angry,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How was she angry [that he fixed it ___]?
+be_anguished,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she anguished [that he fixed it ___]?
+be_anxious,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she anxious [that he fixed it ___]?
+be_apologetic,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she apologetic [that he fixed it ___]?
+be_appalled,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she appalled [that he fixed it ___]?
+be_appreciative,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she appreciative [that he fixed it ___]?
+be_apprehensive,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she apprehensive [that he fixed it ___]?
+be_astounded,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she astounded [that he fixed it ___]?
+be_awed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she awed [that he fixed it ___]?
+be_befuddled,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she befuddled [that he fixed it ___]?
+be_bemused,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she bemused [that he fixed it ___]?
+be_bewildered,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she bewildered [that he fixed it ___]?
+be_bitter,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she bitter [that he fixed it ___]?
+be_cognizant,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she cognizant [that he fixed it ___]?
+be_concerned,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she concerned [that he fixed it ___]?
+be_delirious,weak_island,0.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,How was she delirious [that he fixed it ___]?
+be_depressed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she depressed [that he fixed it ___]?
+be_disgruntled,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she disgruntled [that he fixed it ___]?
+be_disgusted,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she disgusted [that he fixed it ___]?
+be_dismayed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she dismayed [that he fixed it ___]?
+be_dissatisfied,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she dissatisfied [that he fixed it ___]?
+be_distraught,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she distraught [that he fixed it ___]?
+be_doubtful,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she doubtful [that he fixed it ___]?
+be_dubious,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she dubious [that he fixed it ___]?
+be_ecstatic,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she ecstatic [that he fixed it ___]?
+be_elated,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she elated [that he fixed it ___]?
+be_embarrassed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she embarrassed [that he fixed it ___]?
+be_envious,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she envious [that he fixed it ___]?
+be_euphoric,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she euphoric [that he fixed it ___]?
+be_exhilarated,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she exhilarated [that he fixed it ___]?
+be_explicit,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she explicit [that he fixed it ___]?
+be_exultant,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she exultant [that he fixed it ___]?
+be_flabbergasted,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she flabbergasted [that he fixed it ___]?
+be_fortunate,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she fortunate [that he fixed it ___]?
+be_frantic,weak_island,0.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,How was she frantic [that he fixed it ___]?
+be_fretful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she fretful [that he fixed it ___]?
+be_frightened,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she frightened [that he fixed it ___]?
+be_furious,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How was she furious [that he fixed it ___]?
+be_giddy,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she giddy [that he fixed it ___]?
+be_gleeful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she gleeful [that he fixed it ___]?
+be_grateful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she grateful [that he fixed it ___]?
+be_gratified,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she gratified [that he fixed it ___]?
+be_heartbroken,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she heartbroken [that he fixed it ___]?
+be_heartsick,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she heartsick [that he fixed it ___]?
+be_ignorant,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she ignorant [that he fixed it ___]?
+be_incredulous,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she incredulous [that he fixed it ___]?
+be_indignant,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she indignant [that he fixed it ___]?
+be_irate,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she irate [that he fixed it ___]?
+be_jealous,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How was she jealous [that he fixed it ___]?
+be_joyful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she joyful [that he fixed it ___]?
+be_livid,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she livid [that he fixed it ___]?
+be_mad,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How was she mad [that he fixed it ___]?
+be_mindful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she mindful [that he fixed it ___]?
+be_mystified,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she mystified [that he fixed it ___]?
+be_oblivious,weak_island,0.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,How was she oblivious [that he fixed it ___]?
+be_overjoyed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she overjoyed [that he fixed it ___]?
+be_pained,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she pained [that he fixed it ___]?
+be_paranoid,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she paranoid [that he fixed it ___]?
+be_peeved,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she peeved [that he fixed it ___]?
+be_pessimistic,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she pessimistic [that he fixed it ___]?
+be_petrified,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she petrified [that he fixed it ___]?
+be_pissed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she pissed [that he fixed it ___]?
+be_puzzled,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she puzzled [that he fixed it ___]?
+be_regretful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she regretful [that he fixed it ___]?
+be_remorseful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she remorseful [that he fixed it ___]?
+be_resentful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she resentful [that he fixed it ___]?
+be_sanguine,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she sanguine [that he fixed it ___]?
+be_scared,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she scared [that he fixed it ___]?
+be_skeptical,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,How was she skeptical [that he fixed it ___]?
+be_sorrowful,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she sorrowful [that he fixed it ___]?
+be_steadfast,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she steadfast [that he fixed it ___]?
+be_suspicious,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she suspicious [that he fixed it ___]?
+be_uncertain,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,How was she uncertain [that he fixed it ___]?
+be_unconcerned,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she unconcerned [that he fixed it ___]?
+be_uneasy,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she uneasy [that he fixed it ___]?
+be_unfazed,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she unfazed [that he fixed it ___]?
+be_unhappy,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she unhappy [that he fixed it ___]?
+be_unsurprised,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she unsurprised [that he fixed it ___]?
+be_uptight,weak_island,0.0,estimated,1.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she uptight [that he fixed it ___]?
+be_vehement,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she vehement [that he fixed it ___]?
+be_well_aware,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How was she well aware [that he fixed it ___]?
+be_wistful,weak_island,0.0,estimated,1.0,2.0,1.0,1.0,"coded fine, all three <=2",-,How was she wistful [that he fixed it ___]?
+be_worried,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How was she worried [that he fixed it ___]?
+be_wrathful,weak_island,0.0,estimated,1.0,1.0,2.0,1.0,"coded fine, all three <=2",-,How was she wrathful [that he fixed it ___]?
+beg,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",6.1,How did she beg [that he fixed it ___]?
+bother,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",3.1,How was she bothered [that he fixed it ___]?
+care,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",9.1,How did she care [that he fixed it ___]?
+cluck,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How did she cluck [that he fixed it ___]?
+credit,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",1.3,How did she credit [that he fixed it ___]?
+disagree,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she disagree [that he fixed it ___]?
+fume,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How did she fume [that he fixed it ___]?
+giggle,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she giggle [that he fixed it ___]?
+grieve,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How did she grieve [that he fixed it ___]?
+hush_up,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she hush up [that he fixed it ___]?
+josh,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How did she josh [that he fixed it ___]?
+object,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she object [that he fixed it ___]?
+question,weak_island,0.0,hand-coded,1.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she question [that he fixed it ___]?
+rage,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How did she rage [that he fixed it ___]?
+rave,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she rave [that he fixed it ___]?
+scoff,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How did she scoff [that he fixed it ___]?
+sigh,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",2.2,How did she sigh [that he fixed it ___]?
+smirk,weak_island,0.0,estimated,2.0,2.0,1.0,2.0,"coded fine, all three <=2",-,How did she smirk [that he fixed it ___]?
+tease,weak_island,0.0,hand-coded,2.0,2.0,2.0,2.0,"coded fine, all three <=2",4.1,How did she tease him [that he fixed it ___]?
+whoop,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How did she whoop [that he fixed it ___]?
+yap,weak_island,0.0,estimated,2.0,2.0,2.0,2.0,"coded fine, all three <=2",-,How did she yap [that he fixed it ___]?

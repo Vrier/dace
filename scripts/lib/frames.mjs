@@ -83,6 +83,8 @@ export function frameRules(root, versions) {
     inverted: [...sb.DACE_INVERTED],
     gate: { ...sb.DACE_GATE },
     gateMin: sb.DACE_GATE_MIN,
+    // the card a cell waits for, by predicate (the that-clause gate depends on the frame table)
+    gateOf: (fk, p) => sb.daceGate(p.verb, fk, p.levin_class || '', p.display),
     inapplicable: (verb, fk, p) => sb.daceInapplicable(verb, fk, p ? p.levin_class : undefined, p ? p.display : undefined, p ? p.modal : undefined),
   };
 }

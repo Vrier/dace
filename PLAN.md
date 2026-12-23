@@ -227,6 +227,33 @@ This reverses the October decision against seven points. Reasons: most of the in
 - [ ] `degree_mod` (*very much*) was left out: *believe*, *suspect* and *doubt* all passed it in the pilot.
 - [ ] Frame ideas from run 2 not acted on, e.g. extraposition n/a outside psych, stimulus and raising predicates.
 
+## After the three-model run (December 2026)
+
+Run 3 finished on 23 Dec 2026 (82,076 cells; analysis in `notes/llm-run3-2026-12.md`). The fixes it called for go in three rounds, so that every change to a card's wording lands before one re-run of the LLM judge and before people judge.
+
+**Round 1 (mechanical).**
+
+- [x] The run stored in `data/cells.csv` as each cell's model median. No value changed: the cut-offs are unset.
+- [x] The that-clause gate: seven cards wait for `comp_that` (pass mark 3, as for the harmonic cards).
+- [x] *sink in, get around, go around, get out, happen* to the raising table.
+- [x] *be unanimous* with a plural subject.
+- [x] Extraposition n/a outside the psych, stimulus and raising tables and the adjectives (613 cards), except eleven verbs with an experiencer object. Nine verbs coded for object extraposition (*stand it that…*) stay judged on the old frame: they need a frame of their own.
+- [x] Deontic scope: 172 → 131 predicates.
+- [x] The modal profile "unexpected" renamed "necessity only".
+
+**Round 2 (lists to check, decisions, one re-run).**
+
+- [ ] About 15 verbs that need a person before the clause to the tell table.
+- [ ] A future clause for about 8 future-oriented verbs.
+- [ ] 13 mandative Say verbs to Order.
+- [ ] Two new classes: manner of speaking, emotive adjectives.
+- [ ] A frame for object extraposition (*She couldn't stand it that…*).
+- [ ] Decide: psych verbs' stimulus in subject position; adjectives' prepositions; Amuse; Confess and Lie.
+
+**Round 3 (values).**
+
+- [ ] Short hand recodes (small clause first); derived nominals; cut-offs; first pass; `ordering` for the *might*-only predicates.
+
 ### Later
 
 - Second lexicalisations (`…:b` items) for contested cells only.

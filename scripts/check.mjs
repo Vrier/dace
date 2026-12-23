@@ -245,7 +245,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 29846) P.push(`expected 29,846 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 29063) P.push(`expected 29,063 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -253,7 +253,7 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 29846) P.push(`${q.length} cells in the LLM judge's queue, expected 29,846`);
+  if (q.length !== 29063) P.push(`${q.length} cells in the LLM judge's queue, expected 29,063`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
     const scale = W.daceCardScale(c.feature);
@@ -310,6 +310,17 @@ check('data/modal_scope.csv — known predicates; a harmonic card always has its
     if (!['0', '1'].includes(s.epistemic) || !['0', '1'].includes(s.deontic) || s.epistemic + s.deontic === '00') P.push(`${s.verb}: epistemic and deontic must be 0 or 1, at least one of them 1`);
   }
   for (const [fk, dep] of Object.entries(rules.gate)) for (const p of predicates) if (rules.inapplicable(p.verb, fk, p) !== rules.inapplicable(p.verb, dep, p)) P.push(`${p.verb}: ${fk} and ${dep} must be in scope together`);
+  // the that-clause gate: the plain clause is there to be rated wherever a card waits for it
+  let thatGated = 0;
+  for (const p of predicates) for (const fk of data.binaryCols) {
+    const dep = rules.gateOf(fk, p);
+    if (!dep || rules.gate[fk] || rules.inapplicable(p.verb, fk, p)) continue;
+    thatGated++;
+    if (dep !== 'comp_that') P.push(`${p.verb}.${fk}: waits for ${dep}, which is neither its modal sentence nor the plain that-clause`);
+    if (rules.inapplicable(p.verb, dep, p)) P.push(`${p.verb}.${fk}: waits for ${dep}, which is n/a for this predicate`);
+    if (rules.item(fk, p) && /:(psych|stim)$/.test(rules.item('comp_that', p) || '')) P.push(`${p.verb}.${fk}: gated on a subject clause`);
+  }
+  if (thatGated < 4000) P.push(`only ${thatGated} cards wait for the that-clause: has the gate been lost?`);
   return P;
 });
 
@@ -342,7 +353,7 @@ check('data/cells.csv — one row per cell, agreeing with predicates.csv (if not
     if (!STATUSES.includes(r.status)) P.push(`${at}: unknown status ${r.status}`);
     const lexical = rules.unjudged.includes(fk), na = rules.inapplicable(p.verb, fk, p);
     if (lexical !== (r.status === 'lexical')) P.push(`${at}: status ${r.status}, but the cell is ${lexical ? '' : 'not '}lexical`);
-    const gated = r.status === 'na' && r.value === '' && !!rules.gate[fk]; // the sentence with the modal was rated out
+    const gated = r.status === 'na' && (rules.gate[fk] ? r.value === '' : !!rules.gateOf(fk, p)); // the card it waits for was rated out
     if (na !== (r.status === 'na') && !gated) P.push(`${at}: status ${r.status}, but the cell is ${na ? '' : 'not '}n/a`);
     if (r.status === 'unjudged' && r.value !== '') P.push(`${at}: unjudged, but it has a value`);
     if (r.status === 'estimated' && !/features estimated/i.test(p.notes)) P.push(`${at}: estimated, but the row isn't marked "features estimated"`);
@@ -391,14 +402,14 @@ check('consolidation rules (scripts/lib/consolidate.mjs) on a fixture log', () =
     J('J01', 'know', 'raising', 'cant_judge'),
     J('J01', 'know', 'comp_gerund', 7, { frame_v: '99' }), J('J02', 'know', 'comp_gerund', 'marginal'), J('J03', 'know', 'comp_gerund', 4),
     J('J01', 'know', 'np_comp_alt', 6), J('J01', 'know', 'np_comp_alt', 7, { repeat: '1' }), J('J01', 'know', 'ecm', 2, { repeat: '1' }),
-    J('J01', 'know', 'extraposition', 1),
+    J('J01', 'know', 'comp_exclamative', 1),
     J('J04', 'know', 'that_omission', 1), J('J04', 'know', 'ecm', 7),
     ...all(J3, 'derived_nominal', ['acceptable', 'acceptable', 'acceptable']),
     J('J01', 'know', 'epi_poss', 2), J('J01', 'know', 'epi_nec', 6), J('J01', 'know', 'harm_nec', 5),
     { judge: 'J01', verb: 'know', feature: 'epi_nec', kind: 'reading', response: '', item: '', frame_v: '0', repeat: '0' },
     ...binaryCols.filter((fk) => !rules.unjudged.includes(fk) && !rules.inapplicable(est.verb, fk, est)).map((fk) => J('J01', est.verb, fk, rules.rated(fk) ? 4 : 'unacceptable')),
   ];
-  const adjudications = [{ verb: 'know', feature: 'extraposition', value: '1', rationale: 'fixture', date: '2026-12-22' }];
+  const adjudications = [{ verb: 'know', feature: 'comp_exclamative', value: '1', rationale: 'fixture', date: '2026-12-22' }];
   const run = (config, gold = {}, register = [], evs = events) => consolidate({ data: { ...base, gold }, frames: rules, events: evs, adjudications, config: { cutoffs: CUT, min_gold_seen: 1, ...config }, writeCsv, register });
   const cell = (res, verb, fk) => res.rows.find((r) => r.verb === verb && r.feature === fk) || {};
   const old = (fk) => (know[fk] === null ? '' : String(know[fk]));
@@ -420,7 +431,14 @@ check('consolidation rules (scripts/lib/consolidate.mjs) on a fixture log', () =
   want(a, 'know', 'raising', 'coded', old('raising'), "can't judge only");
   want(a, 'know', 'comp_gerund', 'provisional', '5', 'superseded frame and three-point answer dropped');
   want(a, 'know', 'np_comp_alt', 'provisional', '1', 'repeat ignored');
-  want(a, 'know', 'extraposition', 'adjudicated', '1', 'adjudication wins');
+  want(a, 'know', 'comp_exclamative', 'adjudicated', '1', 'adjudication wins');
+  want(a, 'know', 'extraposition', 'na', '0', 'extraposition is n/a outside its tables');
+  // the that-clause gate: the plain clause rated out makes the cards built on it n/a, values kept
+  const g = run({}, {}, [], [...events, J('J01', 'know', 'comp_that', 2)]);
+  want(g, 'know', 'npi_licenser', 'na', old('npi_licenser'), 'that-clause rated 2: the NPI card is n/a and keeps its value');
+  want(g, 'know', 'weak_island', 'provisional', '0', 'a gated card that was rated all the same counts');
+  want(g, 'know', 'comp_gerund', 'provisional', '5', 'a card that is not built on the that-clause is not gated');
+  want(a, 'know', 'npi_licenser', 'coded', old('npi_licenser'), 'no rating of the that-clause: no gate');
   want(a, 'know', 'phrasal', 'lexical', String(know.phrasal), 'lexical');
   want(a, 'know', 'derived_nominal', 'consensus', '1', 'three Yes');
   want(a, 'know', 'harm_poss', 'na', '', 'might rated out, so the harmonic card is n/a');

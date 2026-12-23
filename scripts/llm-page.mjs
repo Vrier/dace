@@ -29,7 +29,8 @@ export function buildPage(files) {
   const C = q.map((c) => {
     const ik = c.item + '@' + c.frame_v;
     if (!iIdx.has(ik)) { iIdx.set(ik, items.length); items.push([c.item, c.frame_v]); }
-    return [vIdx.get(c.verb), feats.indexOf(c.feature), iIdx.get(ik), c.sentence];
+    const dep = W.daceGate(c.verb, c.feature);  // the card this one waits for, if any
+    return dep ? [vIdx.get(c.verb), feats.indexOf(c.feature), iIdx.get(ik), c.sentence, feats.indexOf(dep)] : [vIdx.get(c.verb), feats.indexOf(c.feature), iIdx.get(ik), c.sentence];
   });
   // the page's card(): the same substitution, checked against cardPrompt for every cell
   const fill = (f, display, head, sentence) => {

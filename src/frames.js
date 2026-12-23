@@ -46,12 +46,34 @@ window.DACE_CONTROLS = ["epi_base"];
 // least DACE_GATE_MIN out of 7.
 window.DACE_GATE = { harm_poss: "epi_poss", harm_nec: "epi_nec", harm_deon_must: "deon_must", harm_deon_should: "deon_should" };
 window.DACE_GATE_MIN = 3;
+// The same gate for the cards built on the plain that-clause (Dec 2026: 190 predicates
+// rate it 3 or less, and for them these cards measured the clause, not the construction).
+// It holds only where the card's sentence contains the clause as comp_that has it: not in
+// the psych and stimulus tables, whose comp_that is a subject clause, and not for a
+// template without "that" (the implicatives' progressive).
+window.DACE_THAT_GATED = ["that_omission", "npi_licenser", "weak_island", "stative", "neg_raising", "ditransitive", "factive_passive"];
+// The card a cell waits for: a feature key, or null. Arguments as for daceInapplicable.
+window.daceGate = function (verb, fk, levinClass, display) {
+  if (DACE_GATE[fk]) return DACE_GATE[fk];
+  if (!DACE_THAT_GATED.includes(fk)) return null;
+  if (levinClass === undefined && window.DACE_PREDICATES) {
+    daceByVerb = daceByVerb || new Map(window.DACE_PREDICATES.map((x) => [x.verb, x]));
+    const p = daceByVerb.get(verb);
+    if (p) { levinClass = p.levin_class; display = p.display; }
+  }
+  const disp = display || verb.replace(/_/g, " ");
+  const base = window.daceFrameSource("comp_that", levinClass || "", disp), own = window.daceFrameSource(fk, levinClass || "", disp);
+  if (!base || !own || typeof base.tmpl !== "string" || typeof own.tmpl !== "string") return null;
+  if (/^\[That\b/.test(base.tmpl)) return null;
+  if (fk !== "that_omission" && !/\bthat\b/.test(own.tmpl)) return null;
+  return "comp_that";
+};
 // n/a for this predicate: a copular n/a cell, or a null template in its table.
 // levinClass and display are needed for the table lookup; without them (old
 // callers) only the copular rule applies.
 // The modal features also need the predicate's scope (p.modal: "e", "d", "ed" or "",
 // from data/modal_scope.csv).
-let daceByVerb = null;
+var daceByVerb = null;
 window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
   if (levinClass === undefined && window.DACE_PREDICATES) {
     daceByVerb = daceByVerb || new Map(window.DACE_PREDICATES.map((x) => [x.verb, x]));
@@ -88,8 +110,29 @@ window.DACE_OBJECT_REQUIRED = new Set([
 window.DACE_NO_BARE_OBJECT = new Set(["confide", "demonstrate", "get_across", "get_through", "pledge", "swear", "vow"]);
 // The frame type a predicate's sentences come from: its class's, tell for the
 // object-taking verbs above, say for the Tell verbs without one.
+// Predicates whose clause needs an expletive subject (It sank in that he had left; *She
+// sank in that…). They take the raising table, whatever their class.
+window.DACE_IMPERSONAL = new Set(["sink_in", "get_around", "go_around", "get_out", "happen"]);
+// Predicates that need a plural subject (They were unanimous that…). Their sentences are
+// the usual templates with the subject changed, as items of their own ("<item>+pl").
+window.DACE_PLURAL_SUBJECT = new Set(["be_unanimous"]);
+window.dacePluralSubject = function (s) {
+  const be = { was: "were", is: "are", "wasn\u2019t": "weren\u2019t", "isn\u2019t": "aren\u2019t", Was: "Were", Is: "Are" };
+  return s.replace(/\bShe\b/g, "They").replace(/\bshe\b/g, "they").replace(/\bher\b/g, "their").replace(/\bHer\b/g, "Their")
+    .replace(/\b(They|they) (<strong>)?(was|is|wasn\u2019t|isn\u2019t)\b/g, (m, p, st, v) => p + " " + (st || "") + be[v])
+    .replace(/\b(Was|was|Is|is) they\b/g, (m, v) => (be[v] || v) + " they").replace(/\/ wasn\u2019t\b/g, "/ weren\u2019t");
+};
+// Extraposition (It worried her that…) needs an experiencer object, so outside the psych,
+// stimulus and raising tables and the adjectives (It was clear that…) it is n/a, except
+// for these verbs, which have one although their class's table is another.
+window.DACE_EXTRAPOSITION_TABLES = new Set(["psych", "stim", "raise"]);
+window.DACE_EXTRAPOSING = new Set(["agonize", "console", "flip_out", "freak_out", "grieve", "gripe", "insult", "obsess", "panic", "reassure", "worry"]);
+// Coded 1 for extraposition from object position (She couldn't stand it that…), which no
+// frame tests yet. They stay judged, on the subject frame, until they have a frame of their own.
+window.DACE_OBJECT_EXTRAPOSING = new Set(["admire", "adore", "bear", "cherish", "face", "respect", "stand", "tolerate", "value"]);
 window.daceFrameType = function (levinClass, display) {
   const key = display.replace(/ /g, "_");
+  if (DACE_IMPERSONAL.has(key)) return "raise";
   if (DACE_OBJECT_REQUIRED.has(key)) return "tell";
   if (DACE_NO_BARE_OBJECT.has(key)) return "say";
   return DACE_FRAME_TYPE[levinClass] || "base";
@@ -485,7 +528,16 @@ window.DACE_FRAMES.copular = {
 // Where a feature's template comes from for a predicate: { item, tmpl } — tmpl is
 // null for a copular n/a cell; the result is null if no table has a frame.
 window.daceFrameSource = function (fk, levinClass, display) {
+  const src = daceFrameSourceOf(fk, levinClass, display);
+  if (!src || src.tmpl === null || !DACE_PLURAL_SUBJECT.has(display.replace(/ /g, "_"))) return src;
+  return { item: src.item + "+pl", tmpl: src.tmpl, plural: true };
+};
+function daceFrameSourceOf(fk, levinClass, display) {
   const frameType = window.daceFrameType(levinClass, display);
+  if (fk === "extraposition" && !DACE_EXTRAPOSITION_TABLES.has(frameType) && !display.startsWith("be ")
+    && !DACE_EXTRAPOSING.has(display.replace(/ /g, "_")) && !DACE_OBJECT_EXTRAPOSING.has(display.replace(/ /g, "_"))) {
+    return { item: "extraposition:" + frameType, tmpl: null };
+  }
   // stimulus adjectives have their own complete table: no copular or base fallback
   if (frameType === "stim") {
     const t = DACE_FRAMES.stim[fk];
@@ -498,13 +550,17 @@ window.daceFrameSource = function (fk, levinClass, display) {
   if (frames[fk] !== undefined) return { item: fk + ":" + frameType, tmpl: frames[fk] };
   if (DACE_FRAMES.base[fk] !== undefined) return { item: fk + ":base", tmpl: DACE_FRAMES.base[fk] };
   return null;
-};
+}
 
 // Every template, keyed by item (n/a entries skipped) — what data/frames.lock.json hashes.
 window.daceFrameTemplates = function () {
   const out = {};
   for (const [table, frames] of Object.entries(DACE_FRAMES)) {
     for (const [fk, tmpl] of Object.entries(frames)) if (tmpl !== null) out[fk + ":" + table] = tmpl;
+  }
+  // the plural-subject items: the adjectives that need them are unclassified, so base and copular
+  if (DACE_PLURAL_SUBJECT.size) for (const table of ["base", "copular"]) {
+    for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) if (tmpl !== null) out[fk + ":" + table + "+pl"] = tmpl;
   }
   return out;
 };
@@ -558,7 +614,8 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
       `<div class="test-line">${star}${fill(tmpl.passive)} <span class="voice">passive</span></div>`
     );
   }
-  return o.plain ? `${star}${fill(tmpl)}` : `<div class="test-line">${star}${fill(tmpl)}</div>`;
+  const they = src.plural ? window.dacePluralSubject : (x) => x;
+  return o.plain ? `${star}${they(fill(tmpl))}` : `<div class="test-line">${star}${they(fill(tmpl))}</div>`;
 };
 
 // The Judge's item for a cell: { item, frame_v, text } — text is the plain sentence

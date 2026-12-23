@@ -100,12 +100,18 @@ function withAnchors(order) {
   while (g < later.length) out.push(later[g++]);
   return out;
 }
-// a harmonic card never comes before the sentence it depends on: swap the two
+// The card a cell waits for (window.daceGate: a harmonic card waits for its sentence with
+// the modal, a card built on the that-clause for the plain clause). Anchors never wait:
+// every judge meets all of them.
+const gateDep = (verb, fk) => (ANCHOR_KEYS.has(jkey(verb, fk)) ? null : window.daceGate(verb, fk));
+// a gated card never comes before the card it depends on: swap the two
 function gatesInOrder(order) {
   const pos = new Array(order.length);
   order.forEach((qi, i) => { pos[qi] = i; });
-  for (const [fk, dep] of Object.entries(window.DACE_GATE)) for (const p of PREDS) {
-    const h = QUEUE_INDEX[jkey(p.verb, fk)], d = QUEUE_INDEX[jkey(p.verb, dep)];
+  for (const it of QUEUE) {
+    const dep = gateDep(it.verb, it.feature);
+    if (!dep) continue;
+    const h = QUEUE_INDEX[jkey(it.verb, it.feature)], d = QUEUE_INDEX[jkey(it.verb, dep)];
     if (h === undefined || d === undefined || pos[h] > pos[d]) continue;
     [order[pos[h]], order[pos[d]]] = [d, h];
     [pos[h], pos[d]] = [pos[d], pos[h]];
@@ -114,16 +120,16 @@ function gatesInOrder(order) {
 }
 function makeOrder(mode, userId) { return mode === "csv" ? QUEUE.map((_, i) => i) : gatesInOrder(withAnchors(judgeOrder(userId))); }
 
-// a harmonic card's standing for this judge: "ask", "wait" (the sentence with the modal
-// isn't rated yet) or "out" (it was rated below DACE_GATE_MIN, or couldn't be judged)
+// a gated card's standing for this judge: "ask", "wait" (the card it depends on isn't
+// rated yet) or "out" (that one was rated below DACE_GATE_MIN, or couldn't be judged)
 function gateOf(verb, fk, judgements) {
-  const dep = window.DACE_GATE[fk];
+  const dep = gateDep(verb, fk);
   if (!dep) return "ask";
   const r = judgements[jkey(verb, dep)];
   if (r === undefined) return "wait";
   return Number(r) >= window.DACE_GATE_MIN ? "ask" : "out"; // can't judge → NaN → out
 }
-const GATED = QUEUE.filter((it) => window.DACE_GATE[it.feature]);
+const GATED = QUEUE.filter((it) => gateDep(it.verb, it.feature));
 
 // the judge's cache (verb -> data, format v2) flattened to the maps the UI works with
 function flatten(records) {
@@ -297,8 +303,10 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
 
       {gate !== "ask" && (
         <div className="card-gate">{gate === "wait"
-          ? "This card depends on the sentence with the modal, which you haven't rated yet. It will come round again once you have."
-          : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`}</div>
+          ? `This card depends on ${gateDep(item.verb, item.feature) === "comp_that" ? "the plain that-clause" : "the sentence with the modal"}, which you haven't rated yet. It will come round again once you have.`
+          : gateDep(item.verb, item.feature) === "comp_that"
+            ? `You rated the plain that-clause below ${window.DACE_GATE_MIN}, so this sentence would fail for that reason alone. You can move on.`
+            : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`}</div>
       )}
       {!isNom && <Scale fk={item.feature} shown={shown} onJudge={onJudge} />}
       <div className="judge-btns">

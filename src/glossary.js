@@ -214,13 +214,13 @@ window.DACE_MODAL_PROFILES = {
   representational: { label: "representational", def: "Takes both possibility and necessity modals, as attitudes of acceptance do (believe, conclude)." },
   mixed:            { label: "mixed", def: "Takes a possibility modal but resists a necessity modal, as attitudes with a preference or likelihood ordering do (hope, fear, doubt)." },
   neither:          { label: "non-representational", def: "Resists both modals although the plain clause is fine, as desideratives do (wish)." },
-  unexpected:       { label: "unexpected", def: "Takes a necessity modal but resists a possibility modal." },
+  necessity:        { label: "necessity only", def: "Takes a necessity modal but resists a possibility modal, as predicates of certainty may (be certain, be sure)." },
 };
 window.daceModalProfile = function (p) {
   if (!(p.modal || "").includes("e") || p.epi_base === 0) return null;
   const a = p.epi_poss, b = p.epi_nec;
   if (![0, 1].includes(a) || ![0, 1].includes(b)) return null;  // not judged yet, or marginal
-  return a ? (b ? "representational" : "mixed") : b ? "unexpected" : "neither";
+  return a ? (b ? "representational" : "mixed") : b ? "necessity" : "neither";
 };
 
 window.DACE_LINKS = { alt: ALT, vc: VC, csv: "data/predicates.csv" };

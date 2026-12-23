@@ -61,7 +61,6 @@ imagine,comp_poss_ing,acceptable
 hurt,npi_licenser,marginal
 document,comp_exclamative,marginal
 be_confident,weak_island,marginal
-reply,extraposition,unacceptable
 evaluate,comp_bare_inf,unacceptable
 convince,ditransitive,acceptable
 plan,that_omission,marginal
@@ -76,7 +75,6 @@ witness,weak_island,unacceptable
 confirm,content_noun_fact,acceptable
 declare,subjunctive_comp,marginal
 understand,np_comp_alt,acceptable
-consent,extraposition,unacceptable
 be_aware,comp_gerund,unacceptable
 dream,that_omission,acceptable
 mandate,comp_inf,marginal

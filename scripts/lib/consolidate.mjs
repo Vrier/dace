@@ -66,6 +66,7 @@ export const modelOf = (variety) => ((variety || '').match(/^LLM\b:?\s*([^,]*)/i
  * data:      buildData() result (predicates, binaryCols, header, gold)
  * frames:    { item(fk, p) → item id or null, version(item) → number, rated(fk) → bool,
  *              gate: { fk: fk of the sentence it depends on }, gateMin,
+ *              gateOf(fk, p) → the card this cell waits for, or null (optional: without it, gate),
  *              unjudged: [...], inverted: [...], inapplicable(verb, fk, p) → bool }
  * events:    rows of events.csv (strings), oldest first
  * adjudications: rows of data/adjudications.csv
@@ -241,8 +242,9 @@ export function consolidate({ data, frames, events, adjudications, config, write
           if (near(authorVote.response, rated ? median(others.map(Number)) : topOf(others)[0])) authorVsOthers.agree++;
         }
 
-        // a harmonic card depends on the sentence with the modal: out there, n/a here
-        const dep = frames.gate[fk];
+        // a harmonic card depends on the sentence with the modal, a card built on the
+        // that-clause on the plain clause: out there, n/a here
+        const dep = frames.gateOf ? frames.gateOf(fk, p) : frames.gate[fk];
         const depVotes = dep ? (usable.get(key(p.verb, dep)) || []).filter((r) => RATINGS.includes(r.response)).map((r) => Number(r.response)) : [];
         const depLlm = dep ? modelAnswer(key(p.verb, dep), dep) : null;
         const gatedOut = dep && !n && (depVotes.length ? median(depVotes) < frames.gateMin
@@ -250,7 +252,7 @@ export function consolidate({ data, frames, events, adjudications, config, write
 
         const keep = () => { row.status = current === '' ? 'unjudged' : estimatedRow ? 'estimated' : 'coded'; };
         if (adj.has(cell)) { row.status = 'adjudicated'; row.value = String(adj.get(cell).value); }
-        else if (gatedOut) { row.status = 'na'; row.value = ''; }
+        else if (gatedOut) { row.status = 'na'; if (frames.gate[fk]) row.value = ''; }  // a that-gated cell keeps its coded value
         else if (n === 0) {
           const first = llm && cfg.llm_first_pass && cfg.cutoffs && llm.n >= cfg.min_models
             ? (rated ? ratingValue(fk, llm.median, frames.inverted, cfg.cutoffs) : llm.top[1] / llm.n > 0.5 ? yesNoValue(llm.top[0]) : null) : null;

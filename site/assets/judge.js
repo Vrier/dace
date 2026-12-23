@@ -349,13 +349,16 @@ function withAnchors(order) {
   while (g < later.length) out.push(later[g++]);
   return out;
 }
+const gateDep = (verb, fk) => ANCHOR_KEYS.has(jkey(verb, fk)) ? null : window.daceGate(verb, fk);
 function gatesInOrder(order) {
   const pos = new Array(order.length);
   order.forEach((qi, i) => {
     pos[qi] = i;
   });
-  for (const [fk, dep] of Object.entries(window.DACE_GATE)) for (const p of PREDS) {
-    const h = QUEUE_INDEX[jkey(p.verb, fk)], d = QUEUE_INDEX[jkey(p.verb, dep)];
+  for (const it of QUEUE) {
+    const dep = gateDep(it.verb, it.feature);
+    if (!dep) continue;
+    const h = QUEUE_INDEX[jkey(it.verb, it.feature)], d = QUEUE_INDEX[jkey(it.verb, dep)];
     if (h === void 0 || d === void 0 || pos[h] > pos[d]) continue;
     [order[pos[h]], order[pos[d]]] = [d, h];
     [pos[h], pos[d]] = [pos[d], pos[h]];
@@ -366,13 +369,13 @@ function makeOrder(mode, userId) {
   return mode === "csv" ? QUEUE.map((_, i) => i) : gatesInOrder(withAnchors(judgeOrder(userId)));
 }
 function gateOf(verb, fk, judgements) {
-  const dep = window.DACE_GATE[fk];
+  const dep = gateDep(verb, fk);
   if (!dep) return "ask";
   const r = judgements[jkey(verb, dep)];
   if (r === void 0) return "wait";
   return Number(r) >= window.DACE_GATE_MIN ? "ask" : "out";
 }
-const GATED = QUEUE.filter((it) => window.DACE_GATE[it.feature]);
+const GATED = QUEUE.filter((it) => gateDep(it.verb, it.feature));
 function flatten(records) {
   const judgements = {}, times = {}, flags = {}, readings = {}, notes = {}, sentences = {}, nominals = {};
   for (const [verb, d] of Object.entries(records)) {
@@ -519,7 +522,7 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
   useEffect(() => {
     setNoteVal(note || "");
   }, [item.verb, item.feature]);
-  return /* @__PURE__ */ React.createElement("div", { className: "card" }, /* @__PURE__ */ React.createElement("div", { className: "card-top" }, /* @__PURE__ */ React.createElement("div", { className: "card-left" }, /* @__PURE__ */ React.createElement("div", { className: "card-verb" }, item.display, flagged && /* @__PURE__ */ React.createElement("span", { className: "flag-badge", title: "Flagged for review" }, "\u2691")), (item.p.gloss || item.p.sense) && /* @__PURE__ */ React.createElement("div", { className: "card-gloss" }, item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense), /* @__PURE__ */ React.createElement("div", { className: "card-chips" }, /* @__PURE__ */ React.createElement(AhgChip, { cls: item.ahg }), item.levin && /* @__PURE__ */ React.createElement(LevinChip2, { code: item.levin }))), /* @__PURE__ */ React.createElement("div", { className: "card-right" }, /* @__PURE__ */ React.createElement("div", { className: "card-feat" }, head.label), /* @__PURE__ */ React.createElement("div", { className: "card-feat-sec" }, head.sec ? "\xA7" + head.sec : ""))), /* @__PURE__ */ React.createElement("div", { className: "card-q", dangerouslySetInnerHTML: { __html: window.daceCardQuestion(item.feature, item.display) } }), /* @__PURE__ */ React.createElement(MinimalPair, { fk: item.feature }), /* @__PURE__ */ React.createElement(TestSentence, { item }), gate !== "ask" && /* @__PURE__ */ React.createElement("div", { className: "card-gate" }, gate === "wait" ? "This card depends on the sentence with the modal, which you haven't rated yet. It will come round again once you have." : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`), !isNom && /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown, onJudge }), /* @__PURE__ */ React.createElement("div", { className: "judge-btns" }, Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => /* @__PURE__ */ React.createElement("button", { key: r, className: "jb " + o.cls + (shown === r ? " on" : ""), "aria-pressed": shown === r, onClick: (e) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "card" }, /* @__PURE__ */ React.createElement("div", { className: "card-top" }, /* @__PURE__ */ React.createElement("div", { className: "card-left" }, /* @__PURE__ */ React.createElement("div", { className: "card-verb" }, item.display, flagged && /* @__PURE__ */ React.createElement("span", { className: "flag-badge", title: "Flagged for review" }, "\u2691")), (item.p.gloss || item.p.sense) && /* @__PURE__ */ React.createElement("div", { className: "card-gloss" }, item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense), /* @__PURE__ */ React.createElement("div", { className: "card-chips" }, /* @__PURE__ */ React.createElement(AhgChip, { cls: item.ahg }), item.levin && /* @__PURE__ */ React.createElement(LevinChip2, { code: item.levin }))), /* @__PURE__ */ React.createElement("div", { className: "card-right" }, /* @__PURE__ */ React.createElement("div", { className: "card-feat" }, head.label), /* @__PURE__ */ React.createElement("div", { className: "card-feat-sec" }, head.sec ? "\xA7" + head.sec : ""))), /* @__PURE__ */ React.createElement("div", { className: "card-q", dangerouslySetInnerHTML: { __html: window.daceCardQuestion(item.feature, item.display) } }), /* @__PURE__ */ React.createElement(MinimalPair, { fk: item.feature }), /* @__PURE__ */ React.createElement(TestSentence, { item }), gate !== "ask" && /* @__PURE__ */ React.createElement("div", { className: "card-gate" }, gate === "wait" ? `This card depends on ${gateDep(item.verb, item.feature) === "comp_that" ? "the plain that-clause" : "the sentence with the modal"}, which you haven't rated yet. It will come round again once you have.` : gateDep(item.verb, item.feature) === "comp_that" ? `You rated the plain that-clause below ${window.DACE_GATE_MIN}, so this sentence would fail for that reason alone. You can move on.` : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`), !isNom && /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown, onJudge }), /* @__PURE__ */ React.createElement("div", { className: "judge-btns" }, Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => /* @__PURE__ */ React.createElement("button", { key: r, className: "jb " + o.cls + (shown === r ? " on" : ""), "aria-pressed": shown === r, onClick: (e) => {
     e.currentTarget.blur();
     onJudge(r);
   } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, o.key), " ", o.label), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, o.sub))), !isNom && !repeat && /* @__PURE__ */ React.createElement("button", { className: "jb vread" + (reading ? " on" : ""), "aria-pressed": !!reading, onClick: (e) => {

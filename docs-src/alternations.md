@@ -624,6 +624,11 @@ more broadly but is not required.
 **Participating classes:** psych causative (§3.1, obligatory in active),
 raising evidential (§7.1, obligatory); marginally available elsewhere.
 
+**Tested on:** the psych-causative, stimulus-adjective and raising frames, the
+adjectives (*It was clear that…*), and a few verbs with an experiencer object
+(*worry*, *reassure*). Elsewhere the cell is not applicable. Extraposition from
+object position, as in (21), has no test sentence yet.
+
 ---
 
 ## 14. The Raising Alternation
@@ -1508,7 +1513,7 @@ Explorer works it out; it is not a column in `predicates.csv`.
 | representational | yes | yes | *believe*, *conclude* |
 | mixed | yes | no | *hope*, *fear* |
 | non-representational | no | no | *wish* |
-| unexpected | no | yes | — |
+| necessity only | no | yes | perhaps *be certain*, *be sure* |
 
 No profile is shown if the plain clause is itself unacceptable, or if either modal
 is marginal or not yet judged.
