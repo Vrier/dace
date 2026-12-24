@@ -277,6 +277,7 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
   - The infinitive is n/a for *sink in, get around, go around, get out, follow*.
   - Manner-of-speaking verbs take *the news* as their noun phrase.
   - 1,138 cards changed, 13 went and 2 came (29,047 → 29,036).
+- [x] The third pass (24 Dec 2026, evening: 3,350 answers) is stored in `data/cells.csv` and written up in `notes/llm-run3c-2026-12.md`. With the preposition 65 adjectives and 42 psych participles take *who* (5 and 0 before). To do: the noun phrase and the gerunds of *exhort, force, permit, authorize* back to the directive table; 17 more strict recode candidates.
 - [x] 244 more values on the strict rule (`notes/recodes-2026-12.csv` now has 438), 196 of them cells of adjectives now tested with a preposition. *hope* as stative is held back.
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 

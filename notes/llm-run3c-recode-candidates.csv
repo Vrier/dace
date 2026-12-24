@@ -1,0 +1,18 @@
+feature,verb,coded,models,opus,sonnet,haiku,sentence
+comp_interrog,be_anxious,0,yes,6,6,6,She was anxious about [whether he had left].
+comp_interrog,be_clueless,0,yes,6,6,6,She was clueless about [whether he had left].
+comp_interrog,be_concerned,0,yes,6,6,6,She was concerned about [whether he had left].
+comp_interrog,be_doubtful,0,yes,6,6,6,She was doubtful about [whether he had left].
+comp_interrog,be_uncertain,0,yes,6,6,6,She was uncertain of [whether he had left].
+comp_interrog,be_unconcerned,0,yes,7,6,6,She was unconcerned about [whether he had left].
+comp_interrog,be_unsure,0,yes,6,7,6,She was unsure of [whether he had left].
+comp_interrog,be_worried,0,yes,6,6,6,She was worried about [whether he had left].
+comp_interrog,concern,0,yes,6,6,6,She was concerned about [whether he had left].
+comp_interrog,worry.oe,0,yes,7,6,6,She was worried about [whether he had left].
+comp_that,authorize,1,no,2,2,2,She authorized him [that he should leave].
+comp_that,force,1,no,1,1,1,She forced him [that he should leave].
+comp_that,permit,1,no,2,2,2,She permitted him [that he should leave].
+content_noun_fact,expose,0,yes,6,6,6,She exposed [the fact that he left].
+np_comp_alt,whisper,0,yes,6,6,7,She whispered [the news].
+subjunctive_comp,permit,1,no,1,1,1,She permitted him [that he leave].
+that_omission,exhort,1,no,2,2,2,She exhorted him he should leave.
