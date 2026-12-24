@@ -153,8 +153,8 @@ or most directive predicates (*order*, *demand*).
 
 The `comp_wh` column records the finite constituent question, tested with *who*:
 
-> She was surprised [who had left].  
-> \*She was surprised [whether he had left].
+> She was surprised at [who had left].  
+> \*She was surprised at [whether he had left].
 
 > She knew [who had left].  
 > She knew [whether he had left].
@@ -170,7 +170,7 @@ directly.
 The *who*-clause has to be read as a question. *She liked who he had brought* is fine if it
 means that she liked the person he had brought; that is a free relative, not a question,
 and it does not count. A question can be paraphrased with an answer: *She was surprised
-who had left* means that, for the people who had left, it surprised her that it was them.
+at who had left* means that, for the people who had left, it surprised her that it was them.
 
 **What it shows.** Uegaki & Sudo (2019) argue that emotive predicates which take their
 complement as fact should accept constituent questions, whereas *hope* and *fear* should
@@ -184,8 +184,8 @@ The `comp_wh_inf` column records the question whose verb is an infinitive:
 > She knew [who had left].  
 > She knew [who to invite].
 
-> She was surprised [who had left].  
-> \*She was surprised [who to invite].
+> She was surprised at [who had left].  
+> \*She was surprised at [who to invite].
 
 An infinitival question always has a modal meaning, although it contains no modal verb
 (Bhatt 1999). *She knew who to invite* means that she knew who she should, or could,
@@ -199,6 +199,13 @@ assumption that a predicate which accepts one accepts the other.
 **What it shows.** Whether a predicate can take a question about what to do. It separates
 *decide* and *know* from *be surprised*, and it can be set beside the infinitival
 complement (§2): *want* takes *to leave* but not *who to invite*.
+
+**Tested on:** the complement position. After an emotive adjective or the participle of
+a psych-causative verb a question needs a preposition (\**She was surprised who had left*;
+*She was surprised at [who had left]*), so for adjectives and psych-causative predicates
+all three questions are tested with the predicate's own preposition (*glad about*,
+*aware of*; *by* for a participle that has none of its own). The stimulus adjectives
+need none (*It was surprising [who had left]*).
 
 **How the three are coded.** The *who* and infinitival columns are new and have no values
 yet: they stay blank, and are not shown in the Explorer, until they have been judged.
@@ -1652,7 +1659,7 @@ value in the Explorer.
 
 **What it shows.** Uegaki & Sudo use the class to explain which predicates embed
 questions. A preferential predicate that is not veridical should reject them (*\*She
-hoped who had won*), and one that is veridical may accept them (*She was surprised who
+hoped who had won*), and one that is veridical may accept them (*She was surprised at who
 had won*). It is disputed: White (2021) presents evidence that *hope* and *fear* do take
 questions. The column to test it with is `comp_wh` (§3), which uses a finite question with
 *who* (*She hoped who would come*) and has still to be judged. `comp_interrog` will not do for the veridical predicates: it uses *whether*,

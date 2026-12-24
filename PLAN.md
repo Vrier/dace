@@ -269,7 +269,15 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 **Round 3 (values).**
 
 - [x] Short hand recodes (above).
-- [x] The second pass of run 3 (24 Dec 2026: 12,973 answers on the changed cards) is stored in `data/cells.csv` and written up in `notes/llm-run3b-2026-12.md`. Every card now has three ratings, bar the gated ones. It leaves six frames to repair and 245 more cells for the strict recode rule (`notes/llm-run3b-recode-candidates.csv`).
+- [x] The second pass of run 3 (24 Dec 2026: 12,973 answers on the changed cards) is stored in `data/cells.csv` and written up in `notes/llm-run3b-2026-12.md`. Every card then had three ratings, bar the gated ones.
+- [x] After it (24 Dec 2026), the frames it showed to be wrong:
+  - Questions after an emotive adjective or a psych participle carry the preposition (*She was surprised at [who had left]*; Thomas: "surprise needs at"): *whether*, *who* and *who to*, 153 adjectives and 161 psych verbs. A psych participle takes its adjective's preposition, or *by* (126 of them).
+  - *mandate* and *prescribe* have the infinitive with an object again; *expose* takes no person before its clause.
+  - *exhort, force, permit, authorize* keep their person in every frame (`DACE_DIRECTIVE_OBJECT`); *authorize* moved from Say to Order. The other directive verbs take a bare that-clause at 5 or more and were left alone.
+  - The infinitive is n/a for *sink in, get around, go around, get out, follow*.
+  - Manner-of-speaking verbs take *the news* as their noun phrase.
+  - 1,138 cards changed, 13 went and 2 came (29,047 → 29,036).
+- [x] 244 more values on the strict rule (`notes/recodes-2026-12.csv` now has 438), 196 of them cells of adjectives now tested with a preposition. *hope* as stative is held back.
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 
 ### Later

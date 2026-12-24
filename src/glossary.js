@@ -35,7 +35,7 @@ window.DACE_FEATURES = {
     def: "Takes a finite embedded <i>whether</i>-question alongside a declarative.", eg: "She knows whether he left." ,
     test: "<em>She [VERB]-ed [whether he had left].</em> — replace the declarative with a <i>whether</i>-clause." },
   comp_wh:          { label: "Who-question",         group: "A", sec: 3,  url: ALT + "#who-questions", blank: true,  // blank: may be unjudged (npm test)
-    def: "Takes a finite embedded question introduced by a <i>wh</i>-word, tested with <i>who</i>.", eg: "She was surprised who had left." ,
+    def: "Takes a finite embedded question introduced by a <i>wh</i>-word, tested with <i>who</i>.", eg: "She was surprised at who had left." ,
     test: "<em>She [VERB]-ed [who had left].</em> — replace the declarative with a <i>who</i>-clause, read as a question and not as \u2018the person who had left\u2019." },
   comp_wh_inf:      { label: "Infinitival question", group: "A", sec: 3,  url: ALT + "#infinitival-questions", blank: true,
     def: "Takes an embedded question whose verb is an infinitive, tested with <i>who to</i>.", eg: "She knew who to invite." ,

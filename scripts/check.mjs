@@ -245,7 +245,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 29047) P.push(`expected 29,047 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 29036) P.push(`expected 29,036 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -253,7 +253,7 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 29047) P.push(`${q.length} cells in the LLM judge's queue, expected 29,047`);
+  if (q.length !== 29036) P.push(`${q.length} cells in the LLM judge's queue, expected 29,036`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
     const scale = W.daceCardScale(c.feature);

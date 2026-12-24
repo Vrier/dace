@@ -193,3 +193,247 @@ be_jealous,factivity,non-factive,factive,"Thomas, 23 Dec 2026: these are factive
 be_jealous,veridicality,non-veridical,veridical,"Thomas, 23 Dec 2026: these are factive",,,,
 be_mad,factivity,non-factive,factive,"Thomas, 23 Dec 2026: these are factive",,,,
 be_mad,veridicality,non-veridical,veridical,"Thomas, 23 Dec 2026: these are factive",,,,
+be_impatient,comp_gerund,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,1,2,She was impatient for [having left].
+anticipate,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She anticipated [leaving].
+be_angry,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was angry about [having left].
+be_annoyed,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was annoyed at [having left].
+be_ashamed,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was ashamed of [having left].
+be_conscious,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was conscious of [having left].
+be_excited,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,7,6,She was excited about [having left].
+be_happy,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was happy about [having left].
+be_mad,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was mad about [having left].
+be_paranoid,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was paranoid about [having left].
+be_proud,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was proud of [having left].
+be_sad,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was sad about [having left].
+be_sorry,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was sorry about [having left].
+be_thrilled,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was thrilled about [having left].
+be_upset,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was upset about [having left].
+be_well_aware,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was well aware of [having left].
+be_worried,comp_gerund,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was worried about [having left].
+decree,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She decreed [to leave].
+dictate,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She dictated [to leave].
+forecast,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She forecast [to see him].
+foretell,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",1,1,2,She foretold [to see him].
+ordain,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",1,2,1,She ordained [to leave].
+prophesy,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She prophesied [to see him].
+rule,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She ruled [to leave].
+stipulate,comp_inf,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She stipulated [to leave].
+pledge,comp_inf,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She pledged [to see him].
+advocate,comp_interrog,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",1,1,2,She advocated [whether he should leave].
+beseech,comp_interrog,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She besought him [whether the buyer had left].
+implicate,comp_interrog,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",1,1,2,She implicated him [whether the buyer had left].
+josh,comp_interrog,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",1,1,2,She joshed him [whether the buyer had left].
+be_aghast,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was aghast at [his leaving].
+be_amused,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was amused at [his leaving].
+be_angry,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was angry about [his leaving].
+be_annoyed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was annoyed at [his leaving].
+be_anxious,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was anxious about [his leaving].
+be_apologetic,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was apologetic about [his leaving].
+be_apoplectic,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was apoplectic about [his leaving].
+be_appalled,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was appalled at [his leaving].
+be_appreciative,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was appreciative of [his leaving].
+be_apprehensive,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was apprehensive about [his leaving].
+be_ashamed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was ashamed of [his leaving].
+be_astonished,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was astonished at [his leaving].
+be_aware,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,7,6,She was aware of [his leaving].
+be_bemused,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was bemused by [his leaving].
+be_bewildered,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was bewildered by [his leaving].
+be_bitter,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was bitter about [his leaving].
+be_cognizant,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was cognizant of [his leaving].
+be_concerned,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was concerned about [his leaving].
+be_conscious,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was conscious of [his leaving].
+be_delighted,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was delighted at [his leaving].
+be_depressed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was depressed about [his leaving].
+be_disgruntled,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was disgruntled about [his leaving].
+be_dismayed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was dismayed at [his leaving].
+be_displeased,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was displeased at [his leaving].
+be_distraught,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was distraught about [his leaving].
+be_doubtful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was doubtful about [his leaving].
+be_ecstatic,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was ecstatic about [his leaving].
+be_embarrassed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was embarrassed about [his leaving].
+be_euphoric,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was euphoric about [his leaving].
+be_excited,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was excited about [his leaving].
+be_fearful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was fearful of [his leaving].
+be_fretful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was fretful about [his leaving].
+be_furious,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was furious about [his leaving].
+be_gleeful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was gleeful about [his leaving].
+be_grateful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was grateful for [his leaving].
+be_happy,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was happy about [his leaving].
+be_heartsick,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was heartsick about [his leaving].
+be_horrified,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was horrified at [his leaving].
+be_hurt,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was hurt by [his leaving].
+be_indignant,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was indignant at [his leaving].
+be_insistent,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was insistent on [his leaving].
+be_irate,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was irate about [his leaving].
+be_irritated,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was irritated at [his leaving].
+be_jubilant,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was jubilant about [his leaving].
+be_livid,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was livid about [his leaving].
+be_mad,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was mad about [his leaving].
+be_mystified,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was mystified by [his leaving].
+be_nervous,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was nervous about [his leaving].
+be_oblivious,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was oblivious to [his leaving].
+be_outraged,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was outraged at [his leaving].
+be_overjoyed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was overjoyed at [his leaving].
+be_pained,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was pained by [his leaving].
+be_paranoid,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was paranoid about [his leaving].
+be_peeved,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was peeved about [his leaving].
+be_pissed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was pissed about [his leaving].
+be_pleased,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was pleased about [his leaving].
+be_proud,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was proud of [his leaving].
+be_puzzled,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was puzzled by [his leaving].
+be_relieved,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was relieved at [his leaving].
+be_resentful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,7,6,She was resentful of [his leaving].
+be_sad,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was sad about [his leaving].
+be_sanguine,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was sanguine about [his leaving].
+be_shocked,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was shocked at [his leaving].
+be_sorry,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was sorry about [his leaving].
+be_surprised,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was surprised at [his leaving].
+be_thrilled,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was thrilled about [his leaving].
+be_unaware,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was unaware of [his leaving].
+be_unconcerned,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was unconcerned about [his leaving].
+be_uneasy,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was uneasy about [his leaving].
+be_unfazed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was unfazed by [his leaving].
+be_unhappy,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was unhappy about [his leaving].
+be_unimpressed,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was unimpressed by [his leaving].
+be_upset,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was upset about [his leaving].
+be_wary,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was wary of [his leaving].
+be_wistful,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was wistful about [his leaving].
+be_worried,comp_poss_ing,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was worried about [his leaving].
+be_angry,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was angry about [the fact that he left].
+be_cognizant,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was cognizant of [the fact that he left].
+be_explicit,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was explicit about [the fact that he left].
+be_furious,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was furious about [the fact that he left].
+be_jealous,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was jealous of [the fact that he left].
+be_mad,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was mad about [the fact that he left].
+be_worried,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was worried about [the fact that he left].
+get_out,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,[The fact that he is ill] got out.
+decree,direct_speech,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,"“Leave at once,” she decreed."
+vow,ditransitive,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She vowed him [that he would leave].
+email,ditransitive,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,7,6,She emailed him [that the meeting was cancelled].
+radio,ditransitive,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She radioed him [that the meeting was cancelled].
+text,ditransitive,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She texted him [that the meeting was cancelled].
+face,extraposition,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She faced it [that he had left].
+get_around,extraposition,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,7,6,It got around [that he is ill].
+get_out,extraposition,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,It got out [that he is ill].
+sink_in,extraposition,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,It sank in [that he is ill].
+be_afraid,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was afraid of [the news].
+be_aggrieved,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was aggrieved at [the news].
+be_aghast,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was aghast at [the news].
+be_amazed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was amazed at [the news].
+be_amused,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was amused at [the news].
+be_angry,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was angry about [the news].
+be_anguished,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was anguished about [the news].
+be_annoyed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was annoyed at [the news].
+be_anxious,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was anxious about [the news].
+be_apoplectic,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was apoplectic about [the news].
+be_appalled,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was appalled at [the news].
+be_apprehensive,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was apprehensive about [the news].
+be_astonished,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was astonished at [the news].
+be_astounded,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was astounded at [the news].
+be_aware,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was aware of [the news].
+be_awed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was awed by [the news].
+be_befuddled,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was befuddled by [the news].
+be_bemused,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was bemused by [the news].
+be_bewildered,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was bewildered by [the news].
+be_bitter,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was bitter about [the news].
+be_clueless,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was clueless about [the news].
+be_cognizant,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was cognizant of [the news].
+be_concerned,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was concerned about [the news].
+be_delighted,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was delighted at [the news].
+be_depressed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was depressed about [the news].
+be_disappointed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was disappointed at [the news].
+be_disgruntled,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,7,6,She was disgruntled about [the news].
+be_disgusted,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was disgusted at [the news].
+be_dismayed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was dismayed at [the news].
+be_displeased,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was displeased at [the news].
+be_dissatisfied,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was dissatisfied with [the news].
+be_distraught,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was distraught about [the news].
+be_dubious,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was dubious about [the news].
+be_ecstatic,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was ecstatic about [the news].
+be_elated,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was elated at [the news].
+be_embarrassed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was embarrassed about [the news].
+be_euphoric,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was euphoric about [the news].
+be_excited,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was excited about [the news].
+be_exhilarated,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was exhilarated by [the news].
+be_exultant,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was exultant at [the news].
+be_flabbergasted,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was flabbergasted at [the news].
+be_furious,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was furious about [the news].
+be_giddy,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was giddy about [the news].
+be_glad,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was glad about [the news].
+be_gleeful,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was gleeful about [the news].
+be_grateful,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was grateful for [the news].
+be_gratified,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was gratified by [the news].
+be_happy,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was happy about [the news].
+be_heartbroken,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was heartbroken about [the news].
+be_heartsick,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was heartsick about [the news].
+be_horrified,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was horrified at [the news].
+be_hurt,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was hurt by [the news].
+be_ignorant,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was ignorant of [the news].
+be_impatient,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was impatient for [the news].
+be_incredulous,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was incredulous at [the news].
+be_indignant,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was indignant at [the news].
+be_irate,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was irate about [the news].
+be_irritated,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was irritated at [the news].
+be_jubilant,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was jubilant about [the news].
+be_leery,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was leery of [the news].
+be_livid,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was livid about [the news].
+be_mad,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was mad about [the news].
+be_mystified,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was mystified by [the news].
+be_nervous,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was nervous about [the news].
+be_oblivious,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was oblivious to [the news].
+be_outraged,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was outraged at [the news].
+be_overjoyed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was overjoyed at [the news].
+be_pained,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was pained by [the news].
+be_paranoid,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was paranoid about [the news].
+be_peeved,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was peeved about [the news].
+be_pessimistic,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,7,She was pessimistic about [the news].
+be_pissed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was pissed about [the news].
+be_pleased,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was pleased about [the news].
+be_puzzled,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was puzzled by [the news].
+be_sad,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was sad about [the news].
+be_sanguine,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was sanguine about [the news].
+be_satisfied,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was satisfied with [the news].
+be_shocked,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was shocked at [the news].
+be_skeptical,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was skeptical of [the news].
+be_sorry,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,7,She was sorry about [the news].
+be_surprised,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was surprised at [the news].
+be_suspicious,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was suspicious of [the news].
+be_thankful,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was thankful for [the news].
+be_thrilled,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was thrilled about [the news].
+be_unaware,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was unaware of [the news].
+be_unconcerned,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was unconcerned about [the news].
+be_uneasy,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was uneasy about [the news].
+be_unfazed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was unfazed by [the news].
+be_unhappy,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was unhappy about [the news].
+be_unimpressed,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was unimpressed by [the news].
+be_unsurprised,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was unsurprised at [the news].
+be_upbeat,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was upbeat about [the news].
+be_upset,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was upset about [the news].
+be_uptight,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She was uptight about [the news].
+be_wary,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She was wary of [the news].
+be_well_aware,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She was well aware of [the news].
+be_worried,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She was worried about [the news].
+email,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She emailed him [the news].
+fax,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She faxed him [the news].
+overemphasize,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She overemphasized [the decision].
+radio,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She radioed him [the news].
+read_out,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,6,She read out [the decision].
+recommend,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She recommended [his departure].
+relay,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,7,7,She relayed [the decision].
+telegraph,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She telegraphed him [the news].
+text,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She texted him [the news].
+tout,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She touted [the decision].
+trumpet,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,She trumpeted [the decision].
+guarantee,raising,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",7,6,6,There was guaranteed to be a problem.
+demand,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,She is demanding that he should be there.
+get_around,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,It is getting around that he is ill.
+plead,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,She is pleading that he should be there.
+predict,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,She is predicting that he will be there.
+prophesy,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,She is prophesying that he will be there.
+propose,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",7,6,6,She is proposing that he should be there.
+recommend,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,She is recommending that he should be there.
+urge,stative,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",6,6,6,She is urging that he should be there.
+advocate,subjunctive_comp,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec)",6,6,6,She advocated [that he leave].
+negotiate,that_omission,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She negotiated he leave at once.
+consent,weak_island,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",2,2,2,How did she consent [that he would fix it ___]?
+go_around,weak_island,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",2,2,2,How did it go around [that he fixed it ___]?

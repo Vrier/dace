@@ -473,19 +473,19 @@ always an agent and the embedded clause denotes the content of the speech act.
 
 **Members of this class:** add, add_in, address, adjudge, admonish, advertise,
 affirm, agree, allege, announce, answer, argue, articulate, assert, asseverate,
-attest, authorize, aver, avow, beam, bet, bicker, bitch, blog, blurt, blurt_out,
-boast, brag, bring_up, broadcast, burst_out, call_out, certify, challenge,
-charge, chide, chime_in, choke_out, chronicle, circulate, claim, clarify,
-comment, communicate, compute, concur, contend, contest, convey, correct,
-corroborate, counter, cry_out, debate, deceive, declaim, declare, denounce,
-deny, depict, describe, disagree, discuss, dispel, display, dispute, divulge,
-editorialize, educate, elaborate, email, embellish, emphasize, endorse, ensure,
-envision, establish, estimate, exclaim, exhibit, explain, expose, expostulate,
-express, fax, forecast, foretell, gab, get_around, get_out, go_around, gossip,
-grant, grouse, guarantee, gush, hazard, hint, hold, hush_up, impart, imply,
-indicate, indict, insinuate, insist, intercept, interject, intimate, jest, joke,
-josh, lay_out, leak, lecture, log, maintain, mark, mention, moralize, narrate,
-note, object, obsess, omit, opine, overemphasize, pester, philosophize, phone,
+attest, aver, avow, beam, bet, bicker, bitch, blog, blurt, blurt_out, boast,
+brag, bring_up, broadcast, burst_out, call_out, certify, challenge, charge,
+chide, chime_in, choke_out, chronicle, circulate, claim, clarify, comment,
+communicate, compute, concur, contend, contest, convey, correct, corroborate,
+counter, cry_out, debate, deceive, declaim, declare, denounce, deny, depict,
+describe, disagree, discuss, dispel, display, dispute, divulge, editorialize,
+educate, elaborate, email, embellish, emphasize, endorse, ensure, envision,
+establish, estimate, exclaim, exhibit, explain, expose, expostulate, express,
+fax, forecast, foretell, gab, get_around, get_out, go_around, gossip, grant,
+grouse, guarantee, gush, hazard, hint, hold, hush_up, impart, imply, indicate,
+indict, insinuate, insist, intercept, interject, intimate, jest, joke, josh,
+lay_out, leak, lecture, log, maintain, mark, mention, moralize, narrate, note,
+object, obsess, omit, opine, overemphasize, pester, philosophize, phone,
 picture, pinpoint, post, praise, preach, predict, prejudge, presume, proclaim,
 profess, pronounce, prophesy, protest, publicize, publish, put_about,
 put_across, put_in, quarrel, question, quip, quote, radio, ramble, rant,
@@ -781,10 +781,10 @@ These verbs do not participate in the following alternations:
 
 ### 6.1 Order Verbs (Directive)
 
-**Members of this class:** advocate, allow, ask, beg, command, decree, demand,
-dictate, direct, enjoin, exhort, force, mandate, negotiate, ordain, order,
-permit, petition, plead, prescribe, propose, recommend, request, require, rule,
-stipulate, urge, vote, will.
+**Members of this class:** advocate, allow, ask, authorize, beg, command,
+decree, demand, dictate, direct, enjoin, exhort, force, mandate, negotiate,
+ordain, order, permit, petition, plead, prescribe, propose, recommend, request,
+require, rule, stipulate, urge, vote, will.
 
 *(Corresponds to Levin §§58–67 / VerbNet order-60.1, ask-58.3, beg-58.2,
 force-59, allow-64, urge-58.1.)*
@@ -796,9 +796,11 @@ The directive predicates encode a range of illocutionary force from polite reque
 to permissive or prohibitive acts (*allow*, *permit*). They are non-factive: no
 directive predicate presupposes that the directed action occurs.
 
-Thirteen verbs joined the class in December 2026, twelve of them from the say
-verbs: *advocate, decree, dictate, negotiate, ordain, petition, plead, propose,
-recommend, rule, stipulate, vote, will*. They name acts of proposing or laying
+Fourteen verbs joined the class in December 2026, thirteen of them from the say
+verbs: *advocate, authorize, decree, dictate, negotiate, ordain, petition, plead,
+propose, recommend, rule, stipulate, vote, will*. *authorize* is a verb of permission,
+with a person and an infinitive like *permit* (*She authorized him to leave*); the
+others below are verbs of proposing. They name acts of proposing or laying
 down what is to be done, with no addressee as object (*She recommended that he
 leave*, against *She ordered him to leave*). The three models rated eleven of
 them natural with the mandative clause and four with a past indicative one.
