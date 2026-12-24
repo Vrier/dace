@@ -437,3 +437,19 @@ advocate,subjunctive_comp,0,1,"all three models at 6 or 7 (run 3, second pass, 2
 negotiate,that_omission,1,0,"all three models at 1 or 2 (run 3, second pass, 24 Dec)",2,2,2,She negotiated he leave at once.
 consent,weak_island,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",2,2,2,How did she consent [that he would fix it ___]?
 go_around,weak_island,0,1,"all three models at 6 or 7 (run 3, second pass, 24 Dec); the card is inverted, so the ratings were at the other end",2,2,2,How did it go around [that he fixed it ___]?
+be_anxious,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was anxious about [whether he had left].
+be_clueless,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was clueless about [whether he had left].
+be_concerned,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was concerned about [whether he had left].
+be_doubtful,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was doubtful about [whether he had left].
+be_uncertain,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was uncertain of [whether he had left].
+be_unconcerned,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",7,6,6,She was unconcerned about [whether he had left].
+be_unsure,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,7,6,She was unsure of [whether he had left].
+be_worried,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was worried about [whether he had left].
+concern,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She was concerned about [whether he had left].
+worry.oe,comp_interrog,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",7,6,6,She was worried about [whether he had left].
+authorize,comp_that,1,0,"all three models at 1 or 2 (run 3, third pass, 24 Dec)",2,2,2,She authorized him [that he should leave].
+force,comp_that,1,0,"all three models at 1 or 2 (run 3, third pass, 24 Dec)",1,1,1,She forced him [that he should leave].
+permit,comp_that,1,0,"all three models at 1 or 2 (run 3, third pass, 24 Dec)",2,2,2,She permitted him [that he should leave].
+expose,content_noun_fact,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,6,She exposed [the fact that he left].
+whisper,np_comp_alt,0,1,"all three models at 6 or 7 (run 3, third pass, 24 Dec)",6,6,7,She whispered [the news].
+exhort,that_omission,1,0,"all three models at 1 or 2 (run 3, third pass, 24 Dec)",2,2,2,She exhorted him he should leave.

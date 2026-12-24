@@ -278,6 +278,8 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
   - Manner-of-speaking verbs take *the news* as their noun phrase.
   - 1,138 cards changed, 13 went and 2 came (29,047 → 29,036).
 - [x] The third pass (24 Dec 2026, evening: 3,350 answers) is stored in `data/cells.csv` and written up in `notes/llm-run3c-2026-12.md`. With the preposition 65 adjectives and 42 psych participles take *who* (5 and 0 before). To do: the noun phrase and the gerunds of *exhort, force, permit, authorize* back to the directive table; 17 more strict recode candidates.
+- [x] After the third pass: the noun phrase and the two gerunds of *exhort, force, permit, authorize* are back on the directive table (12 cards to ask again), and 16 more values on the strict rule (*whether* to yes for ten adjectives and psych verbs of uncertainty and worry). *permit* with the subjunctive is held back.
+- [ ] A review of the classes against the ratings is in `notes/class-review-2026-12.md`: what holds up (Manner of speaking, the adjective classes, Amuse), what does not (Fear, Confess, Lie, the edge of Conjecture), 34 predicates that fit another class, six groups among the 70 unclassified adjectives. Nothing in it has been applied.
 - [x] 244 more values on the strict rule (`notes/recodes-2026-12.csv` now has 438), 196 of them cells of adjectives now tested with a preposition. *hope* as stative is held back.
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 

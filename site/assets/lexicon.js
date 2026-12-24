@@ -1296,6 +1296,10 @@ window.DACE_FRAMES.copular = {
 // leave; *She exhorted that he should leave): the person is there in every frame, as for the
 // verbs in DACE_OBJECT_REQUIRED, with the directive table's mandative clause.
 window.DACE_DIRECTIVE_OBJECT = new Set(["authorize", "exhort", "force", "permit"]);
+// The person belongs before a clause only. The noun phrase and the gerunds have none
+// (She permitted [his departure]; *She permitted him [the news]), so those three cards
+// stay on the directive table.
+window.DACE_DIRECTIVE_OBJECT_PLAIN = new Set(["np_comp_alt", "comp_gerund", "comp_poss_ing"]);
 // Predicates of the raising table that never have a personal subject (It sank in that…;
 // It followed that…): the infinitive card (He … to be ill) is n/a for them.
 window.DACE_NO_PERSONAL_SUBJECT = new Set(["sink_in", "get_around", "go_around", "get_out", "follow"]);
@@ -1364,6 +1368,10 @@ function daceFrameSourceOf(fk, levinClass, display) {
   }
   if (fk === "comp_inf" && frameType === "raise" && DACE_NO_PERSONAL_SUBJECT.has(display.replace(/ /g, "_"))) {
     return { item: "comp_inf:raise", tmpl: null };
+  }
+  if (DACE_DIRECTIVE_OBJECT.has(display.replace(/ /g, "_")) && DACE_DIRECTIVE_OBJECT_PLAIN.has(fk)) {
+    const t = DACE_FRAMES.dir[fk] !== undefined ? "dir" : "base";
+    return { item: fk + ":" + t, tmpl: DACE_FRAMES[t][fk] };
   }
   const from = (DACE_FRAME_FROM[levinClass] || {})[fk];
   if (from) return { item: fk + ":" + from, tmpl: DACE_FRAMES[from][fk] };
