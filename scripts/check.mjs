@@ -173,7 +173,7 @@ check('the Judge leaves the models-only cards out (src/judge-app.jsx, DACE_MODEL
     if (sb.DACE_UNJUDGED.includes(fk) || sb.DACE_MODELS_ONLY.includes(fk) || sb.daceInapplicable(p.verb, fk)) continue;
     n++;
   }
-  if (n !== 28068) P.push(`expected 28,068 cards for people, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 32523) P.push(`expected 32,523 cards for people, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   for (const a of Object.values(sb.DACE_ANCHORS || {}).flat()) if (sb.DACE_MODELS_ONLY.includes(String(a).split('|')[1])) P.push(`anchor on a models-only card: ${a}`);
   if (!/DACE_MODELS_ONLY\.includes\(fk\)\) continue;/.test(fs.readFileSync(path.join(ROOT, 'src/judge-app.jsx'), 'utf8'))) P.push('src/judge-app.jsx no longer skips DACE_MODELS_ONLY in its queue');
   return P;
@@ -276,7 +276,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 29041) P.push(`expected 29,041 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 33496) P.push(`expected 33,496 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -284,7 +284,7 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 29041) P.push(`${q.length} cells in the LLM judge's queue, expected 29,041`);
+  if (q.length !== 33496) P.push(`${q.length} cells in the LLM judge's queue, expected 33,496`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
     const scale = W.daceCardScale(c.feature);
@@ -293,7 +293,8 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
     if (!pr.includes(scale ? `Scale: 1 = ${scale.lo}, 7 = ${scale.hi}.` : 'Answer yes or no.')) { P.push(`${c.verb}.${c.feature}: the prompt lacks the card's scale`); continue; }
     if (/harmonic/i.test(pr)) P.push(`${c.verb}.${c.feature}: the prompt names the idea it tests`);
     if (!/^Example (near 7|of yes): /m.test(pr)) P.push(`${c.verb}.${c.feature}: the prompt lacks the reference pair`);
-    for (const part of c.sentence.split(' \u2248 ')) if (!pr.includes(part)) P.push(`${c.verb}.${c.feature}: prompt lacks the sentence "${part}"`);
+    if (/^infer_/.test(c.feature) && /factive|veridic|presuppos|entail/i.test(pr.split(c.display).join(''))) P.push(`${c.verb}.${c.feature}: the prompt names the idea it tests`);
+    for (const part of c.sentence.split(/ [\u2248\u2192] /)) if (!pr.includes(part)) P.push(`${c.verb}.${c.feature}: prompt lacks the sentence "${part}"`);
     if (/<[a-z\/][^>]*>/.test(pr)) P.push(`${c.verb}.${c.feature}: HTML left in the prompt`);
   }
   // the claude.ai page rebuilds each prompt from per-feature templates: they must agree
@@ -347,9 +348,11 @@ check('data/modal_scope.csv — known predicates; a harmonic card always has its
     const dep = rules.gateOf(fk, p);
     if (!dep || rules.gate[fk] || rules.inapplicable(p.verb, fk, p)) continue;
     thatGated++;
-    if (dep !== 'comp_that') P.push(`${p.verb}.${fk}: waits for ${dep}, which is neither its modal sentence nor the plain that-clause`);
+    // the infer_* cards wait for whichever card has the predicate with its plain clause, and
+    // the claim-card for the plain noun phrase
+    if (rules.infer.includes(fk) ? !['comp_that', 'factive_passive', 'extraposition', 'comp_inf'].includes(dep) : dep !== (fk === 'content_noun_claim' ? 'np_comp_alt' : 'comp_that')) P.push(`${p.verb}.${fk}: waits for ${dep}, which is neither its modal sentence nor the plain that-clause`);
     if (rules.inapplicable(p.verb, dep, p)) P.push(`${p.verb}.${fk}: waits for ${dep}, which is n/a for this predicate`);
-    if (rules.item(fk, p) && /:(psych|stim)$/.test(rules.item('comp_that', p) || '')) P.push(`${p.verb}.${fk}: gated on a subject clause`);
+    if (dep === 'comp_that' && rules.item(fk, p) && /:(psych|stim)$/.test(rules.item('comp_that', p) || '')) P.push(`${p.verb}.${fk}: gated on a subject clause`);
   }
   if (thatGated < 4000) P.push(`only ${thatGated} cards wait for the that-clause: has the gate been lost?`);
   return P;

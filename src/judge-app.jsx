@@ -130,6 +130,9 @@ function gateOf(verb, fk, judgements) {
   if (r === undefined) return "wait";
   return Number(r) >= window.DACE_GATE_MIN ? "ask" : "out"; // can't judge → NaN → out
 }
+// what the card this one waits for tests, in words
+const gateName = (it) => window.DACE_GATE[it.feature] ? "the sentence with the modal"
+  : ({ np_comp_alt: "the plain noun phrase", comp_inf: "the infinitive" })[gateDep(it.verb, it.feature)] || "the plain that-clause";
 const GATED = QUEUE.filter((it) => gateDep(it.verb, it.feature));
 
 // the judge's cache (verb -> data, format v2) flattened to the maps the UI works with
@@ -208,7 +211,7 @@ function TestSentence({ item }) {
   let html = window.daceTestSentence ? window.daceTestSentence(item.feature, 1, item.levin, item.display, nominal, { judge: true }) : null;
   // a meaning question shows its two sentences one above the other
   const type = window.daceQuestionType(item.feature);
-  if (html && (type === "meaning" || type === "same")) html = html.replace(" \u2248 ", `.</div><div class="test-mean">${type === "same" ? "compared with" : "can it mean"}</div><div class="test-line">`);
+  if (html && window.DACE_TWO_SENTENCES.has(type)) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "compared with", meaning: "can it mean", infer: "is this then true" }[type]}</div><div class="test-line">`);
   return (
     <div className="ts">
       {head.def && <div className="ts-def" dangerouslySetInnerHTML={{ __html: head.def }} />}
@@ -304,9 +307,9 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
 
       {gate !== "ask" && (
         <div className="card-gate">{gate === "wait"
-          ? `This card depends on ${gateDep(item.verb, item.feature) === "comp_that" ? "the plain that-clause" : "the sentence with the modal"}, which you haven't rated yet. It will come round again once you have.`
-          : gateDep(item.verb, item.feature) === "comp_that"
-            ? `You rated the plain that-clause below ${window.DACE_GATE_MIN}, so this sentence would fail for that reason alone. You can move on.`
+          ? `This card depends on ${gateName(item)}, which you haven't rated yet. It will come round again once you have.`
+          : !window.DACE_GATE[item.feature]
+            ? `You rated ${gateName(item)} below ${window.DACE_GATE_MIN}, so this sentence would fail for that reason alone. You can move on.`
             : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`}</div>
       )}
       {!isNom && <Scale fk={item.feature} shown={shown} onJudge={onJudge} />}

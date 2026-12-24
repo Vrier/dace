@@ -110,6 +110,10 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
           options={Object.keys(DACE_CATS.ordering.values).map((v) => ({ v, label: v }))}
           selected={f.ordering} onToggle={(v) => toggleSet("ordering", v)} />
 
+        <FacetChips title="Clauses it takes (by the ratings)"
+          options={Object.keys(DACE_CLAUSE_TYPES).map((v) => ({ v, label: DACE_CLAUSE_TYPES[v].label }))}
+          selected={f.clauseTypes} onToggle={(v) => toggleSet("clauseTypes", v)} />
+
         <div className="facet">
           <div className="facet-title feat-title">
             Feature requirements
@@ -196,7 +200,7 @@ Object.assign(window, { DocViewer });
 const TWEAK_DEFAULTS = { direction: "reading", accent: "green", density: "cozy", dark: false };
 
 const emptyFilters = () => ({
-  query: "", classes: new Set(), ahgClasses: new Set(), ahgRofi: new Set(), levinClasses: new Set(), factivity: new Set(), veridicality: new Set(), ordering: new Set(),
+  query: "", classes: new Set(), ahgClasses: new Set(), ahgRofi: new Set(), levinClasses: new Set(), factivity: new Set(), veridicality: new Set(), ordering: new Set(), clauseTypes: new Set(),
   features: {}, featureMode: "AND",
 });
 
@@ -302,8 +306,11 @@ function App() {
     });
   }, []);
 
+  // open a predicate from another one's card: in the Reader if it is in the list, else on top
+  const openPredicate = (p) => { if (layout === "list" && rows.some((r) => r.verb === p.verb)) { setModal(null); setSelected(p); } else setModal(p); };
+
   const activeCount =
-    f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + f.ordering.size + Object.keys(f.features).length;
+    f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + f.ordering.size + f.clauseTypes.size + Object.keys(f.features).length;
 
   const sortOpts = [
     { k: "verb|asc", label: "A → Z" }, { k: "verb|desc", label: "Z → A" },
@@ -370,12 +377,12 @@ function App() {
           {showFilters && <FilterPanel f={f} setF={setF} onClose={() => setShowFilters(false)} resultCount={rows.length} total={window.DACE_PREDICATES.length} />}
           <main className={"content layout-" + layout}>
             {layout === "table" && <TableView rows={rows} accent={accent} sort={sort} onSort={onSort} onOpen={setModal} />}
-            {layout === "list" && <ListView rows={rows} accent={accent} selected={selected} onSelect={setSelected} onFeatureClick={onFeatureClick} />}
+            {layout === "list" && <ListView rows={rows} accent={accent} selected={selected} onSelect={setSelected} onFeatureClick={onFeatureClick} onOpen={openPredicate} />}
             {layout === "classes" && <ClassesView rows={rows} accent={accent} onOpen={setModal} />}
           </main>
         </div>
 
-        {modal && <DetailModal p={modal} accent={accent} onClose={() => setModal(null)} onFeatureClick={onFeatureClick} />}
+        {modal && <DetailModal p={modal} accent={accent} onClose={() => setModal(null)} onFeatureClick={onFeatureClick} onOpen={openPredicate} />}
         {openDoc && <DocViewer doc={openDoc} onClose={() => setOpenDoc(null)} />}
       </TooltipLayer>
     </div>

@@ -121,13 +121,34 @@ function CatRow({ fk, children }) {
   );
 }
 
-function DetailBody({ p, accent, onFeatureClick }) {
+// the predicates whose ratings are closest (window.daceSimilar), each opening its own card
+function SimilarPredicates({ p, onOpen }) {
+  const list = React.useMemo(() => window.daceSimilar(p, 8), [p]);
+  if (!list.length) return null;
+  return (
+    <div className="similar">
+      <div className="sec-head"><h4>Most similar predicates</h4></div>
+      <div className="similar-list">
+        {list.map(({ p: q, d }) => (
+          <button key={q.verb} className="similar-item" onClick={() => onOpen(q)} title={`Ratings differ by ${d.toFixed(1)} points of 7 on average`}>
+            <span className="cls-dot" style={{ background: DACE_LEVIN_COLORS[q.levin_class] || CLASS_COLORS[q.semantic_class] }} />
+            {q.display}{q.sense && <span className="similar-d">{q.sense}</span>}
+            <span className="similar-d">{d.toFixed(1)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="similar-note">Closest in their ratings, whatever their class. The number is the average difference on the 1–7 scale, over the constructions that at least one of the two accepts to some degree. The ratings are a first pass by language models until people have judged the predicate.</p>
+    </div>
+  );
+}
+
+function DetailBody({ p, accent, onFeatureClick, onOpen }) {
   // group features by Part
   const groups = DACE_GROUPS.map((g) => ({
     g,
     keys: window.DACE_SHOWN_COLS.filter((k) => DACE_FEATURES[k] && DACE_FEATURES[k].group === g.key),
   })).filter((x) => x.keys.length || (x.g.key === "F" && p.ordering));
-  const profile = window.daceModalProfile(p);
+  const profile = window.daceModalProfile(p), clauseType = window.daceClauseType(p);
   const customEx = window.DACE_CUSTOM_SENTENCES && window.DACE_CUSTOM_SENTENCES[p.verb];
   const example = customEx || (window.daceDefaultExample ? window.daceDefaultExample(p.verb, p.display, p.levin_class) : "");
   return (
@@ -164,6 +185,9 @@ function DetailBody({ p, accent, onFeatureClick }) {
             </div>
             <div className="flag-grid">
               {keys.map((k) => <FlagRow key={k} fk={k} on={p[k] === 1} value={p[k]} p={p} accent={accent} verb={p.verb} display={p.display} levinClass={p.levin_class} onFeatureClick={onFeatureClick} />)}
+              {g.key === "A" && clauseType && (
+                <CatRow fk="clause_type"><span className="cat-tag neu" title={DACE_CLAUSE_TYPES[clauseType].def}>{DACE_CLAUSE_TYPES[clauseType].label}</span></CatRow>
+              )}
               {g.key === "F" && profile && (
                 <CatRow fk="modal_profile"><span className="cat-tag neu" title={DACE_MODAL_PROFILES[profile].def}>{DACE_MODAL_PROFILES[profile].label}</span></CatRow>
               )}
@@ -184,6 +208,8 @@ function DetailBody({ p, accent, onFeatureClick }) {
         ))}
       </div>
 
+      {onOpen && <SimilarPredicates p={p} onOpen={onOpen} />}
+
       <div className="detail-foot">
         <a href={DACE_LINKS.csv} download>Download predicates.csv</a>
         <a href={DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].url : DACE_LINKS.vc} target="_blank" rel="noopener">Class in Verb Classes ↗</a>
@@ -193,7 +219,9 @@ function DetailBody({ p, accent, onFeatureClick }) {
 }
 
 // modal wrapper for table/cards
-function DetailModal({ p, accent, onClose, onFeatureClick }) {
+function DetailModal({ p, accent, onClose, onFeatureClick, onOpen }) {
+  const cardRef = useRefD(null);
+  useEffectD(() => { if (cardRef.current) cardRef.current.scrollTop = 0; }, [p]);
   useEffectD(() => {
     const h = (e) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", h);
@@ -202,9 +230,9 @@ function DetailModal({ p, accent, onClose, onFeatureClick }) {
   if (!p) return null;
   return (
     <div className="modal-scrim" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-card" ref={cardRef} onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
-        <DetailBody p={p} accent={accent} onFeatureClick={onFeatureClick} />
+        <DetailBody p={p} accent={accent} onFeatureClick={onFeatureClick} onOpen={onOpen} />
       </div>
     </div>
   );

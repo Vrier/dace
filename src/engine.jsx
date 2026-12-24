@@ -29,6 +29,7 @@ function predicateMatches(p, f) {
   if (f.factivity.size && !f.factivity.has(p.factivity)) return false;
   if (f.veridicality.size && !f.veridicality.has(p.veridicality)) return false;
   if (f.ordering.size && !f.ordering.has(p.ordering)) return false;
+  if (f.clauseTypes.size && !f.clauseTypes.has(daceClauseType(p))) return false;
   // binary feature requirements (tri-state)
   const reqs = Object.entries(f.features); // [key, 'on'|'off']
   if (reqs.length) {

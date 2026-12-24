@@ -1,11 +1,11 @@
 // views.jsx — Table, List+Detail, Classes (AHG / Levin toggle)
 const FCODES = {
   comp_that: "that-S", that_omission: "(that)", comp_inf: "inf", ecm: "ecm", comp_interrog: "whe", comp_wh: "who", comp_wh_inf: "who-to",
-  comp_gerund: "ger", comp_small_clause: "SC", np_comp_alt: "NP", direct_speech: "quot",
+  comp_gerund: "ger", comp_small_clause: "SC", np_comp_alt: "NP", direct_speech: "quot", slifting: "slift",
   subjunctive_comp: "subj", comp_for_to: "for-to", comp_bare_inf: "bare", comp_exclamative: "excl",
   comp_poss_ing: "poss", extraposition: "extr", raising: "rais", ditransitive: "ditr",
-  factive_passive: "Fpas", neg_raising: "NR", weak_island: "brdg", pro_complement: "so/not",
-  npi_licenser: "NPI", stative: "stat", content_noun_fact: "CN", derived_nominal: "nom",
+  factive_passive: "Fpas", impersonal_passive: "Ipas", neg_raising: "NR", weak_island: "brdg", pro_complement: "so/not",
+  npi_licenser: "NPI", stative: "stat", content_noun_fact: "fact", content_noun_claim: "claim", infer_pos: "true+", infer_neg: "true\u2212", derived_nominal: "nom",
   phrasal: "phr", be_copula: "cop",
   epi_poss: "might", harm_poss: "might\u2248", epi_nec: "had to", harm_nec: "had to\u2248",
   deon_must: "must", harm_deon_must: "must\u2248", deon_should: "should", harm_deon_should: "should\u2248",
@@ -111,16 +111,21 @@ function TableView({ rows, accent, sort, onSort, onOpen }) {
 
 // ---------- LIST ----------
 function ListItem({ p, active, onSelect }) {
+  // chosen from another predicate's card: bring it into view (nothing moves if it is there already)
+  const ref = React.useRef(null);
+  React.useEffect(() => { if (active && ref.current && ref.current.parentNode.scrollHeight > ref.current.parentNode.clientHeight) ref.current.scrollIntoView({ block: "nearest" }); }, [active]);
   return (
-    <button className={"list-item" + (active ? " active" : "")} onClick={() => onSelect(p)}>
+    <button ref={ref} className={"list-item" + (active ? " active" : "")} onClick={() => onSelect(p)}>
       <span className="li-dot" style={{ background: CLASS_COLORS[p.semantic_class] }} />
       <span className="li-name">{p.display}</span>
     </button>
   );
 }
 
-function ListView({ rows, accent, selected, onSelect, onFeatureClick }) {
+function ListView({ rows, accent, selected, onSelect, onFeatureClick, onOpen }) {
   const sel = selected && rows.find((r) => r.verb === selected.verb) ? selected : rows[0];
+  const detailRef = React.useRef(null);
+  React.useEffect(() => { if (detailRef.current) detailRef.current.scrollTop = 0; }, [sel && sel.verb]);
   return (
     <div className="list-split">
       <div className="list-col">
@@ -130,8 +135,8 @@ function ListView({ rows, accent, selected, onSelect, onFeatureClick }) {
           {rows.length === 0 && <div className="empty">No predicates match these filters.</div>}
         </div>
       </div>
-      <div className="list-detail">
-        {sel ? <DetailBody p={sel} accent={accent} onFeatureClick={onFeatureClick} /> : <div className="empty">Select a predicate.</div>}
+      <div className="list-detail" ref={detailRef}>
+        {sel ? <DetailBody p={sel} accent={accent} onFeatureClick={onFeatureClick} onOpen={onOpen} /> : <div className="empty">Select a predicate.</div>}
       </div>
     </div>
   );

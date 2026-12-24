@@ -21,7 +21,7 @@ export function buildPage(files) {
   for (const p of W.DACE_PREDICATES) { vIdx.set(p.verb, verbs.length); verbs.push([p.verb, p.display, headLine(W, p)]); }
   const feats = [...new Set(q.map((c) => c.feature))];
   const F = feats.map((fk) => {
-    const type = W.daceQuestionType(fk), meaning = type === 'meaning' || type === 'same';
+    const type = W.daceQuestionType(fk), meaning = W.DACE_TWO_SENTENCES.has(type);
     return { k: fk, label: W.daceCardHead(fk).label, type, dep: W.DACE_GATE[fk], modal: W.DACE_FEATURES[fk].group === 'F',
       t: cardPrompt(W, { feature: fk, display: '\u0001', head: '\u0004', sentence: meaning ? '\u0002 \u2248 \u0003' : '\u0002' }) };
   });
@@ -35,7 +35,7 @@ export function buildPage(files) {
   // the page's card(): the same substitution, checked against cardPrompt for every cell
   const fill = (f, display, head, sentence) => {
     const t = f.t.split('\u0001').join(display).split('\u0004').join(head);
-    if (t.includes('\u0003')) { const [a, b] = sentence.split(' \u2248 '); return t.replace('\u0002', () => a).replace('\u0003', () => b); }
+    if (t.includes('\u0003')) { const [a, b] = sentence.split(/ [\u2248\u2192] /); return t.replace('\u0002', () => a).replace('\u0003', () => b); }
     return t.replace('\u0002', () => sentence);
   };
   let mismatches = 0;

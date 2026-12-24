@@ -9,12 +9,17 @@
 //   accept   how natural is the sentence? (every feature not listed here)
 //   meaning  neg_raising — can the first sentence mean the second? (≈ in the frame)
 //   same     harm_* — does the first sentence say the same as the second? (≈ in the frame)
+//   infer    infer_pos, infer_neg — if the first sentence is true, is the second? (→ in the frame)
 //   nominal  derived_nominal — a plain Yes / No, logged as acceptable / unacceptable,
 //            then the noun(s)
 window.DACE_QUESTION_TYPE = {
   derived_nominal: "nominal", neg_raising: "meaning",
   harm_poss: "same", harm_nec: "same", harm_deon_must: "same", harm_deon_should: "same",
+  infer_pos: "infer", infer_neg: "infer",
 };
+// The cards with two sentences, and what joins them in the frame.
+window.DACE_TWO_SENTENCES = new Set(["meaning", "same", "infer"]);
+window.DACE_JOIN = / [\u2248\u2192] /;
 window.daceQuestionType = function (fk) { return window.DACE_QUESTION_TYPE[fk] || "accept"; };
 window.daceIsRated = function (fk) { return window.daceQuestionType(fk) !== "nominal"; };
 
@@ -23,6 +28,7 @@ window.DACE_SCALE = {
   accept:  { lo: "completely unacceptable", hi: "completely natural" },
   meaning: { lo: "it cannot mean that", hi: "it clearly can" },
   same:    { lo: "says something clearly different", hi: "says the same thing" },
+  infer:   { lo: "the second sentence is certainly false", hi: "the second sentence is certainly true" },
 };
 window.daceCardScale = function (fk) { return window.DACE_SCALE[window.daceQuestionType(fk)] || null; };
 
@@ -57,11 +63,14 @@ window.DACE_CARD_LABEL = {
   deon_must: "must in the that-clause", deon_should: "should in the that-clause",
   harm_poss: "Meaning with and without might", harm_nec: "Meaning with and without had to",
   harm_deon_must: "Meaning with and without must", harm_deon_should: "Meaning with and without should",
+  // the same for what follows from a sentence: no card says "factive" or "entails"
+  infer_pos: "What the sentence tells you", infer_neg: "What the negated sentence tells you",
 };
 // The whether card keeps the heading it was first rated under, though the Explorer now
 // calls the feature Whether-question (comp_wh is the who-question beside it).
 window.DACE_CARD_HEAD = {
   comp_interrog: { label: "Interrogative", sec: 3, def: "Responsive predicate — takes an embedded question alongside a declarative." },
+  content_noun_fact: { label: "Content-noun", sec: 24, def: "Grammatical with a content noun (<i>the fact / idea that\u2026</i>)." },
 };
 window.daceCardHead = function (fk) {
   if (window.DACE_CARD_HEAD[fk]) return window.DACE_CARD_HEAD[fk];
@@ -79,10 +88,15 @@ window.daceCardQuestion = function (fk, display) {
   }
   if (type === "meaning") return "Read the first sentence with ordinary, unstressed negation. Can it be used to mean what the second sentence says, with the negation understood inside the clause? If the first sentence is not an acceptable sentence at all, answer <b>Can't judge</b>.";
   if (type === "same") return "How close is the first sentence, as it would normally be used, to saying what the second says?" + daceReadModal(fk);
+  if (type === "infer") return "Suppose that someone who knows the facts says the first sentence, and that it is true. How sure can you then be about the second? Answer <b>4</b> if it could just as well be true as false. This is not about whether the two sentences mean the same." +
+    (fk === "infer_neg" ? " Read the negation as ordinary and unstressed." : "");
   const q = "How natural is the sentence?";
   if (fk === "weak_island") return q + " Read <i>how</i> as asking about the fixing (the gap is inside the bracket), not about the matrix predicate. (High = bridge verb, low = weak island.)";
   if (fk === "stative") return q + " It puts " + v + " in the progressive. (High = eventive, low = stative.)";
   if (fk === "pro_complement") return q + " In the reply, <i>so</i> stands for the clause the question raises (as in <i>I think so</i>), not for a degree or a manner.";
+  if (fk === "slifting") return q + " Read the part before the comma as what " + v + " is about (as in <i>He had left, I think</i>), not as a separate statement and not as a quotation.";
+  if (fk === "content_noun_claim") return q + " Read <i>the claim that he left</i> as what " + v + " is about, not as the act of making the claim.";
+  if (fk === "impersonal_passive") return q + " Read <i>it</i> as empty, as in <i>It turned out that he had left</i>, not as referring to something.";
   if (fk === "comp_wh") return q + " Read the <i>who</i>-clause as a question, not as “the person who …”.";
   if (fk === "comp_wh_inf") return q + " Read <i>who to invite</i> as a question about which person to invite.";
   return q + daceReadModal(fk);

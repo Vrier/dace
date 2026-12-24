@@ -52,6 +52,9 @@ window.DACE_FEATURES = {
   direct_speech:    { label: "Direct speech",        group: "A", sec: 7,  url: ALT + "#7-the-quotative-direct-speech-alternation",
     def: "Quotative frame — admits a verbatim direct-speech complement.", eg: "\u201cI quit,\u201d she said." ,
     test: "<em>\u201cHe was late,\u201d she [VERB]-ed.</em> — quotative inversion: a verbatim quote in place of the that-clause." },
+  slifting:         { label: "Slifting",             group: "A", sec: 7,  url: ALT + "#slifting", blank: true,
+    def: "The clause may come first, without <i>that</i>, and the predicate follow as a parenthetical. No quotation is involved.", eg: "He had left, she thought." ,
+    test: "<em>He had left, she [VERB]-ed.</em> — the clause fronted, the predicate as a comment on it." },
   subjunctive_comp: { label: "Mandative subj.",      group: "A", sec: 8,  url: ALT + "#8-the-mandative-subjunctive-complement",
     def: "Selects a mandative subjunctive complement (bare base verb).", eg: "She insisted that he be present." ,
     test: "<em>She [VERB3] [that he <b>leave</b>].</em> — bare base form (not inflected) in embedded clause." },
@@ -80,6 +83,9 @@ window.DACE_FEATURES = {
   factive_passive:  { label: "Factive passive",      group: "B", sec: 16, url: ALT + "#16-the-factive-passive",
     def: "Allows the passive that promotes the experiencer or recipient object to subject and keeps the clause.", eg: "She was surprised that he left. / He was told that it was over." ,
     test: "<em>She was [VERB]-ed [that he had left].</em> — experiencer/recipient promoted to subject; clause retained." },
+  impersonal_passive: { label: "Impersonal passive", group: "B", sec: 16, url: ALT + "#the-impersonal-passive", blank: true,
+    def: "Allows a passive with empty <i>it</i> as subject and the clause in place.", eg: "It was believed that he had left." ,
+    test: "<em>It was [VERB]-ed [that he had left].</em> — no experiencer or recipient; the clause stays where it is." },
   neg_raising:      { label: "Neg-raising",          group: "B", sec: 17, url: ALT + "#17-negative-raising",
     def: "Matrix negation is interpreted in the embedded clause.", eg: "I don't think he left \u2248 I think he didn't." ,
     test: "<em>I don't [VERB] that he'll come \u2248 I [VERB] that he won't come.</em> — negation shifts to embedded clause." },
@@ -103,9 +109,20 @@ window.DACE_FEATURES = {
   veridicality:     { label: "Veridicality",         group: "D", sec: 23, url: ALT + "#23-veridicality", kind: "cat",
     def: "Whether the truth of the matrix entails the truth of the complement." ,
     test: "<em>She [VERB]s that p, but p is false.</em> — contradiction for veridical; compatible for non-veridical." },
-  content_noun_fact:{ label: "Content-noun",         group: "D", sec: 24, url: ALT + "#24-content-noun-compatibility",
-    def: "Grammatical with a content noun (<i>the fact / idea that\u2026</i>).", eg: "the fact that he left" ,
-    test: "<em>She [VERB3] [the fact / claim / news that he left].</em> — content noun inserted before clause." },
+  infer_pos:        { label: "Truth follows",        group: "D", sec: 23, url: ALT + "#does-the-truth-of-the-clause-follow", blank: true,
+    def: "If the sentence is true, so is its clause. This is measured, unlike the coded value of veridicality.", eg: "She knew that he had left \u2192 He had left." ,
+    test: "<em>She [VERB]-ed that he had left \u2192 He had left.</em> — 1 = certainly false, 4 = open, 7 = certainly true." },
+  infer_neg:        { label: "Truth survives negation", group: "D", sec: 22, url: ALT + "#does-it-survive-negation", blank: true,
+    def: "If the negated sentence is true, the clause is still true. This is measured, unlike the coded value of factivity.", eg: "She didn\u2019t know that he had left \u2192 He had left." ,
+    test: "<em>She didn\u2019t [VERB] that he had left \u2192 He had left.</em> — 1 = certainly false, 4 = open, 7 = certainly true." },
+  content_noun_fact:{ label: "Content noun: fact",   group: "D", sec: 24, url: ALT + "#24-content-noun-compatibility",
+    def: "Takes a noun phrase headed by the content noun <i>fact</i>.", eg: "She regretted the fact that he left." ,
+    test: "<em>She [VERB]-ed [the fact that he left].</em> — the content noun <i>fact</i> before the clause." },
+  content_noun_claim:{ label: "Content noun: claim", group: "D", sec: 24, url: ALT + "#the-claim-that", blank: true,
+    def: "Takes a noun phrase headed by the content noun <i>claim</i>, which leaves open whether the clause is true.", eg: "She denied the claim that he left." ,
+    test: "<em>She [VERB]-ed [the claim that he left].</em> — the <i>fact</i> sentence with only the noun changed." },
+  clause_type:      { label: "Clauses it takes",     group: "A", sec: 3,  url: ALT + "#which-clauses-a-predicate-takes", kind: "derived",
+    def: "Whether the predicate takes a <i>that</i>-clause, a question, or both: worked out from the ratings, not stored." },
 
   derived_nominal:  { label: "Derived nominal",      group: "E", sec: 25, url: ALT + "#25-derived-nominals",
     def: "Has a corresponding derived nominal taking the same complement.", eg: "belief / claim / discovery that\u2026" ,
@@ -223,6 +240,59 @@ window.daceModalProfile = function (p) {
   return a ? (b ? "representational" : "mixed") : b ? "necessity" : "neither";
 };
 
+// Which clauses a predicate takes (alternations.md §3), derived from the ratings and never
+// stored: people's median where there is one, else the models'. DACE_YES_FROM is a working
+// threshold for this label alone; the cut-offs for the cells themselves are in
+// data/consolidation.json.
+window.DACE_YES_FROM = 5;
+window.DACE_CLAUSE_TYPES = {
+  declarative: { label: "that-clause only", def: "Takes a that-clause and none of the three questions (anti-rogative), by the ratings: 5 or more of 7 counts as yes." },
+  both:        { label: "that-clause and question", def: "Takes a that-clause and at least one of the three questions (responsive), by the ratings: 5 or more of 7 counts as yes." },
+  question:    { label: "question only", def: "Takes at least one of the three questions but no that-clause, by the ratings: 5 or more of 7 counts as yes." },
+  neither:     { label: "neither", def: "Takes neither a that-clause nor a question, by the ratings: 5 or more of 7 counts as yes." },
+};
+window.DACE_QUESTION_COLS = ["comp_interrog", "comp_wh", "comp_wh_inf"];
+window.daceClauseType = function (p) {
+  const r = (fk) => (p.rt && p.rt[fk] ? p.rt[fk][0] : null);
+  // the that-clause in complement position: for a psych verb that is She was surprised that…
+  const t = window.daceFrameType(p.levin_class, p.display), that = r(t === "psych" ? "factive_passive" : t === "stim" ? "extraposition" : "comp_that");
+  const qs = window.DACE_QUESTION_COLS.map(r);
+  if (that === null) return null;
+  const yes = (x) => x !== null && x >= window.DACE_YES_FROM, q = qs.some(yes);
+  if (!q && qs.some((x) => x === null)) return null;  // a question not rated yet could still change the answer
+  return yes(that) ? (q ? "both" : "declarative") : q ? "question" : "neither";
+};
+
+// The predicates whose ratings are closest to this one's: the mean difference, on the 1–7
+// scale, over the cards of the main features that at least one of the two rates 3 or more
+// (two predicates are not alike because both refuse most constructions). A card that the predicate has no form for, or
+// whose sentence with the plain clause was already rated out, counts as 1; a card not rated
+// yet is left out.
+window.DACE_SIMILAR_MIN = 15;  // cards that both must have
+window.DACE_SIMILAR_FROM = 3;  // a card counts if one of the two reaches this
+let daceProfiles = null;
+const daceProfileCols = () => window.DACE_BINARY_COLS.filter((k) => !window.DACE_UNJUDGED.includes(k) && !window.DACE_MODELS_ONLY.includes(k) && window.DACE_FEATURES[k].group !== "F");
+const daceProfile = function (p, cols) {
+  return cols.map((k) => {
+    const r = p.rt && p.rt[k];
+    if (r) return r[0];
+    if (window.daceInapplicable(p.verb, k, p.levin_class, p.display, p.modal)) return 1;
+    const dep = window.daceGate(p.verb, k, p.levin_class, p.display), d = dep && p.rt && p.rt[dep];
+    return d && d[0] < window.DACE_GATE_MIN ? 1 : null;
+  });
+};
+window.daceSimilar = function (p, n) {
+  if (!daceProfiles) { const cols = daceProfileCols(); daceProfiles = window.DACE_PREDICATES.map((x) => [x, daceProfile(x, cols)]); }
+  const own = daceProfiles.find(([x]) => x.verb === p.verb)[1], out = [];
+  for (const [x, prof] of daceProfiles) {
+    if (x.verb === p.verb) continue;
+    let sum = 0, k = 0, both = 0;
+    for (let i = 0; i < own.length; i++) if (own[i] !== null && prof[i] !== null) { both++; if (Math.max(own[i], prof[i]) >= window.DACE_SIMILAR_FROM) { sum += Math.abs(own[i] - prof[i]); k++; } }
+    if (both >= window.DACE_SIMILAR_MIN && k) out.push({ p: x, d: sum / k });
+  }
+  return out.sort((a, b) => a.d - b.d || a.p.verb.localeCompare(b.p.verb)).slice(0, n);
+};
+
 window.DACE_LINKS = { alt: ALT, vc: VC, csv: "data/predicates.csv" };
 
 // Minimal pairs shown under the Judge's question: one predicate that clearly has
@@ -241,6 +311,7 @@ window.DACE_FEATURE_PAIRS = {
   comp_small_clause:{ good: "She considered him a fool.",               bad: "*She knew him a fool." },
   np_comp_alt:      { good: "She announced the decision.",              bad: "*She thought the decision." },
   direct_speech:    { good: "\u201cI quit,\u201d she said.",             bad: "*\u201cI quit,\u201d she believed." },
+  slifting:         { good: "He had left, rumour had it.",             bad: "*He had left, she begrudged." },  // predicates that DACE does not have
   subjunctive_comp: { good: "She insisted that he be present.",         bad: "*She knew that he be present." },
   comp_for_to:      { good: "She preferred for him to leave.",          bad: "*She thought for him to leave." },
   comp_bare_inf:    { good: "She saw him leave.",                       bad: "*She knew him leave." },
@@ -250,12 +321,17 @@ window.DACE_FEATURE_PAIRS = {
   raising:          { good: "There seemed to be a problem.",            bad: "*There hoped to be a problem." },
   ditransitive:     { good: "She told him that it was over.",           bad: "*She said him that it was over." },
   factive_passive:  { good: "He was told that the meeting was cancelled.", bad: "*He was known that he was guilty." },
+  impersonal_passive: { good: "It was rumoured that he had left.",       bad: "*It was yearned that he had left." },
   neg_raising:      { good: "I didn\u2019t think that he left \u2248 I thought that he didn\u2019t.", bad: "I didn\u2019t know that he left \u2260 I knew that he didn\u2019t." },
   weak_island:      { good: "How did she say that he fixed it __?  (bridge)", bad: "*How did she regret that he fixed it __?  (weak island)" },
   pro_complement:   { good: "Had he left? \u2014 She thought so.",     bad: "*Had he left? \u2014 She regretted so." },
   npi_licenser:     { good: "I doubt he has any money.",                bad: "*I think he has any money." },
   stative:          { good: "discover: She is discovering the answer.  (eventive)", bad: "know: *She is knowing the answer.  (stative)" },
   content_noun_fact:{ good: "She regretted the fact that he had left.", bad: "*She thought the fact that he had left." },
+  content_noun_claim: { good: "She refuted the claim that he had left.", bad: "*She wondered the claim that he had left." },
+  // the infer_* examples are not about any predicate that is judged
+  infer_pos:        { good: "It was common knowledge that he had left. \u2192 He had left.", bad: "It was a myth that he had left. \u2192 He had left." },
+  infer_neg:        { good: "It wasn\u2019t common knowledge that he had left. \u2192 He had left.", bad: "It wasn\u2019t the case that he had left. \u2192 He had left." },
   derived_nominal:  { good: "believe \u2192 her belief that he had left", bad: "find out \u2192 *her find-out that he had left" },
   // modals (§§28–35): the examples use frames of their own, never a predicate that is judged
   epi_base:         { good: "It was common knowledge that he was left-handed.", bad: "*She tended that he was left-handed." },

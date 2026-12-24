@@ -195,6 +195,50 @@ assumption that a predicate which accepts one accepts the other.</p>
 <p><strong>What it shows.</strong> Whether a predicate can take a question about what to do. It separates
 <em>decide</em> and <em>know</em> from <em>be surprised</em>, and it can be set beside the infinitival
 complement (§2): <em>want</em> takes <em>to leave</em> but not <em>who to invite</em>.</p>
+<h3 id="which-clauses-a-predicate-takes">Which clauses a predicate takes</h3>
+<p>The Explorer sums up §§1 and 3 in a label for each predicate:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>that-clause</th>
+<th><em>whether</em>, <em>who</em> or <em>who to</em></th>
+<th>Also called</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>that-clause only</td>
+<td>yes</td>
+<td>none of them</td>
+<td>anti-rogative</td>
+</tr>
+<tr>
+<td>that-clause and question</td>
+<td>yes</td>
+<td>at least one</td>
+<td>responsive</td>
+</tr>
+<tr>
+<td>question only</td>
+<td>no</td>
+<td>at least one</td>
+<td>rogative</td>
+</tr>
+<tr>
+<td>neither</td>
+<td>no</td>
+<td>none of them</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>The label is worked out from the ratings and is not a column in <code>predicates.csv</code>. A
+median of 5 or more of 7 counts as yes: the judges&#39; median where people have rated the
+card, and otherwise the median of the language models. For a psych-causative verb the
+that-clause is the one after the participle (<em>She was surprised [that he had left]</em>). No
+label is shown while a question that could change it is still unrated.</p>
+<p>Because it follows the ratings, the label can disagree with the <em>whether</em> column, which
+still holds the older coding for many predicates.</p>
 <p><strong>Tested on:</strong> the complement position. After an emotive adjective or the participle of
 a psych-causative verb a question needs a preposition (*<em>She was surprised who had left</em>;
 <em>She was surprised at [who had left]</em>), so for adjectives and psych-causative predicates
@@ -314,6 +358,25 @@ verbs (<em>claim</em>, <em>assert</em>, <em>declare</em>, <em>state</em>) and re
 colon, a quote after a non-speech predicate (<em>She was pleased: &quot;He was late.&quot;</em>)
 is read as an explanation of the state rather than as its complement, and the
 pilot judges marked such sentences marginal rather than out.</p>
+<h3 id="slifting">Slifting</h3>
+<p>A clause can also come first without being a quotation:</p>
+<blockquote>
+<p>He had left, she thought.<br>He had left, she said.<br>*He had left, she regretted.<br>*He had left, she denied.</p>
+</blockquote>
+<p>The construction is called <em>slifting</em> (Ross 1973). The clause has no complementiser, and
+the predicate follows it as a comment. The <code>slifting</code> column records it.</p>
+<p><strong>Tests.</strong> <em>He had left, she [VERB]-ed.</em> The part before the comma has to be what the
+predicate is about. If the sentence is only fine as two statements side by side (<em>He had
+left; she was upset</em>), or as a report of someone&#39;s words, it does not count.</p>
+<p><strong>What it shows.</strong> In slifting the clause carries the main point of the sentence, and the
+predicate says on what authority it is put forward. Hooper (1975) used this to separate
+assertive predicates (<em>think</em>, <em>say</em>, <em>suppose</em>) from the rest. Predicates which take the
+clause for granted (<em>regret</em>) or reject it (<em>deny</em>, <em>doubt</em>) should fail. It is not the
+same test as quotation: <em>think</em> and <em>seem</em> take slifting (<em>He was ill, it seemed</em>),
+although <em>seem</em> reports nobody&#39;s words.</p>
+<p><strong>Literature.</strong> Ross (1973, &quot;Slifting&quot;, in Gross, Halle &amp; Schützenberger, eds., <em>The Formal
+Analysis of Natural Languages</em>, Mouton); Hooper (1975, &quot;On Assertive Predicates&quot;, in
+<em>Syntax and Semantics</em> 4).</p>
 <hr>
 <h2 id="8-the-mandative-subjunctive-complement">8. The Mandative Subjunctive Complement</h2>
 <p>A subclass of communicative and directive predicates selects a complement clause
@@ -619,13 +682,30 @@ verbs with overt recipient <em>tell</em>, <em>inform</em>, <em>warn</em>, <em>ad
 <p><strong>Test frame.</strong> <em>She was [VERB]-ed [that he had left]</em> for most classes (<em>He was
 [VERB]-ed [that the meeting was cancelled]</em> for tell verbs): the object promoted
 to subject with the clause retained, as in (40b)–(42b). The impersonal passive
-(<em>It is known that he left</em>) is a different construction and is not what this
-column records.</p>
+(<em>It is known that he left</em>) is a different construction and has a column of its
+own, described below.</p>
 <p>The factive passive is not applicable to copular predicates (§27). An adjective
 does not passivize, and the participial ones — <em>be surprised</em>, <em>be amazed</em>,
 <em>be appalled</em> — already <em>are</em> the factive passive of the corresponding verb,
 which is coded on that verb&#39;s row (<em>surprise</em>, <em>amaze</em>, <em>appal</em>). Their
 <code>factive_passive</code> cells are therefore fixed at 0 and are not judged.</p>
+<h3 id="the-impersonal-passive">The impersonal passive</h3>
+<p>A verb whose only object is the clause has nobody to promote. Its passive has empty <em>it</em>
+as subject, and the clause stays where it is:</p>
+<blockquote>
+<p>It was known [that he had left].<br>It was believed [that he had left].<br>*It was cared [that he had left].</p>
+</blockquote>
+<p>The <code>impersonal_passive</code> column records it.</p>
+<p><strong>Tests.</strong> <em>It was [VERB]-ed [that he had left]</em>, with the clause that the class takes
+elsewhere (<em>It was hoped [that he would come]</em>, <em>It was demanded [that he should leave]</em>).
+<em>It</em> must be empty and not refer to something.</p>
+<p><strong>What it shows.</strong> Whether the clause behaves as the verb&#39;s object. It is also the control
+for the passive raising test (§14): <em>There was said to be a problem</em> needs a verb that can
+be passivised with a clause in the first place, so a verb that passes here and fails there
+lacks raising itself.</p>
+<p>The column does not apply to verbs whose passive promotes a person (psych-causative verbs
+and the verbs with a recipient), to the raising and implicative predicates, or to
+adjectives.</p>
 <hr>
 <h2 id="17-negative-raising">17. Negative Raising</h2>
 <p>Negative raising (NR) is the phenomenon by which negation placed in the matrix
@@ -834,6 +914,24 @@ presuppositional truth even inside <em>if</em>:</p>
 <blockquote>
 <p>(57)  a.  If she discovers that he lied, she will be upset. → He lied (presupposed).<br>b.  If she believes that he lied, she will be upset. → He may or may not have lied.</p>
 </blockquote>
+<h3 id="does-it-survive-negation">Does it survive negation?</h3>
+<p>The <code>factivity</code> value is DACE&#39;s own coding. The <code>infer_neg</code> column measures the first of
+these tests, by asking about one sentence and its negation:</p>
+<blockquote>
+<p>She didn&#39;t know that he had left. → He had left.</p>
+</blockquote>
+<p><strong>Tests.</strong> <em>She didn&#39;t [VERB] that he had left.</em> Suppose that this is true, and that the
+person who says it knows the facts. Did he leave? 1 means certainly not, 4 means that it
+could be either, and 7 means certainly. The negation is read as ordinary and unstressed.
+The card is asked only if the plain clause was rated 3 or more.</p>
+<p><strong>How to read it.</strong> A factive predicate should be rated high here and in the positive
+sentence (§23). A rating near 4 means that the negated sentence leaves the matter open. A
+low rating does not by itself show that a predicate is counter-factive: with a neg-raising
+predicate (§17), <em>She didn&#39;t think that he had left</em> suggests that he had not.</p>
+<p>The ratings are not expected to fall into two groups. Degen &amp; Tonhauser (2022) found in a
+series of experiments that the predicates usually called factive differ a good deal from
+one another, with no clear gap between them and the rest. The coded value and the ratings
+are therefore kept apart, so that they can be compared.</p>
 <p><strong>Values.</strong> The database codes factivity as: <em>factive</em>, <em>semi-factive</em>,
 <em>non-factive</em>. Semi-factive predicates (<em>discover</em>, <em>realize</em>, <em>notice</em>)
 presuppose the truth of the complement only in the present-tense stative
@@ -843,7 +941,8 @@ is the foundational paper and motivates the <em>the-fact-that</em> test. Karttun
 (1971, <em>Linguistic Inquiry</em>) refines the classification. Simons, Tonhauser,
 Beaver &amp; Roberts (2010, SALT 20) develop <em>at-issueness</em> to explain projection
 variability. Tonhauser et al. (2018, <em>Language</em> 94:2) provide a large-scale
-empirical investigation.</p>
+empirical investigation. Degen &amp; Tonhauser (2022, <em>Language</em> 98:3) ask whether factive
+predicates form a class at all.</p>
 <hr>
 <h2 id="23-veridicality">23. Veridicality</h2>
 <p>A predicate is veridical if the truth of the matrix clause entails the truth of
@@ -867,6 +966,51 @@ both the truth and falsity of the complement.</p>
 or entail <em>not-p</em> (anti-veridical)?</p>
 <p><em>(c) Contradiction test.</em> For veridical predicates, <em>S V that p, but p is false</em>
 is contradictory.</p>
+<h3 id="does-the-truth-of-the-clause-follow">Does the truth of the clause follow?</h3>
+<p>The <code>veridicality</code> value is DACE&#39;s own coding. The <code>infer_pos</code> column measures test (a):</p>
+<blockquote>
+<p>She knew that he had left. → He had left.<br>She believed that he had left. → <em>(open)</em></p>
+</blockquote>
+<p><strong>Tests.</strong> <em>She [VERB]-ed that he had left.</em> Suppose that this is true, and that the person
+who says it knows the facts. Did he leave? 1 means certainly not, 4 means that it could be
+either, and 7 means certainly. The clause is the one the class takes elsewhere (<em>She hoped
+that he would come → He came</em>), and for the implicative verbs it is the infinitive (<em>She
+managed to escape → She escaped</em>). The card is asked only if the plain clause was rated 3
+or more.</p>
+<p><strong>How to read it.</strong> With the negated sentence (§22) it gives four patterns:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Positive</th>
+<th>Negated</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>high</td>
+<td>high</td>
+<td>factive: <em>know</em>, <em>regret</em></td>
+</tr>
+<tr>
+<td>high</td>
+<td>open or low</td>
+<td>veridical but not factive: <em>prove</em>, <em>manage</em></td>
+</tr>
+<tr>
+<td>open</td>
+<td>open</td>
+<td>non-veridical: <em>say</em>, <em>hope</em></td>
+</tr>
+<tr>
+<td>low</td>
+<td>any</td>
+<td>counter-factive or anti-veridical: <em>pretend</em></td>
+</tr>
+</tbody></table>
+</div>
+<p>White &amp; Rawlins (2018) collected judgements of the same kind for the English verbs that
+take a finite clause, with sentences of the form <em>Someone knew that a particular thing
+happened</em>.</p>
 <p><strong>Values.</strong> The database codes veridicality as: <em>veridical</em>, <em>non-veridical</em>,
 <em>anti-veridical</em>.</p>
 <p><strong>Literature.</strong> Zwarts (1995, <em>Nonveridical Contexts</em>, in <em>Linguistic Analysis</em>
@@ -875,7 +1019,8 @@ as (Non)veridicality</em>, Benjamins; 1999, <em>Linguistics &amp; Philosophy</em
 develops the comprehensive account. Egré (2008, <em>Journal of Semantics</em> 25:1)
 applies the distinction to question-embedding predicates. White &amp; Rawlins (2016)
 use both factivity and veridicality as primary axes of the MegaAttitude
-classification.</p>
+classification. White &amp; Rawlins (2018, &quot;The role of veridicality and factivity in clause
+selection&quot;, <em>NELS</em> 48) measure both.</p>
 <hr>
 <h2 id="24-content-noun-compatibility">24. Content Noun Compatibility</h2>
 <p>A predicate is content-noun-compatible if it is grammatical in a construction of
@@ -888,7 +1033,8 @@ complement.</p>
 </blockquote>
 <p><strong>Tests.</strong> Insert a content noun between the verb and the complement clause:
 <em>She Vs the [fact / claim / report / news] that p</em>. Grammaticality indicates
-content-noun compatibility.</p>
+content-noun compatibility. DACE tests two nouns, <em>fact</em> (<code>content_noun_fact</code>) and
+<em>claim</em> (<code>content_noun_claim</code>), in two sentences that differ only in the noun.</p>
 <p><strong>What it shows.</strong> Content noun compatibility tracks two related properties.
 First, it is sensitive to factivity: <em>fact</em>-NPs require a presupposed true
 proposition, so <em>know / regret / discover the fact that p</em> are grammatical but
@@ -901,6 +1047,21 @@ primary diagnostic for factivity. Vendler (1972, <em>Res Cogitans</em>, Cornell 
 investigates the range of content nouns and their semantic constraints. Asher
 (1993, <em>Reference to Abstract Objects in Discourse</em>, Kluwer) provides a formal
 treatment of fact-NPs.</p>
+<h3 id="the-claim-that">The claim that</h3>
+<p><em>Fact</em> and <em>claim</em> ask different things of the predicate. <em>The fact that he left</em> takes it
+for granted that he left, and <em>the claim that he left</em> leaves it open and implies that
+somebody said so:</p>
+<blockquote>
+<p>She regretted [the fact that he left].<br>She denied [the claim that he left].</p>
+</blockquote>
+<p>With one noun, a predicate that fails may fail because of what the noun means. With two,
+a predicate that rejects both does not take a noun phrase of this kind at all (<em>think</em>).
+Factive predicates such as <em>regret</em> are expected to prefer <em>fact</em>, and predicates about
+what somebody has put forward, such as <em>believe</em> and <em>deny</em>, to accept <em>claim</em>.</p>
+<p><strong>Tests.</strong> <em>She [VERB]-ed [the claim that he left].</em> The card is asked only if the plain
+noun phrase (§6, <em>She [VERB]-ed the news</em>) was rated 3 or more. <em>She regretted the claim
+that he left</em> is fine if she had made the claim herself and wished that she had not; that
+reading is about the act of claiming and does not count.</p>
 <p><strong>Tested on:</strong> the position of the clause, as for the gerund (§4): the subject for
 psych-causative predicates (<em>[The fact that he left] depressed her</em>), and after
 the adjective&#39;s own preposition for adjectives (<em>She was glad about [the fact

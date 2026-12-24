@@ -120,7 +120,7 @@ input[type=search]{font:inherit;border-radius:9px;border:1px solid var(--line-st
     <div class="controls"><button id="export" disabled>Download ratings (run 3)</button><button id="export-old" disabled>Download October answers (runs 1 and 2)</button></div>
     <details style="margin-top:14px"><summary>How it works</summary>
       <p>A block is 30 cards in requests of ten, with no predicate twice. The <span id="n-anchor"></span> anchor cards are rated three times by each model, to show how steady it is (the Steady column: anchors whose ratings stay within one point). Every other card is rated once by each model.</p>
-      <p>A card that asks whether a modal adds anything is skipped if the same model rated the sentence with the modal below 3. A card built on the plain that-clause (that-omission, the NPI, extraction, the progressive, neg-raising, the recipient and the passive) is skipped if the model rated the plain clause below 3.</p>
+      <p>A card that asks whether a modal adds anything is skipped if the same model rated the sentence with the modal below 3. A card built on the plain that-clause (that-omission, the NPI, extraction, the progressive, neg-raising, the recipient and the passive) is skipped if the model rated the plain clause below 3, and so is a card about whether the clause is true. The card with <i>the claim that</i> waits for the plain noun phrase in the same way.</p>
       <p>The three models are all Claude, so their agreement is weaker evidence than agreement between unrelated judges. In DACE their median is a first pass, marked as such, until people have judged the cell.</p>
       <p>· not rated yet; ? can't judge; – not asked. An answer is kept only if the model asked for is the one that gave it. The October answers were on three points and are never converted.</p>
     </details>
@@ -158,7 +158,7 @@ const ANCHOR = new Set(DATA.anchors);
 function card(key) {
   const c = CELL.get(key), v = DATA.v[c[0]], F = DATA.f[c[1]];
   const t = F.t.split("\u0001").join(v[1]).split("\u0004").join(v[2]);
-  if (t.includes("\u0003")) { const [a, b] = c[3].split(" \u2248 "); return t.replace("\u0002", () => a).replace("\u0003", () => b); }
+  if (t.includes("\u0003")) { const [a, b] = c[3].split(/ [\u2248\u2192] /); return t.replace("\u0002", () => a).replace("\u0003", () => b); }
   return t.replace("\u0002", () => c[3]);
 }
 const INSTRUCTIONS = `You are one of several judges building DACE, a dictionary of the alternations of English clause-embedding predicates. Below are {N} cards from the judging tool, with the same question, sentence, scale and examples that a human judge sees. The cards are unrelated: rate each one on its own, as if it were the only card, and don't let one card's rating influence another's.

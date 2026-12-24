@@ -82,6 +82,7 @@ export function frameRules(root, versions) {
     unjudged: [...sb.DACE_UNJUDGED],
     inverted: [...sb.DACE_INVERTED],
     gate: { ...sb.DACE_GATE },
+    infer: [...sb.DACE_INFER],
     gateMin: sb.DACE_GATE_MIN,
     // the card a cell waits for, by predicate (the that-clause gate depends on the frame table)
     gateOf: (fk, p) => sb.daceGate(p.verb, fk, p.levin_class || '', p.display),

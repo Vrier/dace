@@ -21,7 +21,7 @@ export function loadSite(files) {
   return w;
 }
 
-// the Judge's 29,041 cells (Dec 2026: 973 predicates, 27 features plus the nine modal ones where in
+// the Judge's 33,496 cells (Dec 2026: 973 predicates, 32 features plus the nine modal ones where in
 // scope, minus the n/a cells), in predicates.csv order (judge-app.jsx QUEUE)
 export function judgeQueue(W) {
   const q = [];
@@ -48,8 +48,8 @@ export function cardPrompt(W, c) {
   const scale = W.daceCardScale(c.feature);
   const lines = [`Predicate: ${c.head || c.display}`, `Construction: ${head.label}${head.sec ? ` (§${head.sec})` : ''}${head.def ? ` — ${text(head.def)}` : ''}`, '',
     `Question: ${text(W.daceCardQuestion(c.feature, c.display))}`, ''];
-  if (qtype === 'meaning' || qtype === 'same') {
-    const [a, b] = c.sentence.split(' \u2248 ');
+  if (W.DACE_TWO_SENTENCES.has(qtype)) {
+    const [a, b] = c.sentence.split(W.DACE_JOIN);
     lines.push(`First sentence: ${a}`, `Second sentence: ${b}`);
   } else if (qtype === 'nominal') {
     lines.push(`Frame (the blank is the nominal): ${c.sentence}`);
