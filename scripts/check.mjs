@@ -173,7 +173,7 @@ check('the Judge leaves the models-only cards out (src/judge-app.jsx, DACE_MODEL
     if (sb.DACE_UNJUDGED.includes(fk) || sb.DACE_MODELS_ONLY.includes(fk) || sb.daceInapplicable(p.verb, fk)) continue;
     n++;
   }
-  if (n !== 28063) P.push(`expected 28,063 cards for people, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 28068) P.push(`expected 28,068 cards for people, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   for (const a of Object.values(sb.DACE_ANCHORS || {}).flat()) if (sb.DACE_MODELS_ONLY.includes(String(a).split('|')[1])) P.push(`anchor on a models-only card: ${a}`);
   if (!/DACE_MODELS_ONLY\.includes\(fk\)\) continue;/.test(fs.readFileSync(path.join(ROOT, 'src/judge-app.jsx'), 'utf8'))) P.push('src/judge-app.jsx no longer skips DACE_MODELS_ONLY in its queue');
   return P;
@@ -276,7 +276,7 @@ check('every judgeable cell has a frame item, a version and a plain sentence (da
     if (!(it.frame_v > 0)) P.push(`${p.verb}.${fk}: ${it.item} has no version in data/frames.lock.json`);
     if (!it.text || /[<>]|\(that\)/.test(it.text) || it.text.startsWith('*')) P.push(`${p.verb}.${fk}: bad plain sentence "${it.text}"`);
   }
-  if (n !== 29036) P.push(`expected 29,036 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  if (n !== 29041) P.push(`expected 29,041 judgeable cells, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
   return P;
 });
 
@@ -284,7 +284,7 @@ check('LLM judge (scripts/lib/llm-prompt.mjs, scripts/llm-page.mjs) — a prompt
   const P = [];
   const W = loadSite(files);
   const q = judgeQueue(W);
-  if (q.length !== 29036) P.push(`${q.length} cells in the LLM judge's queue, expected 29,036`);
+  if (q.length !== 29041) P.push(`${q.length} cells in the LLM judge's queue, expected 29,041`);
   for (const c of q) {
     const pr = cardPrompt(W, c);
     const scale = W.daceCardScale(c.feature);

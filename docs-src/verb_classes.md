@@ -30,9 +30,10 @@ state or event.
 
 ### 1.1 Comprehend Verbs
 
-**Members of this class:** appreciate, be_aware, be_certain, be_conscious,
-be_convinced, be_sure, be_unaware, comprehend, forget, know, remember,
-understand.
+**Members of this class:** appreciate, be_aware, be_clueless, be_cognizant,
+be_conscious, be_ignorant, be_mindful, be_oblivious, be_self-aware, be_unaware,
+be_uninformed, be_well_aware, comprehend, forget, know, recall, recollect,
+remember, understand.
 
 *(Corresponds to Levin §87.1 / VerbNet comprehend-87.)*
 
@@ -59,8 +60,6 @@ These verbs participate in the following alternations:
   guilty].*
 - **NP complement alternation** (§6, partial): *She knew [the answer] / She
   remembered [the fact].*
-- **Raising alternation** (§8, *be_certain*, *be_sure* only): *She is certain to
-  win.*
 - **Stative/achievement** (§14): stative — \**She is knowing that he is guilty.*
 
 These verbs do not participate in the following alternations:
@@ -75,13 +74,14 @@ These verbs do not participate in the following alternations:
 
 ### 1.2 Discover Verbs
 
-**Members of this class:** accept, ascertain, catch_on, check, conclude,
-cotton_on, deduce, detect, determine, diagnose, discern, discover, divine,
-fathom, figure_out, find, find_out, grasp, identify, ignore, infer, intuit,
-learn, miss, pick_up, piece_together, realize, recognize, register, rumble,
-sink_in, suss_out, take_in, twig, verify, work_out.
+**Members of this class:** absorb, accept, ascertain, catch, catch_on, check,
+conclude, cotton_on, deduce, detect, determine, diagnose, discern, discover,
+disregard, divine, face, fathom, figure_out, find, find_out, get, grasp,
+identify, ignore, infer, internalize, intuit, learn, make_out, miss, overlook,
+pick_up, piece_together, pinpoint, realize, reason_out, recognize, rediscover,
+register, rumble, sink_in, suss_out, take_in, twig, uncover, verify, work_out.
 
-**Also in this class:** *spot* (see verbs, §8.1).
+**Also in this class:** *decide* (want verbs, §5.1), *establish* (confess verbs, §4.1.1), *guess* (conjecture verbs, §1.3), *note* (say verbs, §4.1), *see* (see verbs, §8.1), *spot* (see verbs, §8.1).
 
 *(Corresponds to Levin §87.2 / VerbNet discover-84.)*
 
@@ -128,15 +128,18 @@ These verbs do not participate in the following alternations:
 
 ### 1.3 Conjecture Verbs
 
-**Members of this class:** assess, assume, be_confident, be_skeptical,
-be_uncertain, believe, calculate, categorize, conceive, conjecture, consider,
-contemplate, credit, deem, derive, disbelieve, dismiss, doubt, evaluate, expect,
-fancy, figure, foresee, gather, gauge, generalize, guess, hallucinate, investigate,
-judge, make_out, measure, muse, ponder, posit, presuppose, reason, reason_out,
-reckon, recollect, reconsider, rediscover, ruminate, suppose, surmise, suspect,
-theorize, think, trust, visualize.
+**Members of this class:** anticipate, assess, assume, be_certain, be_cocksure,
+be_confident, be_convinced, be_doubtful, be_dubious, be_overconfident,
+be_positive, be_self-assured, be_skeptical, be_sure, be_suspicious,
+be_uncertain, be_unconvinced, be_unsure, believe, calculate, categorize,
+compute, conceive, conjecture, consider, contemplate, credit, deem, derive,
+disbelieve, dismiss, doubt, estimate, evaluate, expect, fancy, figure, foresee,
+gather, gauge, generalize, guess, hypothesize, investigate, judge, measure,
+muse, ponder, posit, postulate, prejudge, presume, presuppose, reason, reckon,
+reconsider, ruminate, speculate, suppose, surmise, suspect, theorize, think,
+trust, underestimate.
 
-**Also in this class:** *imagine* (imagine verbs, §1.4).
+**Also in this class:** *adjudge* (say verbs, §4.1), *feel* (see verbs, §8.1), *find* (discover verbs, §1.2), *hold* (say verbs, §4.1), *imagine* (imagine verbs, §1.4).
 
 *(Corresponds to Levin §29.5 / VerbNet conjecture-29.5.)*
 
@@ -145,6 +148,11 @@ a stance toward an embedded proposition without presupposing it to be true. The
 embedded proposition is merely entertained, assumed, or held with varying degrees
 of epistemic confidence. These predicates are non-factive: neither *She believes
 that p* nor *She doubts that p* entails or presupposes *p*.
+
+The adjectives of certainty and doubt (*be sure*, *be certain*, *be doubtful*) are
+members. Until December 2026 *be sure*, *be certain* and *be convinced* were listed
+with the comprehend verbs; certainty is a belief, and *She was sure that p* does
+not presuppose *p*.
 
 Conjecture verbs are stative. The progressive is generally unacceptable
 (\**She is believing that he is guilty*), and the predicates are not easily
@@ -170,6 +178,8 @@ These verbs participate in the following alternations:
 - **Small clause complement** (§5, evaluative subset): *She considered [him a fool].*
 - **NP complement alternation** (§6, partial): *She doubted [his story].*
 - **Pro-complement alternation** (§13): *She believed so / She didn't think so.*
+- **Raising alternation** (§14, *be_certain*, *be_sure* only): *She is certain to
+  win.*
 - **Stative/achievement** (§14): stative — \**She is believing that he is there.*
 
 These verbs do not participate in the following alternations:
@@ -183,7 +193,8 @@ These verbs do not participate in the following alternations:
 
 ### 1.4 Imagine Verbs
 
-**Members of this class:** daydream, dream, fantasize, imagine, pretend.
+**Members of this class:** daydream, dream, envisage, envision, fantasize,
+hallucinate, imagine, picture, pretend, visualize.
 
 *(No established Levin/VerbNet class; closest is VerbNet consider-29.9.)*
 
@@ -232,10 +243,14 @@ them in coding emotive predicates as expressing an ordering of preference by def
 
 ### 2.1 Regret Verbs (Factive Emotive)
 
-**Members of this class:** abhor, bemoan, bewail, bristle, deplore, despise,
-detest, dislike, enjoy, envy, exult, flip_out, freak_out, fuss, gloat, groan,
-grumble, hate, lament, like, loathe, love, marvel, mind, mourn, overlook, panic,
-pout, regret, rejoice, relish, resent, rue, savour, seethe, wail, welcome.
+**Members of this class:** abhor, admire, adore, bear, bemoan, bewail, bristle,
+care, celebrate, cherish, deplore, despise, detest, disdain, dislike, enjoy,
+envy, exult, flip_out, freak_out, fuss, gloat, grieve, groan, grumble, hate,
+lament, like, loathe, love, marvel, mind, mourn, pity, pout, regret, rejoice,
+relish, resent, respect, rue, savour, seethe, stand, tolerate, value, wail,
+welcome.
+
+**Also in this class:** *appreciate* (comprehend verbs, §1.1).
 
 The adjectives of this class are listed as a subclass, §2.1.1.
 
@@ -285,18 +300,22 @@ These verbs do not participate in the following alternations:
 *A subclass of the regret verbs.*
 
 **Members of this class:** be_abashed, be_aggrieved, be_aghast, be_amazed,
-be_angry, be_annoyed, be_apoplectic, be_appalled, be_appreciative, be_ashamed,
-be_astonished, be_astounded, be_awed, be_bemused, be_bewildered, be_bitter,
-be_delighted, be_depressed, be_disappointed, be_disgruntled, be_disgusted,
-be_dismayed, be_displeased, be_distraught, be_ecstatic, be_elated,
-be_embarrassed, be_euphoric, be_excited, be_exhilarated, be_flabbergasted,
-be_frantic, be_furious, be_glad, be_gleeful, be_gratified, be_happy,
-be_heartbroken, be_heartsick, be_horrified, be_hurt, be_indignant, be_irate,
-be_irritated, be_jealous, be_joyful, be_jubilant, be_livid, be_mad, be_outraged,
-be_overjoyed, be_pained, be_peeved, be_pissed, be_pleased, be_proud, be_puzzled,
-be_regretful, be_relieved, be_resentful, be_sad, be_satisfied, be_shocked,
-be_sorry, be_surprised, be_thankful, be_thrilled, be_unfazed, be_unhappy,
-be_unimpressed, be_unsurprised, be_upset.
+be_amused, be_angry, be_anguished, be_annoyed, be_apologetic, be_apoplectic,
+be_appalled, be_appreciative, be_ashamed, be_astonished, be_astounded, be_awed,
+be_befuddled, be_bemused, be_bewildered, be_bitter, be_delighted, be_delirious,
+be_depressed, be_disappointed, be_disgruntled, be_disgusted, be_dismayed,
+be_displeased, be_dissatisfied, be_distraught, be_ecstatic, be_elated,
+be_embarrassed, be_envious, be_euphoric, be_excited, be_exhilarated,
+be_exultant, be_flabbergasted, be_fortunate, be_frantic, be_furious, be_giddy,
+be_glad, be_gleeful, be_grateful, be_gratified, be_happy, be_heartbroken,
+be_heartsick, be_horrified, be_hurt, be_incredulous, be_indignant, be_irate,
+be_irritated, be_jealous, be_joyful, be_jubilant, be_livid, be_lucky, be_mad,
+be_mystified, be_outraged, be_overjoyed, be_pained, be_peeved, be_pissed,
+be_pleased, be_proud, be_puzzled, be_regretful, be_relieved, be_remorseful,
+be_resentful, be_sad, be_satisfied, be_shocked, be_sorrowful, be_sorry,
+be_surprised, be_thankful, be_thrilled, be_unabashed, be_unconcerned,
+be_unfazed, be_ungrateful, be_unhappy, be_unimpressed, be_unsurprised, be_upset,
+be_wistful, be_wrathful.
 
 *(No Levin class: Levin (1993) classifies verbs. These are the adjectival
 counterparts of the admire verbs, §31.2, and many are participles of amuse verbs,
@@ -322,9 +341,14 @@ worried*) are with the fear verbs, §2.2.
 
 ### 2.2 Fear Verbs (Non-Factive Emotive)
 
-**Members of this class:** agonize, be_afraid, be_worried, celebrate, complain,
-cringe, despair, disdain, disregard, dread, fear, fret, fume, grieve, moan,
-pray, scoff, sigh, worry.
+**Members of this class:** agonize, be_afraid, be_anxious, be_apprehensive,
+be_concerned, be_despairing, be_fearful, be_fretful, be_frightened, be_hopeful,
+be_leery, be_nervous, be_optimistic, be_paranoid, be_pessimistic, be_petrified,
+be_sanguine, be_scared, be_uneasy, be_upbeat, be_uptight, be_wary, be_worried,
+complain, cringe, despair, dread, fear, fret, fume, moan, obsess, panic, sigh,
+worry.
+
+**Also in this class:** *hope* (want verbs, §5.1).
 
 *(Corresponds partially to Levin §31.2 non-factive subset.)*
 
@@ -337,7 +361,8 @@ predicates are non-factive.
 The class is distinguished from the regret class primarily by factivity: *She
 regretted that he had left* presupposes he left; *She feared that he had left*
 does not. Many verbs in this class take propositions that are oriented toward a
-possible future (*dread*, *worry*, *fret*).
+possible future (*dread*, *worry*, *fret*). The adjectives of fear and of hope
+(*be afraid*, *be nervous*, *be hopeful*) are members.
 
 These verbs participate in the following alternations:
 
@@ -376,20 +401,19 @@ captivate, chagrin, charm, cheer, chill, comfort, concern, confound, confuse,
 content, crush, daunt, daze, dazzle, deject, delight, demoralize, depress,
 devastate, disappoint, disarm, discomfit, disconcert, discourage, disgrace,
 disgruntle, disgust, dishearten, disillusion, dismay, dispirit, displease,
-disquiet, dissatisfy, distress, disturb, dumbfound, dupe, elate, electrify,
-embarrass, embitter, embolden, enchant, encourage, enrage, enrapture, entertain,
-enthrall, enthuse, entrance, exasperate, excite, exhilarate, fascinate, faze,
-flabbergast, flatter, floor, fluster, frighten, frustrate, gall, galvanize,
-gladden, gratify, haunt, hearten, horrify, humble, hurt, impress, incense,
-infuriate, inspire, interest, intimidate, intrigue, invigorate, irk, irritate,
-jade, jar, madden, mesmerize, miff, mortify, move, mystify, nauseate, nettle,
-nonplus, offend, outrage, overwhelm, pain, perplex, petrify, please, puzzle,
-rankle, relieve, repel, revolt, rile, sadden, satisfy, scare, shame, shock,
-sicken, soothe, spellbind, spook, startle, stimulate, stun, stupefy, surprise,
-tantalize, terrify, thrill, tire, torment, torture, traumatize, trouble,
-unnerve, unsettle, upset, vex, wow.
+disquiet, dissatisfy, distress, disturb, dumbfound, elate, electrify, embarrass,
+embitter, embolden, enchant, encourage, enrage, enrapture, entertain, enthrall,
+entrance, exasperate, excite, exhilarate, fascinate, faze, flabbergast, flatter,
+floor, fluster, frighten, frustrate, gall, galvanize, gladden, gratify, haunt,
+hearten, horrify, humble, hurt, impress, incense, infuriate, inspire, interest,
+intimidate, intrigue, invigorate, irk, irritate, jade, jar, madden, mesmerize,
+miff, mortify, move, mystify, nauseate, nettle, nonplus, offend, outrage,
+overwhelm, pain, perplex, petrify, please, puzzle, rankle, relieve, repel,
+revolt, rile, sadden, satisfy, scare, shame, shock, sicken, soothe, spellbind,
+spook, startle, stimulate, stun, stupefy, surprise, tantalize, terrify, thrill,
+tire, torment, torture, traumatize, trouble, unnerve, unsettle, upset, vex, wow.
 
-**Also in this class:** *insult* (confess verbs, §4.1.1).
+**Also in this class:** *gripe* (say verbs, §4.1), *insult* (confess verbs, §4.1.1), *reassure* (tell verbs, §4.2).
 
 *(Corresponds to Levin §31.1 / VerbNet amuse-31.1.)*
 
@@ -447,6 +471,8 @@ These verbs do not participate in the following alternations:
 be_disappointing, be_embarrassing, be_frustrating, be_odd, be_shocking,
 be_strange, be_surprising, be_upsetting.
 
+**Also in this class:** *be_fortunate* (emotive adjectives, §2.1.1), *be_lucky* (emotive adjectives, §2.1.1), *be_sad* (emotive adjectives, §2.1.1), *be_suspicious* (conjecture verbs, §1.3).
+
 *(No Levin class: the evaluative and participial adjectives corresponding to the
 amuse verbs of §3.1. Added October 2026 after the LLM-judge pilot.)*
 
@@ -485,32 +511,31 @@ always an agent and the embedded clause denotes the content of the speech act.
 
 **Members of this class:** add, add_in, address, adjudge, admonish, advertise,
 affirm, agree, allege, announce, answer, argue, articulate, assert, asseverate,
-attest, aver, avow, beam, bet, bicker, bitch, blog, blurt, blurt_out, boast,
-brag, bring_up, broadcast, burst_out, call_out, certify, challenge, charge,
-chide, chime_in, choke_out, chronicle, circulate, claim, clarify, comment,
-communicate, compute, concur, contend, contest, convey, correct, corroborate,
-counter, cry_out, debate, deceive, declaim, declare, denounce, deny, depict,
-describe, disagree, discuss, dispel, display, dispute, divulge, editorialize,
-educate, elaborate, email, embellish, emphasize, endorse, ensure, envision,
-establish, estimate, exclaim, exhibit, explain, expose, expostulate, express,
-fax, forecast, foretell, gab, get_around, get_out, go_around, gossip, grant,
-grouse, guarantee, gush, hazard, hint, hold, hush_up, impart, imply, indicate,
-indict, insinuate, insist, intercept, interject, intimate, jest, joke, josh,
-lay_out, leak, lecture, log, maintain, mark, mention, moralize, narrate, note,
-object, obsess, omit, opine, overemphasize, pester, philosophize, phone,
-picture, pinpoint, post, praise, preach, predict, prejudge, presume, proclaim,
-profess, pronounce, prophesy, protest, publicize, publish, put_about,
-put_across, put_in, quarrel, question, quip, quote, radio, ramble, rant,
-rationalize, rave, read, read_out, reaffirm, reassert, recall, recant, recap,
-recite, record, reflect, reiterate, reject, relate, relay, remark, reminisce,
+attest, aver, avow, be_adamant, be_emphatic, be_explicit, be_insistent,
+be_unanimous, be_vehement, bet, bicker, bitch, blog, blurt, blurt_out, boast,
+brag, bring_up, broadcast, burst_out, call, certify, challenge, charge, chide,
+chime_in, chronicle, circulate, cite, claim, clarify, comment, communicate,
+concur, contend, contest, convey, correct, corroborate, counter, criticize,
+debate, declaim, declare, demur, denounce, deny, depict, depose, describe,
+detail, disagree, discuss, dispel, display, dispute, editorialize, elaborate,
+embellish, emphasize, endorse, ensure, enthuse, exclaim, exhibit, explain,
+expostulate, express, forecast, foretell, gab, gesticulate, gesture, get_around,
+get_out, go_around, gossip, gripe, grouse, guarantee, gush, hazard, highlight,
+hint, hold, impart, imply, indicate, indict, insinuate, insist, intercept,
+interject, intimate, jest, joke, josh, kvetch, lay_out, lecture, log, maintain,
+mark, mention, moralize, narrate, note, object, omit, opine, overemphasize,
+pester, philosophize, post, praise, preach, predict, proclaim, profess,
+prognosticate, project, pronounce, prophesy, protest, publicize, publish,
+put_about, put_across, put_in, quarrel, question, quip, quote, ramble, rant,
+rationalize, rave, read, read_out, reaffirm, reassert, recap, recite, record,
+reflect, reiterate, reject, relate, relay, remark, reminisce, remonstrate,
 repeat, reply, report, represent, repress, research, respond, restate, retort,
-say, scribble, select, showcase, signify, simulate, sketch, snitch, soliloquize,
-specify, spell_out, spout, state, submit, suggest, summarize, tease, telegraph,
-test, testify, throw_in, tout, tweet, type, uncover, underestimate, underline,
-underscore, update, uphold, utter, venture, verbalize, videotape, voice,
-volunteer, wager, warrant, write.
+say, scribble, select, showcase, sign, signify, sketch, soliloquize, specify,
+spell_out, spout, state, submit, suggest, summarize, tease, test, testify,
+throw_in, tout, tweet, type, underline, underscore, uphold, utter, venture,
+verbalize, videotape, voice, volunteer, wager, warrant, wave, write.
 
-**Also in this class:** *grumble* (regret verbs, §2.1), *complain* (fear verbs, §2.2).
+**Also in this class:** *bemoan* (regret verbs, §2.1), *bewail* (regret verbs, §2.1), *complain* (fear verbs, §2.2), *decree* (order verbs, §6.1), *dictate* (order verbs, §6.1), *exult* (regret verbs, §2.1), *gloat* (regret verbs, §2.1), *grumble* (regret verbs, §2.1), *lament* (regret verbs, §2.1), *marvel* (regret verbs, §2.1), *observe* (see verbs, §8.1), *propose* (order verbs, §6.1), *recall* (comprehend verbs, §1.1), *rule* (order verbs, §6.1), *stipulate* (order verbs, §6.1).
 
 Three subclasses are listed after the class: confess verbs (§4.1.1), lie verbs
 (§4.1.2) and manner-of-speaking verbs (§4.1.3). Their members are say verbs too.
@@ -565,11 +590,12 @@ These verbs do not participate in the following alternations:
 *A subclass of the say verbs.*
 
 **Members of this class:** acknowledge, admit, apologize, approve, bear_out,
-blame, bless, bring_home, chastise, come_clean, conceal, concede, confess,
-confirm, congratulate, console, consult, contact, depose, detail, disapprove,
-disclose, document, fess_up, flaunt, forgive, gasp, give_away, grimace, inform,
-insult, let_on, let_out, let_slip, notify, own, own_up, pity, point_out, prove,
-reveal, rouse, share, show, stress, weep, whine.
+betray, blame, bless, bring_home, chastise, come_clean, conceal, concede,
+confess, confirm, congratulate, console, consult, demonstrate, disapprove,
+disclose, divulge, document, establish, expose, fess_up, flaunt, forgive,
+give_away, grant, hush_up, illustrate, inform, insult, leak, let_on, let_out,
+let_slip, notify, own, own_up, point_out, prove, reveal, share, show, snitch,
+stress, unveil.
 
 *(Corresponds to Levin §37.10 / VerbNet confess-37.10.)*
 
@@ -590,7 +616,7 @@ class because they also carry a factive presupposition and describe an act of
 Confess verbs are a subclass, and no longer a class beside the say verbs (as they
 were until December 2026), because what sets them apart is factivity alone. In
 the alternations they pattern with the say verbs: a classifier trained on the
-three-model ratings of December 2026 placed 33 of the 45 members with the say
+three-model ratings of December 2026 placed 33 of the 45 members it then had with the say
 verbs and recognised 4% of them as a group.
 
 Some verbs in the class also participate in the gerund complement alternation:
@@ -619,8 +645,10 @@ These verbs do not participate in the following alternations:
 
 *A subclass of the say verbs.*
 
-**Members of this class:** delude, fabricate, fake, feign, fib, fool, lie,
-manufacture, misinform, mislead, retract, trick.
+**Members of this class:** deceive, delude, dupe, fabricate, fake, feign, fib,
+fool, lie, manufacture, misinform, mislead, recant, retract, simulate, trick.
+
+**Also in this class:** *pretend* (imagine verbs, §1.4).
 
 *(No established Levin class; closest to VerbNet say-37.7 counter-factive subset.)*
 
@@ -658,15 +686,16 @@ These verbs do not participate in the following alternations:
 
 *A subclass of the say verbs.*
 
-**Members of this class:** babble, bark, bellow, boom, cackle, carol, chant,
-chatter, chirp, chortle, chuckle, cluck, coo, crow, cry, drawl, explode, giggle,
-growl, grunt, harrumph, hiss, holler, hoot, howl, mumble, murmur, mutter, rage,
-roar, scream, shout, shriek, sing, snap, snarl, sneer, snicker, sniff, snort,
-snuffle, sob, splutter, sputter, squall, squawk, squeak, squeal, stammer,
-stutter, thunder, trill, trumpet, twitter, warble, wheeze, whimper, whisper,
-whistle, whoop, yammer, yap, yell, yelp, yodel.
+**Members of this class:** babble, bark, beam, bellow, boom, cackle, call_out,
+carol, chant, chatter, chirp, choke_out, chortle, chuckle, cluck, coo, crow,
+cry, cry_out, drawl, explode, frown, gasp, giggle, glare, grimace, grin, growl,
+grunt, harrumph, hiss, holler, hoot, howl, laugh, mumble, murmur, mutter, rage,
+roar, scoff, scream, shout, shriek, shrug, sing, smirk, snap, snarl, sneer,
+snicker, sniff, snort, snuffle, sob, splutter, sputter, squall, squawk, squeak,
+squeal, stammer, stutter, thunder, trill, trumpet, twitter, warble, weep,
+wheeze, whimper, whine, whisper, whistle, whoop, yammer, yap, yell, yelp, yodel.
 
-**Also in this class:** *wail* (regret verbs, §2.1), *groan* (regret verbs, §2.1), *sigh* (fear verbs, §2.2).
+**Also in this class:** *fume* (fear verbs, §2.2), *groan* (regret verbs, §2.1), *moan* (fear verbs, §2.2), *pout* (regret verbs, §2.1), *seethe* (regret verbs, §2.1), *sigh* (fear verbs, §2.2), *wail* (regret verbs, §2.1).
 
 *(Corresponds to Levin §37.3 / VerbNet manner_speaking-37.3, with verbs of
 non-verbal expression that report speech in the same way: chuckle, giggle, sneer,
@@ -679,8 +708,8 @@ command. Zwicky (1971) first described them as a class. Their that-clause differ
 from that of *say*: *that* is hard to omit (?*She whispered he had left*; Stowell
 1981) and the clause resists extraction (Erteschik-Shir 1973).
 
-The three-model run of December 2026 agrees. All 65 members were rated natural in
-the quotative frame, 54 with a that-clause, and 4 without *that*.
+The three-model run of December 2026 agrees. Of the 80 members, 77 were rated natural in
+the quotative frame, 59 with a that-clause, and 4 without *that*.
 
 These verbs participate in the following alternations:
 
@@ -698,12 +727,12 @@ These verbs do not participate in the following alternations:
 
 ### 4.2 Tell Verbs (Report-To)
 
-**Members of this class:** advise, alert, assure, caution, confide, convince,
-demonstrate, forewarn, get_across, get_through, implore, instruct, persuade,
-pledge, promise, reassure, remind, signal, swear, tell, threaten, tip_off, vow,
-warn.
+**Members of this class:** advise, alert, apprise, assure, caution, confide,
+contact, convince, educate, email, fax, forewarn, get_across, get_through,
+instruct, persuade, phone, pledge, promise, radio, reassure, remind, signal,
+swear, teach, telegraph, tell, text, threaten, tip_off, update, vow, warn.
 
-**Also in this class:** *notify* (confess verbs, §4.1.1).
+**Also in this class:** *answer* (say verbs, §4.1), *guarantee* (say verbs, §4.1), *inform* (confess verbs, §4.1.1), *misinform* (lie verbs, §4.1.2), *notify* (confess verbs, §4.1.1), *satisfy* (amuse verbs, §3.1), *show* (confess verbs, §4.1.1), *tweet* (say verbs, §4.1), *write* (say verbs, §4.1).
 
 *(Corresponds to Levin §37.1.1 / VerbNet tell-37.2, advise-37.9.)*
 
@@ -758,10 +787,10 @@ These verbs do not participate in the following alternations:
 
 ### 5.1 Want Verbs (Desiderative)
 
-**Members of this class:** anticipate, consent, decide, desire, hope, intend,
-plan, prefer, resolve, want, wish.
+**Members of this class:** be_impatient, be_keen, consent, decide, desire, hope,
+intend, plan, pray, prefer, resolve, want, wish.
 
-**Also in this class:** *expect* (conjecture verbs, §1.3).
+**Also in this class:** *be_anxious* (fear verbs, §2.2), *expect* (conjecture verbs, §1.3), *hate* (regret verbs, §2.1), *like* (regret verbs, §2.1), *love* (regret verbs, §2.1), *will* (order verbs, §6.1).
 
 *(Corresponds to Levin §32.1 / VerbNet want-32.1.)*
 
@@ -772,7 +801,7 @@ desiderative predicates the embedded state of affairs is prospective and
 hypothetical at the time of embedding. These predicates are non-factive.
 
 The defining syntactic property of want verbs is the subject-control infinitive:
-the infinitival complement is obligatory (all members take *comp_inf*), and in
+the infinitival complement is obligatory (the verbs all take *comp_inf*), and in
 the canonical case the understood subject of the infinitive is controlled by the
 matrix subject (*She wanted to leave*). The finite that-clause complement is
 available for many members (*She wanted that she would leave*; *She hoped that he
@@ -782,7 +811,7 @@ in most varieties of English).
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1, majority): *She hoped [that he would come].*
-- **Infinitival complement** (§2, all members, subject-control): *She wanted [to leave].*
+- **Infinitival complement** (§2, subject-control): *She wanted [to leave].*
 - **Stative/achievement** (§14): stative — \**She is wanting to leave (in most varieties).*
 
 These verbs do not participate in the following alternations:
@@ -801,12 +830,12 @@ These verbs do not participate in the following alternations:
 
 ### 6.1 Order Verbs (Directive)
 
-**Members of this class:** advocate, allow, ask, authorize, beg, command,
-decree, demand, dictate, direct, enjoin, exhort, force, mandate, negotiate,
-ordain, order, permit, petition, plead, prescribe, propose, recommend, request,
-require, rule, stipulate, urge, vote, will.
+**Members of this class:** advocate, allow, ask, authorize, beg, beseech,
+command, decree, demand, dictate, direct, enjoin, exhort, force, implore,
+mandate, negotiate, ordain, order, permit, petition, plead, prescribe, propose,
+recommend, request, require, rouse, rule, stipulate, urge, vote, will.
 
-**Also in this class:** *implore* (tell verbs, §4.2).
+**Also in this class:** *admonish* (say verbs, §4.1), *advise* (tell verbs, §4.2), *be_adamant* (say verbs, §4.1), *be_emphatic* (say verbs, §4.1), *be_explicit* (say verbs, §4.1), *be_insistent* (say verbs, §4.1), *be_vehement* (say verbs, §4.1), *encourage* (amuse verbs, §3.1), *insist* (say verbs, §4.1), *instruct* (tell verbs, §4.2), *pester* (say verbs, §4.1), *pray* (want verbs, §5.1), *specify* (say verbs, §4.1), *suggest* (say verbs, §4.1), *tell* (tell verbs, §4.2).
 
 *(Corresponds to Levin §§58–67 / VerbNet order-60.1, ask-58.3, beg-58.2,
 force-59, allow-64, urge-58.1.)*
@@ -890,6 +919,8 @@ constructions do not and are fixed at 0.
 **Members of this class:** appear, emerge, follow, mean, seem, transpire,
 turn_out.
 
+**Also in this class:** *happen* (manage verbs, §9.1), *prove* (confess verbs, §4.1.1).
+
 *(Corresponds to Levin §109 / VerbNet seem-109.)*
 
 Seem verbs are raising predicates that express an evidential relation: the
@@ -939,7 +970,10 @@ These verbs do not participate in the following alternations:
 ### 7.2 Likely Adjectives (Epistemic Stimulus Adjectives)
 
 **Members of this class:** be_apparent, be_clear, be_evident, be_false,
-be_likely, be_obvious, be_plausible, be_possible, be_probable, be_true.
+be_incorrect, be_likely, be_obvious, be_plausible, be_possible, be_probable,
+be_true.
+
+**Also in this class:** *be_certain* (conjecture verbs, §1.3), *be_doubtful* (conjecture verbs, §1.3), *be_dubious* (conjecture verbs, §1.3).
 
 *(No Levin class; cf. VerbNet seem-109 for the raising members. Added October
 2026.)*
@@ -967,8 +1001,8 @@ They are judged on the stimulus-adjective frame table (§3.2).
 
 ### 8.1 See Verbs (Perception)
 
-**Members of this class:** feel, hear, notice, observe, overhear, perceive, see,
-sense, spot, watch, witness.
+**Members of this class:** feel, glimpse, hear, notice, observe, overhear,
+perceive, see, sense, smell, spot, watch, witness.
 
 *(Corresponds to Levin §§30–30.4 / VerbNet see-30.1, hear-30.2.)*
 
@@ -1022,7 +1056,9 @@ These verbs do not participate in the following alternations:
 
 ### 9.1 Manage Verbs (Implicative)
 
-**Members of this class:** bother.impl, care, fail, happen, manage, try.
+**Members of this class:** bother.impl, fail, happen, manage, try.
+
+**Also in this class:** *disdain* (regret verbs, §2.1), *forget* (comprehend verbs, §1.1), *remember* (comprehend verbs, §1.1).
 
 *bother.impl* is the implicative sense of *bother* (*She didn't bother to call*); its object-experiencer sense (*It bothered her that…*) is the amuse verb *bother* (§3.1). A key with a `.sense` suffix is a second row for a predicate whose senses take different frames.
 
@@ -1033,7 +1069,7 @@ complement can be inferred from the truth or falsity of the matrix predication.
 Positive implicatives (*manage*, *happen*) entail the truth of their complement:
 *She managed to leave* entails *she left*. Negative implicatives (*fail*) entail
 the falsity of their complement: *She failed to leave* entails *she did not leave*.
-Try-type predicates (*try*, *bother*, *care*) are non-implicative in that the
+Try-type predicates (*try*, *bother*) are non-implicative in that the
 complement's truth value is not directly entailed.
 
 The defining syntactic property of implicative predicates is the infinitival

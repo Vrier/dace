@@ -98,7 +98,7 @@ window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
 // so the test isn't spoiled by the missing object. Tell-class (4.2) verbs get that
 // table anyway; this set is for object-taking verbs in other classes.
 window.DACE_OBJECT_REQUIRED = new Set([
-  "admonish", "apprise", "beseech", "bring_home", "chastise", "chide", "congratulate", "console", "consult", "contact", "deceive", "delude", "educate", "email", "fax", "fool", "implicate", "inform", "insult", "josh", "lecture", "misinform", "mislead", "notify", "pester", "phone", "radio", "rouse", "teach", "tease", "telegraph", "text", "trick", "update",
+  "admonish", "apprise", "bring_home", "chastise", "chide", "congratulate", "console", "consult", "contact", "deceive", "delude", "dupe", "educate", "email", "fax", "fool", "implicate", "inform", "insult", "josh", "lecture", "misinform", "mislead", "notify", "pester", "phone", "radio", "rouse", "teach", "tease", "telegraph", "text", "trick", "update",
 ]);
 // Not here: Order-class verbs that need an object (force, exhort) keep the dir table,
 // whose clausal frames are infinitival with the object already in place.
@@ -124,7 +124,7 @@ window.dacePluralSubject = function (s) {
 // Predicates whose clause looks forward (She pledged that he would leave; ?She pledged that
 // he had left): commissives and predictions. Wherever a template's fixed content is past
 // or present, they get it in the future, as an item of its own ("<item>+fut").
-window.DACE_FUTURE = new Set(["forecast", "foresee", "foretell", "pledge", "predict", "prognosticate", "project", "promise", "prophesy", "threaten", "vow"]);
+window.DACE_FUTURE = new Set(["anticipate", "forecast", "foresee", "foretell", "pledge", "predict", "prognosticate", "project", "promise", "prophesy", "threaten", "vow"]);
 const DACE_FUTURE_RULES = [
   [/Had he left\?/g, "Would he leave?"],
   [/he had left/g, "he would leave"],
@@ -718,8 +718,8 @@ window.daceFrameTemplates = function () {
       if (tmpl !== null && JSON.stringify(t) !== JSON.stringify(tmpl)) out[fk + ":" + table + "+" + mode] = t;
     }
   }
-  // the plural-subject items: the adjectives that need them are unclassified, so base and copular
-  if (DACE_PLURAL_SUBJECT.size) for (const table of ["base", "copular"]) {
+  // the plural-subject items: be unanimous is a say-class adjective, so copular, say and base
+  if (DACE_PLURAL_SUBJECT.size) for (const table of ["base", "copular", "say"]) {
     for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) {
       if (tmpl === null) continue;
       if (typeof tmpl === "string" && tmpl.includes("[P]")) { const prep = window.daceAdjPrep("be unanimous"); out[fk + ":" + table + "+" + prep + "+pl"] = tmpl.replace("[P]", prep); }

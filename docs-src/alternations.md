@@ -290,7 +290,7 @@ the show/demonstrate subtype), psych-causative predicates, emotive predicates,
 desiderative predicates, and raising-evidential predicates.
 
 **Participating classes:** conjecture subset (§1.3: *consider*, *deem*, *judge*),
-perception (§8.1), report-to subset (§4.2: *show*, *demonstrate*).
+perception (§8.1), confess subset (§4.1.1: *show*, *demonstrate*).
 
 ---
 
