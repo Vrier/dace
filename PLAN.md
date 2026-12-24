@@ -269,6 +269,7 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 **Round 3 (values).**
 
 - [x] Short hand recodes (above).
+- [x] The second pass of run 3 (24 Dec 2026: 12,973 answers on the changed cards) is stored in `data/cells.csv` and written up in `notes/llm-run3b-2026-12.md`. Every card now has three ratings, bar the gated ones. It leaves six frames to repair and 245 more cells for the strict recode rule (`notes/llm-run3b-recode-candidates.csv`).
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 
 ### Later

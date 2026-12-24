@@ -1,0 +1,246 @@
+feature,verb,coded,models,opus,sonnet,haiku,sentence
+comp_gerund,be_impatient,1,no,2,1,2,She was impatient for [having left].
+comp_gerund,anticipate,0,yes,6,6,7,She anticipated [leaving].
+comp_gerund,be_angry,0,yes,6,6,6,She was angry about [having left].
+comp_gerund,be_annoyed,0,yes,6,6,6,She was annoyed at [having left].
+comp_gerund,be_ashamed,0,yes,7,7,7,She was ashamed of [having left].
+comp_gerund,be_conscious,0,yes,6,6,7,She was conscious of [having left].
+comp_gerund,be_excited,0,yes,6,7,6,She was excited about [having left].
+comp_gerund,be_happy,0,yes,7,6,6,She was happy about [having left].
+comp_gerund,be_mad,0,yes,6,6,6,She was mad about [having left].
+comp_gerund,be_paranoid,0,yes,6,6,6,She was paranoid about [having left].
+comp_gerund,be_proud,0,yes,7,6,6,She was proud of [having left].
+comp_gerund,be_sad,0,yes,7,6,6,She was sad about [having left].
+comp_gerund,be_sorry,0,yes,6,6,6,She was sorry about [having left].
+comp_gerund,be_thrilled,0,yes,6,6,6,She was thrilled about [having left].
+comp_gerund,be_upset,0,yes,7,7,7,She was upset about [having left].
+comp_gerund,be_well_aware,0,yes,6,6,6,She was well aware of [having left].
+comp_gerund,be_worried,0,yes,6,6,6,She was worried about [having left].
+comp_inf,decree,1,no,2,2,2,She decreed [to leave].
+comp_inf,dictate,1,no,2,2,2,She dictated [to leave].
+comp_inf,forecast,1,no,2,2,2,She forecast [to see him].
+comp_inf,foretell,1,no,1,1,2,She foretold [to see him].
+comp_inf,ordain,1,no,1,2,1,She ordained [to leave].
+comp_inf,prophesy,1,no,2,2,2,She prophesied [to see him].
+comp_inf,rule,1,no,2,2,2,She ruled [to leave].
+comp_inf,stipulate,1,no,2,2,2,She stipulated [to leave].
+comp_inf,pledge,0,yes,7,6,7,She pledged [to see him].
+comp_interrog,advocate,1,no,1,1,2,She advocated [whether he should leave].
+comp_interrog,beseech,1,no,2,2,2,She besought him [whether the buyer had left].
+comp_interrog,implicate,1,no,1,1,2,She implicated him [whether the buyer had left].
+comp_interrog,josh,1,no,1,1,2,She joshed him [whether the buyer had left].
+comp_poss_ing,be_aghast,0,yes,7,6,6,She was aghast at [his leaving].
+comp_poss_ing,be_amused,0,yes,6,6,6,She was amused at [his leaving].
+comp_poss_ing,be_angry,0,yes,7,7,6,She was angry about [his leaving].
+comp_poss_ing,be_annoyed,0,yes,6,6,6,She was annoyed at [his leaving].
+comp_poss_ing,be_anxious,0,yes,6,6,6,She was anxious about [his leaving].
+comp_poss_ing,be_apologetic,0,yes,6,6,6,She was apologetic about [his leaving].
+comp_poss_ing,be_apoplectic,0,yes,6,6,6,She was apoplectic about [his leaving].
+comp_poss_ing,be_appalled,0,yes,6,6,6,She was appalled at [his leaving].
+comp_poss_ing,be_appreciative,0,yes,6,6,6,She was appreciative of [his leaving].
+comp_poss_ing,be_apprehensive,0,yes,7,6,6,She was apprehensive about [his leaving].
+comp_poss_ing,be_ashamed,0,yes,6,6,7,She was ashamed of [his leaving].
+comp_poss_ing,be_astonished,0,yes,6,6,6,She was astonished at [his leaving].
+comp_poss_ing,be_aware,0,yes,6,7,6,She was aware of [his leaving].
+comp_poss_ing,be_bemused,0,yes,6,6,6,She was bemused by [his leaving].
+comp_poss_ing,be_bewildered,0,yes,7,6,6,She was bewildered by [his leaving].
+comp_poss_ing,be_bitter,0,yes,7,7,6,She was bitter about [his leaving].
+comp_poss_ing,be_cognizant,0,yes,6,6,7,She was cognizant of [his leaving].
+comp_poss_ing,be_concerned,0,yes,7,6,6,She was concerned about [his leaving].
+comp_poss_ing,be_conscious,0,yes,6,6,6,She was conscious of [his leaving].
+comp_poss_ing,be_delighted,0,yes,6,6,6,She was delighted at [his leaving].
+comp_poss_ing,be_depressed,0,yes,7,6,6,She was depressed about [his leaving].
+comp_poss_ing,be_disgruntled,0,yes,7,6,6,She was disgruntled about [his leaving].
+comp_poss_ing,be_dismayed,0,yes,7,6,6,She was dismayed at [his leaving].
+comp_poss_ing,be_displeased,0,yes,6,6,6,She was displeased at [his leaving].
+comp_poss_ing,be_distraught,0,yes,7,6,6,She was distraught about [his leaving].
+comp_poss_ing,be_doubtful,0,yes,6,6,6,She was doubtful about [his leaving].
+comp_poss_ing,be_ecstatic,0,yes,6,6,6,She was ecstatic about [his leaving].
+comp_poss_ing,be_embarrassed,0,yes,6,6,7,She was embarrassed about [his leaving].
+comp_poss_ing,be_euphoric,0,yes,7,6,6,She was euphoric about [his leaving].
+comp_poss_ing,be_excited,0,yes,6,6,6,She was excited about [his leaving].
+comp_poss_ing,be_fearful,0,yes,6,6,6,She was fearful of [his leaving].
+comp_poss_ing,be_fretful,0,yes,6,6,6,She was fretful about [his leaving].
+comp_poss_ing,be_furious,0,yes,7,7,7,She was furious about [his leaving].
+comp_poss_ing,be_gleeful,0,yes,6,6,7,She was gleeful about [his leaving].
+comp_poss_ing,be_grateful,0,yes,6,6,7,She was grateful for [his leaving].
+comp_poss_ing,be_happy,0,yes,7,6,7,She was happy about [his leaving].
+comp_poss_ing,be_heartsick,0,yes,7,6,6,She was heartsick about [his leaving].
+comp_poss_ing,be_horrified,0,yes,6,6,6,She was horrified at [his leaving].
+comp_poss_ing,be_hurt,0,yes,7,7,7,She was hurt by [his leaving].
+comp_poss_ing,be_indignant,0,yes,7,6,6,She was indignant at [his leaving].
+comp_poss_ing,be_insistent,0,yes,6,6,6,She was insistent on [his leaving].
+comp_poss_ing,be_irate,0,yes,6,6,6,She was irate about [his leaving].
+comp_poss_ing,be_irritated,0,yes,7,6,6,She was irritated at [his leaving].
+comp_poss_ing,be_jubilant,0,yes,6,6,7,She was jubilant about [his leaving].
+comp_poss_ing,be_livid,0,yes,7,6,6,She was livid about [his leaving].
+comp_poss_ing,be_mad,0,yes,6,6,6,She was mad about [his leaving].
+comp_poss_ing,be_mystified,0,yes,7,6,6,She was mystified by [his leaving].
+comp_poss_ing,be_nervous,0,yes,7,6,6,She was nervous about [his leaving].
+comp_poss_ing,be_oblivious,0,yes,7,6,6,She was oblivious to [his leaving].
+comp_poss_ing,be_outraged,0,yes,6,6,6,She was outraged at [his leaving].
+comp_poss_ing,be_overjoyed,0,yes,6,6,7,She was overjoyed at [his leaving].
+comp_poss_ing,be_pained,0,yes,7,6,7,She was pained by [his leaving].
+comp_poss_ing,be_paranoid,0,yes,6,6,7,She was paranoid about [his leaving].
+comp_poss_ing,be_peeved,0,yes,7,6,6,She was peeved about [his leaving].
+comp_poss_ing,be_pissed,0,yes,6,6,7,She was pissed about [his leaving].
+comp_poss_ing,be_pleased,0,yes,7,6,6,She was pleased about [his leaving].
+comp_poss_ing,be_proud,0,yes,6,6,7,She was proud of [his leaving].
+comp_poss_ing,be_puzzled,0,yes,7,6,6,She was puzzled by [his leaving].
+comp_poss_ing,be_relieved,0,yes,6,6,6,She was relieved at [his leaving].
+comp_poss_ing,be_resentful,0,yes,6,7,6,She was resentful of [his leaving].
+comp_poss_ing,be_sad,0,yes,7,6,6,She was sad about [his leaving].
+comp_poss_ing,be_sanguine,0,yes,6,6,6,She was sanguine about [his leaving].
+comp_poss_ing,be_shocked,0,yes,7,6,6,She was shocked at [his leaving].
+comp_poss_ing,be_sorry,0,yes,6,6,7,She was sorry about [his leaving].
+comp_poss_ing,be_surprised,0,yes,7,6,6,She was surprised at [his leaving].
+comp_poss_ing,be_thrilled,0,yes,7,6,6,She was thrilled about [his leaving].
+comp_poss_ing,be_unaware,0,yes,7,6,7,She was unaware of [his leaving].
+comp_poss_ing,be_unconcerned,0,yes,6,6,6,She was unconcerned about [his leaving].
+comp_poss_ing,be_uneasy,0,yes,7,6,6,She was uneasy about [his leaving].
+comp_poss_ing,be_unfazed,0,yes,7,7,7,She was unfazed by [his leaving].
+comp_poss_ing,be_unhappy,0,yes,7,7,6,She was unhappy about [his leaving].
+comp_poss_ing,be_unimpressed,0,yes,7,6,7,She was unimpressed by [his leaving].
+comp_poss_ing,be_upset,0,yes,7,6,6,She was upset about [his leaving].
+comp_poss_ing,be_wary,0,yes,6,6,7,She was wary of [his leaving].
+comp_poss_ing,be_wistful,0,yes,6,6,6,She was wistful about [his leaving].
+comp_poss_ing,be_worried,0,yes,6,6,6,She was worried about [his leaving].
+content_noun_fact,be_angry,0,yes,7,7,7,She was angry about [the fact that he left].
+content_noun_fact,be_cognizant,0,yes,7,7,6,She was cognizant of [the fact that he left].
+content_noun_fact,be_explicit,0,yes,7,6,6,She was explicit about [the fact that he left].
+content_noun_fact,be_furious,0,yes,7,7,6,She was furious about [the fact that he left].
+content_noun_fact,be_jealous,0,yes,6,6,6,She was jealous of [the fact that he left].
+content_noun_fact,be_mad,0,yes,7,6,7,She was mad about [the fact that he left].
+content_noun_fact,be_worried,0,yes,7,6,6,She was worried about [the fact that he left].
+content_noun_fact,get_out,0,yes,6,6,6,[The fact that he is ill] got out.
+direct_speech,decree,0,yes,7,6,7,"“Leave at once,” she decreed."
+ditransitive,vow,1,no,2,2,2,She vowed him [that he would leave].
+ditransitive,email,0,yes,6,7,6,She emailed him [that the meeting was cancelled].
+ditransitive,radio,0,yes,6,6,6,She radioed him [that the meeting was cancelled].
+ditransitive,text,0,yes,7,7,7,She texted him [that the meeting was cancelled].
+extraposition,face,1,no,2,2,2,She faced it [that he had left].
+extraposition,get_around,0,yes,6,7,6,It got around [that he is ill].
+extraposition,get_out,0,yes,7,7,6,It got out [that he is ill].
+extraposition,sink_in,0,yes,7,6,6,It sank in [that he is ill].
+np_comp_alt,be_afraid,0,yes,6,6,6,She was afraid of [the news].
+np_comp_alt,be_aggrieved,0,yes,6,6,6,She was aggrieved at [the news].
+np_comp_alt,be_aghast,0,yes,7,7,7,She was aghast at [the news].
+np_comp_alt,be_amazed,0,yes,7,7,6,She was amazed at [the news].
+np_comp_alt,be_amused,0,yes,6,6,6,She was amused at [the news].
+np_comp_alt,be_angry,0,yes,7,7,7,She was angry about [the news].
+np_comp_alt,be_anguished,0,yes,6,6,6,She was anguished about [the news].
+np_comp_alt,be_annoyed,0,yes,7,6,6,She was annoyed at [the news].
+np_comp_alt,be_anxious,0,yes,7,6,6,She was anxious about [the news].
+np_comp_alt,be_apoplectic,0,yes,7,7,6,She was apoplectic about [the news].
+np_comp_alt,be_appalled,0,yes,7,7,7,She was appalled at [the news].
+np_comp_alt,be_apprehensive,0,yes,7,6,6,She was apprehensive about [the news].
+np_comp_alt,be_astonished,0,yes,7,7,6,She was astonished at [the news].
+np_comp_alt,be_astounded,0,yes,7,7,7,She was astounded at [the news].
+np_comp_alt,be_aware,0,yes,7,7,7,She was aware of [the news].
+np_comp_alt,be_awed,0,yes,6,6,6,She was awed by [the news].
+np_comp_alt,be_befuddled,0,yes,7,7,7,She was befuddled by [the news].
+np_comp_alt,be_bemused,0,yes,7,7,7,She was bemused by [the news].
+np_comp_alt,be_bewildered,0,yes,7,7,7,She was bewildered by [the news].
+np_comp_alt,be_bitter,0,yes,7,6,6,She was bitter about [the news].
+np_comp_alt,be_clueless,0,yes,7,6,6,She was clueless about [the news].
+np_comp_alt,be_cognizant,0,yes,6,6,6,She was cognizant of [the news].
+np_comp_alt,be_concerned,0,yes,7,7,7,She was concerned about [the news].
+np_comp_alt,be_delighted,0,yes,7,7,6,She was delighted at [the news].
+np_comp_alt,be_depressed,0,yes,7,7,6,She was depressed about [the news].
+np_comp_alt,be_disappointed,0,yes,7,7,6,She was disappointed at [the news].
+np_comp_alt,be_disgruntled,0,yes,6,7,6,She was disgruntled about [the news].
+np_comp_alt,be_disgusted,0,yes,7,7,7,She was disgusted at [the news].
+np_comp_alt,be_dismayed,0,yes,7,7,6,She was dismayed at [the news].
+np_comp_alt,be_displeased,0,yes,7,6,6,She was displeased at [the news].
+np_comp_alt,be_dissatisfied,0,yes,6,6,6,She was dissatisfied with [the news].
+np_comp_alt,be_distraught,0,yes,7,7,6,She was distraught about [the news].
+np_comp_alt,be_dubious,0,yes,7,6,6,She was dubious about [the news].
+np_comp_alt,be_ecstatic,0,yes,7,7,6,She was ecstatic about [the news].
+np_comp_alt,be_elated,0,yes,7,7,6,She was elated at [the news].
+np_comp_alt,be_embarrassed,0,yes,7,6,6,She was embarrassed about [the news].
+np_comp_alt,be_euphoric,0,yes,7,7,6,She was euphoric about [the news].
+np_comp_alt,be_excited,0,yes,7,7,7,She was excited about [the news].
+np_comp_alt,be_exhilarated,0,yes,7,7,7,She was exhilarated by [the news].
+np_comp_alt,be_exultant,0,yes,7,6,7,She was exultant at [the news].
+np_comp_alt,be_flabbergasted,0,yes,7,7,7,She was flabbergasted at [the news].
+np_comp_alt,be_furious,0,yes,7,7,6,She was furious about [the news].
+np_comp_alt,be_giddy,0,yes,7,6,6,She was giddy about [the news].
+np_comp_alt,be_glad,0,yes,7,7,7,She was glad about [the news].
+np_comp_alt,be_gleeful,0,yes,7,6,6,She was gleeful about [the news].
+np_comp_alt,be_grateful,0,yes,7,7,7,She was grateful for [the news].
+np_comp_alt,be_gratified,0,yes,7,7,7,She was gratified by [the news].
+np_comp_alt,be_happy,0,yes,7,7,7,She was happy about [the news].
+np_comp_alt,be_heartbroken,0,yes,7,7,7,She was heartbroken about [the news].
+np_comp_alt,be_heartsick,0,yes,7,6,6,She was heartsick about [the news].
+np_comp_alt,be_horrified,0,yes,7,7,7,She was horrified at [the news].
+np_comp_alt,be_hurt,0,yes,7,7,6,She was hurt by [the news].
+np_comp_alt,be_ignorant,0,yes,7,6,7,She was ignorant of [the news].
+np_comp_alt,be_impatient,0,yes,7,7,6,She was impatient for [the news].
+np_comp_alt,be_incredulous,0,yes,7,6,6,She was incredulous at [the news].
+np_comp_alt,be_indignant,0,yes,7,7,6,She was indignant at [the news].
+np_comp_alt,be_irate,0,yes,7,6,6,She was irate about [the news].
+np_comp_alt,be_irritated,0,yes,6,6,6,She was irritated at [the news].
+np_comp_alt,be_jubilant,0,yes,7,7,6,She was jubilant about [the news].
+np_comp_alt,be_leery,0,yes,7,6,6,She was leery of [the news].
+np_comp_alt,be_livid,0,yes,7,6,7,She was livid about [the news].
+np_comp_alt,be_mad,0,yes,7,6,7,She was mad about [the news].
+np_comp_alt,be_mystified,0,yes,7,7,7,She was mystified by [the news].
+np_comp_alt,be_nervous,0,yes,7,7,6,She was nervous about [the news].
+np_comp_alt,be_oblivious,0,yes,7,7,7,She was oblivious to [the news].
+np_comp_alt,be_outraged,0,yes,7,7,6,She was outraged at [the news].
+np_comp_alt,be_overjoyed,0,yes,7,7,7,She was overjoyed at [the news].
+np_comp_alt,be_pained,0,yes,7,7,7,She was pained by [the news].
+np_comp_alt,be_paranoid,0,yes,6,6,6,She was paranoid about [the news].
+np_comp_alt,be_peeved,0,yes,7,7,6,She was peeved about [the news].
+np_comp_alt,be_pessimistic,0,yes,6,6,7,She was pessimistic about [the news].
+np_comp_alt,be_pissed,0,yes,7,7,6,She was pissed about [the news].
+np_comp_alt,be_pleased,0,yes,7,7,7,She was pleased about [the news].
+np_comp_alt,be_puzzled,0,yes,7,7,7,She was puzzled by [the news].
+np_comp_alt,be_sad,0,yes,7,7,7,She was sad about [the news].
+np_comp_alt,be_sanguine,0,yes,7,6,7,She was sanguine about [the news].
+np_comp_alt,be_satisfied,0,yes,7,7,7,She was satisfied with [the news].
+np_comp_alt,be_shocked,0,yes,7,7,6,She was shocked at [the news].
+np_comp_alt,be_skeptical,0,yes,7,7,6,She was skeptical of [the news].
+np_comp_alt,be_sorry,0,yes,7,6,7,She was sorry about [the news].
+np_comp_alt,be_surprised,0,yes,7,7,6,She was surprised at [the news].
+np_comp_alt,be_suspicious,0,yes,6,6,6,She was suspicious of [the news].
+np_comp_alt,be_thankful,0,yes,7,7,6,She was thankful for [the news].
+np_comp_alt,be_thrilled,0,yes,7,7,6,She was thrilled about [the news].
+np_comp_alt,be_unaware,0,yes,7,7,7,She was unaware of [the news].
+np_comp_alt,be_unconcerned,0,yes,7,7,7,She was unconcerned about [the news].
+np_comp_alt,be_uneasy,0,yes,7,7,6,She was uneasy about [the news].
+np_comp_alt,be_unfazed,0,yes,7,7,7,She was unfazed by [the news].
+np_comp_alt,be_unhappy,0,yes,7,7,7,She was unhappy about [the news].
+np_comp_alt,be_unimpressed,0,yes,7,7,6,She was unimpressed by [the news].
+np_comp_alt,be_unsurprised,0,yes,6,6,6,She was unsurprised at [the news].
+np_comp_alt,be_upbeat,0,yes,7,7,6,She was upbeat about [the news].
+np_comp_alt,be_upset,0,yes,7,7,7,She was upset about [the news].
+np_comp_alt,be_uptight,0,yes,6,6,6,She was uptight about [the news].
+np_comp_alt,be_wary,0,yes,7,6,6,She was wary of [the news].
+np_comp_alt,be_well_aware,0,yes,7,7,6,She was well aware of [the news].
+np_comp_alt,be_worried,0,yes,7,7,7,She was worried about [the news].
+np_comp_alt,email,0,yes,7,7,7,She emailed him [the news].
+np_comp_alt,fax,0,yes,7,6,6,She faxed him [the news].
+np_comp_alt,overemphasize,0,yes,6,6,6,She overemphasized [the decision].
+np_comp_alt,radio,0,yes,6,6,6,She radioed him [the news].
+np_comp_alt,read_out,0,yes,7,7,6,She read out [the decision].
+np_comp_alt,recommend,0,yes,6,6,6,She recommended [his departure].
+np_comp_alt,relay,0,yes,7,7,7,She relayed [the decision].
+np_comp_alt,telegraph,0,yes,7,6,6,She telegraphed him [the news].
+np_comp_alt,text,0,yes,7,6,6,She texted him [the news].
+np_comp_alt,tout,0,yes,6,6,6,She touted [the decision].
+np_comp_alt,trumpet,0,yes,7,6,6,She trumpeted [the decision].
+raising,guarantee,0,yes,7,6,6,There was guaranteed to be a problem.
+stative,demand,1,no,6,6,6,She is demanding that he should be there.
+stative,get_around,1,no,6,6,6,It is getting around that he is ill.
+stative,hope,1,no,7,7,6,She is hoping that he will be there.
+stative,plead,1,no,6,6,6,She is pleading that he should be there.
+stative,predict,1,no,6,6,6,She is predicting that he will be there.
+stative,prophesy,1,no,6,6,6,She is prophesying that he will be there.
+stative,propose,1,no,7,6,6,She is proposing that he should be there.
+stative,recommend,1,no,6,6,6,She is recommending that he should be there.
+stative,urge,1,no,6,6,6,She is urging that he should be there.
+subjunctive_comp,advocate,0,yes,6,6,6,She advocated [that he leave].
+that_omission,negotiate,1,no,2,2,2,She negotiated he leave at once.
+weak_island,consent,0,yes,2,2,2,How did she consent [that he would fix it ___]?
+weak_island,go_around,0,yes,2,2,2,How did it go around [that he fixed it ___]?
