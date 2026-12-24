@@ -37,6 +37,7 @@ const TableRow = React.memo(function TableRow({ p, accent, onOpen }) {
           <span className="tbl-cls">
             <span className="cls-dot" style={{ background: DACE_LEVIN_COLORS[p.levin_class] }} />
             {DACE_LEVIN_CLASSES[p.levin_class] ? DACE_LEVIN_CLASSES[p.levin_class].short : p.levin_class}
+            {daceLevinOf(p.verb).length > 1 && <span className="cls-also" title={"Also: " + daceLevinOf(p.verb).slice(1).map((c) => DACE_LEVIN_CLASSES[c].short).join(", ")}> +{daceLevinOf(p.verb).length - 1}</span>}
           </span>
         )}
       </td>
@@ -315,7 +316,7 @@ function ClassesView({ rows, accent, onOpen }) {
   const levinBuckets = {};
   DACE_LEVIN_ORDER.forEach((c) => (levinBuckets[c] = []));
   // the members of a subclass are members of its class too
-  rows.forEach((p) => { for (const k of [p.levin_class, daceLevinParent(p.levin_class)]) if (k && levinBuckets[k]) levinBuckets[k].push(p); });
+  rows.forEach((p) => { for (const k of daceLevinAll(p.verb)) if (levinBuckets[k]) levinBuckets[k].push(p); });
 
   if (openCls) {
     if (openCls.type === "ahg") {

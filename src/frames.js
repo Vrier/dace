@@ -28,6 +28,9 @@ window.DACE_COPULAR_NA = ["factive_passive", "ditransitive"];
 // Features that are lexical facts settled in the CSV, not judgements: the Judge
 // never shows them (phrasal = has a particle; be_copula = is a be-predicate).
 window.DACE_UNJUDGED = ["phrasal", "be_copula"];
+// Cards the models answer and people are not asked. Whether a predicate has a derived
+// nominal is a lexical fact, not a gradient judgement (Thomas, 24 Dec 2026).
+window.DACE_MODELS_ONLY = ["derived_nominal"];
 // Features whose value 1 means the test sentence is BAD: weak_island (1 = resists
 // extraction) and stative (1 = stative, so the progressive is out). The Judge
 // records Acceptable as 0 for these; daceTestSentence stars them when on.

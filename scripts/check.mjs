@@ -145,6 +145,37 @@ check('src/levin_classes.js — every class member is in predicates.csv, once', 
       where.set(m, code);
     }
   }
+  // a predicate may be in other classes too (`also`): it needs a home, and the other class
+  // must not be its home, the home's class or one of the home's subclasses
+  const up = (c) => (lex.DACE_LEVIN_CLASSES[c] || {}).parent || c;
+  for (const [code, c] of Object.entries(lex.DACE_LEVIN_CLASSES)) {
+    const seen = new Set();
+    for (const m of c.also || []) {
+      const home = where.get(m);
+      if (!home) P.push(`${code}: also-member "${m}" has no home class (list it in one class's members)`);
+      else if (up(home) === up(code)) P.push(`${code}: also-member "${m}" already counts here through its home class ${home}`);
+      if (seen.has(m)) P.push(`${code}: also-member "${m}" is listed twice`);
+      seen.add(m);
+    }
+  }
+  return P;
+});
+
+check('the Judge leaves the models-only cards out (src/judge-app.jsx, DACE_MODELS_ONLY)', () => {
+  const P = [];
+  const sb = { console };
+  sb.window = sb;
+  vm.createContext(sb);
+  vm.runInContext(files['assets/data.js'] + '\n;\n' + files['assets/lexicon.js'], sb);
+  if (String(sb.DACE_MODELS_ONLY) !== 'derived_nominal') P.push(`DACE_MODELS_ONLY is ${sb.DACE_MODELS_ONLY}`);
+  let n = 0;
+  for (const p of sb.DACE_PREDICATES) for (const fk of sb.DACE_BINARY_COLS) {
+    if (sb.DACE_UNJUDGED.includes(fk) || sb.DACE_MODELS_ONLY.includes(fk) || sb.daceInapplicable(p.verb, fk)) continue;
+    n++;
+  }
+  if (n !== 28063) P.push(`expected 28,063 cards for people, found ${n.toLocaleString()} (update this check if the grid changed on purpose)`);
+  for (const a of Object.values(sb.DACE_ANCHORS || {}).flat()) if (sb.DACE_MODELS_ONLY.includes(String(a).split('|')[1])) P.push(`anchor on a models-only card: ${a}`);
+  if (!/DACE_MODELS_ONLY\.includes\(fk\)\) continue;/.test(fs.readFileSync(path.join(ROOT, 'src/judge-app.jsx'), 'utf8'))) P.push('src/judge-app.jsx no longer skips DACE_MODELS_ONLY in its queue');
   return P;
 });
 

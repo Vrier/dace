@@ -58,6 +58,7 @@ const QUEUE = (() => {
   const q = [];
   for (const p of PREDS) for (const fk of FEATURES) {
     if (window.DACE_UNJUDGED.includes(fk)) continue;       // lexical facts settled in the CSV (phrasal, be_copula)
+    if (window.DACE_MODELS_ONLY.includes(fk)) continue;    // the derived nominal: the models answer it, people are not asked
     if (window.daceInapplicable(p.verb, fk)) continue; // verbal-only features on copular predicates
     q.push({ verb: p.verb, display: p.display, feature: fk, originalValue: p[fk], levin: p.levin_class, ahg: p.semantic_class, p });
   }
@@ -287,7 +288,7 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
           {(item.p.gloss || item.p.sense) && <div className="card-gloss">{item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense}</div>}
           <div className="card-chips">
             <AhgChip cls={item.ahg} />
-            {item.levin && <LevinChip2 code={item.levin} />}
+            {item.levin && window.daceLevinOf(item.verb).map((c) => <LevinChip2 key={c} code={c} />)}
           </div>
         </div>
         <div className="card-right">
@@ -371,7 +372,7 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
 }
 
 function Overview({ judgements, flags, onJump, onClose }) {
-  const judged = FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk));
+  const judged = FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk) && !window.DACE_MODELS_ONLY.includes(fk));
   // onJump takes a QUEUE index; the app maps it into the judge's own order
   return (
     <div className="ov-scrim" onClick={onClose}>

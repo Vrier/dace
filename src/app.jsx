@@ -201,8 +201,8 @@ const emptyFilters = () => ({
 });
 
 const AHG_COUNTS = (() => { const c = {}; window.DACE_PREDICATES.forEach((p) => { (p.ahg || []).forEach((m) => { c[m.c] = (c[m.c] || 0) + 1; }); }); return c; })();
-// the count of a class includes its subclasses
-const LEVIN_COUNTS = (() => { const c = {}; window.DACE_PREDICATES.forEach((p) => { for (const k of [p.levin_class, daceLevinParent(p.levin_class)]) if (k) c[k] = (c[k] || 0) + 1; }); return c; })();
+// the count of a class includes its subclasses, and predicates that have their home in another class
+const LEVIN_COUNTS = (() => { const c = {}; window.DACE_PREDICATES.forEach((p) => { for (const k of daceLevinAll(p.verb)) c[k] = (c[k] || 0) + 1; }); return c; })();
 
 function ClassBar({ f, setF }) {
   const t = useTip();

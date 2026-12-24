@@ -142,7 +142,7 @@ function DetailBody({ p, accent, onFeatureClick }) {
         <div className="detail-meta">
           {p.ahg_class && <React.Fragment><span className="class-label-tag ahg">AHG</span><AhgChip p={p} /></React.Fragment>}
           <span className="class-label-tag sem">Sem</span><ClassChip cls={p.semantic_class} />
-          {p.levin_class && <React.Fragment><span className="class-label-tag levin">Levin</span><LevinChip code={p.levin_class} /></React.Fragment>}
+          {p.levin_class && <React.Fragment><span className="class-label-tag levin">Levin</span>{daceLevinOf(p.verb).map((c) => <LevinChip key={c} code={c} />)}</React.Fragment>}
           <CatTag kind="factivity" value={p.factivity} />
           <CatTag kind="veridicality" value={p.veridicality} />
         </div>

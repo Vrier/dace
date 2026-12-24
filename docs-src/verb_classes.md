@@ -11,6 +11,12 @@ established correspondence exists; new numbers are assigned for classes not
 represented in those frameworks.
 Cross-references are to `alternations.md`.
 
+A predicate may belong to more than one class, as in Levin (1993). It is listed
+once among the members of its home class, whose frames its test sentences
+follow, and again under *Also in this class* wherever else it belongs: *wail*
+is a regret verb and also a manner-of-speaking verb. A predicate whose two uses
+take different constructions has two entries instead (*worry*).
+
 ---
 
 ## Part I: Cognitive Predicates
@@ -75,6 +81,8 @@ fathom, figure_out, find, find_out, grasp, identify, ignore, infer, intuit,
 learn, miss, pick_up, piece_together, realize, recognize, register, rumble,
 sink_in, suss_out, take_in, twig, verify, work_out.
 
+**Also in this class:** *spot* (see verbs, §8.1).
+
 *(Corresponds to Levin §87.2 / VerbNet discover-84.)*
 
 Discover verbs describe an achievement event in which a cognitive agent comes to
@@ -127,6 +135,8 @@ fancy, figure, foresee, gather, gauge, generalize, guess, hallucinate, investiga
 judge, make_out, measure, muse, ponder, posit, presuppose, reason, reason_out,
 reckon, recollect, reconsider, rediscover, ruminate, suppose, surmise, suspect,
 theorize, think, trust, visualize.
+
+**Also in this class:** *imagine* (imagine verbs, §1.4).
 
 *(Corresponds to Levin §29.5 / VerbNet conjecture-29.5.)*
 
@@ -379,6 +389,8 @@ sicken, soothe, spellbind, spook, startle, stimulate, stun, stupefy, surprise,
 tantalize, terrify, thrill, tire, torment, torture, traumatize, trouble,
 unnerve, unsettle, upset, vex, wow.
 
+**Also in this class:** *insult* (confess verbs, §4.1.1).
+
 *(Corresponds to Levin §31.1 / VerbNet amuse-31.1.)*
 
 Amuse verbs express a causal relation in which a stimulus (the matrix subject)
@@ -497,6 +509,8 @@ specify, spell_out, spout, state, submit, suggest, summarize, tease, telegraph,
 test, testify, throw_in, tout, tweet, type, uncover, underestimate, underline,
 underscore, update, uphold, utter, venture, verbalize, videotape, voice,
 volunteer, wager, warrant, write.
+
+**Also in this class:** *grumble* (regret verbs, §2.1), *complain* (fear verbs, §2.2).
 
 Three subclasses are listed after the class: confess verbs (§4.1.1), lie verbs
 (§4.1.2) and manner-of-speaking verbs (§4.1.3). Their members are say verbs too.
@@ -652,6 +666,8 @@ snuffle, sob, splutter, sputter, squall, squawk, squeak, squeal, stammer,
 stutter, thunder, trill, trumpet, twitter, warble, wheeze, whimper, whisper,
 whistle, whoop, yammer, yap, yell, yelp, yodel.
 
+**Also in this class:** *wail* (regret verbs, §2.1), *groan* (regret verbs, §2.1), *sigh* (fear verbs, §2.2).
+
 *(Corresponds to Levin §37.3 / VerbNet manner_speaking-37.3, with verbs of
 non-verbal expression that report speech in the same way: chuckle, giggle, sneer,
 snort, sob. Membership was drawn up in December 2026 and is still to be checked
@@ -686,6 +702,8 @@ These verbs do not participate in the following alternations:
 demonstrate, forewarn, get_across, get_through, implore, instruct, persuade,
 pledge, promise, reassure, remind, signal, swear, tell, threaten, tip_off, vow,
 warn.
+
+**Also in this class:** *notify* (confess verbs, §4.1.1).
 
 *(Corresponds to Levin §37.1.1 / VerbNet tell-37.2, advise-37.9.)*
 
@@ -743,6 +761,8 @@ These verbs do not participate in the following alternations:
 **Members of this class:** anticipate, consent, decide, desire, hope, intend,
 plan, prefer, resolve, want, wish.
 
+**Also in this class:** *expect* (conjecture verbs, §1.3).
+
 *(Corresponds to Levin §32.1 / VerbNet want-32.1.)*
 
 Want verbs express the desiderative or volitional attitude of an agent toward a
@@ -785,6 +805,8 @@ These verbs do not participate in the following alternations:
 decree, demand, dictate, direct, enjoin, exhort, force, mandate, negotiate,
 ordain, order, permit, petition, plead, prescribe, propose, recommend, request,
 require, rule, stipulate, urge, vote, will.
+
+**Also in this class:** *implore* (tell verbs, §4.2).
 
 *(Corresponds to Levin §§58–67 / VerbNet order-60.1, ask-58.3, beg-58.2,
 force-59, allow-64, urge-58.1.)*
