@@ -12,6 +12,18 @@
 // stored with each volunteer.
 const CONSENT_VERSION = "draft-3";
 
+// A volunteer's nickname is drawn here and never typed, so that nobody enters a name of
+// their own: two words, about 4,000 pairs. It need not be unique (the code V001 … is).
+const NICK_FIRST = "Amber Azure Bold Brave Breezy Bright Brisk Calm Candid Cheery Clever Copper Coral Cosy Crimson Crisp Curious Dapper Dusky Eager Early Frosty Gentle Golden Hazel Humble Indigo Ivory Jade Jolly Keen Kind Lilac Lively Lucky Mellow Merry Misty Modest Mossy Nimble Olive Patient Pearl Plucky Polite Quick Quiet Russet Rustic Saffron Sandy Scarlet Silver Snowy Spry Steady Sturdy Sunny Tawny Tidy Topaz Velvet Violet Witty Zesty".split(" ");
+const NICK_SECOND = "Badger Bison Bunting Curlew Dormouse Dove Dunlin Egret Falcon Finch Fox Gannet Gecko Godwit Hare Heron Ibis Jackdaw Kestrel Kite Lapwing Lark Lemur Linnet Lynx Magpie Marten Moth Newt Nuthatch Osprey Otter Owl Panda Petrel Pipit Plover Puffin Quail Raven Rook Salmon Seal Shrew Siskin Skylark Sparrow Starling Tern Thrush Toad Vole Wagtail Walrus Warbler Whimbrel Wren Yak Zebra".split(" ");
+function volunteerNickname(not) {
+  for (;;) {
+    const n = crypto.getRandomValues(new Uint32Array(2));
+    const name = NICK_FIRST[n[0] % NICK_FIRST.length] + " " + NICK_SECOND[n[1] % NICK_SECOND.length];
+    if (name !== not) return name;
+  }
+}
+
 function VolunteerFrame({ children }) {
   return (
     <div className="auth-wrap">
@@ -25,18 +37,18 @@ function AboutTakingPart() {
   return (
     <div className="v-about">
       <p>You rate how natural English sentences sound, twenty at a time. A round takes about four minutes. Taking part is voluntary: do one round or many, and stop whenever you like.</p>
-      <p><b>Who runs it.</b> Thomas Stephen of Trinity College Dublin, for research on English verbs and adjectives and for DACE, a free online dictionary of them. Trinity College Dublin is the data controller.</p>
-      <p><b>What is kept, and why.</b> A nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. They are used for this research only, and the legal basis is your consent (GDPR Article 6(1)(a)).</p>
+      <p><b>Who runs it.</b> Thomas Stephen, a linguist at Trinity College Dublin, for research on English verbs and adjectives and for DACE, a free online dictionary of them. He is the data controller.</p>
+      <p><b>What is kept, and why.</b> A made-up nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. They are used for this research only, and the legal basis is your consent (GDPR Article 6(1)(a)).</p>
       <p><b>Who sees it.</b> Only Thomas sees the nickname. Your ratings are published only if you agree to that separately, and then under a code such as V001. The data is stored in Germany, on a server rented from Hetzner Online GmbH. That server also logs the network (IP) address of each request for about five days, to find faults and abuse (<a href="https://compose.tstephen.com/privacy/" target="_blank" rel="noopener">details</a>).</p>
       <p><b>How long.</b> Until you withdraw, and otherwise for as long as DACE is maintained. <i>Withdraw</i> in the menu deletes your account and all your ratings from the site at once, and from its backups within two weeks. Ratings already published stay published.</p>
-      <p><b>Your rights.</b> You can ask for a copy of your data, or to have it corrected, restricted or deleted. Write to <a href="mailto:tom.stephen64@gmail.com">tom.stephen64@gmail.com</a> with the first eight characters of your key, which show which account is yours and do not unlock it. You can also write to Trinity’s Data Protection Officer (<a href="mailto:dataprotection@tcd.ie">dataprotection@tcd.ie</a>) or complain to the Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>).</p>
+      <p><b>Your rights.</b> You can ask for a copy of your data, or to have it corrected, restricted or deleted. Write to <a href="mailto:tom.stephen64@gmail.com">tom.stephen64@gmail.com</a> with the first eight characters of your key, which show which account is yours and do not unlock it. You can also complain to the Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>).</p>
     </div>
   );
 }
 
 function JoinCard({ onJoined, onBack }) {
   const [mode, setMode] = useState(linkCode("v") ? "join" : "key");
-  const [f, setF] = useState({ code: linkCode("v"), nickname: "", variety: "", other: "", linguist: "", adult: false, consent: false, publish: false });
+  const [f, setF] = useState(() => ({ code: linkCode("v"), nickname: volunteerNickname(), variety: "", other: "", linguist: "", adult: false, consent: false, publish: false }));
   const [key, setKey] = useState("");
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -86,9 +98,12 @@ function JoinCard({ onJoined, onBack }) {
                   <input className="auth-input mono" value={f.code} onChange={set("code")} required autoComplete="off" />
                 </label>
               )}
-              <label className="auth-label">A nickname <span className="auth-hint">(not your real name)</span>
-                <input className="auth-input" value={f.nickname} onChange={set("nickname")} required maxLength={30} autoComplete="off" />
-              </label>
+              <div className="auth-label">Your nickname <span className="auth-hint">(made up for you)</span>
+                <div className="nick">
+                  <output className="nick-name" aria-live="polite">{f.nickname}</output>
+                  <button type="button" className="nick-again" onClick={() => setF((o) => ({ ...o, nickname: volunteerNickname(o.nickname) }))}>Another</button>
+                </div>
+              </div>
               <label className="auth-label">Your variety of English
                 <select className="auth-input" value={f.variety} onChange={set("variety")} required>
                   <option value="" disabled>Choose…</option>
