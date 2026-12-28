@@ -298,8 +298,9 @@ Thomas, 28 Dec 2026: paid judges rate every card; others get a lighter login and
 - **Shared anchors** link people who have no other card in common.
 - **The reward is a sentence that gains a clause** at milestones, and a bar for everyone together. Right / wrong marks, other people's ratings and rankings are left out: each would change the ratings.
 - [x] DACE: rounds, plain cards, consolidation, pool, invites by QR code (28 Dec 2026).
-- [ ] COMPOSE: migration 1751700023 and `dace_volunteers.pb.js` are written and tested, and wait outside that repo (Thomas, 28 Dec 2026: DACE only for now). Volunteers can't join until they are in.
-- [ ] Ethics approval, then the consent text (`CONSENT_VERSION` is a draft), then the first volunteer code.
+- [x] COMPOSE: migration 1751700023 and `dace_volunteers.pb.js` (COMPOSE S225, 28 Dec 2026).
+- [x] Ethics approval (Thomas, 28 Dec 2026).
+- [ ] The consent text checked against the approved one (`CONSENT_VERSION` still says draft), then the first volunteer code.
 - [ ] Thomas rates the gold candidates: `data/gold.csv` is empty, so nobody, on the panel or not, is checked on attention yet.
 - [x] The panel sees the plain card too (Thomas, 28 Dec 2026). The models do not yet: with the next prompt.
 - [ ] After LLM run 4: `npm run volunteer-pool` again.

@@ -6,9 +6,11 @@
 // What a volunteer is never shown: whether an answer is "right", anyone else's rating,
 // or a ranking of people. Each would pull later ratings or reward answering fast.
 //
-// The consent text is a DRAFT until the ethics committee has approved it. A change to it
-// needs a new CONSENT_VERSION, which is stored with each volunteer.
-const CONSENT_VERSION = "draft-1";
+// The consent text (AboutTakingPart and the boxes in JoinCard) has to be the one the ethics
+// committee approved: Thomas has approval (28 Dec 2026), and "draft-…" means that this wording
+// has not been checked against it yet. A change to it needs a new CONSENT_VERSION, which is
+// stored with each volunteer.
+const CONSENT_VERSION = "draft-2";
 
 function VolunteerFrame({ children }) {
   return (
@@ -24,7 +26,7 @@ function AboutTakingPart() {
     <div className="v-about">
       <p>You rate how natural English sentences sound, twenty at a time. A round takes about four minutes. Do one or do many, and stop whenever you like.</p>
       <p><b>What it is for.</b> Research on English verbs and adjectives, and DACE, a free online dictionary of them. Thomas Stephen of Trinity College Dublin runs it.</p>
-      <p><b>What is kept.</b> Your nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. Only Thomas sees the nickname, and it is never published.</p>
+      <p><b>What is kept.</b> Your nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. Only Thomas sees the nickname, and it is never published. Like most websites, the server also notes the network (IP) address of each request, to find faults and abuse; that log is deleted after about five days.</p>
       <p><b>Changing your mind.</b> <i>Withdraw</i> in the menu deletes your account and all your ratings from the site at once, and from its backups within two weeks. Results already published stay as they are.</p>
       <p><b>Questions.</b> Write to <a href="mailto:tom.stephen64@gmail.com">tom.stephen64@gmail.com</a>.</p>
     </div>
