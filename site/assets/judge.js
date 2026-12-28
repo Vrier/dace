@@ -498,11 +498,8 @@ function Shared({ progress, people }) {
   if (!progress) return null;
   return /* @__PURE__ */ React.createElement("div", { className: "v-shared" }, /* @__PURE__ */ React.createElement("div", { className: "v-label" }, "Everyone together"), /* @__PURE__ */ React.createElement("div", { className: "prog-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": Math.round(progress.share * 100), "aria-label": "Shared progress" }, /* @__PURE__ */ React.createElement("div", { className: "prog-fill", style: { width: progress.share * 100 + "%" } })), /* @__PURE__ */ React.createElement("div", { className: "v-small" }, progress.got.toLocaleString(), " of the ", progress.wanted.toLocaleString(), " ratings wanted for the first ", progress.cards.toLocaleString(), " sentences", people > 1 ? `, from ${people.toLocaleString()} people` : "", "."));
 }
-function PlainCard({ item, response, onRate }) {
-  return /* @__PURE__ */ React.createElement("div", { className: "card v-card" }, /* @__PURE__ */ React.createElement(CardFace, { item }), /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown: response, onJudge: onRate }), /* @__PURE__ */ React.createElement(CardPair, { fk: item.feature }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta v-cant" + (response === "cant_judge" ? " on" : ""), "aria-pressed": response === "cant_judge", onClick: (e) => {
-    e.currentTarget.blur();
-    onRate("cant_judge");
-  } }, "Can\u2019t judge this one"));
+function PlainCard({ item, response, narrow, onRate }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "desk" }, /* @__PURE__ */ React.createElement(CardFace, { item }), /* @__PURE__ */ React.createElement("div", { className: "rate" }, /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown: response, onJudge: onRate }), /* @__PURE__ */ React.createElement("div", { className: "side" }, /* @__PURE__ */ React.createElement(CantJudge, { on: response === "cant_judge", onJudge: onRate, narrow })), /* @__PURE__ */ React.createElement("div", { className: "told", role: "status" }, response === void 0 ? "" : /* @__PURE__ */ React.createElement(React.Fragment, null, "You ", response === "cant_judge" ? "couldn\u2019t judge this one" : /* @__PURE__ */ React.createElement(React.Fragment, null, "gave this ", /* @__PURE__ */ React.createElement("b", null, response)), ". Choose again to change it."))));
 }
 function Volunteer({ user, onSignOut }) {
   const narrow = useNarrow();
@@ -628,12 +625,12 @@ function Volunteer({ user, onSignOut }) {
     ...view === "home" ? [] : [{ label: "Stop for now", fn: () => setView("home") }],
     ...SYNC.savedKey() ? [{ label: "Your key", fn: () => setView("key") }] : [],
     { label: "About taking part", fn: () => setView("about") },
-    { heading: user.nickname + (user.code ? " \xB7 " + user.code : "") },
+    { heading: user.code ? user.nickname + ", " + user.code : user.nickname },
     { label: "Withdraw\u2026", fn: () => setView("withdraw") },
     { label: "Sign out", fn: leave }
   ];
   if (view === "key") return /* @__PURE__ */ React.createElement(KeyCard, { volunteerKey: SYNC.savedKey(), onDone: () => setView("home") });
-  return /* @__PURE__ */ React.createElement("div", { className: "app v-app" + (narrow ? " narrow" : "") }, /* @__PURE__ */ React.createElement("header", { className: "top" }, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), !narrow && /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "How does it sound?")), view === "round" && /* @__PURE__ */ React.createElement("div", { className: "v-dots", role: "img", "aria-label": `${into} of ${size} in this round` }, Array.from({ length: size }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: i, className: i < into ? "on" : "" })), /* @__PURE__ */ React.createElement("b", null, into, " / ", size)), /* @__PURE__ */ React.createElement("div", { className: "top-actions" }, /* @__PURE__ */ React.createElement(SaveStatus, { st: saveSt }), /* @__PURE__ */ React.createElement(Menu, { label: "Menu", items: menu }))), /* @__PURE__ */ React.createElement("div", { className: "stage" }, /* @__PURE__ */ React.createElement("div", { className: "stage-mid" }, view === "round" && item && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(PlainCard, { key, item, response: judgements[key], onRate: rate }), /* @__PURE__ */ React.createElement("div", { className: "v-nav" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "linkish", disabled: at === 0, onClick: () => setAt(at - 1) }, "\u2190 Change the last one"), at < trail.length - 1 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "linkish", onClick: () => setAt(trail.length - 1) }, "Back to where you were \u2192"))), view === "home" && /* @__PURE__ */ React.createElement("div", { className: "card v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, done ? `Hello again, ${user.nickname}` : `Hello, ${user.nickname}`), done ? /* @__PURE__ */ React.createElement("p", null, "You have rated ", done.toLocaleString(), " sentences in ", rounds === 1 ? "one full round" : `${rounds} full rounds`, into ? `, and are ${into} into the next` : "", ".") : /* @__PURE__ */ React.createElement("ul", { className: "v-how" }, /* @__PURE__ */ React.createElement("li", null, "You\u2019ll see a sentence. Say how natural it sounds to you, from 1 to 7."), /* @__PURE__ */ React.createElement("li", null, "There are no right answers. Go by how you and the people around you speak, not by what you were taught."), /* @__PURE__ */ React.createElement("li", null, "Go with your first reaction. Many of the sentences are odd on purpose.")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary v-go", onClick: start }, into ? `Carry on with round ${rounds + 1}` : `Start round ${rounds + 1}`), /* @__PURE__ */ React.createElement(Story, { rounds }), /* @__PURE__ */ React.createElement(Shared, { progress, people: shared && shared.people })), view === "done" && /* @__PURE__ */ React.createElement("div", { className: "card v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, into === 0 ? `Round ${rounds} done` : "You\u2019ve rated everything there is"), /* @__PURE__ */ React.createElement("p", null, "That makes ", done.toLocaleString(), " sentences. Thank you."), /* @__PURE__ */ React.createElement(Story, { rounds }), /* @__PURE__ */ React.createElement(Shared, { progress, people: shared && shared.people }), /* @__PURE__ */ React.createElement("div", { className: "v-two" }, into === 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary v-go", onClick: start }, "Another round"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta v-go", onClick: () => setView("home") }, "Stop here"))), view === "about" && /* @__PURE__ */ React.createElement("div", { className: "card v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "About taking part"), /* @__PURE__ */ React.createElement(AboutTakingPart, null), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta v-go", onClick: () => setView("home") }, "Back")), view === "withdraw" && /* @__PURE__ */ React.createElement("div", { className: "card v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "Withdraw?"), /* @__PURE__ */ React.createElement("p", null, "This deletes your account and ", done === 1 ? "the one rating" : `all ${done.toLocaleString()} ratings`, " you gave. It can\u2019t be undone."), err && /* @__PURE__ */ React.createElement("div", { className: "auth-err", role: "alert" }, err), /* @__PURE__ */ React.createElement("div", { className: "v-two" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta danger v-go", onClick: withdraw }, "Delete everything"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary v-go", onClick: () => setView("home") }, "Keep taking part"))))));
+  return /* @__PURE__ */ React.createElement("div", { className: "app v-app" + (narrow ? " narrow" : "") }, /* @__PURE__ */ React.createElement("header", { className: "top" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "top-say" }, view === "round" ? /* @__PURE__ */ React.createElement(React.Fragment, null, "Round ", rounds + 1, ", ", /* @__PURE__ */ React.createElement("b", null, into), " of ", size) : "How does it sound?"), /* @__PURE__ */ React.createElement(SaveStatus, { st: saveSt }), /* @__PURE__ */ React.createElement(Menu, { label: "Menu", items: menu }), /* @__PURE__ */ React.createElement("div", { className: "edge" + (view === "round" ? " parts" : ""), role: "img", "aria-label": `${into} of ${size} in this round` }, view === "round" && Array.from({ length: size }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: i, className: i < into ? "on" : "" })))), /* @__PURE__ */ React.createElement("main", { className: "stage" }, view === "round" && item && /* @__PURE__ */ React.createElement(PlainCard, { key, item, response: judgements[key], narrow, onRate: rate }), view === "home" && /* @__PURE__ */ React.createElement("div", { className: "v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, done ? `Hello again, ${user.nickname}` : `Hello, ${user.nickname}`), done ? /* @__PURE__ */ React.createElement("p", null, "You have rated ", done.toLocaleString(), " sentences in ", rounds === 1 ? "one full round" : `${rounds} full rounds`, into ? `, and are ${into} into the next` : "", ".") : /* @__PURE__ */ React.createElement("ul", { className: "v-how" }, /* @__PURE__ */ React.createElement("li", null, "You\u2019ll see a sentence. Say how natural it sounds to you, from 1 to 7."), /* @__PURE__ */ React.createElement("li", null, "There are no right answers. Go by how you and the people around you speak, not by what you were taught."), /* @__PURE__ */ React.createElement("li", null, "Go with your first reaction. Many of the sentences are odd on purpose.")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary v-go", onClick: start }, into ? `Carry on with round ${rounds + 1}` : `Start round ${rounds + 1}`), /* @__PURE__ */ React.createElement(Story, { rounds }), /* @__PURE__ */ React.createElement(Shared, { progress, people: shared && shared.people })), view === "done" && /* @__PURE__ */ React.createElement("div", { className: "v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, into === 0 ? `Round ${rounds} done` : "You\u2019ve rated everything there is"), /* @__PURE__ */ React.createElement("p", null, "That makes ", done.toLocaleString(), " sentences. Thank you."), /* @__PURE__ */ React.createElement(Story, { rounds }), /* @__PURE__ */ React.createElement(Shared, { progress, people: shared && shared.people }), /* @__PURE__ */ React.createElement("div", { className: "v-two" }, into === 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary v-go", onClick: start }, "Another round"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta v-go", onClick: () => setView("home") }, "Stop here"))), view === "about" && /* @__PURE__ */ React.createElement("div", { className: "v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "About taking part"), /* @__PURE__ */ React.createElement(AboutTakingPart, null), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta v-go", onClick: () => setView("home") }, "Back")), view === "withdraw" && /* @__PURE__ */ React.createElement("div", { className: "v-panel" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "Withdraw?"), /* @__PURE__ */ React.createElement("p", null, "This deletes your account and ", done === 1 ? "the one rating" : `all ${done.toLocaleString()} ratings`, " you gave. It can\u2019t be undone."), err && /* @__PURE__ */ React.createElement("div", { className: "auth-err", role: "alert" }, err), /* @__PURE__ */ React.createElement("div", { className: "v-two" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta danger v-go", onClick: withdraw }, "Delete everything"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary v-go", onClick: () => setView("home") }, "Keep taking part")))), view === "round" && item && /* @__PURE__ */ React.createElement("nav", { className: "way", "aria-label": "Move through the round" }, /* @__PURE__ */ React.createElement("button", { type: "button", disabled: at === 0, onClick: () => setAt(at - 1) }, !narrow && /* @__PURE__ */ React.createElement("kbd", null, "\u2190"), "Change the last one"), at < trail.length - 1 && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setAt(trail.length - 1) }, "Back to where you were")));
 }
 function VolunteersTable({ list, dl }) {
   const total = list.reduce((s, v) => s + v.cells, 0);
@@ -853,7 +850,7 @@ function Menu({ label, primary, items }) {
     document.addEventListener("mousedown", h);
     return () => document.removeEventListener("mousedown", h);
   }, []);
-  return /* @__PURE__ */ React.createElement("div", { className: "menu", ref }, /* @__PURE__ */ React.createElement("button", { className: "ta" + (primary ? " primary" : ""), onClick: () => setOpen((o) => !o) }, label, " \u25BE"), open && /* @__PURE__ */ React.createElement("div", { className: "menu-pop" }, items.map((it, i) => it.heading ? /* @__PURE__ */ React.createElement("div", { key: i, className: "menu-heading" }, it.heading) : /* @__PURE__ */ React.createElement("button", { key: i, className: "menu-item", onClick: () => {
+  return /* @__PURE__ */ React.createElement("div", { className: "menu", ref }, /* @__PURE__ */ React.createElement("button", { className: "ta" + (primary ? " primary" : ""), onClick: () => setOpen((o) => !o), "aria-expanded": open }, label), open && /* @__PURE__ */ React.createElement("div", { className: "menu-pop" }, items.map((it, i) => it.heading ? /* @__PURE__ */ React.createElement("div", { key: i, className: "menu-heading" }, it.heading) : /* @__PURE__ */ React.createElement("button", { key: i, className: "menu-item", onClick: () => {
     it.fn();
     setOpen(false);
   } }, it.label))));
@@ -861,21 +858,18 @@ function Menu({ label, primary, items }) {
 function CardFace({ item }) {
   const fk = item.feature, type = window.daceQuestionType(fk);
   let html = window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
-  if (window.DACE_TWO_SENTENCES.has(type)) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "compared with", meaning: "can it mean", infer: "is this then true" }[type]}</div><div class="test-line">`);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "card-q", dangerouslySetInnerHTML: { __html: window.dacePlainQuestion(fk, item.display) } }), /* @__PURE__ */ React.createElement("div", { className: "ts" }, /* @__PURE__ */ React.createElement("div", { className: "ts-sentence", dangerouslySetInnerHTML: { __html: html } }), item.p.gloss && /* @__PURE__ */ React.createElement("div", { className: "ts-def" }, /* @__PURE__ */ React.createElement("b", null, item.display), " here: ", item.p.gloss)));
+  const two = window.DACE_TWO_SENTENCES.has(type);
+  if (two) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?" }[type]}</div><div class="test-line">`);
+  const q = window.dacePlainQuestion(fk, item.display).replace(/[^.?]*\?/, (m) => "<strong>" + m + "</strong>");
+  return /* @__PURE__ */ React.createElement("div", { className: "face" }, /* @__PURE__ */ React.createElement("div", { className: "face-q" }, /* @__PURE__ */ React.createElement("div", { dangerouslySetInnerHTML: { __html: q } })), /* @__PURE__ */ React.createElement("div", { className: "said" + (two ? " two" : "") }, /* @__PURE__ */ React.createElement("div", { dangerouslySetInnerHTML: { __html: html } }), item.p.gloss && /* @__PURE__ */ React.createElement("div", { className: "said-gloss" }, /* @__PURE__ */ React.createElement("b", null, item.display), " here: ", item.p.gloss)));
 }
-function CardPair({ fk }) {
-  const pair = window.dacePlainPair(fk);
-  return pair && /* @__PURE__ */ React.createElement("div", { className: "v-pair" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("i", null, "near 7"), " ", pair.good), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("i", null, "near 1"), " ", pair.bad));
-}
-const splitNoms = (s) => (s || "").split(/\s*[,;]\s*/).filter(Boolean);
-const buttonsFor = (fk) => window.daceCardButtons(fk);
 function Scale({ fk, shown, onJudge }) {
-  const s = window.daceCardScale(fk);
-  return /* @__PURE__ */ React.createElement("div", { className: "scale", role: "group", "aria-label": `Rating from 1, ${s.lo}, to 7, ${s.hi}` }, /* @__PURE__ */ React.createElement("div", { className: "scale-ends" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "1"), " ", s.lo), /* @__PURE__ */ React.createElement("span", null, s.hi, " ", /* @__PURE__ */ React.createElement("b", null, "7"))), /* @__PURE__ */ React.createElement("div", { className: "scale-row" }, ["1", "2", "3", "4", "5", "6", "7"].map((r) => /* @__PURE__ */ React.createElement(
+  const s = window.daceCardScale(fk), pair = window.dacePlainPair(fk);
+  return /* @__PURE__ */ React.createElement("div", { className: "scale", role: "group", "aria-label": `Rating from 1, ${s.lo}, to 7, ${s.hi}` }, /* @__PURE__ */ React.createElement("div", { className: "ends" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, "1"), " ", s.lo, pair && /* @__PURE__ */ React.createElement("span", { className: "eg" }, /* @__PURE__ */ React.createElement("i", null, "near 1"), " ", pair.bad)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, "7"), " ", s.hi, pair && /* @__PURE__ */ React.createElement("span", { className: "eg" }, /* @__PURE__ */ React.createElement("i", null, "near 7"), " ", pair.good))), /* @__PURE__ */ React.createElement("div", { className: "ruler" }, ["1", "2", "3", "4", "5", "6", "7"].map((r) => /* @__PURE__ */ React.createElement(
     "button",
     {
       key: r,
+      type: "button",
       className: "sb" + (shown === r ? " on" : ""),
       "aria-pressed": shown === r,
       onClick: (e) => {
@@ -886,49 +880,66 @@ function Scale({ fk, shown, onJudge }) {
     r
   ))));
 }
-function Card({ item, response, flagged, reading, gate, note, repeat, sentence, nominal, onJudge, onFlag, onReading, onNote, onSentence, onNominal, onNext }) {
-  const isNom = !window.daceIsRated(item.feature);
-  const buttons = buttonsFor(item.feature);
+const buttonsFor = (fk) => window.daceCardButtons(fk);
+function CantJudge({ on, onJudge, narrow }) {
+  return /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      type: "button",
+      className: "cant" + (on ? " on" : ""),
+      "aria-pressed": on,
+      title: "There is no reading to rate",
+      onClick: (e) => {
+        e.currentTarget.blur();
+        onJudge("cant_judge");
+      }
+    },
+    "Can\u2019t judge",
+    !narrow && /* @__PURE__ */ React.createElement("kbd", null, "9")
+  );
+}
+function Mark({ on, cls, label, k, title, onClick, narrow }) {
+  return /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      type: "button",
+      className: "mark" + (cls ? " " + cls : "") + (on ? " on" : ""),
+      "aria-pressed": on,
+      title,
+      onClick: (e) => {
+        e.currentTarget.blur();
+        onClick();
+      }
+    },
+    /* @__PURE__ */ React.createElement("span", { className: "box", "aria-hidden": "true" }),
+    label,
+    !narrow && /* @__PURE__ */ React.createElement("kbd", null, k)
+  );
+}
+function Card({ item, response, flagged, reading, gate, note, repeat, sentence, narrow, onJudge, onFlag, onReading, onNote, onSentence }) {
   const shown = repeat ? void 0 : response;
   const defaultEx = useMemo(() => {
     const baked = window.DACE_BAKED_ANNOTATIONS && window.DACE_BAKED_ANNOTATIONS.sentences && window.DACE_BAKED_ANNOTATIONS.sentences[item.verb];
     return window.dacePlainSentence(baked || (window.daceDefaultExample ? window.daceDefaultExample(item.verb, item.display, item.levin) : ""));
   }, [item.verb]);
   const [sentVal, setSentVal] = useState(sentence || "");
-  const [noms, setNoms] = useState(() => splitNoms(nominal).concat(splitNoms(nominal).length ? [] : [""]));
   const [noteVal, setNoteVal] = useState(note || "");
-  const nomRefs = useRef([]);
+  const [writing, setWriting] = useState(false);
+  const box = useRef(null);
   useEffect(() => {
     setSentVal(sentence || "");
-    const n = splitNoms(nominal);
-    setNoms(n.length ? n : [""]);
   }, [item.verb]);
-  const prevShown = useRef({ verb: item.verb, shown });
-  useEffect(() => {
-    const prev = prevShown.current;
-    prevShown.current = { verb: item.verb, shown };
-    if (!isNom || repeat || shown !== "acceptable" || prev.verb !== item.verb || prev.shown === "acceptable") return;
-    const i = noms.findIndex((x) => !x.trim());
-    const el = nomRefs.current[i === -1 ? noms.length - 1 : i];
-    if (el) el.focus();
-  }, [isNom, repeat, shown, item.verb]);
-  const saveNoms = (list) => {
-    const v = list.map((x) => x.trim()).filter(Boolean).join(", ");
-    if (v !== (nominal || "")) onNominal(item.verb, v);
-  };
   useEffect(() => {
     setNoteVal(note || "");
+    setWriting(false);
   }, [item.verb, item.feature]);
-  return /* @__PURE__ */ React.createElement("div", { className: "card" }, /* @__PURE__ */ React.createElement(CardFace, { item }), gate !== "ask" && /* @__PURE__ */ React.createElement("div", { className: "card-gate" }, gate === "wait" ? "This one goes with a sentence you haven't rated yet. It will come round again once you have." : `You rated the sentence this one goes with below ${window.DACE_GATE_MIN}, so there is nothing to ask here. You can move on.`), !isNom && /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown, onJudge }), /* @__PURE__ */ React.createElement(CardPair, { fk: item.feature }), /* @__PURE__ */ React.createElement("div", { className: "judge-btns" }, Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => /* @__PURE__ */ React.createElement("button", { key: r, className: "jb " + o.cls + (shown === r ? " on" : ""), "aria-pressed": shown === r, onClick: (e) => {
-    e.currentTarget.blur();
-    onJudge(r);
-  } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, o.key), " ", o.label), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, o.sub))), !isNom && !repeat && /* @__PURE__ */ React.createElement("button", { className: "jb vread" + (reading ? " on" : ""), "aria-pressed": !!reading, onClick: (e) => {
-    e.currentTarget.blur();
-    onReading();
-  } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, "R"), " ", /* @__PURE__ */ React.createElement("i", { className: "tick" }, reading ? "\u2611" : "\u2610"), " Better on another reading"), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, "tick it, then rate the reading asked about")), /* @__PURE__ */ React.createElement("button", { className: "jb vflag" + (flagged ? " on" : ""), "aria-pressed": !!flagged, onClick: (e) => {
-    e.currentTarget.blur();
-    onFlag();
-  } }, /* @__PURE__ */ React.createElement("span", { className: "jb-l" }, /* @__PURE__ */ React.createElement("kbd", null, "F"), " ", flagged ? "\u2691 Flagged" : "Flag"), /* @__PURE__ */ React.createElement("span", { className: "jb-s" }, "review later"))), shown !== void 0 && /* @__PURE__ */ React.createElement("div", { className: "card-current" }, "Recorded: ", /* @__PURE__ */ React.createElement("b", null, isNom || shown === "cant_judge" ? buttons[shown].label.toLowerCase() : `${shown} of 7`), reading ? " \xB7 better on another reading" : "", flagged ? " \xB7 \u2691 flagged" : "", ". Press a key or button to change it."), flagged && /* @__PURE__ */ React.createElement("label", { className: "anno-field card-note" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "Note on this cell ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "(why you flagged it; optional)")), /* @__PURE__ */ React.createElement(
+  useEffect(() => {
+    if (writing && box.current) {
+      box.current.focus();
+      box.current.scrollIntoView({ block: "nearest" });
+    }
+  }, [writing]);
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "desk" }, /* @__PURE__ */ React.createElement(CardFace, { key: item.verb + "|" + item.feature + (repeat ? "|again" : ""), item }), /* @__PURE__ */ React.createElement("div", { className: "rate" }, gate !== "ask" && /* @__PURE__ */ React.createElement("div", { className: "gate" }, gate === "wait" ? "This one goes with a sentence you haven\u2019t rated yet. It will come round again once you have." : `You rated the sentence this one goes with below ${window.DACE_GATE_MIN}, so there is nothing to ask here. You can move on.`), /* @__PURE__ */ React.createElement(Scale, { fk: item.feature, shown, onJudge }), /* @__PURE__ */ React.createElement("div", { className: "side" }, /* @__PURE__ */ React.createElement(CantJudge, { on: shown === "cant_judge", onJudge, narrow }), !repeat && /* @__PURE__ */ React.createElement(Mark, { on: !!reading, label: "Better on another reading", k: "R", title: "Tick it, then rate the reading asked about", onClick: onReading, narrow }), /* @__PURE__ */ React.createElement(Mark, { on: !!flagged, cls: "flag", label: "Flag", k: "F", title: "Mark this card to come back to", onClick: onFlag, narrow }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "mark write", "aria-expanded": writing, onClick: () => setWriting(!writing) }, sentence ? "Your example" : "Add an example")), /* @__PURE__ */ React.createElement("div", { className: "told", role: "status" }, shown !== void 0 ? /* @__PURE__ */ React.createElement(React.Fragment, null, "You ", shown === "cant_judge" ? "couldn\u2019t judge this one" : /* @__PURE__ */ React.createElement(React.Fragment, null, "gave this ", /* @__PURE__ */ React.createElement("b", null, shown)), ". Choose again to change it.") : reading ? "Now rate the reading asked about." : ""))), (flagged || writing) && /* @__PURE__ */ React.createElement("div", { className: "write-in" }, flagged && /* @__PURE__ */ React.createElement("label", { className: "anno-field" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "Why did you flag it? ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "Optional")), /* @__PURE__ */ React.createElement(
     "input",
     {
       className: "anno-input",
@@ -940,49 +951,25 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
         if ((noteVal || "").trim() !== (note || "")) onNote(item, noteVal);
       }
     }
-  )), isNom ? !repeat && shown === "acceptable" && /* @__PURE__ */ React.createElement("div", { className: "card-anno nom-anno" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "Which noun(s)? ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "one per box; Enter moves on, Esc leaves the box")), noms.map((v, i) => /* @__PURE__ */ React.createElement(
-    "input",
-    {
-      key: i,
-      ref: (el) => {
-        nomRefs.current[i] = el;
-      },
-      className: "anno-input",
-      type: "text",
-      value: v,
-      maxLength: 60,
-      placeholder: i === 0 ? "the noun, e.g. for hope: hope" : "another form",
-      onChange: (e) => setNoms(noms.map((x, k) => k === i ? e.target.value : x)),
-      onBlur: () => saveNoms(noms),
-      onKeyDown: (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          saveNoms(noms);
-          onNext();
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          e.currentTarget.blur();
-        }
-      }
-    }
-  )), /* @__PURE__ */ React.createElement("div", { className: "nom-actions" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta", onClick: () => setNoms([...noms, ""]) }, "+ another form"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta primary", onClick: () => {
-    saveNoms(noms);
-    onNext();
-  } }, "Next \u203A"))) : /* @__PURE__ */ React.createElement("div", { className: "card-anno" }, /* @__PURE__ */ React.createElement("label", { className: "anno-field" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "Example sentence for ", /* @__PURE__ */ React.createElement("i", null, item.display), " ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "(your own; optional)")), /* @__PURE__ */ React.createElement(
+  )), writing && /* @__PURE__ */ React.createElement("label", { className: "anno-field" }, /* @__PURE__ */ React.createElement("span", { className: "anno-label" }, "A sentence of your own with ", /* @__PURE__ */ React.createElement("i", null, item.display), " ", /* @__PURE__ */ React.createElement("span", { className: "anno-hint" }, "Saved when you leave the box")), /* @__PURE__ */ React.createElement(
     "textarea",
     {
+      ref: box,
       className: "anno-input",
       rows: 2,
       value: sentVal,
       placeholder: defaultEx,
       onChange: (e) => setSentVal(e.target.value),
+      onKeyDown: (e) => {
+        if (e.key === "Escape") e.currentTarget.blur();
+      },
       onBlur: () => onSentence(item.verb, sentVal)
     }
   ))));
 }
 function Overview({ judgements, flags, onJump, onClose }) {
   const judged = FEATURES.filter((fk) => !window.DACE_UNJUDGED.includes(fk) && !window.DACE_MODELS_ONLY.includes(fk));
-  return /* @__PURE__ */ React.createElement("div", { className: "ov-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "ov", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "ov-head" }, /* @__PURE__ */ React.createElement("span", null, "Coverage map \u2014 ", Object.keys(judgements).length.toLocaleString(), " / ", TOTAL.toLocaleString(), " judged \xB7 ", Object.keys(flags).length, " flagged"), /* @__PURE__ */ React.createElement("button", { className: "ov-close", onClick: onClose }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "ov-legend" }, /* @__PURE__ */ React.createElement("span", { className: "ov-ramp" }, "1 ", ["1", "2", "3", "4", "5", "6", "7"].map((r) => /* @__PURE__ */ React.createElement("i", { key: r, className: "sw r" + r })), " 7"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v1" }), " yes"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v0" }), " no"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vcj" }), " can't judge"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vu" }), " unjudged"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vna" }), " n/a"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw flag" }), " flagged \u2691")), /* @__PURE__ */ React.createElement("div", { className: "ov-grid-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "ov-grid" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "ov-corner" }), judged.map((fk) => /* @__PURE__ */ React.createElement("th", { key: fk, className: "ov-fh", title: DACE_FEATURES[fk]?.label }, fk.replace(/^comp_/, "").replace("harm_deon_", "h_").replace("harm_", "h_").slice(0, 7))))), /* @__PURE__ */ React.createElement("tbody", null, PREDS.map((p, pi) => /* @__PURE__ */ React.createElement("tr", { key: p.verb }, /* @__PURE__ */ React.createElement("td", { className: "ov-vh" }, p.display), judged.map((fk) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "ov-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "ov", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "ov-head" }, /* @__PURE__ */ React.createElement("span", null, "Coverage map: ", Object.keys(judgements).length.toLocaleString(), " / ", TOTAL.toLocaleString(), " rated, ", Object.keys(flags).length, " flagged"), /* @__PURE__ */ React.createElement("button", { className: "ov-close", onClick: onClose }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "ov-legend" }, /* @__PURE__ */ React.createElement("span", { className: "ov-ramp" }, "1 ", ["1", "2", "3", "4", "5", "6", "7"].map((r) => /* @__PURE__ */ React.createElement("i", { key: r, className: "sw r" + r })), " 7"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v1" }), " yes"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw v0" }), " no"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vcj" }), " can't judge"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vu" }), " unjudged"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw vna" }), " n/a"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "sw flag" }), " flagged \u2691")), /* @__PURE__ */ React.createElement("div", { className: "ov-grid-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "ov-grid" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "ov-corner" }), judged.map((fk) => /* @__PURE__ */ React.createElement("th", { key: fk, className: "ov-fh", title: DACE_FEATURES[fk]?.label }, fk.replace(/^comp_/, "").replace("harm_deon_", "h_").replace("harm_", "h_").slice(0, 7))))), /* @__PURE__ */ React.createElement("tbody", null, PREDS.map((p, pi) => /* @__PURE__ */ React.createElement("tr", { key: p.verb }, /* @__PURE__ */ React.createElement("td", { className: "ov-vh" }, p.display), judged.map((fk) => {
     const j = judgements[jkey(p.verb, fk)];
     const fl = flags[jkey(p.verb, fk)];
     if (window.daceInapplicable(p.verb, fk)) return /* @__PURE__ */ React.createElement("td", { key: fk, className: "ov-c vna", title: "not applicable" });
@@ -1017,7 +1004,7 @@ function AuthCard({ onAuthed, onVolunteer }) {
     setMode(m);
     setErr(null);
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judgement Tool")), /* @__PURE__ */ React.createElement("div", { className: "auth-card" }, /* @__PURE__ */ React.createElement("div", { className: "auth-tabs" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "auth-tab" + (mode === "login" ? " on" : ""), onClick: () => switchTo("login") }, "Log in"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "auth-tab" + (mode === "register" ? " on" : ""), onClick: () => switchTo("register") }, "Register")), /* @__PURE__ */ React.createElement("form", { onSubmit: submit }, /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Email", /* @__PURE__ */ React.createElement("input", { className: "auth-input", type: "email", value: email, onChange: (e) => setEmail(e.target.value), required: true, autoFocus: true, autoComplete: "username" })), /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Password ", mode === "register" && /* @__PURE__ */ React.createElement("span", { className: "auth-hint" }, "(at least 10 characters)"), /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judge")), /* @__PURE__ */ React.createElement("div", { className: "auth-card" }, /* @__PURE__ */ React.createElement("div", { className: "auth-tabs" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "auth-tab" + (mode === "login" ? " on" : ""), onClick: () => switchTo("login") }, "Log in"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "auth-tab" + (mode === "register" ? " on" : ""), onClick: () => switchTo("register") }, "Register")), /* @__PURE__ */ React.createElement("form", { onSubmit: submit }, /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Email", /* @__PURE__ */ React.createElement("input", { className: "auth-input", type: "email", value: email, onChange: (e) => setEmail(e.target.value), required: true, autoFocus: true, autoComplete: "username" })), /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Password ", mode === "register" && /* @__PURE__ */ React.createElement("span", { className: "auth-hint" }, "(at least 10 characters)"), /* @__PURE__ */ React.createElement(
     "input",
     {
       className: "auth-input",
@@ -1034,10 +1021,10 @@ function linkCode(kind) {
   return (new URLSearchParams(window.location.search).get(kind) || "").trim();
 }
 function NotJudge({ user, onSignOut }) {
-  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judgement Tool")), /* @__PURE__ */ React.createElement("div", { className: "auth-card" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "This account isn't a judge yet"), /* @__PURE__ */ React.createElement("div", { className: "auth-note" }, "You're signed in as ", /* @__PURE__ */ React.createElement("b", null, user.email), ", but judging needs a judge account. Register with a judge code, or ask Thomas to mark this account as a judge."), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta auth-submit", onClick: onSignOut }, "Sign out")));
+  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judge")), /* @__PURE__ */ React.createElement("div", { className: "auth-card" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "This account isn't a judge yet"), /* @__PURE__ */ React.createElement("div", { className: "auth-note" }, "You're signed in as ", /* @__PURE__ */ React.createElement("b", null, user.email), ", but judging needs a judge account. Register with a judge code, or ask Thomas to mark this account as a judge."), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta auth-submit", onClick: onSignOut }, "Sign out")));
 }
 function Loading({ text }) {
-  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judgement Tool")), /* @__PURE__ */ React.createElement("div", { className: "auth-loading" }, text));
+  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judge")), /* @__PURE__ */ React.createElement("div", { className: "auth-loading" }, text));
 }
 function JudgesPanel({ onClose }) {
   const [list, setList] = useState(null);
@@ -1076,11 +1063,11 @@ function ProfileCard({ user, onSaved, onCancel }) {
       setBusy(false);
     }
   }
-  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judgement Tool")), /* @__PURE__ */ React.createElement("div", { className: "auth-card" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "About you as a judge"), /* @__PURE__ */ React.createElement("div", { className: "auth-note" }, "Three questions, asked once. They are stored with your judge code (", user.code || "assigned with your first judgement", "), never with your email, and help make sense of differences between judges."), /* @__PURE__ */ React.createElement("form", { onSubmit: submit }, /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Your variety of English", /* @__PURE__ */ React.createElement("select", { className: "auth-input", value: variety, onChange: (e) => setVariety(e.target.value), required: true }, /* @__PURE__ */ React.createElement("option", { value: "", disabled: true }, "Choose\u2026"), VARIETIES.map((x) => /* @__PURE__ */ React.createElement("option", { key: x, value: x }, x)), /* @__PURE__ */ React.createElement("option", { value: "other" }, "Other\u2026"))), variety === "other" && /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Which?", /* @__PURE__ */ React.createElement("input", { className: "auth-input", value: other, onChange: (e) => setOther(e.target.value), required: true, maxLength: 80 })), /* @__PURE__ */ React.createElement("fieldset", { className: "auth-label prof-radio" }, /* @__PURE__ */ React.createElement("legend", null, "Are you a linguist (studying or working in linguistics)?"), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "radio", name: "ling", checked: linguist === "yes", onChange: () => setLinguist("yes"), required: true }), " Yes"), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "radio", name: "ling", checked: linguist === "no", onChange: () => setLinguist("no") }), " No")), /* @__PURE__ */ React.createElement("label", { className: "prof-check" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: consent, onChange: (e) => setConsent(e.target.checked) }), /* @__PURE__ */ React.createElement("span", null, "My judgements may be published in a pseudonymised dataset (judge code only). Optional; DACE itself only publishes the consolidated values.")), err && /* @__PURE__ */ React.createElement("div", { className: "auth-err", role: "alert" }, err), /* @__PURE__ */ React.createElement("button", { className: "ta primary auth-submit", disabled: busy || !v || !linguist }, busy ? "\u2026" : "Save"), onCancel && /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta auth-submit", onClick: onCancel }, "Cancel"))));
+  return /* @__PURE__ */ React.createElement("div", { className: "auth-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "auth-brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judge")), /* @__PURE__ */ React.createElement("div", { className: "auth-card" }, /* @__PURE__ */ React.createElement("div", { className: "auth-title" }, "About you as a judge"), /* @__PURE__ */ React.createElement("div", { className: "auth-note" }, "Three questions, asked once. They are stored with your judge code (", user.code || "assigned with your first judgement", "), never with your email, and help make sense of differences between judges."), /* @__PURE__ */ React.createElement("form", { onSubmit: submit }, /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Your variety of English", /* @__PURE__ */ React.createElement("select", { className: "auth-input", value: variety, onChange: (e) => setVariety(e.target.value), required: true }, /* @__PURE__ */ React.createElement("option", { value: "", disabled: true }, "Choose\u2026"), VARIETIES.map((x) => /* @__PURE__ */ React.createElement("option", { key: x, value: x }, x)), /* @__PURE__ */ React.createElement("option", { value: "other" }, "Other\u2026"))), variety === "other" && /* @__PURE__ */ React.createElement("label", { className: "auth-label" }, "Which?", /* @__PURE__ */ React.createElement("input", { className: "auth-input", value: other, onChange: (e) => setOther(e.target.value), required: true, maxLength: 80 })), /* @__PURE__ */ React.createElement("fieldset", { className: "auth-label prof-radio" }, /* @__PURE__ */ React.createElement("legend", null, "Are you a linguist (studying or working in linguistics)?"), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "radio", name: "ling", checked: linguist === "yes", onChange: () => setLinguist("yes"), required: true }), " Yes"), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "radio", name: "ling", checked: linguist === "no", onChange: () => setLinguist("no") }), " No")), /* @__PURE__ */ React.createElement("label", { className: "prof-check" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: consent, onChange: (e) => setConsent(e.target.checked) }), /* @__PURE__ */ React.createElement("span", null, "My judgements may be published in a pseudonymised dataset (judge code only). Optional; DACE itself only publishes the consolidated values.")), err && /* @__PURE__ */ React.createElement("div", { className: "auth-err", role: "alert" }, err), /* @__PURE__ */ React.createElement("button", { className: "ta primary auth-submit", disabled: busy || !v || !linguist }, busy ? "\u2026" : "Save"), onCancel && /* @__PURE__ */ React.createElement("button", { type: "button", className: "ta auth-submit", onClick: onCancel }, "Cancel"))));
 }
 function SaveStatus({ st }) {
-  if (st.rejected) return /* @__PURE__ */ React.createElement("span", { className: "save-st err", title: "The server refused some judgements as invalid \u2014 see the browser console" }, /* @__PURE__ */ React.createElement("span", { className: "save-dot" }), "\u26A0 ", st.rejected, " refused");
-  if (st.failed) return /* @__PURE__ */ React.createElement("span", { className: "save-st err", title: "Will keep retrying" }, /* @__PURE__ */ React.createElement("span", { className: "save-dot" }), "\u26A0 ", st.pending, " unsaved \u2014 retrying");
+  if (st.rejected) return /* @__PURE__ */ React.createElement("span", { className: "save-st err", title: "The server refused some judgements as invalid \u2014 see the browser console" }, /* @__PURE__ */ React.createElement("span", { className: "save-dot" }), st.rejected, " refused");
+  if (st.failed) return /* @__PURE__ */ React.createElement("span", { className: "save-st err", title: "Will keep retrying" }, /* @__PURE__ */ React.createElement("span", { className: "save-dot" }), st.pending, " unsaved, trying again");
   if (st.pending) return /* @__PURE__ */ React.createElement("span", { className: "save-st busy" }, /* @__PURE__ */ React.createElement("span", { className: "save-dot" }), "saving\u2026");
   return /* @__PURE__ */ React.createElement("span", { className: "save-st ok" }, /* @__PURE__ */ React.createElement("span", { className: "save-dot" }), "saved");
 }
@@ -1121,7 +1108,8 @@ function Judge({ user, onSignOut, onProfile }) {
   const judgedCount = Object.keys(judgements).length;
   const skipped = useMemo(() => GATED.filter((it) => judgements[jkey(it.verb, it.feature)] === void 0 && gateOf(it.verb, it.feature, judgements) === "out").length, [judgements]);
   const remaining = TOTAL - judgedCount - skipped;
-  const pct = Math.round(judgedCount / (TOTAL - skipped) * 100);
+  const goal = Math.min((Math.floor(judgedCount / 100) + 1) * 100, TOTAL - skipped);
+  const intoHundred = remaining ? judgedCount % 100 / (goal - Math.floor(judgedCount / 100) * 100) : 1;
   const nextUnjudgedFrom = useCallback((from, j) => {
     for (let k = 1; k < ORDER.length; k++) {
       const n = (from + k) % ORDER.length, it = QUEUE[ORDER[n]];
@@ -1163,11 +1151,7 @@ function Judge({ user, onSignOut, onProfile }) {
       setRepeatItem(null);
       return;
     }
-    if (item.feature === "derived_nominal" && resp === "unacceptable" && (SYNC.get(item.verb) || {}).nominal) {
-      SYNC.record({ verb: item.verb, kind: "nominal", response: "" });
-    }
     refreshState();
-    if (item.feature === "derived_nominal" && resp === "acceptable") return;
     advance(key);
   }, [item, repeatItem, refreshState, advance]);
   const flag = useCallback(() => {
@@ -1201,12 +1185,6 @@ function Judge({ user, onSignOut, onProfile }) {
     SYNC.record({ verb, kind: "sentence", response: v });
     refreshState();
   }, [sentences, refreshState]);
-  const setNominal = useCallback((verb, val) => {
-    const v = (val || "").trim();
-    if (v === (nominals[verb] || "")) return;
-    SYNC.record({ verb, kind: "nominal", response: v });
-    refreshState();
-  }, [nominals, refreshState]);
   useEffect(() => {
     function onKey(e) {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
@@ -1233,44 +1211,44 @@ function Judge({ user, onSignOut, onProfile }) {
   const exportItems = [
     { label: "My judgements (.csv)", fn: () => exportOwnCSV(user.code) },
     { label: "My example sentences (.json)", fn: () => exportOwnAnnotations("sentences", sentences) },
-    { label: "My derived nominals (.json)", fn: () => exportOwnAnnotations("nominals", nominals) }
+    ...Object.keys(nominals).length ? [{ label: "My derived nominals (.json)", fn: () => exportOwnAnnotations("nominals", nominals) }] : []
+    // from before Dec 2026
   ];
   const orderItems = [
-    { label: (orderMode === "random" ? "\u25CF " : "\u25CB ") + "Random (your own shuffle)", fn: () => switchOrder("random") },
-    { label: (orderMode === "csv" ? "\u25CF " : "\u25CB ") + "In order (as in predicates.csv)", fn: () => switchOrder("csv") }
+    { label: (orderMode === "random" ? "\u25CF " : "\u25CB ") + "Random, in your own shuffle", fn: () => switchOrder("random") },
+    { label: (orderMode === "csv" ? "\u25CF " : "\u25CB ") + "Verb by verb", fn: () => switchOrder("csv") }
   ];
   const menuItems = [
+    { label: "Next unrated card", fn: nextUnjudged },
     { label: "Coverage map", fn: () => setShowOverview(true) },
-    { heading: "Queue order" },
-    ...orderItems,
     ...user.admin ? [{ label: "Judges", fn: () => setShowJudges(true) }] : [],
+    { heading: "Order of the cards" },
+    ...orderItems,
     { heading: "Export" },
     ...exportItems,
-    { heading: user.email + (user.code ? " \xB7 " + user.code : "") },
+    { heading: user.code ? user.email + ", " + user.code : user.email },
     { label: "Your profile", fn: onProfile },
     { label: "Sign out", fn: signOut }
   ];
-  return /* @__PURE__ */ React.createElement("div", { className: "app" + (narrow ? " narrow" : "") }, /* @__PURE__ */ React.createElement("header", { className: "top" }, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), !narrow && /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Judgement Tool")), /* @__PURE__ */ React.createElement("div", { className: "prog" }, /* @__PURE__ */ React.createElement("div", { className: "prog-bar" }, /* @__PURE__ */ React.createElement("div", { className: "prog-fill", style: { width: pct + "%" } })), /* @__PURE__ */ React.createElement("span", { className: "prog-label" }, narrow ? /* @__PURE__ */ React.createElement(React.Fragment, null, judgedCount.toLocaleString(), " \xB7 ", /* @__PURE__ */ React.createElement("b", null, remaining.toLocaleString()), " left") : /* @__PURE__ */ React.createElement(React.Fragment, null, judgedCount.toLocaleString(), " judged \xB7 ", remaining.toLocaleString(), " remaining (", pct, "%)"))), /* @__PURE__ */ React.createElement("div", { className: "top-actions" }, /* @__PURE__ */ React.createElement(SaveStatus, { st: saveSt }), narrow ? /* @__PURE__ */ React.createElement(Menu, { label: "Menu", items: menuItems }) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => setShowOverview(true) }, "Coverage map"), /* @__PURE__ */ React.createElement(Menu, { label: orderMode === "random" ? "Random order" : "CSV order", items: orderItems }), /* @__PURE__ */ React.createElement(Menu, { label: "Export", items: exportItems }), user.admin && /* @__PURE__ */ React.createElement("button", { className: "ta", onClick: () => setShowJudges(true) }, "Judges"), /* @__PURE__ */ React.createElement(Menu, { label: user.email, items: [...user.code ? [{ heading: "Judge " + user.code }] : [], { label: "Your profile", fn: onProfile }, { label: "Sign out", fn: signOut }] })))), /* @__PURE__ */ React.createElement("div", { className: "stage" }, /* @__PURE__ */ React.createElement("button", { className: "nav", onClick: () => go(-1), disabled: pos === 0, title: "Previous in your queue (\u2190)" }, "\u2039"), /* @__PURE__ */ React.createElement("div", { className: "stage-mid" }, /* @__PURE__ */ React.createElement("div", { className: "pos" + (repeatItem ? " pos-repeat" : "") }, repeatItem ? /* @__PURE__ */ React.createElement(React.Fragment, null, "Check item \xB7 then back to item ", pos + 1) : /* @__PURE__ */ React.createElement(React.Fragment, null, "Item ", pos + 1, " of ", ORDER.length.toLocaleString(), " \xB7 ", orderMode === "random" ? "your random order" : "CSV order")), item && /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { className: "app" + (narrow ? " narrow" : "") }, /* @__PURE__ */ React.createElement("header", { className: "top" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "top-say" }, remaining ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("b", null, judgedCount.toLocaleString()), " rated, ", (goal - judgedCount).toLocaleString(), " more to ", narrow ? "" : "reach ", goal.toLocaleString()) : /* @__PURE__ */ React.createElement(React.Fragment, null, "All ", /* @__PURE__ */ React.createElement("b", null, judgedCount.toLocaleString()), " rated. Thank you.")), /* @__PURE__ */ React.createElement(SaveStatus, { st: saveSt }), /* @__PURE__ */ React.createElement(Menu, { label: "Menu", items: menuItems }), /* @__PURE__ */ React.createElement("div", { className: "edge", role: "progressbar", "aria-label": `Progress to ${goal}`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": Math.round(intoHundred * 100) }, /* @__PURE__ */ React.createElement("span", { style: { width: intoHundred * 100 + "%" } }))), /* @__PURE__ */ React.createElement("main", { className: "stage" }, item && /* @__PURE__ */ React.createElement(
     Card,
     {
       item,
       repeat: !!repeatItem,
+      narrow,
       response: judgements[jkey(item.verb, item.feature)],
       flagged: !!flags[jkey(item.verb, item.feature)],
       reading: !repeatItem && !!readings[jkey(item.verb, item.feature)],
       gate: repeatItem || judgements[jkey(item.verb, item.feature)] !== void 0 ? "ask" : gateOf(item.verb, item.feature, judgements),
       note: notes[jkey(item.verb, item.feature)],
       sentence: sentences[item.verb],
-      nominal: nominals[item.verb],
       onJudge: judge,
       onFlag: flag,
       onReading: markReading,
       onNote: setNote,
-      onSentence: setSentence,
-      onNominal: setNominal,
-      onNext: () => advance(jkey(item.verb, item.feature))
+      onSentence: setSentence
     }
-  ), /* @__PURE__ */ React.createElement("button", { className: "next-unjudged", onClick: nextUnjudged }, "Skip to next unjudged \u2192  ", /* @__PURE__ */ React.createElement("kbd", null, "U"))), /* @__PURE__ */ React.createElement("button", { className: "nav", onClick: () => go(1), disabled: pos >= ORDER.length - 1, title: "Next in your queue (\u2192)" }, "\u203A")), narrow && /* @__PURE__ */ React.createElement("nav", { className: "mnav" }, /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: () => go(-1), disabled: pos === 0 }, "\u2039 Back"), /* @__PURE__ */ React.createElement("span", { className: "mnav-pos" }, pos + 1, " / ", ORDER.length.toLocaleString()), /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: nextUnjudged, title: "Next unjudged" }, "Unjudged \u21B7"), /* @__PURE__ */ React.createElement("button", { className: "mnav-btn", onClick: () => go(1), disabled: pos >= ORDER.length - 1 }, "Next \u203A")), /* @__PURE__ */ React.createElement("footer", { className: "foot" }, /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "1"), "\u2013", /* @__PURE__ */ React.createElement("kbd", null, "7"), " Rate"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "9"), " Can't judge"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "R"), " Better on another reading"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "F"), " Flag"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "\u2190"), /* @__PURE__ */ React.createElement("kbd", null, "\u2192"), " Back / forward"), /* @__PURE__ */ React.createElement("span", { className: "kb" }, /* @__PURE__ */ React.createElement("kbd", null, "U"), " Next unjudged"), /* @__PURE__ */ React.createElement("span", { className: "foot-note" }, "Saved to your account as you go.")), showOverview && /* @__PURE__ */ React.createElement(Overview, { judgements, flags, onClose: () => setShowOverview(false), onJump: (qi) => {
+  )), /* @__PURE__ */ React.createElement("nav", { className: "way", "aria-label": "Move through the cards" }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => go(-1), disabled: pos === 0 }, !narrow && /* @__PURE__ */ React.createElement("kbd", null, "\u2190"), "Back"), /* @__PURE__ */ React.createElement("span", { className: "way-at" }, repeatItem ? "One you have seen before" : /* @__PURE__ */ React.createElement(React.Fragment, null, (pos + 1).toLocaleString(), " of ", ORDER.length.toLocaleString())), !narrow && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: nextUnjudged }, "Next unrated", /* @__PURE__ */ React.createElement("kbd", null, "U")), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => go(1), disabled: pos >= ORDER.length - 1 }, narrow ? "Next" : "Forward", !narrow && /* @__PURE__ */ React.createElement("kbd", null, "\u2192"))), showOverview && /* @__PURE__ */ React.createElement(Overview, { judgements, flags, onClose: () => setShowOverview(false), onJump: (qi) => {
     setRepeatItem(null);
     setPos(POS_OF[qi]);
     setShowOverview(false);

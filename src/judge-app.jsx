@@ -6,10 +6,8 @@
 // feature values — cut-offs, inverting weak_island and stative — happens at
 // consolidation (PLAN.md, "The 1–7 scale"). Three-point answers from before the scale
 // stay on the server but no longer count as judged here.
-// The derived-nominal question is a plain Yes / No (logged as acceptable /
-// unacceptable, so consolidation needs no special case); after Yes the judge types
-// the nominal form(s), saved as one comma-separated `nominal` event per predicate.
-// Plus a per-predicate example sentence of the judge's own (not on nominal cards).
+// The derived nominal is not asked here (DACE_MODELS_ONLY). A judge can also write an
+// example sentence of their own for each predicate.
 // Every change is appended to the judge's event log on the server through
 // judge-sync.js (window.DACE_SYNC); nothing is kept in this browser. Each judge
 // works through the cells in their own fixed random order (seeded by account),
@@ -34,8 +32,8 @@ const PREDS = window.DACE_PREDICATES;
 
 function jkey(verb, feature) { return verb + "|" + feature; }
 
-// phone layout below 700px: one-row header with a menu, the scale in one row,
-// a bottom bar for moving through the queue (judge.css, @media (max-width: 700px))
+// phone layout below 700px: the scale and what is under it stand at the foot of the
+// screen, in reach of the thumb (judge.css, @media (max-width: 700px))
 const NARROW_MQ = "(max-width: 700px)";
 function useNarrow() {
   const [n, setN] = useState(() => window.matchMedia(NARROW_MQ).matches);
@@ -175,7 +173,7 @@ function Menu({ label, primary, items }) {
   }, []);
   return (
     <div className="menu" ref={ref}>
-      <button className={"ta" + (primary ? " primary" : "")} onClick={() => setOpen((o) => !o)}>{label} ▾</button>
+      <button className={"ta" + (primary ? " primary" : "")} onClick={() => setOpen((o) => !o)} aria-expanded={open}>{label}</button>
       {open && <div className="menu-pop">{items.map((it, i) => it.heading
         ? <div key={i} className="menu-heading">{it.heading}</div>
         : <button key={i} className="menu-item" onClick={() => { it.fn(); setOpen(false); }}>{it.label}</button>)}</div>}
@@ -183,147 +181,120 @@ function Menu({ label, primary, items }) {
   );
 }
 
-// The face of a card, the same for the panel and the volunteers: the question, the sentence
-// and one example near each end of the scale, with none of the theory (the plain card,
-// src/judge-card.js). What the panel can do besides rating is added in Card below.
+// The face of a card, the same for the panel and the volunteers: the question and the
+// sentence, with none of the theory (the plain card, src/judge-card.js). The question is
+// set against the foot of a space of fixed height, so that every sentence starts in the
+// same place and the eye need not look for it.
 function CardFace({ item }) {
   const fk = item.feature, type = window.daceQuestionType(fk);
   let html = window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
   // a card with two sentences shows them one above the other
-  if (window.DACE_TWO_SENTENCES.has(type)) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "compared with", meaning: "can it mean", infer: "is this then true" }[type]}</div><div class="test-line">`);
+  const two = window.DACE_TWO_SENTENCES.has(type);
+  if (two) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?" }[type]}</div><div class="test-line">`);
+  // the question itself in ink, what else is said about it softer
+  const q = window.dacePlainQuestion(fk, item.display).replace(/[^.?]*\?/, (m) => "<strong>" + m + "</strong>");
   return (
-    <>
-      <div className="card-q" dangerouslySetInnerHTML={{ __html: window.dacePlainQuestion(fk, item.display) }} />
-      <div className="ts">
-        <div className="ts-sentence" dangerouslySetInnerHTML={{ __html: html }} />
-        {item.p.gloss && <div className="ts-def"><b>{item.display}</b> here: {item.p.gloss}</div>}
+    <div className="face">
+      <div className="face-q"><div dangerouslySetInnerHTML={{ __html: q }} /></div>
+      <div className={"said" + (two ? " two" : "")}>
+        <div dangerouslySetInnerHTML={{ __html: html }} />
+        {item.p.gloss && <div className="said-gloss"><b>{item.display}</b> here: {item.p.gloss}</div>}
       </div>
-    </>
+    </div>
   );
 }
-function CardPair({ fk }) {
-  const pair = window.dacePlainPair(fk);
-  return pair && <div className="v-pair"><div><i>near 7</i> {pair.good}</div><div><i>near 1</i> {pair.bad}</div></div>;
-}
 
-// repeat: a test–retest item — the judge's earlier response is not shown
-// the nominal forms a judge typed, stored as one comma-separated string
-const splitNoms = (s) => (s || "").split(/\s*[,;]\s*/).filter(Boolean);
-// the scale and the buttons: src/judge-card.js (shared with the LLM judges)
-const buttonsFor = (fk) => window.daceCardButtons(fk);
-
-// 1–7 in one row, the ends labelled above it
+// The scale: seven equal parts of one strip, none coloured, with what 1 and 7 mean and an
+// example near each at its own end. The strip stands at the same height on every card.
 function Scale({ fk, shown, onJudge }) {
-  const s = window.daceCardScale(fk);
+  const s = window.daceCardScale(fk), pair = window.dacePlainPair(fk);
   return (
     <div className="scale" role="group" aria-label={`Rating from 1, ${s.lo}, to 7, ${s.hi}`}>
-      <div className="scale-ends"><span><b>1</b> {s.lo}</span><span>{s.hi} <b>7</b></span></div>
-      <div className="scale-row">
+      <div className="ends">
+        <div><b>1</b> {s.lo}{pair && <span className="eg"><i>near 1</i> {pair.bad}</span>}</div>
+        <div><b>7</b> {s.hi}{pair && <span className="eg"><i>near 7</i> {pair.good}</span>}</div>
+      </div>
+      <div className="ruler">
         {["1", "2", "3", "4", "5", "6", "7"].map((r) => (
-          <button key={r} className={"sb" + (shown === r ? " on" : "")} aria-pressed={shown === r}
+          <button key={r} type="button" className={"sb" + (shown === r ? " on" : "")} aria-pressed={shown === r}
             onClick={(e) => { e.currentTarget.blur(); onJudge(r); }}>{r}</button>
         ))}
       </div>
     </div>
   );
 }
+// the answers to a card and their keys: src/judge-card.js (shared with the LLM judges)
+const buttonsFor = (fk) => window.daceCardButtons(fk);
+// Can't judge is an answer, off the scale; the panel's two marks are ticks and answer nothing.
+function CantJudge({ on, onJudge, narrow }) {
+  return <button type="button" className={"cant" + (on ? " on" : "")} aria-pressed={on} title="There is no reading to rate"
+    onClick={(e) => { e.currentTarget.blur(); onJudge("cant_judge"); }}>Can’t judge{!narrow && <kbd>9</kbd>}</button>;
+}
+function Mark({ on, cls, label, k, title, onClick, narrow }) {
+  return <button type="button" className={"mark" + (cls ? " " + cls : "") + (on ? " on" : "")} aria-pressed={on} title={title}
+    onClick={(e) => { e.currentTarget.blur(); onClick(); }}><span className="box" aria-hidden="true" />{label}{!narrow && <kbd>{k}</kbd>}</button>;
+}
 
-function Card({ item, response, flagged, reading, gate, note, repeat, sentence, nominal, onJudge, onFlag, onReading, onNote, onSentence, onNominal, onNext }) {
-  const isNom = !window.daceIsRated(item.feature);
-  const buttons = buttonsFor(item.feature);
+// a panel judge's card. repeat: a test–retest item, whose earlier answer is not shown
+function Card({ item, response, flagged, reading, gate, note, repeat, sentence, narrow, onJudge, onFlag, onReading, onNote, onSentence }) {
   const shown = repeat ? undefined : response;
   const defaultEx = useMemo(() => {
     const baked = window.DACE_BAKED_ANNOTATIONS && window.DACE_BAKED_ANNOTATIONS.sentences && window.DACE_BAKED_ANNOTATIONS.sentences[item.verb];
     return window.dacePlainSentence(baked || (window.daceDefaultExample ? window.daceDefaultExample(item.verb, item.display, item.levin) : ""));
   }, [item.verb]);
   const [sentVal, setSentVal] = useState(sentence || "");
-  const [noms, setNoms] = useState(() => splitNoms(nominal).concat(splitNoms(nominal).length ? [] : [""]));
   const [noteVal, setNoteVal] = useState(note || "");
-  const nomRefs = useRef([]);
-  useEffect(() => { setSentVal(sentence || ""); const n = splitNoms(nominal); setNoms(n.length ? n : [""]); }, [item.verb]);
-  // right after a Yes (not when coming back to a card already answered Yes, where
-  // the keys should still work) put the cursor in the first empty nominal box
-  const prevShown = useRef({ verb: item.verb, shown });
-  useEffect(() => {
-    const prev = prevShown.current;
-    prevShown.current = { verb: item.verb, shown };
-    if (!isNom || repeat || shown !== "acceptable" || prev.verb !== item.verb || prev.shown === "acceptable") return;
-    const i = noms.findIndex((x) => !x.trim());
-    const el = nomRefs.current[i === -1 ? noms.length - 1 : i];
-    if (el) el.focus();
-  }, [isNom, repeat, shown, item.verb]);
-  const saveNoms = (list) => { const v = list.map((x) => x.trim()).filter(Boolean).join(", "); if (v !== (nominal || "")) onNominal(item.verb, v); };
-  useEffect(() => { setNoteVal(note || ""); }, [item.verb, item.feature]);
+  const [writing, setWriting] = useState(false); // the box for an example of one's own
+  const box = useRef(null);
+  useEffect(() => { setSentVal(sentence || ""); }, [item.verb]);
+  useEffect(() => { setNoteVal(note || ""); setWriting(false); }, [item.verb, item.feature]);
+  useEffect(() => { if (writing && box.current) { box.current.focus(); box.current.scrollIntoView({ block: "nearest" }); } }, [writing]);
 
   return (
-    <div className="card">
-      <CardFace item={item} />
-
-      {gate !== "ask" && (
-        <div className="card-gate">{gate === "wait"
-          ? "This one goes with a sentence you haven't rated yet. It will come round again once you have."
-          : `You rated the sentence this one goes with below ${window.DACE_GATE_MIN}, so there is nothing to ask here. You can move on.`}</div>
-      )}
-      {!isNom && <Scale fk={item.feature} shown={shown} onJudge={onJudge} />}
-      <CardPair fk={item.feature} />
-      <div className="judge-btns">
-        {Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => (
-          <button key={r} className={"jb " + o.cls + (shown === r ? " on" : "")} aria-pressed={shown === r} onClick={(e) => { e.currentTarget.blur(); onJudge(r); }}>
-            <span className="jb-l"><kbd>{o.key}</kbd> {o.label}</span><span className="jb-s">{o.sub}</span>
-          </button>
-        ))}
-        {!isNom && !repeat && (
-          <button className={"jb vread" + (reading ? " on" : "")} aria-pressed={!!reading} onClick={(e) => { e.currentTarget.blur(); onReading(); }}>
-            <span className="jb-l"><kbd>R</kbd> <i className="tick">{reading ? "☑" : "☐"}</i> Better on another reading</span><span className="jb-s">tick it, then rate the reading asked about</span>
-          </button>
-        )}
-        <button className={"jb vflag" + (flagged ? " on" : "")} aria-pressed={!!flagged} onClick={(e) => { e.currentTarget.blur(); onFlag(); }}>
-          <span className="jb-l"><kbd>F</kbd> {flagged ? "⚑ Flagged" : "Flag"}</span><span className="jb-s">review later</span>
-        </button>
-      </div>
-      {shown !== undefined && (
-        <div className="card-current">Recorded: <b>{isNom || shown === "cant_judge" ? buttons[shown].label.toLowerCase() : `${shown} of 7`}</b>{reading ? " · better on another reading" : ""}{flagged ? " · ⚑ flagged" : ""}. Press a key or button to change it.</div>
-      )}
-      {flagged && (
-        <label className="anno-field card-note">
-          <span className="anno-label">Note on this cell <span className="anno-hint">(why you flagged it; optional)</span></span>
-          <input className="anno-input" type="text" value={noteVal} maxLength={1000}
-            onChange={(e) => setNoteVal(e.target.value)}
-            onBlur={() => { if ((noteVal || "").trim() !== (note || "")) onNote(item, noteVal); }} />
-        </label>
-      )}
-
-      {isNom ? (
-        !repeat && shown === "acceptable" && (
-          <div className="card-anno nom-anno">
-            <span className="anno-label">Which noun(s)? <span className="anno-hint">one per box; Enter moves on, Esc leaves the box</span></span>
-            {noms.map((v, i) => (
-              <input key={i} ref={(el) => { nomRefs.current[i] = el; }} className="anno-input" type="text" value={v} maxLength={60}
-                placeholder={i === 0 ? "the noun, e.g. for hope: hope" : "another form"}
-                onChange={(e) => setNoms(noms.map((x, k) => k === i ? e.target.value : x))}
-                onBlur={() => saveNoms(noms)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") { e.preventDefault(); saveNoms(noms); onNext(); }
-                  else if (e.key === "Escape") { e.preventDefault(); e.currentTarget.blur(); } // back to the keys
-                }} />
-            ))}
-            <div className="nom-actions">
-              <button type="button" className="ta" onClick={() => setNoms([...noms, ""])}>+ another form</button>
-              <button type="button" className="ta primary" onClick={() => { saveNoms(noms); onNext(); }}>Next ›</button>
-            </div>
+    <>
+      <div className="desk">
+        <CardFace key={item.verb + "|" + item.feature + (repeat ? "|again" : "")} item={item} />
+        <div className="rate">
+          {gate !== "ask" && (
+            <div className="gate">{gate === "wait"
+              ? "This one goes with a sentence you haven’t rated yet. It will come round again once you have."
+              : `You rated the sentence this one goes with below ${window.DACE_GATE_MIN}, so there is nothing to ask here. You can move on.`}</div>
+          )}
+          <Scale fk={item.feature} shown={shown} onJudge={onJudge} />
+          <div className="side">
+            <CantJudge on={shown === "cant_judge"} onJudge={onJudge} narrow={narrow} />
+            {!repeat && <Mark on={!!reading} label="Better on another reading" k="R" title="Tick it, then rate the reading asked about" onClick={onReading} narrow={narrow} />}
+            <Mark on={!!flagged} cls="flag" label="Flag" k="F" title="Mark this card to come back to" onClick={onFlag} narrow={narrow} />
+            <button type="button" className="mark write" aria-expanded={writing} onClick={() => setWriting(!writing)}>{sentence ? "Your example" : "Add an example"}</button>
           </div>
-        )
-      ) : (
-        <div className="card-anno">
-          <label className="anno-field">
-            <span className="anno-label">Example sentence for <i>{item.display}</i> <span className="anno-hint">(your own; optional)</span></span>
-            <textarea className="anno-input" rows={2} value={sentVal} placeholder={defaultEx}
-              onChange={(e) => setSentVal(e.target.value)}
-              onBlur={() => onSentence(item.verb, sentVal)} />
-          </label>
+          <div className="told" role="status">
+            {shown !== undefined ? <>You {shown === "cant_judge" ? "couldn’t judge this one" : <>gave this <b>{shown}</b></>}. Choose again to change it.</>
+              : reading ? "Now rate the reading asked about." : ""}
+          </div>
+        </div>
+      </div>
+      {(flagged || writing) && (
+        <div className="write-in">
+          {flagged && (
+            <label className="anno-field">
+              <span className="anno-label">Why did you flag it? <span className="anno-hint">Optional</span></span>
+              <input className="anno-input" type="text" value={noteVal} maxLength={1000}
+                onChange={(e) => setNoteVal(e.target.value)}
+                onBlur={() => { if ((noteVal || "").trim() !== (note || "")) onNote(item, noteVal); }} />
+            </label>
+          )}
+          {writing && (
+            <label className="anno-field">
+              <span className="anno-label">A sentence of your own with <i>{item.display}</i> <span className="anno-hint">Saved when you leave the box</span></span>
+              <textarea ref={box} className="anno-input" rows={2} value={sentVal} placeholder={defaultEx}
+                onChange={(e) => setSentVal(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Escape") e.currentTarget.blur(); }}
+                onBlur={() => onSentence(item.verb, sentVal)} />
+            </label>
+          )}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -334,7 +305,7 @@ function Overview({ judgements, flags, onJump, onClose }) {
     <div className="ov-scrim" onClick={onClose}>
       <div className="ov" onClick={(e) => e.stopPropagation()}>
         <div className="ov-head">
-          <span>Coverage map — {Object.keys(judgements).length.toLocaleString()} / {TOTAL.toLocaleString()} judged · {Object.keys(flags).length} flagged</span>
+          <span>Coverage map: {Object.keys(judgements).length.toLocaleString()} / {TOTAL.toLocaleString()} rated, {Object.keys(flags).length} flagged</span>
           <button className="ov-close" onClick={onClose}>✕</button>
         </div>
         <div className="ov-legend">
@@ -391,7 +362,7 @@ function AuthCard({ onAuthed, onVolunteer }) {
 
   return (
     <div className="auth-wrap">
-      <div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judgement Tool</span></div>
+      <div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judge</span></div>
       <div className="auth-card">
         <div className="auth-tabs">
           <button type="button" className={"auth-tab" + (mode === "login" ? " on" : "")} onClick={() => switchTo("login")}>Log in</button>
@@ -431,7 +402,7 @@ function linkCode(kind) { return (new URLSearchParams(window.location.search).ge
 function NotJudge({ user, onSignOut }) {
   return (
     <div className="auth-wrap">
-      <div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judgement Tool</span></div>
+      <div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judge</span></div>
       <div className="auth-card">
         <div className="auth-title">This account isn't a judge yet</div>
         <div className="auth-note">You're signed in as <b>{user.email}</b>, but judging needs a judge account. Register with a judge code, or ask Thomas to mark this account as a judge.</div>
@@ -442,7 +413,7 @@ function NotJudge({ user, onSignOut }) {
 }
 
 function Loading({ text }) {
-  return <div className="auth-wrap"><div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judgement Tool</span></div><div className="auth-loading">{text}</div></div>;
+  return <div className="auth-wrap"><div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judge</span></div><div className="auth-loading">{text}</div></div>;
 }
 
 // admin: every judge's progress and files (needs dace_admin on the account)
@@ -528,7 +499,7 @@ function ProfileCard({ user, onSaved, onCancel }) {
   }
   return (
     <div className="auth-wrap">
-      <div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judgement Tool</span></div>
+      <div className="auth-brand"><span className="brand-mark">DACE</span><span className="brand-sub">Judge</span></div>
       <div className="auth-card">
         <div className="auth-title">About you as a judge</div>
         <div className="auth-note">Three questions, asked once. They are stored with your judge code ({user.code || "assigned with your first judgement"}), never with your email, and help make sense of differences between judges.</div>
@@ -564,8 +535,8 @@ function ProfileCard({ user, onSaved, onCancel }) {
 }
 
 function SaveStatus({ st }) {
-  if (st.rejected) return <span className="save-st err" title="The server refused some judgements as invalid — see the browser console"><span className="save-dot" />⚠ {st.rejected} refused</span>;
-  if (st.failed) return <span className="save-st err" title="Will keep retrying"><span className="save-dot" />⚠ {st.pending} unsaved — retrying</span>;
+  if (st.rejected) return <span className="save-st err" title="The server refused some judgements as invalid — see the browser console"><span className="save-dot" />{st.rejected} refused</span>;
+  if (st.failed) return <span className="save-st err" title="Will keep retrying"><span className="save-dot" />{st.pending} unsaved, trying again</span>;
   if (st.pending) return <span className="save-st busy"><span className="save-dot" />saving…</span>;
   return <span className="save-st ok"><span className="save-dot" />saved</span>;
 }
@@ -608,7 +579,9 @@ function Judge({ user, onSignOut, onProfile }) {
   // harmonic cards this judge won't be asked, because the sentence with the modal is out
   const skipped = useMemo(() => GATED.filter((it) => judgements[jkey(it.verb, it.feature)] === undefined && gateOf(it.verb, it.feature, judgements) === "out").length, [judgements]);
   const remaining = TOTAL - judgedCount - skipped;
-  const pct = Math.round((judgedCount / (TOTAL - skipped)) * 100);
+  // progress goes by the hundred: of 32,523 cards, a bar for the whole would stand still for days
+  const goal = Math.min((Math.floor(judgedCount / 100) + 1) * 100, TOTAL - skipped);
+  const intoHundred = remaining ? (judgedCount % 100) / (goal - Math.floor(judgedCount / 100) * 100) : 1;
 
   // the next item to ask, wrapping round once (a card may have been waiting for another)
   const nextUnjudgedFrom = useCallback((from, j) => {
@@ -647,13 +620,7 @@ function Judge({ user, onSignOut, onProfile }) {
       item: ti ? ti.item : item.feature + ":none", frame_v: ti ? ti.frame_v : 0, sentence: ti ? window.dacePlainSentence(ti.text) : "",
       gold: ANCHOR_KEYS.has(key), repeat: !!repeatItem });
     if (repeatItem) { setRepeatItem(null); return; } // the queue position already moved on
-    // changing a nominal Yes to No withdraws the forms typed for it
-    if (item.feature === "derived_nominal" && resp === "unacceptable" && (SYNC.get(item.verb) || {}).nominal) {
-      SYNC.record({ verb: item.verb, kind: "nominal", response: "" });
-    }
     refreshState();
-    // a Yes on the derived-nominal question stays put so the judge can type the noun(s)
-    if (item.feature === "derived_nominal" && resp === "acceptable") return;
     advance(key);
   }, [item, repeatItem, refreshState, advance]);
 
@@ -688,13 +655,6 @@ function Judge({ user, onSignOut, onProfile }) {
     SYNC.record({ verb, kind: "sentence", response: v });
     refreshState();
   }, [sentences, refreshState]);
-  const setNominal = useCallback((verb, val) => {
-    const v = (val || "").trim();
-    if (v === (nominals[verb] || "")) return;
-    SYNC.record({ verb, kind: "nominal", response: v });
-    refreshState();
-  }, [nominals, refreshState]);
-
   useEffect(() => {
     function onKey(e) {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
@@ -702,7 +662,6 @@ function Judge({ user, onSignOut, onProfile }) {
       if (e.ctrlKey || e.metaKey || e.altKey) return; // the browser's own shortcuts
       const hit = item && Object.entries(buttonsFor(item.feature)).find(([, o]) => o.key === e.key);
       const k = e.key.toLowerCase();
-      // preventDefault: a Yes moves the cursor into the nominal box, which must not get the "1"
       if (hit) { e.preventDefault(); judge(hit[0]); }
       else if (k === "f") flag();
       else if (k === "r") markReading();
@@ -722,21 +681,22 @@ function Judge({ user, onSignOut, onProfile }) {
   const exportItems = [
     { label: "My judgements (.csv)", fn: () => exportOwnCSV(user.code) },
     { label: "My example sentences (.json)", fn: () => exportOwnAnnotations("sentences", sentences) },
-    { label: "My derived nominals (.json)", fn: () => exportOwnAnnotations("nominals", nominals) },
+    ...(Object.keys(nominals).length ? [{ label: "My derived nominals (.json)", fn: () => exportOwnAnnotations("nominals", nominals) }] : []), // from before Dec 2026
   ];
 
   const orderItems = [
-    { label: (orderMode === "random" ? "● " : "○ ") + "Random (your own shuffle)", fn: () => switchOrder("random") },
-    { label: (orderMode === "csv" ? "● " : "○ ") + "In order (as in predicates.csv)", fn: () => switchOrder("csv") },
+    { label: (orderMode === "random" ? "● " : "○ ") + "Random, in your own shuffle", fn: () => switchOrder("random") },
+    { label: (orderMode === "csv" ? "● " : "○ ") + "Verb by verb", fn: () => switchOrder("csv") },
   ];
   const menuItems = [
+    { label: "Next unrated card", fn: nextUnjudged },
     { label: "Coverage map", fn: () => setShowOverview(true) },
-    { heading: "Queue order" },
-    ...orderItems,
     ...(user.admin ? [{ label: "Judges", fn: () => setShowJudges(true) }] : []),
+    { heading: "Order of the cards" },
+    ...orderItems,
     { heading: "Export" },
     ...exportItems,
-    { heading: user.email + (user.code ? " · " + user.code : "") },
+    { heading: user.code ? user.email + ", " + user.code : user.email },
     { label: "Your profile", fn: onProfile },
     { label: "Sign out", fn: signOut },
   ];
@@ -744,63 +704,31 @@ function Judge({ user, onSignOut, onProfile }) {
   return (
     <div className={"app" + (narrow ? " narrow" : "")}>
       <header className="top">
-        <div className="brand"><span className="brand-mark">DACE</span>{!narrow && <span className="brand-sub">Judgement Tool</span>}</div>
-        <div className="prog">
-          <div className="prog-bar"><div className="prog-fill" style={{ width: pct + "%" }} /></div>
-          <span className="prog-label">{narrow
-            ? <>{judgedCount.toLocaleString()} · <b>{remaining.toLocaleString()}</b> left</>
-            : <>{judgedCount.toLocaleString()} judged · {remaining.toLocaleString()} remaining ({pct}%)</>}</span>
-        </div>
-        <div className="top-actions">
-          <SaveStatus st={saveSt} />
-          {narrow
-            ? <Menu label="Menu" items={menuItems} />
-            : <>
-              <button className="ta" onClick={() => setShowOverview(true)}>Coverage map</button>
-              <Menu label={orderMode === "random" ? "Random order" : "CSV order"} items={orderItems} />
-              <Menu label="Export" items={exportItems} />
-              {user.admin && <button className="ta" onClick={() => setShowJudges(true)}>Judges</button>}
-              <Menu label={user.email} items={[...(user.code ? [{ heading: "Judge " + user.code }] : []), { label: "Your profile", fn: onProfile }, { label: "Sign out", fn: signOut }]} />
-            </>}
-        </div>
+        <span className="brand-mark">DACE</span>
+        <span className="top-say">{remaining
+          ? <><b>{judgedCount.toLocaleString()}</b> rated, {(goal - judgedCount).toLocaleString()} more to {narrow ? "" : "reach "}{goal.toLocaleString()}</>
+          : <>All <b>{judgedCount.toLocaleString()}</b> rated. Thank you.</>}</span>
+        <SaveStatus st={saveSt} />
+        <Menu label="Menu" items={menuItems} />
+        <div className="edge" role="progressbar" aria-label={`Progress to ${goal}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(intoHundred * 100)}><span style={{ width: (intoHundred * 100) + "%" }} /></div>
       </header>
 
-      <div className="stage">
-        <button className="nav" onClick={() => go(-1)} disabled={pos === 0} title="Previous in your queue (←)">‹</button>
-        <div className="stage-mid">
-          <div className={"pos" + (repeatItem ? " pos-repeat" : "")}>{repeatItem ? <>Check item · then back to item {pos + 1}</> : <>Item {pos + 1} of {ORDER.length.toLocaleString()} · {orderMode === "random" ? "your random order" : "CSV order"}</>}</div>
-          {item && <Card item={item} repeat={!!repeatItem}
-            response={judgements[jkey(item.verb, item.feature)]}
-            flagged={!!flags[jkey(item.verb, item.feature)]}
-            reading={!repeatItem && !!readings[jkey(item.verb, item.feature)]}
-            gate={repeatItem || judgements[jkey(item.verb, item.feature)] !== undefined ? "ask" : gateOf(item.verb, item.feature, judgements)}
-            note={notes[jkey(item.verb, item.feature)]}
-            sentence={sentences[item.verb]} nominal={nominals[item.verb]}
-            onJudge={judge} onFlag={flag} onReading={markReading} onNote={setNote} onSentence={setSentence} onNominal={setNominal}
-            onNext={() => advance(jkey(item.verb, item.feature))} />}
-          <button className="next-unjudged" onClick={nextUnjudged}>Skip to next unjudged →  <kbd>U</kbd></button>
-        </div>
-        <button className="nav" onClick={() => go(1)} disabled={pos >= ORDER.length - 1} title="Next in your queue (→)">›</button>
-      </div>
+      <main className="stage">
+        {item && <Card item={item} repeat={!!repeatItem} narrow={narrow}
+          response={judgements[jkey(item.verb, item.feature)]}
+          flagged={!!flags[jkey(item.verb, item.feature)]}
+          reading={!repeatItem && !!readings[jkey(item.verb, item.feature)]}
+          gate={repeatItem || judgements[jkey(item.verb, item.feature)] !== undefined ? "ask" : gateOf(item.verb, item.feature, judgements)}
+          note={notes[jkey(item.verb, item.feature)]} sentence={sentences[item.verb]}
+          onJudge={judge} onFlag={flag} onReading={markReading} onNote={setNote} onSentence={setSentence} />}
+      </main>
 
-      {narrow && (
-        <nav className="mnav">
-          <button className="mnav-btn" onClick={() => go(-1)} disabled={pos === 0}>‹ Back</button>
-          <span className="mnav-pos">{pos + 1} / {ORDER.length.toLocaleString()}</span>
-          <button className="mnav-btn" onClick={nextUnjudged} title="Next unjudged">Unjudged ↷</button>
-          <button className="mnav-btn" onClick={() => go(1)} disabled={pos >= ORDER.length - 1}>Next ›</button>
-        </nav>
-      )}
-
-      <footer className="foot">
-        <span className="kb"><kbd>1</kbd>–<kbd>7</kbd> Rate</span>
-        <span className="kb"><kbd>9</kbd> Can't judge</span>
-        <span className="kb"><kbd>R</kbd> Better on another reading</span>
-        <span className="kb"><kbd>F</kbd> Flag</span>
-        <span className="kb"><kbd>←</kbd><kbd>→</kbd> Back / forward</span>
-        <span className="kb"><kbd>U</kbd> Next unjudged</span>
-        <span className="foot-note">Saved to your account as you go.</span>
-      </footer>
+      <nav className="way" aria-label="Move through the cards">
+        <button type="button" onClick={() => go(-1)} disabled={pos === 0}>{!narrow && <kbd>←</kbd>}Back</button>
+        <span className="way-at">{repeatItem ? "One you have seen before" : <>{(pos + 1).toLocaleString()} of {ORDER.length.toLocaleString()}</>}</span>
+        {!narrow && <button type="button" onClick={nextUnjudged}>Next unrated<kbd>U</kbd></button>}
+        <button type="button" onClick={() => go(1)} disabled={pos >= ORDER.length - 1}>{narrow ? "Next" : "Forward"}{!narrow && <kbd>→</kbd>}</button>
+      </nav>
 
       {showOverview && <Overview judgements={judgements} flags={flags} onClose={() => setShowOverview(false)} onJump={(qi) => { setRepeatItem(null); setPos(POS_OF[qi]); setShowOverview(false); }} />}
       {showJudges && <JudgesPanel onClose={() => setShowJudges(false)} />}

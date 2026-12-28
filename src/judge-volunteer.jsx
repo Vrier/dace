@@ -168,13 +168,15 @@ function Shared({ progress, people }) {
   );
 }
 
-function PlainCard({ item, response, onRate }) {
+function PlainCard({ item, response, narrow, onRate }) {
   return (
-    <div className="card v-card">
+    <div className="desk">
       <CardFace item={item} />
-      <Scale fk={item.feature} shown={response} onJudge={onRate} />
-      <CardPair fk={item.feature} />
-      <button type="button" className={"ta v-cant" + (response === "cant_judge" ? " on" : "")} aria-pressed={response === "cant_judge"} onClick={(e) => { e.currentTarget.blur(); onRate("cant_judge"); }}>Can’t judge this one</button>
+      <div className="rate">
+        <Scale fk={item.feature} shown={response} onJudge={onRate} />
+        <div className="side"><CantJudge on={response === "cant_judge"} onJudge={onRate} narrow={narrow} /></div>
+        <div className="told" role="status">{response === undefined ? "" : <>You {response === "cant_judge" ? "couldn’t judge this one" : <>gave this <b>{response}</b></>}. Choose again to change it.</>}</div>
+      </div>
     </div>
   );
 }
@@ -268,7 +270,7 @@ function Volunteer({ user, onSignOut }) {
     ...(view === "home" ? [] : [{ label: "Stop for now", fn: () => setView("home") }]),
     ...(SYNC.savedKey() ? [{ label: "Your key", fn: () => setView("key") }] : []),
     { label: "About taking part", fn: () => setView("about") },
-    { heading: user.nickname + (user.code ? " · " + user.code : "") },
+    { heading: user.code ? user.nickname + ", " + user.code : user.nickname },
     { label: "Withdraw…", fn: () => setView("withdraw") },
     { label: "Sign out", fn: leave },
   ];
@@ -278,29 +280,19 @@ function Volunteer({ user, onSignOut }) {
   return (
     <div className={"app v-app" + (narrow ? " narrow" : "")}>
       <header className="top">
-        <div className="brand"><span className="brand-mark">DACE</span>{!narrow && <span className="brand-sub">How does it sound?</span>}</div>
-        {view === "round" && (
-          <div className="v-dots" role="img" aria-label={`${into} of ${size} in this round`}>
-            {Array.from({ length: size }, (_, i) => <span key={i} className={i < into ? "on" : ""} />)}
-            <b>{into} / {size}</b>
-          </div>
-        )}
-        <div className="top-actions"><SaveStatus st={saveSt} /><Menu label="Menu" items={menu} /></div>
+        <span className="brand-mark">DACE</span>
+        <span className="top-say">{view === "round" ? <>Round {rounds + 1}, <b>{into}</b> of {size}</> : "How does it sound?"}</span>
+        <SaveStatus st={saveSt} />
+        <Menu label="Menu" items={menu} />
+        <div className={"edge" + (view === "round" ? " parts" : "")} role="img" aria-label={`${into} of ${size} in this round`}>
+          {view === "round" && Array.from({ length: size }, (_, i) => <span key={i} className={i < into ? "on" : ""} />)}
+        </div>
       </header>
 
-      <div className="stage">
-        <div className="stage-mid">
-          {view === "round" && item && (
-            <>
-              <PlainCard key={key} item={item} response={judgements[key]} onRate={rate} />
-              <div className="v-nav">
-                <button type="button" className="linkish" disabled={at === 0} onClick={() => setAt(at - 1)}>← Change the last one</button>
-                {at < trail.length - 1 && <button type="button" className="linkish" onClick={() => setAt(trail.length - 1)}>Back to where you were →</button>}
-              </div>
-            </>
-          )}
+      <main className="stage">
+          {view === "round" && item && <PlainCard key={key} item={item} response={judgements[key]} narrow={narrow} onRate={rate} />}
           {view === "home" && (
-            <div className="card v-panel">
+            <div className="v-panel">
               <div className="auth-title">{done ? `Hello again, ${user.nickname}` : `Hello, ${user.nickname}`}</div>
               {done ? <p>You have rated {done.toLocaleString()} sentences in {rounds === 1 ? "one full round" : `${rounds} full rounds`}{into ? `, and are ${into} into the next` : ""}.</p> : (
                 <ul className="v-how">
@@ -315,7 +307,7 @@ function Volunteer({ user, onSignOut }) {
             </div>
           )}
           {view === "done" && (
-            <div className="card v-panel">
+            <div className="v-panel">
               <div className="auth-title">{into === 0 ? `Round ${rounds} done` : "You’ve rated everything there is"}</div>
               <p>That makes {done.toLocaleString()} sentences. Thank you.</p>
               <Story rounds={rounds} />
@@ -327,18 +319,23 @@ function Volunteer({ user, onSignOut }) {
             </div>
           )}
           {view === "about" && (
-            <div className="card v-panel"><div className="auth-title">About taking part</div><AboutTakingPart />
+            <div className="v-panel"><div className="auth-title">About taking part</div><AboutTakingPart />
               <button type="button" className="ta v-go" onClick={() => setView("home")}>Back</button></div>
           )}
           {view === "withdraw" && (
-            <div className="card v-panel"><div className="auth-title">Withdraw?</div>
+            <div className="v-panel"><div className="auth-title">Withdraw?</div>
               <p>This deletes your account and {done === 1 ? "the one rating" : `all ${done.toLocaleString()} ratings`} you gave. It can’t be undone.</p>
               {err && <div className="auth-err" role="alert">{err}</div>}
               <div className="v-two"><button type="button" className="ta danger v-go" onClick={withdraw}>Delete everything</button>
                 <button type="button" className="ta primary v-go" onClick={() => setView("home")}>Keep taking part</button></div></div>
           )}
-        </div>
-      </div>
+      </main>
+      {view === "round" && item && (
+        <nav className="way" aria-label="Move through the round">
+          <button type="button" disabled={at === 0} onClick={() => setAt(at - 1)}>{!narrow && <kbd>←</kbd>}Change the last one</button>
+          {at < trail.length - 1 && <button type="button" onClick={() => setAt(trail.length - 1)}>Back to where you were</button>}
+        </nav>
+      )}
     </div>
   );
 }
