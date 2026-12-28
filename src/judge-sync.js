@@ -11,7 +11,8 @@
 //     t: { <feature>: <ISO time> }, notes: { <feature>: "…" }, sentence, nominal }
 // Changes are applied to that state here at once (the server applies the same
 // event to its copy), so the page never waits for the network. Nothing is kept in
-// localStorage except the SDK's own auth token, so two accounts or devices never mix.
+// localStorage except the SDK's own auth token, so two accounts or devices never mix; and,
+// for a volunteer, the key that signs them in again when the token has run out.
 //
 // Loaded before judge-app.jsx; both share the page's global scope, so everything
 // here is namespaced under window.DACE_SYNC and no other top-level name is declared.
@@ -40,14 +41,48 @@ window.DACE_SYNC = (function () {
     return r ? {
       id: r.id, email: r.email, judge: !!r.judge, admin: !!r.dace_admin, code: r.judge_code || "",
       variety: r.variety || "", linguist: !!r.linguist, consent: !!r.consent_publish, profileDone: !!r.profile_done,
+      volunteer: r.dace_tier === "volunteer", nickname: r.nickname || "",
     } : null;
   }
   async function refresh() {
     // re-validate the stored token and pick up flag changes (judge / dace_admin / code)
-    if (!pb.authStore.isValid) return null;
-    try { await pb.collection("users").authRefresh(); }
-    catch (e) { if (e && (e.status === 401 || e.status === 403 || e.status === 404)) pb.authStore.clear(); }
+    if (pb.authStore.isValid) {
+      try { await pb.collection("users").authRefresh(); }
+      catch (e) { if (e && (e.status === 401 || e.status === 403 || e.status === 404)) pb.authStore.clear(); }
+    }
+    if (!pb.authStore.isValid && savedKey()) {
+      try { await loginWithKey(savedKey()); } catch (e) { if (e && e.status === 400) forgetKey(); }
+    }
     return user();
+  }
+
+  // ---- volunteers: no email, one key (dace_volunteers.pb.js in Vrier/compose) ----
+  const KEY_AT = "dace_volunteer_key";
+  function savedKey() { try { return localStorage.getItem(KEY_AT) || ""; } catch (e) { return ""; } }
+  function forgetKey() { try { localStorage.removeItem(KEY_AT); } catch (e) { /* ignore */ } }
+  async function loginWithKey(typed) {
+    const k = String(typed).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (k.length !== 20) throw new Error("A key has 20 letters and digits, like ABCDEFGH-JKLM-NPQR-STUV.");
+    await pb.collection("users").authWithPassword("v-" + k.slice(0, 8).toLowerCase() + "@volunteer.invalid", k.slice(8));
+    try { localStorage.setItem(KEY_AT, [k.slice(0, 8), k.slice(8, 12), k.slice(12, 16), k.slice(16)].join("-")); } catch (e) { /* no storage: the key has to be typed again */ }
+    return user();
+  }
+  async function join(fields) {
+    const res = await fetch(base + "/api/dace/volunteer/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fields) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || (res.status === 429 ? "Many people are joining at once. Try again in a minute." : "That did not work. Try again in a moment."));
+    return { key: j.key, user: await loginWithKey(j.key) };
+  }
+  // A server from before the volunteers has no such route (404); one that has it asks who is there (401).
+  async function takesVolunteers() {
+    try { return (await fetch(base + "/api/dace/volunteer/counts")).status !== 404; } catch (e) { return true; }
+  }
+  // "verb|item@version" -> how many volunteers have answered it
+  async function counts() { return (await adminGet("/api/dace/volunteer/counts")).json(); }
+  async function withdraw() {
+    const res = await fetch(base + "/api/dace/volunteer/withdraw", { method: "POST", headers: { "Content-Type": "application/json", Authorization: pb.authStore.token }, body: JSON.stringify({ confirm: true }) });
+    if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || "That did not work. Try again in a moment."); }
+    logout();
   }
   async function login(email, password) {
     await pb.collection("users").authWithPassword(email.trim(), password);
@@ -64,6 +99,7 @@ window.DACE_SYNC = (function () {
   }
   function logout() {
     pb.authStore.clear();
+    forgetKey();
     for (const k of Object.keys(records)) delete records[k];
     queue.length = 0; failed = false; rejected = 0; attempt = 0;
     emit();
@@ -172,6 +208,7 @@ window.DACE_SYNC = (function () {
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || "Request failed"); }
     return r;
   }
+  async function adminVolunteers() { return ((await (await adminGet("/api/dace/volunteers")).json()).volunteers) || []; }
   async function adminJudges() { return ((await (await adminGet("/api/dace/judges")).json()).judges) || []; }
   async function adminAgreement() { return (await adminGet("/api/dace/agreement")).json(); }
   async function adminDownload(path, filename) {
@@ -184,5 +221,6 @@ window.DACE_SYNC = (function () {
 
   return { base, pb, RESPONSES, user, refresh, login, register, logout, saveProfile, errorMessage,
     loadAll, get, all, record, myEvents, status, onStatus: (l) => { listeners.add(l); return () => listeners.delete(l); },
-    adminJudges, adminAgreement, adminDownload };
+    join, loginWithKey, savedKey, takesVolunteers, counts, withdraw,
+    adminJudges, adminVolunteers, adminAgreement, adminDownload };
 })();

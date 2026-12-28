@@ -1683,7 +1683,9 @@ window.daceDefaultExample = function (verb, display, levinClass) {
 // ---- src/judge-card.js
 // judge-card.js — the words on a Judge card: the question above the test sentence,
 // the scale and the buttons under it. Shared by the Judge (src/judge-app.jsx) and the
-// LLM judges (scripts/lib/llm-prompt.mjs), so a model is asked exactly what a person sees.
+// LLM judges (scripts/lib/llm-prompt.mjs). Since 28 Dec 2026 people see the plain card at
+// the end of this file; the models are still asked daceCardQuestion, with the feature's name
+// and definition, so that run 4 stays one run (CLAUDE.md, "The plain card").
 //
 // Every card but one is rated from 1 to 7 (since Dec 2026; PLAN.md, "The 1–7 scale").
 // A rating is logged as "1" … "7". Only the ends of the scale are labelled.
@@ -1783,6 +1785,44 @@ window.daceCardQuestion = function (fk, display) {
   if (fk === "comp_wh") return q + " Read the <i>who</i>-clause as a question, not as “the person who …”.";
   if (fk === "comp_wh_inf") return q + " Read <i>who to invite</i> as a question about which person to invite.";
   return q + daceReadModal(fk);
+};
+
+// ---- the plain card, which people see (CardFace in src/judge-app.jsx) ---------------
+// The same question about the same sentence, without the theory: no feature name, class
+// or section, no "high = bridge verb", no brackets, gaps or stars. The frame item is the
+// same as the models'; the event logs the sentence as it was shown.
+const dacePlainHint = {
+  weak_island: "Read <i>how</i> as asking in what way he fixed it.",
+  pro_complement: "Read <i>so</i> in the reply as in <i>I think so</i>.",
+  comp_wh: "Read the part with <i>who</i> as a question, as in <i>I wondered who it was</i>, not as “the person who …”.",
+  comp_wh_inf: "Read <i>who to invite</i> as a question about which person to invite.",
+  impersonal_passive: "Read <i>it</i> as in <i>It turned out that he had left</i>, not as referring to something.",
+  epi_poss: "Read <i>might</i> as about how likely it is that he was left-handed, not as about permission.",
+  epi_nec: "Read <i>had to</i> as about how likely it is that he was left-handed, not as about a duty.",
+};
+dacePlainHint.harm_poss = dacePlainHint.epi_poss;
+dacePlainHint.harm_nec = dacePlainHint.epi_nec;
+window.dacePlainQuestion = function (fk, display) {
+  const v = "<b>" + display + "</b>", type = window.daceQuestionType(fk), hint = dacePlainHint[fk] ? " " + dacePlainHint[fk] : "";
+  if (type === "meaning") return "Could someone say the first sentence and mean what the second one says? Read the <i>not</i> with no special stress. If you couldn’t say the first sentence at all, answer <b>Can’t judge</b>.";
+  if (type === "same") return "How close is the first sentence, as people would normally use it, to saying what the second says?" + (hint || daceReadModal(fk));
+  if (type === "infer") return "Suppose that someone who knows the facts says the first sentence, and that it is true. How sure can you then be about the second? Answer <b>4</b> if it could just as well be true as false." +
+    (fk === "infer_neg" ? " Read the <i>not</i> with no special stress." : "");
+  const q = "How natural is the sentence?";
+  if (fk === "slifting") return q + " Read the part before the comma as what " + v + " is about, as in <i>He had left, I think</i>, not as a quotation.";
+  if (fk === "content_noun_claim") return q + " Read <i>the claim that he left</i> as what " + v + " is about, not as the act of making the claim.";
+  return q + (hint || daceReadModal(fk));
+};
+// a sentence as the plain card shows it (HTML or plain text)
+window.dacePlainSentence = function (s) { return String(s || "").replace(/\s*_{2,}/g, "").replace(/[[\]]/g, ""); };
+// the reference pair without stars, labels or the predicate named in front
+window.dacePlainPair = function (fk) {
+  const pr = window.DACE_FEATURE_PAIRS && window.DACE_FEATURE_PAIRS[fk];
+  if (!pr) return null;
+  const join = window.daceQuestionType(fk) === "meaning" ? ["can mean", "cannot mean"] : ["says the same as", "doesn’t say the same as"];
+  const plain = (x) => window.dacePlainSentence(String(x).replace(/<[^>]+>/g, "")).replace(/\s*\((bridge|weak island|eventive|stative)\)\s*$/, "")
+    .replace(/^[a-z ]+: (?=\*?[A-Z])/, "").replace(/^\*/, "").replace(/\.? ≈ /, " — " + join[0] + " — ").replace(/\.? ≠ /, " — " + join[1] + " — ").trim();
+  return { good: plain(pr.good), bad: plain(pr.bad) };
 };
 
 // ---- src/csv-export.js

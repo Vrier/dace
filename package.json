@@ -14,12 +14,14 @@
     "serve": "node scripts/serve.mjs",
     "frames:lock": "node scripts/frames-lock.mjs",
     "consolidate": "node scripts/consolidate.mjs",
-    "llm-page": "node scripts/llm-page.mjs"
+    "llm-page": "node scripts/llm-page.mjs",
+    "volunteer-pool": "node scripts/volunteer-pool.mjs"
   },
   "devDependencies": {
     "esbuild": "0.23.0",
     "marked": "18.0.14",
     "pocketbase": "0.27.0",
+    "qrcode": "1.5.4",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   }

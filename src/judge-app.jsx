@@ -32,12 +32,6 @@ const RETEST_MIN_AGE = 24 * 3600 * 1000;    // only cells judged at least a day 
 const FEATURES = window.DACE_BINARY_COLS;
 const PREDS = window.DACE_PREDICATES;
 
-const CLASS_COLORS = {
-  cognitive: "#3b6ea5", communicative: "#1f7a63", emotive: "#bd6a4c",
-  psych: "#8a5cb8", desiderative: "#c0902e", directive: "#b23f63",
-  evidential: "#3f8f78", perception: "#5878c0", imaginative: "#9a7b3f",
-};
-
 function jkey(verb, feature) { return verb + "|" + feature; }
 
 // phone layout below 700px: one-row header with a menu, the scale in one row,
@@ -130,9 +124,6 @@ function gateOf(verb, fk, judgements) {
   if (r === undefined) return "wait";
   return Number(r) >= window.DACE_GATE_MIN ? "ask" : "out"; // can't judge → NaN → out
 }
-// what the card this one waits for tests, in words
-const gateName = (it) => window.DACE_GATE[it.feature] ? "the sentence with the modal"
-  : ({ np_comp_alt: "the plain noun phrase", comp_inf: "the infinitive" })[gateDep(it.verb, it.feature)] || "the plain that-clause";
 const GATED = QUEUE.filter((it) => gateDep(it.verb, it.feature));
 
 // the judge's cache (verb -> data, format v2) flattened to the maps the UI works with
@@ -192,45 +183,27 @@ function Menu({ label, primary, items }) {
   );
 }
 
-function AhgChip({ cls }) {
-  const c = DACE_CLASSES[cls];
-  return <span className="chip"><span className="chip-dot" style={{ background: CLASS_COLORS[cls] }} />{c ? c.label : cls}</span>;
-}
-function LevinChip2({ code }) {
-  const lc = DACE_LEVIN_CLASSES[code];
-  if (!lc) return null;
-  return <span className="chip"><span className="chip-dot" style={{ background: DACE_LEVIN_COLORS[code] }} />{lc.fullName || lc.label}</span>;
-}
-
-function TestSentence({ item }) {
-  const head = window.daceCardHead(item.feature);
-  const nomInfo = window.daceNominal ? window.daceNominal(item.verb, item.display) : null;
-  const nominal = nomInfo ? nomInfo.nom : null;
-  // judge mode: never starred (the judge decides) and the that-omission test without
-  // "(that)" — the same rendering daceTestItem logs as the sentence judged (frames.js)
-  let html = window.daceTestSentence ? window.daceTestSentence(item.feature, 1, item.levin, item.display, nominal, { judge: true }) : null;
-  // a meaning question shows its two sentences one above the other
-  const type = window.daceQuestionType(item.feature);
-  if (html && window.DACE_TWO_SENTENCES.has(type)) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "compared with", meaning: "can it mean", infer: "is this then true" }[type]}</div><div class="test-line">`);
+// The face of a card, the same for the panel and the volunteers: the question, the sentence
+// and one example near each end of the scale, with none of the theory (the plain card,
+// src/judge-card.js). What the panel can do besides rating is added in Card below.
+function CardFace({ item }) {
+  const fk = item.feature, type = window.daceQuestionType(fk);
+  let html = window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
+  // a card with two sentences shows them one above the other
+  if (window.DACE_TWO_SENTENCES.has(type)) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "compared with", meaning: "can it mean", infer: "is this then true" }[type]}</div><div class="test-line">`);
   return (
-    <div className="ts">
-      {head.def && <div className="ts-def" dangerouslySetInnerHTML={{ __html: head.def }} />}
-      <div className="ts-sentence" dangerouslySetInnerHTML={{ __html: html || "<em>No frame for this feature.</em>" }} />
-    </div>
+    <>
+      <div className="card-q" dangerouslySetInnerHTML={{ __html: window.dacePlainQuestion(fk, item.display) }} />
+      <div className="ts">
+        <div className="ts-sentence" dangerouslySetInnerHTML={{ __html: html }} />
+        {item.p.gloss && <div className="ts-def"><b>{item.display}</b> here: {item.p.gloss}</div>}
+      </div>
+    </>
   );
 }
-
-// the reference pair (glossary.js): on every card, one example near each end of the scale
-function MinimalPair({ fk }) {
-  const pr = window.DACE_FEATURE_PAIRS && window.DACE_FEATURE_PAIRS[fk];
-  if (!pr) return null;
-  const rated = window.daceIsRated(fk);
-  return (
-    <div className="card-pair">
-      <span className="pair-ok"><i>{rated ? "near 7" : "yes"}</i> {pr.good}</span>
-      <span className="pair-bad"><i>{rated ? "near 1" : "no"}</i> {pr.bad}</span>
-    </div>
-  );
+function CardPair({ fk }) {
+  const pair = window.dacePlainPair(fk);
+  return pair && <div className="v-pair"><div><i>near 7</i> {pair.good}</div><div><i>near 1</i> {pair.bad}</div></div>;
 }
 
 // repeat: a test–retest item — the judge's earlier response is not shown
@@ -256,13 +229,12 @@ function Scale({ fk, shown, onJudge }) {
 }
 
 function Card({ item, response, flagged, reading, gate, note, repeat, sentence, nominal, onJudge, onFlag, onReading, onNote, onSentence, onNominal, onNext }) {
-  const head = window.daceCardHead(item.feature);
   const isNom = !window.daceIsRated(item.feature);
   const buttons = buttonsFor(item.feature);
   const shown = repeat ? undefined : response;
   const defaultEx = useMemo(() => {
     const baked = window.DACE_BAKED_ANNOTATIONS && window.DACE_BAKED_ANNOTATIONS.sentences && window.DACE_BAKED_ANNOTATIONS.sentences[item.verb];
-    return baked || (window.daceDefaultExample ? window.daceDefaultExample(item.verb, item.display, item.levin) : "");
+    return window.dacePlainSentence(baked || (window.daceDefaultExample ? window.daceDefaultExample(item.verb, item.display, item.levin) : ""));
   }, [item.verb]);
   const [sentVal, setSentVal] = useState(sentence || "");
   const [noms, setNoms] = useState(() => splitNoms(nominal).concat(splitNoms(nominal).length ? [] : [""]));
@@ -285,34 +257,15 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
 
   return (
     <div className="card">
-      <div className="card-top">
-        <div className="card-left">
-          <div className="card-verb">{item.display}{flagged && <span className="flag-badge" title="Flagged for review">⚑</span>}</div>
-          {(item.p.gloss || item.p.sense) && <div className="card-gloss">{item.p.gloss || window.DACE_SENSES[item.p.sense] || item.p.sense}</div>}
-          <div className="card-chips">
-            <AhgChip cls={item.ahg} />
-            {item.levin && window.daceLevinOf(item.verb).map((c) => <LevinChip2 key={c} code={c} />)}
-          </div>
-        </div>
-        <div className="card-right">
-          <div className="card-feat">{head.label}</div>
-          <div className="card-feat-sec">{head.sec ? "§" + head.sec : ""}</div>
-        </div>
-      </div>
-
-      <div className="card-q" dangerouslySetInnerHTML={{ __html: window.daceCardQuestion(item.feature, item.display) }} />
-      <MinimalPair fk={item.feature} />
-
-      <TestSentence item={item} />
+      <CardFace item={item} />
 
       {gate !== "ask" && (
         <div className="card-gate">{gate === "wait"
-          ? `This card depends on ${gateName(item)}, which you haven't rated yet. It will come round again once you have.`
-          : !window.DACE_GATE[item.feature]
-            ? `You rated ${gateName(item)} below ${window.DACE_GATE_MIN}, so this sentence would fail for that reason alone. You can move on.`
-            : `You rated the sentence with the modal below ${window.DACE_GATE_MIN}, so there is nothing to compare. You can move on.`}</div>
+          ? "This one goes with a sentence you haven't rated yet. It will come round again once you have."
+          : `You rated the sentence this one goes with below ${window.DACE_GATE_MIN}, so there is nothing to ask here. You can move on.`}</div>
       )}
       {!isNom && <Scale fk={item.feature} shown={shown} onJudge={onJudge} />}
+      <CardPair fk={item.feature} />
       <div className="judge-btns">
         {Object.entries(buttons).filter(([r]) => isNom || r === "cant_judge").map(([r, o]) => (
           <button key={r} className={"jb " + o.cls + (shown === r ? " on" : "")} aria-pressed={shown === r} onClick={(e) => { e.currentTarget.blur(); onJudge(r); }}>
@@ -325,7 +278,7 @@ function Card({ item, response, flagged, reading, gate, note, repeat, sentence, 
           </button>
         )}
         <button className={"jb vflag" + (flagged ? " on" : "")} aria-pressed={!!flagged} onClick={(e) => { e.currentTarget.blur(); onFlag(); }}>
-          <span className="jb-l"><kbd>F</kbd> {flagged ? "Flagged" : "Flag"}</span><span className="jb-s">review later</span>
+          <span className="jb-l"><kbd>F</kbd> {flagged ? "⚑ Flagged" : "Flag"}</span><span className="jb-s">review later</span>
         </button>
       </div>
       {shown !== undefined && (
@@ -415,11 +368,13 @@ function Overview({ judgements, flags, onJump, onClose }) {
 
 // ---------------------------------------------------------------------------
 // sign-in card (after COMPOSE's instructor dashboard; same tabs, same rules)
-function AuthCard({ onAuthed }) {
-  const [mode, setMode] = useState("login");
+function AuthCard({ onAuthed, onVolunteer }) {
+  const [mode, setMode] = useState(linkCode("j") ? "register" : "login"); // a judge's link or QR code: /judge/?j=<code>
+  const [takes, setTakes] = useState(false); // does the server take volunteers?
+  useEffect(() => { SYNC.takesVolunteers().then(setTakes); }, []);
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(linkCode("j"));
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -464,10 +419,14 @@ function AuthCard({ onAuthed }) {
             : <>Judges sign in with the account they registered here (a COMPOSE account works too, once it has been made a judge).</>}
         </div>
       </div>
+      {takes && <div className="auth-back">Rating as a volunteer? <button type="button" className="linkish" onClick={onVolunteer}>Use your link or key</button></div>}
       <div className="auth-back"><a href="../">← dace.tstephen.com</a></div>
     </div>
   );
 }
+
+// the code in an invite link: ?j= for a judge, ?v= for a volunteer
+function linkCode(kind) { return (new URLSearchParams(window.location.search).get(kind) || "").trim(); }
 
 function NotJudge({ user, onSignOut }) {
   return (
@@ -490,10 +449,12 @@ function Loading({ text }) {
 function JudgesPanel({ onClose }) {
   const [list, setList] = useState(null);
   const [agree, setAgree] = useState(null);
+  const [vols, setVols] = useState(null);
   const [err, setErr] = useState(null);
   useEffect(() => {
     SYNC.adminJudges().then(setList).catch((e) => setErr(SYNC.errorMessage(e)));
     SYNC.adminAgreement().then(setAgree).catch(() => {});
+    SYNC.adminVolunteers().then(setVols).catch(() => {}); // a server from before the volunteers has no such route
   }, []);
   const dl = (path, name) => SYNC.adminDownload(path, name).catch((e) => alert(SYNC.errorMessage(e)));
   const fname = (j) => j.judge_code || j.email.replace(/[^a-z0-9]+/gi, "_");
@@ -539,6 +500,8 @@ function JudgesPanel({ onClose }) {
             <button className="ta" onClick={() => dl("/api/dace/judges.csv", "dace_judges.csv")}>Judge register (judges.csv)</button>
             <button className="ta" onClick={() => dl("/api/dace/agreement.csv", "dace_agreement.csv")}>Agreement (.csv)</button>
           </div>
+          {vols && <VolunteersTable list={vols} dl={dl} />}
+          <InviteByQR volunteers={!!vols} />
           <div className="jp-foot">Files are rendered from the database when you download them, so they are always current. events.csv and judges.csv name judges by code only, never by email; save them in <code>judgements/</code> (gitignored) for consolidation.</div>
         </div>
       </div>
@@ -681,7 +644,7 @@ function Judge({ user, onSignOut, onProfile }) {
     const key = jkey(item.verb, item.feature);
     const ti = window.daceTestItem(item.feature, item.levin, item.display);
     SYNC.record({ verb: item.verb, feature: item.feature, kind: "judge", response: resp,
-      item: ti ? ti.item : item.feature + ":none", frame_v: ti ? ti.frame_v : 0, sentence: ti ? (ti.text || "") : "",
+      item: ti ? ti.item : item.feature + ":none", frame_v: ti ? ti.frame_v : 0, sentence: ti ? window.dacePlainSentence(ti.text) : "",
       gold: ANCHOR_KEYS.has(key), repeat: !!repeatItem });
     if (repeatItem) { setRepeatItem(null); return; } // the queue position already moved on
     // changing a nominal Yes to No withdraws the forms typed for it
@@ -866,9 +829,15 @@ function App() {
 
   function signOut() { SYNC.logout(); setUser(null); setPhase("out"); }
   const [editProfile, setEditProfile] = useState(false);
+  // a volunteer's link is /judge/?v=<code>; the key just given is shown once before the first round
+  const [volunteer, setVolunteer] = useState(() => !!linkCode("v"));
+  const [newKey, setNewKey] = useState(null);
 
   if (phase === "checking") return <Loading text="Checking your sign-in…" />;
-  if (phase === "out" || !user) return <AuthCard onAuthed={(u) => { setUser(u); }} />;
+  if (newKey) return <KeyCard volunteerKey={newKey} first onDone={() => setNewKey(null)} />;
+  if (phase === "out" || !user) return volunteer
+    ? <JoinCard onJoined={(u, key) => { setNewKey(key); setUser(u); }} onBack={() => setVolunteer(false)} />
+    : <AuthCard onAuthed={(u) => { setUser(u); }} onVolunteer={() => setVolunteer(true)} />;
   if (!user.judge) return <NotJudge user={user} onSignOut={signOut} />;
   if (phase === "loading") return <Loading text="Loading your judgements…" />;
   if (phase === "error") return (
@@ -876,6 +845,7 @@ function App() {
       <button type="button" className="ta auth-submit" onClick={() => setAttempt((a) => a + 1)}>Try again</button>
       <button type="button" className="ta auth-submit" onClick={signOut}>Sign out</button></div></div>
   );
+  if (user.volunteer) return <Volunteer key={user.id} user={user} onSignOut={signOut} />;
   if (!user.profileDone || editProfile) return (
     <ProfileCard user={user} onCancel={user.profileDone ? () => setEditProfile(false) : null}
       onSaved={(u) => { setEditProfile(false); setUser((old) => ({ ...old, ...u })); }} />

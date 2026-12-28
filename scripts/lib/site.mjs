@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { transform } from 'esbuild';
+import { transform, build } from 'esbuild';
 import { buildData, renderDataJs } from './data.mjs';
 import { buildDocs } from './docs.mjs';
 
@@ -18,7 +18,7 @@ import { buildDocs } from './docs.mjs';
 export const LEXICON = ['src/glossary.js', 'src/ahg.js', 'src/levin_classes.js', 'src/annotations.js',
   'src/nominals.js', 'src/frames.js', 'src/judge-card.js', 'src/csv-export.js'];
 export const EXPLORER = ['src/settings.jsx', 'src/engine.jsx', 'src/detail.jsx', 'src/views.jsx', 'src/app.jsx'];
-export const JUDGE = ['src/judge-sync.js', 'src/judge-app.jsx'];
+export const JUDGE = ['src/judge-sync.js', 'src/judge-rounds.js', 'src/judge-volunteer.jsx', 'src/judge-app.jsx'];
 
 const read = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8').replace(/\r\n?/g, '\n');
 const hash = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);
@@ -54,10 +54,17 @@ export async function buildSite(root) {
   files['assets/react.js'] = umd('react/umd/react.production.min.js') + umd('react-dom/umd/react-dom.production.min.js');
   // Judge only: sign-in + judgement sync (the .map isn't shipped, so drop the pointer to it)
   files['assets/pocketbase.js'] = umd('pocketbase/dist/pocketbase.umd.js').replace(/\n\/\/# sourceMappingURL=\S*\n?$/, '\n');
+  // Judge only: QR codes for invite links (window.daceQR), bundled from the qrcode package (MIT)
+  const qr = await build({
+    stdin: { contents: `import { create } from 'qrcode/lib/core/qrcode.js';
+      window.daceQR = (text) => { const m = create(text, { errorCorrectionLevel: 'M' }).modules; return { size: m.size, on: (x, y) => !!m.get(y, x) }; };`, resolveDir: root },
+    bundle: true, format: 'iife', minify: true, target: 'es2020', write: false, legalComments: 'none',
+  });
+  files['assets/qr.js'] = '// qrcode 1.5.4, MIT License, (c) 2012 Ryan Day. Bundled by `npm run build`.\n' + qr.outputFiles[0].text;
   files['assets/data.js'] = renderDataJs(data);
   files['assets/lexicon.js'] = banner('lexicon modules', 'src/*.js') + concat(root, LEXICON);
   files['assets/explorer.js'] = banner('Explorer', 'src/*.jsx') + await compileJsx(root, EXPLORER);
-  files['assets/judge.js'] = banner('Judge', 'src/judge-sync.js + src/judge-app.jsx') + await compileJsx(root, JUDGE);
+  files['assets/judge.js'] = banner('Judge', JUDGE.join(' + ')) + await compileJsx(root, JUDGE);
   Object.assign(files, buildDocs(root, data.stats));
   files['data/predicates.csv'] = read(root, 'data/predicates.csv');
   if (fs.existsSync(path.join(root, 'data/cells.csv'))) files['data/cells.csv'] = read(root, 'data/cells.csv');
@@ -67,7 +74,7 @@ export async function buildSite(root) {
   // ?v=<content hash> so browsers pick up new assets as soon as the page changes
   const tags = (prefix, names) => names.map((n) => `<script src="${prefix}assets/${n}?v=${hash(files['assets/' + n])}"></script>`).join('\n');
   files['index.html'] = page(root, 'src/explorer.html', 'src/explorer.css', tags('', ['react.js', 'data.js', 'lexicon.js', 'explorer.js']));
-  files['judge/index.html'] = page(root, 'src/judge.html', 'src/judge.css', tags('../', ['react.js', 'pocketbase.js', 'data.js', 'lexicon.js', 'judge.js']));
+  files['judge/index.html'] = page(root, 'src/judge.html', 'src/judge.css', tags('../', ['react.js', 'pocketbase.js', 'qr.js', 'data.js', 'lexicon.js', 'judge.js']));
   return { files, data };
 }
 

@@ -56,21 +56,11 @@ kbd{font-family:var(--mono);font-size:11px;background:var(--panel2);border:1px s
 
 /* card */
 .card{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 34px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:20px}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.card-verb{font-family:var(--serif);font-size:42px;font-weight:600;line-height:1;margin-bottom:10px}
-.card-gloss{font-size:14px;color:var(--ink-soft);font-style:italic;margin:-4px 0 10px}
-.card-chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);background:var(--panel2);padding:4px 10px;border-radius:20px}
-.chip-dot{width:8px;height:8px;border-radius:50%}
-.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.card-feat{font-family:var(--serif);font-size:20px;font-weight:600}
-.card-feat-sec{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
 .card-q{font-size:15px;color:var(--ink-soft);line-height:1.5}
 .card-q b{color:var(--ink);font-weight:600}
 
 .ts{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
 .ts-def{font-size:13px;color:var(--ink-soft);line-height:1.5}
-.ts-def i{font-style:italic}
 .ts-sentence{font-family:var(--serif);font-size:23px;line-height:1.5}
 .ts-sentence .test-line{margin:4px 0}
 .ts-sentence .voice{font-family:var(--ui);font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);margin-left:8px}
@@ -84,8 +74,9 @@ kbd{font-family:var(--mono);font-size:11px;background:var(--panel2);border:1px s
 .scale-ends b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .scale-row{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 .sb{height:58px;border:2px solid var(--line-strong);background:var(--bg);border-radius:12px;color:var(--ink);font-family:var(--serif);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .12s,background .12s}
-.sb:hover{border-color:var(--accent);color:var(--accent)}
-.sb.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
+/* only where there is a pointer: on a phone the hover stays after a tap and would mark a number on the next card */
+@media (hover:hover){.sb:hover{border-color:var(--accent);color:var(--accent)}}
+.sb.on,.sb.on:hover{border-color:var(--accent);background:var(--accent);color:var(--panel)}
 .sb:focus-visible,.jb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card-gate{font-size:13.5px;color:var(--ink-soft);background:var(--panel2);border-radius:10px;padding:11px 14px}
 .tick{font-style:normal}
@@ -185,11 +176,6 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 .auth-back a:hover{color:var(--accent)}
 .auth-loading{font-size:13.5px;color:var(--ink-soft)}
 
-/* minimal pair under the question */
-.card-pair{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:12.5px;color:var(--ink-faint);margin-top:-8px;line-height:1.45}
-.card-pair i{font-style:normal;font-weight:600;margin-right:4px}
-.pair-ok i{color:var(--pos)}
-.pair-bad i{color:var(--neg)}
 .card-suffixes{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:3px 18px;font-size:12.5px;font-weight:400;color:var(--ink-soft)}
 .card-suffixes b{font-family:var(--mono);font-weight:500;color:var(--ink);margin-right:6px}
 
@@ -245,10 +231,6 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
   .stage-mid{gap:10px;max-width:none}
   .pos{display:none}
   .card{padding:18px 16px 16px;gap:16px;border-radius:14px}
-  .card-top{flex-direction:column;gap:10px}
-  .card-verb{font-size:34px;margin-bottom:8px}
-  .card-right{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px;width:100%}
-  .card-feat{font-size:18px}
   .card-q{font-size:14px}
   .ts{padding:14px 15px;gap:9px}
   .ts-def{font-size:12.5px}
@@ -296,6 +278,54 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 
 /* meaning questions (neg_raising): two sentences, one above the other */
 .test-mean{font-family:var(--ui);font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em;text-transform:uppercase;margin:6px 0}
+
+/* ---- volunteers (judge-volunteer.jsx) ---- */
+.linkish{border:none;background:none;padding:0;color:var(--accent);font-size:inherit;font-weight:500}
+.linkish:hover:not(:disabled){text-decoration:underline}
+.linkish:disabled{opacity:.35;cursor:default}
+.v-join{max-width:480px}
+.v-about{font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.v-about p{margin:0 0 9px}.v-about b{color:var(--ink)}.v-about a{color:var(--accent)}
+.v-key{font-family:var(--mono);font-size:17px;font-weight:500;text-align:center;letter-spacing:.03em;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 8px;user-select:all}
+.v-dots{flex:1;display:flex;align-items:center;gap:4px;min-width:0}
+.v-dots span{flex:1;height:7px;border-radius:4px;background:var(--panel2);transition:background .3s}
+.v-dots span.on{background:var(--accent)}
+.v-dots b{font-size:12.5px;font-weight:500;color:var(--ink-soft);margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .ts-sentence{font-size:27px;text-align:center}
+.card .ts-def,.card .ts-sentence .test-mean{text-align:center}
+.v-pair{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.v-pair i{font-style:normal;font-weight:600;color:var(--ink);margin-right:6px}
+.v-cant{align-self:center}
+.v-cant.on{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.v-nav{width:100%;display:flex;justify-content:space-between;font-size:13px;min-height:20px}
+.v-panel{max-width:560px;gap:18px}
+.v-panel p{margin:0;line-height:1.5}
+.v-panel .auth-title{font-size:26px}
+.v-how{margin:0;padding-left:20px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
+.v-go{padding:12px 18px;font-size:15px}
+.v-two{display:flex;gap:10px}.v-two .v-go{flex:1}
+.v-label{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.v-small{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.v-story,.v-shared{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:16px}
+.v-shared .prog-bar{flex:none}
+.v-story-text{font-family:var(--serif);font-size:20px;line-height:1.4}
+.v-story-text mark{background:var(--accent-tint);color:var(--accent);border-radius:5px;padding:1px 5px}
+.jp-h{font-family:var(--serif);font-size:18px;font-weight:600;border-top:1px solid var(--line);padding-top:16px}
+.jp-scroll{max-height:320px;overflow:auto}
+@media (max-width:700px){
+  .v-dots{order:3;flex-basis:100%}
+  .card .ts-sentence{font-size:23px}
+  .v-key{font-size:14px}
+  .v-panel .auth-title{font-size:23px}
+}
+
+/* invite by QR code */
+.qr{display:flex;gap:24px;align-items:flex-start}
+.qr-form{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.qr-out{width:250px;display:flex;flex-direction:column;gap:9px}
+.qr-out svg{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+.qr-link{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);overflow-wrap:anywhere}
+@media (max-width:700px){.qr{flex-direction:column}.qr-out{width:100%;max-width:300px;align-self:center}}
 </style>
 </head>
 <body>
@@ -303,8 +333,9 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline:2px 
 <noscript><p style="font-family:Georgia,serif;padding:24px">The DACE Judge needs JavaScript.</p></noscript>
 <script src="../assets/react.js?v=731d621c18"></script>
 <script src="../assets/pocketbase.js?v=f8080de99f"></script>
-<script src="../assets/data.js?v=9323592d19"></script>
-<script src="../assets/lexicon.js?v=1c146c5832"></script>
-<script src="../assets/judge.js?v=dc06a9b931"></script>
+<script src="../assets/qr.js?v=7e06e916b1"></script>
+<script src="../assets/data.js?v=0ef43cf12e"></script>
+<script src="../assets/lexicon.js?v=3a64b70c61"></script>
+<script src="../assets/judge.js?v=7ea62d5184"></script>
 </body>
 </html>

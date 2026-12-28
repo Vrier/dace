@@ -289,6 +289,21 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 - [ ] After the next run: compare `infer_pos` and `infer_neg` with the coded factivity and veridicality, first for the 63 predicates in `notes/class-pass-2026-12.csv`.
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 
+## Two kinds of judge (December 2026)
+
+Thomas, 28 Dec 2026: paid judges rate every card; others get a lighter login and cards at random, with their answers kept apart but usable in statistics; volunteers can be anonymous. How it works is in `CLAUDE.md`, *Volunteers*.
+
+- **One log, two sets of files.** A tier on the account (`users.dace_tier`) decides which download, register and list a judge is in. A second collection would have doubled the validation.
+- **Random, but the least answered first, from a pool.** Three ratings of all 32,523 cards would take about 5,700 rounds; of the pool's 1,761 about 310, and more for the cards that wait for another.
+- **Shared anchors** link people who have no other card in common.
+- **The reward is a sentence that gains a clause** at milestones, and a bar for everyone together. Right / wrong marks, other people's ratings and rankings are left out: each would change the ratings.
+- [x] DACE: rounds, plain cards, consolidation, pool, invites by QR code (28 Dec 2026).
+- [ ] COMPOSE: migration 1751700023 and `dace_volunteers.pb.js` are written and tested, and wait outside that repo (Thomas, 28 Dec 2026: DACE only for now). Volunteers can't join until they are in.
+- [ ] Ethics approval, then the consent text (`CONSENT_VERSION` is a draft), then the first volunteer code.
+- [ ] Thomas rates the gold candidates: `data/gold.csv` is empty, so nobody, on the panel or not, is checked on attention yet.
+- [x] The panel sees the plain card too (Thomas, 28 Dec 2026). The models do not yet: with the next prompt.
+- [ ] After LLM run 4: `npm run volunteer-pool` again.
+
 ### Later
 
 - Second lexicalisations (`…:b` items) for contested cells only.

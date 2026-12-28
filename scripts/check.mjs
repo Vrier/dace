@@ -374,6 +374,86 @@ check("agreement — Krippendorff's alpha matches the published example", () => 
 });
 
 const cellsRows = fs.existsSync(path.join(ROOT, 'data/cells.csv')) ? parseCSV(read('data/cells.csv')).records : null;
+check('data/volunteer_pool.csv — rated cards that people are asked, no anchors', () => {
+  const P = [], rules = frameRules(ROOT, data.frameV), byVerb = new Map(predicates.map((p) => [p.verb, p])), seen = new Set();
+  const anchors = new Set([...data.anchors.clear, ...data.anchors.middling]);
+  data.poolRows.forEach((r, i) => {
+    const at = `line ${i + 2} (${r.verb}.${r.feature})`, p = byVerb.get(r.verb), k = r.verb + '|' + r.feature;
+    if (!p || !binaryCols.includes(r.feature)) P.push(`${at}: no such cell`);
+    else if (rules.unjudged.includes(r.feature) || !rules.rated(r.feature) || rules.inapplicable(r.verb, r.feature, p)) P.push(`${at}: not a rated card`);
+    if (anchors.has(k)) P.push(`${at}: an anchor, which every volunteer meets anyway`);
+    if (seen.has(k)) P.push(`${at}: listed twice`);
+    seen.add(k);
+  });
+  return P;
+});
+
+check('volunteers — rounds (src/judge-rounds.js) and plain cards (src/judge-card.js)', () => {
+  const P = [];
+  const W = loadSite(files);
+  vm.runInContext(read('src/judge-rounds.js'), W);
+  const cells = [];
+  for (const p of W.DACE_PREDICATES) for (const fk of W.DACE_BINARY_COLS) {
+    if (W.DACE_UNJUDGED.includes(fk) || W.DACE_MODELS_ONLY.includes(fk) || W.daceInapplicable(p.verb, fk)) continue;
+    cells.push({ key: p.verb + '|' + fk, verb: p.verb, fk, p });
+  }
+  const of = new Map(cells.map((c) => [c.key, c]));
+  const { clear, middling } = W.DACE_ANCHORS;
+  for (const k of [...clear, ...middling]) if (!of.has(k)) P.push(`${k}: an anchor on a card that people are not asked`);
+  const pool = new Set(W.DACE_POOL), isAnchor = new Set([...clear, ...middling]);
+  const order = W.daceAnchorOrder(clear, middling);
+  if (order.length !== isAnchor.size || new Set(order).size !== order.length) P.push('daceAnchorOrder must give every anchor once');
+  if (order.join() !== W.daceAnchorOrder([...clear].reverse(), middling).join()) P.push('the anchors must come in the same order for everybody');
+  const depOf = (key) => {
+    const c = of.get(key), d = isAnchor.has(key) ? null : W.daceGate(c.verb, c.fk);
+    return d && c.verb + '|' + d;
+  };
+  let seed = 7;
+  const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+  const counts = {}, firsts = [];
+  // 40 volunteers, five rounds each; every third rating is a 1, so that some cards are rated out
+  for (let v = 0; v < 40; v++) {
+    const R = W.daceRounds({ cells, pool, anchors: order, depOf, gateMin: W.DACE_GATE_MIN, rnd }), judged = {}, dealt = [];
+    const theirCounts = { ...counts };
+    for (let n = 0; n < 100; n++) {
+      const k = R.next(n, judged, theirCounts);
+      if (!k || judged[k] !== undefined) { P.push(`volunteer ${v}, card ${n}: ${k ? k + ' twice' : 'nothing'}`); break; }
+      if (W.DACE_ROUND_ANCHORS.includes(n % W.DACE_ROUND) !== isAnchor.has(k)) P.push(`volunteer ${v}, card ${n}: ${k} ${isAnchor.has(k) ? 'is an anchor out of place' : 'is not an anchor'}`);
+      const d = depOf(k);
+      if (d && !(Number(judged[d]) >= W.DACE_GATE_MIN)) P.push(`volunteer ${v}: ${k} came without its ${d}`);
+      judged[k] = n % 3 === 0 ? '1' : '6';
+      dealt.push(k);
+      if (!isAnchor.has(k)) counts[k] = (counts[k] || 0) + 1;
+    }
+    firsts.push(dealt.filter((k) => isAnchor.has(k)).join());
+    for (let i = 0; i < dealt.length; i += W.DACE_ROUND) {
+      const seen = {};
+      for (const k of dealt.slice(i, i + W.DACE_ROUND).filter((x) => !isAnchor.has(x))) { const vb = k.split('|')[0]; seen[vb] = (seen[vb] || 0) + 1; }
+      const often = Object.entries(seen).find(([, n]) => n > 2);
+      if (often) P.push(`volunteer ${v}: ${often[0]} ${often[1]} times in a round`);
+    }
+    if (P.length > 8) break;
+  }
+  if (new Set(firsts).size !== 1) P.push('volunteers do not share their anchors');
+  for (const c of cells) { const d = depOf(c.key); if (d && !of.has(d)) P.push(`${c.key} waits for ${d}, which is never asked`); }
+  const waitedFor = new Set(cells.map((c) => depOf(c.key))); // given out more often, for the cards that wait for them
+  const given = [...pool].map((k) => counts[k] || 0);
+  if (Math.max(...given.filter((_, i) => !waitedFor.has([...pool][i]))) - Math.min(...given) > 3) P.push(`the pool is filled unevenly: ${Math.min(...given)} to ${Math.max(...given)}`);
+
+  // the plain card: the same sentence, and none of the theory
+  const THEORY = /bridge|island|eventive|stative|matrix|predicate|modal|negation|clause|complement|\bNPI\b|§|[[\]*_]|High =/i;
+  for (const c of cells) {
+    const q = W.dacePlainQuestion(c.fk, c.p.display).replace(/<[^>]+>/g, ''), pr = W.dacePlainPair(c.fk);
+    const s = W.dacePlainSentence(W.daceTestItem(c.fk, c.p.levin_class, c.p.display).text);
+    for (const [what, x] of [['question', q], ['sentence', s], ['pair', pr ? pr.good + ' ' + pr.bad : '']]) {
+      const hit = x.match(THEORY);
+      if (hit && !(what === 'question' && c.p.display.includes(hit[0])) && !(what === 'sentence' && /[a-z]/i.test(hit[0]))) P.push(`${c.key}: the plain ${what} says "${hit[0]}"`);
+    }
+    if (P.length > 12) break;
+  }
+  return P;
+});
+
 check('data/cells.csv — one row per cell, agreeing with predicates.csv (if not: npm run consolidate)', () => {
   if (!cellsRows) return ['data/cells.csv is missing — run npm run consolidate'];
   const P = [];
@@ -520,6 +600,23 @@ check('consolidation rules (scripts/lib/consolidate.mjs) on a fixture log', () =
   const l1 = on.summary.judges.find((j) => j.judge === 'LLM31');
   if (!l1 || l1.excluded !== 'LLM' || l1.model !== 'Opus 5.6') P.push('LLM31 should be recognised as Opus 5.6');
   else if (!l1.vsMajority || l1.vsMajority.overlap !== 1 || l1.vsMajority.agree !== 0) P.push("a model's agreement with the judges should be reported");
+
+  // volunteers: beside the judges, never among them
+  const V3 = ['V001', 'V002', 'V003'];
+  const withVol = [...events, ...all(V3, 'comp_inf', [2, 3, 7]), ...all(V3, 'comp_small_clause', [6, 6, 7]), ...all(V3, 'ecm', [4, 4, 4]), J('V001', 'know', 'raising', 'cant_judge'),
+    { judge: 'V001', verb: 'know', feature: 'epi_nec', kind: 'reading', response: '', item: '', frame_v: '0', repeat: '0' }];
+  const v = run({}, { 'know|comp_small_clause': 'unacceptable' }, [], withVol);
+  want(v, 'know', 'comp_inf', 'consensus', '1', 'volunteers do not change a consensus');
+  want(v, 'know', 'comp_small_clause', 'coded', old('comp_small_clause'), 'three volunteers who agree decide nothing');
+  const vc = cell(run({}, {}, [], withVol), 'know', 'comp_inf');
+  if (vc.n !== 3 || vc.vol_n !== 3 || vc.vol_median !== 3) P.push(`know.comp_inf: ${vc.n} judges, ${vc.vol_n} volunteers with median ${vc.vol_median}; expected 3, 3 and 3`);
+  if (cell(v, 'know', 'ecm').vol_n !== 3 || v.summary.judges.some((j) => j.volunteer && j.excluded)) P.push('a volunteer is not left out before volunteer_min_gold_seen clear gold cells');
+  const strict = run({ volunteer_min_gold_seen: 1 }, { 'know|comp_small_clause': 'unacceptable' }, [], withVol);
+  if (cell(strict, 'know', 'comp_inf').vol_n !== 0 || !strict.summary.judges.find((j) => j.judge === 'V001' && j.excluded === 'gold')) P.push('volunteers who fail the gold cells are left out');
+  if (v.summary.readings.epi_nec !== 1) P.push('a mark by a volunteer must not count with the judges');
+  const u = run({}, {}, [], withVol), vp = u.summary.volunteers.vsPanel;
+  if (vp.overlap !== 2 || vp.agree !== 1 || vp.shift !== -1.5) P.push(`volunteers against the judges: ${vp.agree} of ${vp.overlap}, shift ${vp.shift}; expected 1 of 2, -1.5`);
+  if (u.ratings.filter((x) => x.group === 'volunteer').length !== 9 || u.ratings.some((x) => !x.rating) || Math.max(...u.ratings.filter((x) => x.judge === 'V001').map((x) => x.nth)) !== 3) P.push('ratings: one row for each usable rating, numbered within a judge');
 
   const none = consolidate({ data: base, frames: rules, events: [], adjudications: [], config: {}, writeCsv });
   if (none.csv !== read('data/predicates.csv')) P.push('with no judgements, consolidation must reproduce data/predicates.csv exactly');

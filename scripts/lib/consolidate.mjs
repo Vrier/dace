@@ -28,6 +28,12 @@
 // gold cells, or a language model — register variety "LLM: …"). Models never count as
 // people. A model that answered under several judge codes counts once (its variety up to
 // the first comma names it), with its latest code.
+//
+// VOLUNTEERS (codes V001 …; PLAN.md, "Two kinds of judge") rate a part of the cards each.
+// Their answers never decide a cell or count towards min_judges: a cell gets their number
+// and median (vol_n, vol_median) beside the panel's, and the report says how the two groups
+// compare where both have answered. `ratings` lists every usable rating by a person, one a
+// row, for a model of the judges and the cards, which is the way to use partial sets.
 import { krippendorffAlpha, pairwiseAgreement } from './agreement.mjs';
 
 export const STATUSES = ['adjudicated', 'consensus', 'provisional', 'contested', 'rated', 'llm', 'estimated', 'coded', 'unjudged', 'lexical', 'na'];
@@ -36,8 +42,11 @@ const YESNO = ['acceptable', 'unacceptable'];
 export const DEFAULT_CONFIG = {
   cutoffs: null, min_judges: 3, majority: 0.75, spread: 1, current_frames_only: true, use_legacy: true,
   min_gold_accuracy: 0.8, min_gold_seen: 10, author: [], exclude_author: false,
-  exclude: [], llm_first_pass: false, min_models: 2,
+  exclude: [], llm_first_pass: false, min_models: 2, volunteer_min_gold_seen: 6,
 };
+
+/** Is this the code of a volunteer (V001 …)? */
+export const isVolunteer = (judge) => /^V\d+$/.test(judge || '');
 
 const round2 = (x) => Math.round(x * 100) / 100;
 export const median = (xs) => { const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
@@ -125,11 +134,11 @@ export function consolidate({ data, frames, events, adjudications, config, write
       if (ok) right++;
     }
     judgeInfo[j] = { judge: j, goldSeen, goldAccuracy: goldSeen ? right / goldSeen : null, retest: 0, retestAgree: 0, retestShift: null, excluded: null, used: 0,
-      ratings: ratings.length, meanRating: ratings.length ? round2(mean(ratings)) : null, model: models.get(j) || null };
+      volunteer: isVolunteer(j), ratings: ratings.length, meanRating: ratings.length ? round2(mean(ratings)) : null, model: models.get(j) || null };
     if (models.has(j)) judgeInfo[j].excluded = 'LLM';
     else if (listed.has(j)) judgeInfo[j].excluded = 'listed';
     else if (authors.has(j) && cfg.exclude_author) judgeInfo[j].excluded = 'author';
-    else if (goldSeen >= cfg.min_gold_seen && right / goldSeen < cfg.min_gold_accuracy) judgeInfo[j].excluded = 'gold';
+    else if (goldSeen >= (isVolunteer(j) ? cfg.volunteer_min_gold_seen : cfg.min_gold_seen) && right / goldSeen < cfg.min_gold_accuracy) judgeInfo[j].excluded = 'gold';
   }
   // retest: a repeat agrees if it is within `spread` of the answer it repeats; the shift
   // (repeat minus first answer, averaged) shows a judge drifting up or down the scale
@@ -150,6 +159,8 @@ export function consolidate({ data, frames, events, adjudications, config, write
   // ---- usable answers per cell: people in `usable`, models in `byModel` ----
   const usable = new Map(); // cell -> [{judge, response, sentence}]  (Can't judge included)
   const byModel = new Map(); // cell -> Map(model -> event)
+  const byVolunteers = new Map(); // cell -> [rating]
+  const personRatings = []; // every usable rating by a person: { judge, group, verb, feature, item, rating, … }
   let droppedFrames = 0, droppedScale = 0, legacyUsed = 0;
   // null if the event is on the frame in use, else 'frame'
   const stale = (fk, p, e) => {
@@ -174,12 +185,24 @@ export function consolidate({ data, frames, events, adjudications, config, write
         if (!had || had._i < e._i) m.set(model, e);
         continue;
       }
+      const isRated = frames.rated(fk) && e.response !== 'cant_judge';
+      if (isRated) personRatings.push({ judge: j, group: isVolunteer(j) ? 'volunteer' : 'panel', verb, feature: fk, item: e.item, frame_v: e.frame_v,
+        rating: Number(e.response), anchor: Number(e.gold) > 0 ? 1 : 0, _i: e._i, at: e.at || '' });
+      if (isVolunteer(j)) {
+        if (isRated) { if (!byVolunteers.has(cell)) byVolunteers.set(cell, []); byVolunteers.get(cell).push(Number(e.response)); }
+        judgeInfo[j].used++;
+        continue;
+      }
       if (Number(e.frame_v) === 0) legacyUsed++;
       if (!usable.has(cell)) usable.set(cell, []);
       usable.get(cell).push({ judge: j, response: e.response, sentence: e.sentence });
       judgeInfo[j].used++;
     }
   }
+
+  // the place of each rating in its judge's own sequence (use of the scale can drift)
+  const place = {};
+  for (const x of personRatings.sort((a, b) => a._i - b._i)) { x.nth = place[x.judge] = (place[x.judge] || 0) + 1; delete x._i; }
 
   // ---- cells ----
   const typical = new Map(); // cell -> people's median rating or majority answer
@@ -189,6 +212,7 @@ export function consolidate({ data, frames, events, adjudications, config, write
   const alphaUnits = [], yesNo = { cells: 0, agree: 0 };
   const byJudge = {}; // judge -> { cell: answer } for pairwise agreement
   const authorVsOthers = { overlap: 0, agree: 0 };
+  const volUnits = [], volVsPanel = { overlap: 0, agree: 0, shift: 0 }; // volunteers' median against the panel's
   const near = (a, b) => (RATINGS.includes(String(a)) ? Math.abs(Number(a) - Number(b)) <= cfg.spread : a === b);
   const tallyOf = (list) => { const t = {}; for (const x of list) t[x] = (t[x] || 0) + 1; return t; };
   const topOf = (list) => Object.entries(tallyOf(list)).sort((a, b) => b[1] - a[1])[0];
@@ -206,7 +230,7 @@ export function consolidate({ data, frames, events, adjudications, config, write
       const current = p[fk] === null || p[fk] === undefined ? '' : String(p[fk]);
       const na = frames.inapplicable(p.verb, fk, p), lexical = frames.unjudged.includes(fk);
       const item = lexical || na ? null : frames.item(fk, p);
-      const row = { verb: p.verb, feature: fk, value: current, status: '', n: 0, agreement: '', frame_v: item ? frames.version(item) : '', median: '', mean: '', sd: '', llm_n: 0, llm_median: '' };
+      const row = { verb: p.verb, feature: fk, value: current, status: '', n: 0, agreement: '', frame_v: item ? frames.version(item) : '', median: '', mean: '', sd: '', llm_n: 0, llm_median: '', vol_n: 0, vol_median: '' };
       if (lexical) row.status = 'lexical';
       else if (na) row.status = 'na';
       else {
@@ -216,6 +240,11 @@ export function consolidate({ data, frames, events, adjudications, config, write
         const rated = frames.rated(fk);
         const llm = modelAnswer(cell, fk);
         if (llm) { row.llm_n = llm.n; if (rated) row.llm_median = llm.median; }
+        const vs = byVolunteers.get(cell);
+        if (vs) {
+          Object.assign(row, { vol_n: vs.length, vol_median: median(vs) });
+          if (vs.length >= 2) volUnits.push(vs);
+        }
         row.n = n;
         let value = null, share = 0, md = null;
         if (n && rated) {
@@ -225,6 +254,7 @@ export function consolidate({ data, frames, events, adjudications, config, write
           share = xs.filter((x) => Math.abs(x - md) <= cfg.spread).length / n;
           value = cfg.cutoffs ? ratingValue(fk, md, frames.inverted, cfg.cutoffs) : null;
           typical.set(cell, md);
+          if (vs) { volVsPanel.overlap++; volVsPanel.shift += median(vs) - md; if (Math.abs(median(vs) - md) <= cfg.spread) volVsPanel.agree++; }
           if (n >= 2) alphaUnits.push(xs);
         } else if (n) {
           const top = topOf(votes.map((v) => v.response));
@@ -292,9 +322,11 @@ export function consolidate({ data, frames, events, adjudications, config, write
   // sentences that people found better on another reading: the frame may need work
   const readings = {};
   for (const [cell, js] of marks.reading) {
-    const fk = cell.slice(cell.lastIndexOf('|') + 1), k = [...js].filter((j) => !models.has(j)).length;
+    const fk = cell.slice(cell.lastIndexOf('|') + 1), k = [...js].filter((j) => !models.has(j) && !isVolunteer(j)).length;
     if (k) readings[fk] = (readings[fk] || 0) + k;
   }
+
+  if (volVsPanel.overlap) volVsPanel.shift = round2(volVsPanel.shift / volVsPanel.overlap);
 
   // rows with no estimated cell left lose their "features estimated" note: hand
   // csv-export every cell of such a row, which is its rule for dropping it
@@ -306,15 +338,16 @@ export function consolidate({ data, frames, events, adjudications, config, write
   }
   const csv = writeCsv(predicates, judgements);
 
-  const COLS = ['verb', 'feature', 'value', 'status', 'n', 'agreement', 'frame_v', 'median', 'mean', 'sd', 'llm_n', 'llm_median'];
+  const COLS = ['verb', 'feature', 'value', 'status', 'n', 'agreement', 'frame_v', 'median', 'mean', 'sd', 'llm_n', 'llm_median', 'vol_n', 'vol_median'];
   const cellsCsv = [COLS.join(','), ...rows.map((r) => COLS.map((c) => r[c]).join(','))].join('\n') + '\n';
 
   return {
-    csv, cellsCsv, rows, contested, changed, counts,
+    csv, cellsCsv, rows, contested, changed, counts, ratings: personRatings,
     summary: {
       events: events.length, judges: Object.values(judgeInfo), droppedFrames, droppedScale, legacyUsed,
       alpha: krippendorffAlpha(alphaUnits, 'ordinal'), alphaUnits: alphaUnits.length, yesNo,
       pairs: Object.values(pairwiseAgreement(byJudge, near)), authorVsOthers, readings,
+      volunteers: { alpha: krippendorffAlpha(volUnits, 'ordinal'), alphaUnits: volUnits.length, cells: byVolunteers.size, vsPanel: volVsPanel },
     },
   };
 }
