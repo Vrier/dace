@@ -10,7 +10,7 @@ import { headingIds } from './lib/docs.mjs';
 import { buildSite, listFiles } from './lib/site.mjs';
 import { frameTemplates, readLock, nextLock, frameRules, csvWriter } from './lib/frames.mjs';
 import { krippendorffAlpha } from './lib/agreement.mjs';
-import { consolidate, STATUSES, ratingValue } from './lib/consolidate.mjs';
+import { consolidate, STATUSES, ratingValue, checkRight, CHECK_VERB } from './lib/consolidate.mjs';
 import { loadSite, judgeQueue, cardPrompt } from './lib/llm-prompt.mjs';
 import { buildPage } from './llm-page.mjs';
 
@@ -418,6 +418,9 @@ check('volunteers — rounds (src/judge-rounds.js) and plain cards (src/judge-ca
     for (let n = 0; n < 100; n++) {
       const k = R.next(n, judged, theirCounts);
       if (!k || judged[k] !== undefined) { P.push(`volunteer ${v}, card ${n}: ${k ? k + ' twice' : 'nothing'}`); break; }
+      const spots = W.DACE_ROUND_CHECKS[Math.floor(n / W.DACE_ROUND) % W.DACE_ROUND_CHECKS.length];
+      if (spots.includes(n % W.DACE_ROUND) !== !!W.DACE_CHECKS[k]) P.push(`volunteer ${v}, card ${n}: ${k} ${W.DACE_CHECKS[k] ? 'is an attention check out of place' : 'should be an attention check'}`);
+      if (W.DACE_CHECKS[k]) { judged[k] = '4'; dealt.push(k); continue; }
       if (W.DACE_ROUND_ANCHORS.includes(n % W.DACE_ROUND) !== isAnchor.has(k)) P.push(`volunteer ${v}, card ${n}: ${k} ${isAnchor.has(k) ? 'is an anchor out of place' : 'is not an anchor'}`);
       const d = depOf(k);
       if (d && !(Number(judged[d]) >= W.DACE_GATE_MIN)) P.push(`volunteer ${v}: ${k} came without its ${d}`);
@@ -435,6 +438,17 @@ check('volunteers — rounds (src/judge-rounds.js) and plain cards (src/judge-ca
     if (P.length > 8) break;
   }
   if (new Set(firsts).size !== 1) P.push('volunteers do not share their anchors');
+  // the attention checks: in every round one that names a number and one sentence, none twice, each scored as it reads
+  const checks = Object.values(W.DACE_CHECKS), inOrder = W.DACE_CHECK_ORDER.flat();
+  if (inOrder.some((k) => !W.DACE_CHECKS[k]) || new Set(inOrder).size !== inOrder.length || inOrder.length !== checks.length) P.push('every attention check must be used once');
+  if (W.DACE_CHECK_ORDER.some((r) => r.filter((k) => /\|tell_/.test(k)).length !== 1)) P.push('each round needs one check that names a number');
+  for (const c of checks) {
+    if (W.DACE_CHECK_VERB !== CHECK_VERB || W.DACE_PREDICATES.some((p) => p.verb === CHECK_VERB)) { P.push('the verb of the attention checks'); break; }
+    const right = ['1', '2', '3', '4', '5', '6', '7'].filter((r) => checkRight(c.feature, r)).join('');
+    const named = (c.html.match(/<strong>(\d)</) || [])[1];
+    if (right !== (named || (/^odd_/.test(c.feature) ? '123' : '567'))) P.push(`${c.feature}: “${c.html}” is right at ${right}`);
+    if (!/<strong>/.test(c.html)) P.push(`${c.feature}: no word in bold, unlike the other cards`);
+  }
   for (const c of cells) { const d = depOf(c.key); if (d && !of.has(d)) P.push(`${c.key} waits for ${d}, which is never asked`); }
   const waitedFor = new Set(cells.map((c) => depOf(c.key))); // given out more often, for the cards that wait for them
   const given = [...pool].map((k) => counts[k] || 0);
@@ -614,6 +628,11 @@ check('consolidation rules (scripts/lib/consolidate.mjs) on a fixture log', () =
   const strict = run({ volunteer_min_gold_seen: 1 }, { 'know|comp_small_clause': 'unacceptable' }, [], withVol);
   if (cell(strict, 'know', 'comp_inf').vol_n !== 0 || !strict.summary.judges.find((j) => j.judge === 'V001' && j.excluded === 'gold')) P.push('volunteers who fail the gold cells are left out');
   if (v.summary.readings.epi_nec !== 1) P.push('a mark by a volunteer must not count with the judges');
+  const chk = (judge, feature, response) => ({ judge, verb: CHECK_VERB, feature, kind: 'judge', response, item: 'attention:' + feature, frame_v: '1', sentence: 's', gold: '1', repeat: '0' });
+  const at = run({}, {}, [], [...withVol, chk('V001', 'odd_1', '2'), chk('V001', 'tell_2_1', '2'), chk('V002', 'odd_1', '2'), chk('V002', 'tell_2_1', '5'), chk('V003', 'tell_2_1', '5')]);
+  const seenBy = (j) => { const x = at.summary.judges.find((y) => y.judge === j); return `${x.checksRight}/${x.checksSeen} ${x.excluded}`; };
+  if (['V001', 'V002', 'V003'].map(seenBy).join() !== '2/2 null,1/2 attention,0/1 null') P.push('attention checks: ' + ['V001', 'V002', 'V003'].map(seenBy).join());
+  if (cell(at, 'know', 'comp_inf').vol_n !== 2 || at.ratings.some((x) => x.verb === 'attention_check')) P.push('ratings of a volunteer who fails the attention checks are left out, and the checks are no ratings');
   const u = run({}, {}, [], withVol), vp = u.summary.volunteers.vsPanel;
   if (vp.overlap !== 2 || vp.agree !== 1 || vp.shift !== -1.5) P.push(`volunteers against the judges: ${vp.agree} of ${vp.overlap}, shift ${vp.shift}; expected 1 of 2, -1.5`);
   if (u.ratings.filter((x) => x.group === 'volunteer').length !== 9 || u.ratings.some((x) => !x.rating) || Math.max(...u.ratings.filter((x) => x.judge === 'V001').map((x) => x.nth)) !== 3) P.push('ratings: one row for each usable rating, numbered within a judge');

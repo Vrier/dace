@@ -300,7 +300,7 @@ Thomas, 28 Dec 2026: paid judges rate every card; others get a lighter login and
 - [x] DACE: rounds, plain cards, consolidation, pool, invites by QR code (28 Dec 2026).
 - [x] COMPOSE: migration 1751700023 and `dace_volunteers.pb.js` (COMPOSE S225, 28 Dec 2026).
 - [x] Ethics approval (Thomas, 28 Dec 2026).
-- [ ] The consent text checked against the approved one (`CONSENT_VERSION` still says draft), then the first volunteer code.
+- [ ] The consent text checked against the approved one (`CONSENT_VERSION` still says draft), then the record `VOLUNTEER` in `invite_codes`, which opens sign-up (volunteers type no code since 29 Dec 2026).
 - [ ] Thomas rates the gold candidates: `data/gold.csv` is empty, so nobody, on the panel or not, is checked on attention yet.
 - [x] The panel sees the plain card too (Thomas, 28 Dec 2026). The models do not yet: with the next prompt.
 - [ ] After LLM run 4: `npm run volunteer-pool` again.

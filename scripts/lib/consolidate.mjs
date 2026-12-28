@@ -42,7 +42,7 @@ const YESNO = ['acceptable', 'unacceptable'];
 export const DEFAULT_CONFIG = {
   cutoffs: null, min_judges: 3, majority: 0.75, spread: 1, current_frames_only: true, use_legacy: true,
   min_gold_accuracy: 0.8, min_gold_seen: 10, author: [], exclude_author: false,
-  exclude: [], llm_first_pass: false, min_models: 2, volunteer_min_gold_seen: 6,
+  exclude: [], llm_first_pass: false, min_models: 2, volunteer_min_gold_seen: 6, min_checks_seen: 2, min_check_accuracy: 0.75,
 };
 
 /** Is this the code of a volunteer (V001 …)? */
@@ -68,8 +68,28 @@ export function goldRight(expected, resp) {
   return resp === expected;
 }
 
+/** Is this the answer an attention check asks for (src/judge-rounds.js)? null = says nothing either way. */
+export const CHECK_VERB = 'attention_check';
+export function checkRight(feature, resp) {
+  const tell = /^tell_(\d)_/.exec(feature);
+  if (tell) return resp === tell[1];
+  if (!RATINGS.includes(resp)) return null; // Can't judge
+  return /^odd_/.test(feature) ? Number(resp) <= 3 : /^plain_/.test(feature) ? Number(resp) >= 5 : null;
+}
+
 /** The model behind an LLM judge's register variety: "LLM: Opus 5.6, prompt …" → "Opus 5.6". */
 export const modelOf = (variety) => ((variety || '').match(/^LLM\b:?\s*([^,]*)/i) || [])[1]?.trim() || null;
+
+/** Signs of haste, reported and never acted on: median seconds between one answer and the
+ *  next (pauses over five minutes left out; the server's clock), and the share of the ratings
+ *  that are the judge's commonest one. */
+function habits(events) {
+  const at = events.map((e) => Date.parse(String(e.at || '').replace(' ', 'T'))).filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
+  const gaps = at.slice(1).map((t, i) => (t - at[i]) / 1000).filter((g) => g <= 300);
+  const rs = events.map((e) => e.response).filter((r) => RATINGS.includes(r)), tally = {};
+  for (const r of rs) tally[r] = (tally[r] || 0) + 1;
+  return { seconds: gaps.length >= 10 ? round2(median(gaps)) : null, sameShare: rs.length >= 10 ? round2(Math.max(...Object.values(tally)) / rs.length) : null };
+}
 
 /**
  * data:      buildData() result (predicates, binaryCols, header, gold)
@@ -121,10 +141,15 @@ export function consolidate({ data, frames, events, adjudications, config, write
   // ---- judges: gold accuracy, retest, exclusion ----
   const judgeInfo = {};
   for (const [j, cells] of latest) {
-    let goldSeen = 0, right = 0;
+    let goldSeen = 0, right = 0, checksSeen = 0, checksRight = 0;
     const ratings = [];
     for (const [cell, e] of cells) {
       const fk = cell.slice(cell.lastIndexOf('|') + 1);
+      if (e.verb === CHECK_VERB) {
+        const ok = e.response === 'clear' ? null : checkRight(fk, e.response);
+        if (ok !== null) { checksSeen++; if (ok) checksRight++; }
+        continue;
+      }
       if (RATINGS.includes(e.response) && frames.rated(fk)) ratings.push(Number(e.response));
       const exp = data.gold[cell];
       if (exp === undefined || !legal(fk, e.response)) continue;
@@ -133,11 +158,12 @@ export function consolidate({ data, frames, events, adjudications, config, write
       goldSeen++;
       if (ok) right++;
     }
-    judgeInfo[j] = { judge: j, goldSeen, goldAccuracy: goldSeen ? right / goldSeen : null, retest: 0, retestAgree: 0, retestShift: null, excluded: null, used: 0,
+    judgeInfo[j] = { judge: j, checksSeen, checksRight, ...habits([...cells.values()].filter((e) => e.verb !== CHECK_VERB)), goldSeen, goldAccuracy: goldSeen ? right / goldSeen : null, retest: 0, retestAgree: 0, retestShift: null, excluded: null, used: 0,
       volunteer: isVolunteer(j), ratings: ratings.length, meanRating: ratings.length ? round2(mean(ratings)) : null, model: models.get(j) || null };
     if (models.has(j)) judgeInfo[j].excluded = 'LLM';
     else if (listed.has(j)) judgeInfo[j].excluded = 'listed';
     else if (authors.has(j) && cfg.exclude_author) judgeInfo[j].excluded = 'author';
+    else if (checksSeen >= cfg.min_checks_seen && checksRight / checksSeen < cfg.min_check_accuracy) judgeInfo[j].excluded = 'attention';
     else if (goldSeen >= (isVolunteer(j) ? cfg.volunteer_min_gold_seen : cfg.min_gold_seen) && right / goldSeen < cfg.min_gold_accuracy) judgeInfo[j].excluded = 'gold';
   }
   // retest: a repeat agrees if it is within `spread` of the answer it repeats; the shift

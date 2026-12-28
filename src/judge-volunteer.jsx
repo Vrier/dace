@@ -10,7 +10,7 @@
 // committee approved: Thomas has approval (28 Dec 2026), and "draft-…" means that this wording
 // has not been checked against it yet. A change to it needs a new CONSENT_VERSION, which is
 // stored with each volunteer.
-const CONSENT_VERSION = "draft-3";
+const CONSENT_VERSION = "draft-4";
 
 // A volunteer's nickname is drawn here and never typed, so that nobody enters a name of
 // their own: two words, about 4,000 pairs. It need not be unique (the code V001 … is).
@@ -36,7 +36,7 @@ function VolunteerFrame({ children }) {
 function AboutTakingPart() {
   return (
     <div className="v-about">
-      <p>You rate how natural English sentences sound, twenty at a time. A round takes about four minutes. Taking part is voluntary: do one round or many, and stop whenever you like.</p>
+      <p>You rate how natural English sentences sound, twenty at a time. A round takes about four minutes. Taking part is voluntary: do one round or many, and stop whenever you like. A few cards are only there to check that people are reading.</p>
       <p><b>Who runs it.</b> Thomas Stephen, a linguist at Trinity College Dublin, for research on English verbs and adjectives and for DACE, a free online dictionary of them. He is the data controller.</p>
       <p><b>What is kept, and why.</b> A made-up nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. They are used for this research only, and the legal basis is your consent (GDPR Article 6(1)(a)).</p>
       <p><b>Who sees it.</b> Only Thomas sees the nickname. Your ratings are published only if you agree to that separately, and then under a code such as V001. The data is stored in Germany, on a server rented from Hetzner Online GmbH. That server also logs the network (IP) address of each request for about five days, to find faults and abuse (<a href="https://compose.tstephen.com/privacy/" target="_blank" rel="noopener">details</a>).</p>
@@ -47,8 +47,8 @@ function AboutTakingPart() {
 }
 
 function JoinCard({ onJoined, onBack }) {
-  const [mode, setMode] = useState(linkCode("v") ? "join" : "key");
-  const [f, setF] = useState(() => ({ code: linkCode("v"), nickname: volunteerNickname(), variety: "", other: "", linguist: "", adult: false, consent: false, publish: false }));
+  const [mode, setMode] = useState("join");
+  const [f, setF] = useState(() => ({ code: linkCode("v") || OPEN_VOLUNTEER_CODE, nickname: volunteerNickname(), variety: "", other: "", linguist: "", adult: false, consent: false, publish: false }));
   const [key, setKey] = useState("");
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -93,11 +93,6 @@ function JoinCard({ onJoined, onBack }) {
             </label>
           ) : (
             <>
-              {!linkCode("v") && (
-                <label className="auth-label">Volunteer code <span className="auth-hint">(at the end of the link you were sent)</span>
-                  <input className="auth-input mono" value={f.code} onChange={set("code")} required autoComplete="off" />
-                </label>
-              )}
               <div className="auth-label">Your nickname <span className="auth-hint">(made up for you)</span>
                 <div className="nick">
                   <output className="nick-name" aria-live="polite">{f.nickname}</output>
@@ -189,7 +184,7 @@ function PlainCard({ item, response, narrow, onRate }) {
     <div className="desk">
       <CardFace item={item} />
       <div className="rate">
-        <Scale fk={item.feature} shown={response} onJudge={onRate} />
+        <Scale fk={item.check ? CHECK_AS : item.feature} shown={response} onJudge={onRate} />
         <div className="side"><CantJudge on={response === "cant_judge"} onJudge={onRate} narrow={narrow} /></div>
         <div className="told" role="status">{response === undefined ? "" : <>You {response === "cant_judge" ? "couldn’t judge this one" : <>gave this <b>{response}</b></>}. Choose again to change it.</>}</div>
       </div>
@@ -248,19 +243,20 @@ function Volunteer({ user, onSignOut }) {
     deal(judgements, []);
   };
 
-  const key = trail[at], item = key && QUEUE[QUEUE_INDEX[key]];
+  const key = trail[at], check = window.DACE_CHECKS[key];
+  const item = check ? { verb: window.DACE_CHECK_VERB, feature: check.feature, check, p: {} } : key && QUEUE[QUEUE_INDEX[key]];
   const rate = useCallback((resp) => {
     if (!item) return;
-    const ti = window.daceTestItem(item.feature, item.levin, item.display);
+    const ti = check ? { item: "attention:" + check.feature, frame_v: 1, text: check.html.replace(/<[^>]+>/g, "") } : window.daceTestItem(item.feature, item.levin, item.display);
     SYNC.record({ verb: item.verb, feature: item.feature, kind: "judge", response: resp, item: ti.item, frame_v: ti.frame_v,
-      sentence: window.dacePlainSentence(ti.text), gold: ANCHOR_KEYS.has(key), repeat: false });
+      sentence: window.dacePlainSentence(ti.text), gold: !!check || ANCHOR_KEYS.has(key), repeat: false });
     const j = flatten(SYNC.all()).judgements, isNew = at === trail.length - 1;
     setJudgements(j);
     window.scrollTo(0, 0);
     if (!isNew) { setAt(at + 1); return; }
     if (Object.keys(j).length % size === 0) { setTrail([]); setAt(0); setView("done"); return; }
     deal(j, trail);
-  }, [item, key, at, trail, deal, size]);
+  }, [key, at, trail, deal, size]);
 
   useEffect(() => {
     if (view !== "round") return;
@@ -310,11 +306,12 @@ function Volunteer({ user, onSignOut }) {
           {view === "home" && (
             <div className="v-panel">
               <div className="auth-title">{done ? `Hello again, ${user.nickname}` : `Hello, ${user.nickname}`}</div>
-              {done ? <p>You have rated {done.toLocaleString()} sentences in {rounds === 1 ? "one full round" : `${rounds} full rounds`}{into ? `, and are ${into} into the next` : ""}.</p> : (
+              {done ? <p>You have answered {done.toLocaleString()} cards in {rounds === 1 ? "one full round" : `${rounds} full rounds`}{into ? `, and are ${into} into the next` : ""}.</p> : (
                 <ul className="v-how">
                   <li>You’ll see a sentence. Say how natural it sounds to you, from 1 to 7.</li>
                   <li>There are no right answers. Go by how you and the people around you speak, not by what you were taught.</li>
                   <li>Go with your first reaction. Many of the sentences are odd on purpose.</li>
+                  <li>Now and then a card tells you which number to choose. Choose that one.</li>
                 </ul>
               )}
               <button type="button" className="ta primary v-go" onClick={start}>{into ? `Carry on with round ${rounds + 1}` : `Start round ${rounds + 1}`}</button>
@@ -325,7 +322,7 @@ function Volunteer({ user, onSignOut }) {
           {view === "done" && (
             <div className="v-panel">
               <div className="auth-title">{into === 0 ? `Round ${rounds} done` : "You’ve rated everything there is"}</div>
-              <p>That makes {done.toLocaleString()} sentences. Thank you.</p>
+              <p>That makes {done.toLocaleString()} cards. Thank you.</p>
               <Story rounds={rounds} />
               <Shared progress={progress} people={shared && shared.people} />
               <div className="v-two">
@@ -362,7 +359,7 @@ function VolunteersTable({ list, dl }) {
   return (
     <>
       <div className="jp-h">Volunteers</div>
-      {list.length === 0 ? <div className="jp-empty">No volunteers yet. They join with a link, /judge/?v=CODE, where CODE is an invite code with <i>volunteer</i> ticked.</div> : (
+      {list.length === 0 ? <div className="jp-empty">No volunteers yet. They join at /judge/?volunteer, which is open while the invite code <span className="mono">{OPEN_VOLUNTEER_CODE}</span> is active in the dashboard with <i>volunteer</i> ticked.</div> : (
         <>
           <div className="jp-agree">{list.length === 1 ? "1 volunteer" : `${list.length.toLocaleString()} volunteers`}, {total.toLocaleString()} ratings. They are kept apart from the judges above and never count towards a consensus.</div>
           <div className="jp-scroll"><table className="jp-table">
@@ -396,9 +393,9 @@ function InviteByQR({ volunteers }) {
   const [kind, setKind] = useState("j");
   const [code, setCode] = useState("");
   const [copied, setCopied] = useState(false);
-  const c = code.trim(), link = INVITE_BASE + "?" + kind + "=" + encodeURIComponent(c);
-  const qr = c ? window.daceQR(link) : null;
-  const name = "dace-" + (kind === "j" ? "judge" : "volunteer") + "-" + c.replace(/[^A-Za-z0-9-]+/g, "_");
+  const c = kind === "v" ? "" : code.trim(), link = INVITE_BASE + (kind === "v" ? "?volunteer" : "?j=" + encodeURIComponent(c));
+  const qr = c || kind === "v" ? window.daceQR(link) : null;
+  const name = kind === "v" ? "dace-volunteers" : "dace-judge-" + c.replace(/[^A-Za-z0-9-]+/g, "_");
   const set = (f) => (e) => { f(e.target.value); setCopied(false); };
   function png() {
     const px = 24, n = (qr.size + 8) * px, cv = document.createElement("canvas"), g = cv.getContext("2d");
@@ -416,11 +413,12 @@ function InviteByQR({ volunteers }) {
             <label><input type="radio" name="qr-kind" value="j" checked={kind === "j"} onChange={set(setKind)} /> Judges</label>
             <label><input type="radio" name="qr-kind" value="v" checked={kind === "v"} onChange={set(setKind)} disabled={!volunteers} /> Volunteers</label>
           </fieldset>
-          <label className="auth-label">Invite code
+          {kind === "j" && <label className="auth-label">Invite code
             <input className="auth-input mono" value={code} onChange={set(setCode)} maxLength={60} autoComplete="off" spellCheck="false" />
-          </label>
+          </label>}
           <div className="jp-foot">
-            {kind === "j" ? "Whoever scans it can register as a judge. Set max_uses on the code to the number you are inviting." : "Whoever scans it can join as a volunteer."} The code has to exist in the dashboard, under invite_codes.
+            {kind === "j" ? "Whoever scans it can register as a judge. Set max_uses on the code to the number you are inviting. The code has to exist in the dashboard, under invite_codes."
+              : <>Whoever scans it can join as a volunteer, with no code to type. Sign-up is open while <span className="mono">{OPEN_VOLUNTEER_CODE}</span> is active in the dashboard, under invite_codes, with <i>volunteer</i> ticked.</>}
             {!volunteers && " The server doesn’t take volunteers yet."}
           </div>
         </div>

@@ -8,6 +8,8 @@
   "min_gold_accuracy": 0.8,
   "min_gold_seen": 10,
   "volunteer_min_gold_seen": 6,
+  "min_checks_seen": 2,
+  "min_check_accuracy": 0.75,
   "author": [],
   "exclude_author": false,
   "exclude": [],

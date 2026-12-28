@@ -185,9 +185,11 @@ function Menu({ label, primary, items }) {
 // sentence, with none of the theory (the plain card, src/judge-card.js). The question is
 // set against the foot of a space of fixed height, so that every sentence starts in the
 // same place and the eye need not look for it.
+const CHECK_AS = "comp_inf"; // the card whose question and reference pair an attention check borrows
 function CardFace({ item }) {
-  const fk = item.feature, type = window.daceQuestionType(fk);
-  let html = window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
+  // an attention check (judge-rounds.js) looks like any card that asks how natural a sentence is
+  const fk = item.check ? CHECK_AS : item.feature, type = window.daceQuestionType(fk);
+  let html = item.check ? item.check.html : window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
   // a card with two sentences shows them one above the other
   const two = window.DACE_TWO_SENTENCES.has(type);
   if (two) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?" }[type]}</div><div class="test-line">`);
@@ -390,12 +392,17 @@ function AuthCard({ onAuthed, onVolunteer }) {
             : <>Judges sign in with the account they registered here (a COMPOSE account works too, once it has been made a judge).</>}
         </div>
       </div>
-      {takes && <div className="auth-back">Rating as a volunteer? <button type="button" className="linkish" onClick={onVolunteer}>Use your link or key</button></div>}
+      {takes && <div className="auth-back">Not a judge? <button type="button" className="linkish" onClick={onVolunteer}>Rate sentences as a volunteer</button></div>}
       <div className="auth-back"><a href="../">← dace.tstephen.com</a></div>
     </div>
   );
 }
 
+// Volunteers need no code of their own: the page sends this one. It is a record in COMPOSE's
+// invite_codes with `volunteer` ticked, and switching that record off closes sign-up.
+const OPEN_VOLUNTEER_CODE = "VOLUNTEER";
+// a volunteer's link is /judge/?volunteer; the older /judge/?v=<code> sends a code of its own
+function volunteerLink() { const q = new URLSearchParams(window.location.search); return q.has("volunteer") || q.has("v"); }
 // the code in an invite link: ?j= for a judge, ?v= for a volunteer
 function linkCode(kind) { return (new URLSearchParams(window.location.search).get(kind) || "").trim(); }
 
@@ -757,8 +764,8 @@ function App() {
 
   function signOut() { SYNC.logout(); setUser(null); setPhase("out"); }
   const [editProfile, setEditProfile] = useState(false);
-  // a volunteer's link is /judge/?v=<code>; the key just given is shown once before the first round
-  const [volunteer, setVolunteer] = useState(() => !!linkCode("v"));
+  // the key just given to a volunteer is shown once before the first round
+  const [volunteer, setVolunteer] = useState(volunteerLink);
   const [newKey, setNewKey] = useState(null);
 
   if (phase === "checking") return <Loading text="Checking your sign-in…" />;

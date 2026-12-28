@@ -73,7 +73,11 @@ const V = s.judges.filter((j) => j.volunteer), vol = s.volunteers;
 if (V.length) {
   const out = V.filter((j) => j.excluded);
   console.log(`Volunteers: ${V.length}, ${V.reduce((n, j) => n + j.used, 0).toLocaleString()} answers used, ${vol.cells.toLocaleString()} cells rated; never counted with the judges.`);
-  if (out.length) console.log(`  Left out: ${out.map((j) => `${j.judge} (${j.excluded})`).join(', ')}`);
+  const seen = V.reduce((n, j) => n + j.checksSeen, 0);
+  console.log(`  Attention checks: ${seen ? `${pct(V.reduce((n, j) => n + j.checksRight, 0), seen)} right of ${seen}` : 'none seen'}`);
+  if (out.length) console.log(`  Left out: ${out.map((j) => `${j.judge} (${j.excluded}${j.excluded === 'attention' ? `, ${j.checksRight} of ${j.checksSeen} checks` : ''})`).join(', ')}`);
+  const hasty = V.filter((j) => !j.excluded && ((j.seconds !== null && j.seconds < 2) || (j.sameShare !== null && j.sameShare >= 0.8)));
+  if (hasty.length) console.log(`  Worth a look, not left out: ${hasty.map((j) => `${j.judge} (${j.seconds === null ? '?' : j.seconds} s a card, ${pct(j.sameShare, 1)} the same rating)`).join(', ')}`);
   console.log(`  Agreement among them: ordinal Krippendorff's α = ${vol.alpha === null ? 'n/a' : vol.alpha.toFixed(3)} over ${vol.alphaUnits} cell(s) with 2+ ratings`);
   if (vol.vsPanel.overlap) console.log(`  Against the judges: medians within a point on ${pct(vol.vsPanel.agree, vol.vsPanel.overlap)} of ${vol.vsPanel.overlap} shared cell(s), ${vol.vsPanel.shift > 0 ? '+' : ''}${vol.vsPanel.shift} on average`);
 }

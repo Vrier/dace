@@ -8,6 +8,12 @@
 // random from the cards that the fewest volunteers have answered: first those in
 // data/volunteer_pool.csv with fewer than DACE_ROUND_TARGET answers, then any card.
 //
+// Two more are attention checks (DACE_CHECKS): one tells the volunteer which number to
+// choose, the other is a sentence nobody could be unsure of, scrambled and plain by turns.
+// They are logged like any card, under the verb `attention_check`, and consolidation
+// scores them by the feature (checkRight in scripts/lib/consolidate.mjs). They come at
+// places that change from round to round, and the volunteer is never told how they did.
+//
 // A card that waits for another (window.daceGate) comes a few cards after it, and only
 // if this volunteer rated that one DACE_GATE_MIN or more, as for the panel.
 // Where a volunteer is in a round follows from how many cards they have answered, so
@@ -15,8 +21,34 @@
 
 window.DACE_ROUND = 20;
 window.DACE_ROUND_ANCHORS = [0, 8, 15];  // places in the round: clear, middling, clear
+window.DACE_ROUND_CHECKS = [[4, 12], [6, 11], [5, 13]]; // places of the two checks, round by round
 window.DACE_ROUND_TARGET = 3;            // answers wanted for each card of the pool
 window.DACE_ROUND_GAP = 4;               // a waiting card comes this many cards after the one it waits for
+
+// The attention checks, key -> { key, feature, html }. `tell_<n>_<i>` is right at exactly n,
+// `odd_<i>` at 3 or less, `plain_<i>` at 5 or more. Never reword one under the same id.
+window.DACE_CHECK_VERB = "attention_check";
+window.DACE_CHECKS = (function () {
+  const b = (s) => s.replace(/\*(.+?)\*/, "<strong>$1</strong>");
+  const TELL = ["Please choose *N* for this one.", "This one is a check: choose *N*.", "No sentence this time. Please choose *N*.",
+    "To show that you are reading, choose *N*.", "Whatever you think of this card, choose *N*.", "For this card, please choose *N*."];
+  const ODD = ["Door the she *opened*.", "Letter he the twice *read*.", "*Went* the they home children early.", "Her *made* for sister tea she.",
+    "Of *lost* she keys the.", "The at *barked* postman dog the.", "To *walked* work he the.", "Cold *was* soup the very.",
+    "We train the *missed* last.", "Garden the in children the *played*.", "*Bought* a he yesterday coat.", "Phone her *ringing* the was."];
+  const PLAIN = ["She *opened* the door.", "He *read* the letter twice.", "The children *went* home early.", "She *made* tea for her sister.",
+    "He *lost* his keys.", "The dog *barked* at the postman.", "He *walked* to work.", "The soup *was* very cold.",
+    "We *missed* the last train.", "The children *played* in the garden.", "He *bought* a coat yesterday.", "Her phone was *ringing*."];
+  const out = {}, add = (feature, text) => { const key = window.DACE_CHECK_VERB + "|" + feature; out[key] = { key, feature, html: b(text) }; return key; };
+  const nums = [2, 6, 3, 5], tell = [], sentence = [];
+  for (let i = 0; i < TELL.length * nums.length; i++) {
+    const n = nums[(i + Math.floor(i / 12)) % nums.length], w = i % TELL.length;
+    tell.push(add(`tell_${n}_${w + 1}`, TELL[w].replace("*N*", "*" + n + "*")));
+  }
+  // a scrambled sentence and its plain version are half the list apart
+  for (let i = 0; i < ODD.length; i++) sentence.push(add(`odd_${i + 1}`, ODD[i]), add(`plain_${(i + 6) % PLAIN.length + 1}`, PLAIN[(i + 6) % PLAIN.length]));
+  window.DACE_CHECK_ORDER = tell.map((t, i) => (i % 2 ? [t, sentence[i]] : [sentence[i], t]));
+  return out;
+})();
 
 // everybody's anchors, in one fixed order: clear, middling, clear, clear, middling, clear …
 window.daceAnchorOrder = function (clear, middling) {
@@ -60,6 +92,9 @@ window.daceRounds = function ({ cells, pool, anchors, depOf, gateMin, rnd }) {
   }
 
   function choose(done, judged, counts) {
+    const round = Math.floor(done / window.DACE_ROUND), places = window.DACE_ROUND_CHECKS;
+    const check = (window.DACE_CHECK_ORDER[round] || [])[places[round % places.length].indexOf(done % window.DACE_ROUND)];
+    if (check && judged[check] === undefined) return check;
     if (window.DACE_ROUND_ANCHORS.includes(done % window.DACE_ROUND)) {
       const a = anchors.find((k) => judged[k] === undefined);
       if (a) return a;
@@ -81,7 +116,7 @@ window.daceRounds = function ({ cells, pool, anchors, depOf, gateMin, rnd }) {
   return {
     next(done, judged, counts) {
       const key = choose(done, judged, counts || {});
-      if (key) recent = recent.concat(verbOf.get(key)).slice(-window.DACE_ROUND + 1);
+      if (key && !window.DACE_CHECKS[key]) recent = recent.concat(verbOf.get(key)).slice(-window.DACE_ROUND + 1);
       return key;
     },
   };
