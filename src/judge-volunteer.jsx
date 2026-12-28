@@ -10,7 +10,7 @@
 // committee approved: Thomas has approval (28 Dec 2026), and "draft-…" means that this wording
 // has not been checked against it yet. A change to it needs a new CONSENT_VERSION, which is
 // stored with each volunteer.
-const CONSENT_VERSION = "draft-2";
+const CONSENT_VERSION = "draft-3";
 
 function VolunteerFrame({ children }) {
   return (
@@ -24,11 +24,12 @@ function VolunteerFrame({ children }) {
 function AboutTakingPart() {
   return (
     <div className="v-about">
-      <p>You rate how natural English sentences sound, twenty at a time. A round takes about four minutes. Do one or do many, and stop whenever you like.</p>
-      <p><b>What it is for.</b> Research on English verbs and adjectives, and DACE, a free online dictionary of them. Thomas Stephen of Trinity College Dublin runs it.</p>
-      <p><b>What is kept.</b> Your nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. Only Thomas sees the nickname, and it is never published. Like most websites, the server also notes the network (IP) address of each request, to find faults and abuse; that log is deleted after about five days.</p>
-      <p><b>Changing your mind.</b> <i>Withdraw</i> in the menu deletes your account and all your ratings from the site at once, and from its backups within two weeks. Results already published stay as they are.</p>
-      <p><b>Questions.</b> Write to <a href="mailto:tom.stephen64@gmail.com">tom.stephen64@gmail.com</a>.</p>
+      <p>You rate how natural English sentences sound, twenty at a time. A round takes about four minutes. Taking part is voluntary: do one round or many, and stop whenever you like.</p>
+      <p><b>Who runs it.</b> Thomas Stephen of Trinity College Dublin, for research on English verbs and adjectives and for DACE, a free online dictionary of them. Trinity College Dublin is the data controller.</p>
+      <p><b>What is kept, and why.</b> A nickname, your variety of English, whether you are a linguist, and your ratings with their times. You are not asked for a name or an email address. They are used for this research only, and the legal basis is your consent (GDPR Article 6(1)(a)).</p>
+      <p><b>Who sees it.</b> Only Thomas sees the nickname. Your ratings are published only if you agree to that separately, and then under a code such as V001. The data is stored in Germany, on a server rented from Hetzner Online GmbH. That server also logs the network (IP) address of each request for about five days, to find faults and abuse (<a href="https://compose.tstephen.com/privacy/" target="_blank" rel="noopener">details</a>).</p>
+      <p><b>How long.</b> Until you withdraw, and otherwise for as long as DACE is maintained. <i>Withdraw</i> in the menu deletes your account and all your ratings from the site at once, and from its backups within two weeks. Ratings already published stay published.</p>
+      <p><b>Your rights.</b> You can ask for a copy of your data, or to have it corrected, restricted or deleted. Write to <a href="mailto:tom.stephen64@gmail.com">tom.stephen64@gmail.com</a> with the first eight characters of your key, which show which account is yours and do not unlock it. You can also write to Trinity’s Data Protection Officer (<a href="mailto:dataprotection@tcd.ie">dataprotection@tcd.ie</a>) or complain to the Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>).</p>
     </div>
   );
 }
@@ -106,7 +107,7 @@ function JoinCard({ onJoined, onBack }) {
                 <label><input type="radio" name="v-ling" value="no" checked={f.linguist === "no"} onChange={set("linguist")} /> No</label>
               </fieldset>
               <label className="prof-check"><input type="checkbox" checked={f.adult} onChange={set("adult")} required /><span>I am 18 or over.</span></label>
-              <label className="prof-check"><input type="checkbox" checked={f.consent} onChange={set("consent")} required /><span>I have read the above and agree to take part.</span></label>
+              <label className="prof-check"><input type="checkbox" checked={f.consent} onChange={set("consent")} required /><span>I have read the above, and I agree to take part and to my answers being kept as it says.</span></label>
               <label className="prof-check"><input type="checkbox" checked={f.publish} onChange={set("publish")} /><span>My ratings may be published in a dataset, under a code such as V001. (Optional.)</span></label>
             </>
           )}
