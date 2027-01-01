@@ -192,7 +192,7 @@ function CardFace({ item }) {
   let html = item.check ? item.check.html : window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
   // a card with two sentences shows them one above the other
   const two = window.DACE_TWO_SENTENCES.has(type);
-  if (two) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?" }[type]}</div><div class="test-line">`);
+  if (two) html = html.replace(window.DACE_JOIN, (m, at, all) => `${all[at - 1] === "?" ? "" : "."}</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?", ask: "Does the speaker take this to be true?" }[type]}</div><div class="test-line">`);
   // the question itself in ink, what else is said about it softer
   const q = window.dacePlainQuestion(fk, item.display).replace(/[^.?]*\?/, (m) => "<strong>" + m + "</strong>");
   return (
@@ -586,7 +586,7 @@ function Judge({ user, onSignOut, onProfile }) {
   // harmonic cards this judge won't be asked, because the sentence with the modal is out
   const skipped = useMemo(() => GATED.filter((it) => judgements[jkey(it.verb, it.feature)] === undefined && gateOf(it.verb, it.feature, judgements) === "out").length, [judgements]);
   const remaining = TOTAL - judgedCount - skipped;
-  // progress goes by the hundred: of 32,523 cards, a bar for the whole would stand still for days
+  // progress goes by the hundred: of 33,513 cards, a bar for the whole would stand still for days
   const goal = Math.min((Math.floor(judgedCount / 100) + 1) * 100, TOTAL - skipped);
   const intoHundred = remaining ? (judgedCount % 100) / (goal - Math.floor(judgedCount / 100) * 100) : 1;
 

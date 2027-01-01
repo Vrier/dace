@@ -57,6 +57,9 @@ window.DACE_FEATURES = {
   slifting:         { label: "Slifting",             group: "A", sec: 7,  url: ALT + "#slifting", blank: true,
     def: "The clause may come first, without <i>that</i>, and the predicate follow as a parenthetical. No quotation is involved.", eg: "He had left, she thought." ,
     test: "<em>He had left, she [VERB]-ed.</em> — the clause fronted, the predicate as a comment on it." },
+  main_point:       { label: "Clause as main point", group: "A", sec: 7,  url: ALT + "#can-the-clause-be-the-main-point", blank: true,
+    def: "The predicate with its clause can answer a question that only the clause answers.", eg: "Why wasn\u2019t he at dinner? \u2014 She heard that he had left." ,
+    test: "<em>Why wasn\u2019t he at dinner? \u2014 She [VERB]-ed that he had left.</em> — how well does the reply answer the question?" },
   subjunctive_comp: { label: "Mandative subj.",      group: "A", sec: 8,  url: ALT + "#8-the-mandative-subjunctive-complement",
     def: "Selects a mandative subjunctive complement (bare base verb).", eg: "She insisted that he be present." ,
     test: "<em>She [VERB3] [that he <b>leave</b>].</em> — bare base form (not inflected) in embedded clause." },
@@ -117,6 +120,9 @@ window.DACE_FEATURES = {
   infer_neg:        { label: "Truth survives negation", group: "D", sec: 22, url: ALT + "#does-it-survive-negation", blank: true,
     def: "If the negated sentence is true, the clause is still true. This is measured, unlike the coded value of factivity.", eg: "She didn\u2019t know that he had left \u2192 He had left." ,
     test: "<em>She didn\u2019t [VERB] that he had left \u2192 He had left.</em> — 1 = certainly false, 4 = open, 7 = certainly true." },
+  infer_question:   { label: "Truth survives a question", group: "D", sec: 22, url: ALT + "#does-it-survive-a-question", blank: true,
+    def: "Somebody who asks the question takes the clause to be true. This is measured, for 53 predicates only.", eg: "Did she know that he had left? \u2192 He had left." ,
+    test: "<em>Did she [VERB] that he had left? \u2192 He had left.</em> — 1 = the speaker is certain that it is false, 4 = open, 7 = certain that it is true." },
   content_noun_fact:{ label: "Content noun: fact",   group: "D", sec: 24, url: ALT + "#24-content-noun-compatibility",
     def: "Takes a noun phrase headed by the content noun <i>fact</i>.", eg: "She regretted the fact that he left." ,
     test: "<em>She [VERB]-ed [the fact that he left].</em> — the content noun <i>fact</i> before the clause." },
@@ -176,7 +182,7 @@ window.DACE_CATS = {
     label: "Factivity",
     values: {
       "factive":        { label: "factive",        def: "Presupposes the complement is true (survives negation)." },
-      "semi-factive":   { label: "semi-factive",   def: "Factive in unembedded assertions; presupposition is suspendable." },
+      "semi-factive":   { label: "semi-factive",   def: "Veridical, and the clause survives negation; in questions and conditionals the inference is easily lost." },
       "non-factive":    { label: "non-factive",    def: "No truth presupposition; complement merely asserted." },
       "counter-factive":{ label: "counter-factive", def: "Presupposes the complement is false." },
     }
@@ -314,6 +320,7 @@ window.DACE_FEATURE_PAIRS = {
   np_comp_alt:      { good: "She announced the decision.",              bad: "*She thought the decision." },
   direct_speech:    { good: "\u201cI quit,\u201d she said.",             bad: "*\u201cI quit,\u201d she believed." },
   slifting:         { good: "He had left, rumour had it.",             bad: "*He had left, she begrudged." },  // predicates that DACE does not have
+  main_point:       { good: "Why wasn\u2019t he at dinner? \u2014 Rumour had it that he had left.", bad: "Why wasn\u2019t he at dinner? \u2014 It was a myth that he had left." },  // not about any predicate that is judged
   subjunctive_comp: { good: "She insisted that he be present.",         bad: "*She knew that he be present." },
   comp_for_to:      { good: "She preferred for him to leave.",          bad: "*She thought for him to leave." },
   comp_bare_inf:    { good: "She saw him leave.",                       bad: "*She knew him leave." },
@@ -334,6 +341,7 @@ window.DACE_FEATURE_PAIRS = {
   // the infer_* examples are not about any predicate that is judged
   infer_pos:        { good: "It was common knowledge that he had left. \u2192 He had left.", bad: "It was a myth that he had left. \u2192 He had left." },
   infer_neg:        { good: "It wasn\u2019t common knowledge that he had left. \u2192 He had left.", bad: "It wasn\u2019t the case that he had left. \u2192 He had left." },
+  infer_question:   { good: "Did she talk about the fact that he had left? \u2192 He had left.", bad: "Did she have the false impression that he had left? \u2192 He had left." },
   derived_nominal:  { good: "believe \u2192 her belief that he had left", bad: "find out \u2192 *her find-out that he had left" },
   // modals (§§28–35): the examples use frames of their own, never a predicate that is judged
   epi_base:         { good: "It was common knowledge that he was left-handed.", bad: "*She tended that he was left-handed." },
@@ -857,8 +865,20 @@ window.DACE_GATE_MIN = 3;
 // template without "that" (the implicatives' progressive).
 window.DACE_THAT_GATED = ["that_omission", "npi_licenser", "weak_island", "stative", "neg_raising", "ditransitive", "factive_passive"];
 // Does the clause's truth follow from the sentence (infer_pos) and from its negation
-// (infer_neg)? Both wait for the card that has the same sentence without the question.
-window.DACE_INFER = ["infer_pos", "infer_neg"];
+// (infer_neg), and does somebody who asks the question take the clause to be true
+// (infer_question)? All wait for the card that has the same sentence without the question,
+// and so does main_point (is the clause an answer to a question?).
+window.DACE_INFER = ["infer_pos", "infer_neg", "infer_question"];
+// infer_question is asked of these predicates only: the twenty of Degen & Tonhauser (2022,
+// 2025) less be right, which DACE does not have, so that the ratings can be set beside
+// theirs; the other predicates of discovery and perception, where negation and questions
+// are said to come apart; and emotive, doxastic and reportative predicates to compare.
+window.DACE_QUESTION_SCOPE = new Set([
+  "be_annoyed", "discover", "know", "reveal", "see", "think", "say", "suggest", "pretend", "announce", "demonstrate", "confirm", "establish", "prove", "acknowledge", "admit", "confess", "inform", "hear",
+  "realize", "notice", "learn", "find_out", "figure_out", "work_out", "recognize", "observe", "spot", "detect", "remember", "forget", "be_aware", "be_conscious", "understand", "deduce", "conclude", "point_out", "mention", "disclose",
+  "regret", "resent", "hate", "appreciate", "be_glad", "be_surprised", "be_happy", "be_sorry",
+  "believe", "guess", "suppose", "claim", "deny", "hope",
+]);
 // The card with the predicate and its plain that-clause: comp_that, except where that one
 // has the clause as subject (psych: She was surprised that…; stimulus adjectives: It was
 // odd that…) and except for the implicatives, whose clause is an infinitive.
@@ -869,14 +889,14 @@ window.daceClauseCard = function (levinClass, display) {
 // The card a cell waits for: a feature key, or null. Arguments as for daceInapplicable.
 window.daceGate = function (verb, fk, levinClass, display) {
   if (DACE_GATE[fk]) return DACE_GATE[fk];
-  if (!DACE_THAT_GATED.includes(fk) && !DACE_INFER.includes(fk) && fk !== "content_noun_claim") return null;
+  if (!DACE_THAT_GATED.includes(fk) && !DACE_INFER.includes(fk) && fk !== "main_point" && fk !== "content_noun_claim") return null;
   if (levinClass === undefined && window.DACE_PREDICATES) {
     daceByVerb = daceByVerb || new Map(window.DACE_PREDICATES.map((x) => [x.verb, x]));
     const p = daceByVerb.get(verb);
     if (p) { levinClass = p.levin_class; display = p.display; }
   }
   const disp = display || verb.replace(/_/g, " ");
-  if (DACE_INFER.includes(fk)) return window.daceClauseCard(levinClass, disp);
+  if (DACE_INFER.includes(fk) || fk === "main_point") return window.daceClauseCard(levinClass, disp);
   // the claim-card needs a noun phrase in that position at all (n/a in the raising table: no gate)
   if (fk === "content_noun_claim") { const np = window.daceFrameSource("np_comp_alt", levinClass || "", disp); return np && np.tmpl !== null ? "np_comp_alt" : null; }
   const base = window.daceFrameSource("comp_that", levinClass || "", disp), own = window.daceFrameSource(fk, levinClass || "", disp);
@@ -899,6 +919,7 @@ window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
   }
   if (DACE_MODAL_EPI.includes(fk)) return !(modal || "").includes("e");
   if (DACE_MODAL_DEON.includes(fk)) return !(modal || "").includes("d");
+  if (fk === "infer_question" && !DACE_QUESTION_SCOPE.has(verb)) return true;
   const disp = display || verb.replace(/_/g, " ");
   if (verb.startsWith("be_") && window.DACE_COPULAR_NA.includes(fk) && window.daceFrameType(levinClass || "", disp) !== "stim") return true;
   if (levinClass === undefined) return false;
@@ -957,6 +978,9 @@ const DACE_FUTURE_RULES = [
   [/\u2192 He had left\./, "\u2192 He left."],
   [/^He had left, /, "He would leave, "],
   [/^The meeting was cancelled, /, "The meeting would be cancelled, "],
+  // the question on the main-point card, so that the clause is still what it asks for
+  [/^Why wasn\u2019t he at dinner\?/, "Was he staying for dinner?"],
+  [/^Why was the room empty\?/, "Would the room be free?"],
 ];
 // The directive table has the same gap: its own frames have the mandative clause (that he
 // should leave), but the frames it takes from the base table had a past one (?She demanded
@@ -1129,6 +1153,9 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] that he had left \u2192 He had left.",
     infer_neg:        "She didn\u2019t [V] that he had left \u2192 He had left.",
     slifting:         "He had left, she [VD].",
+    // a question and a reply: is the clause an answer? (Jan 2027)
+    main_point:       "Why wasn\u2019t he at dinner? \u2014 She [VD] that he had left.",
+    infer_question:   "Did she [V] that he had left? \u2192 He had left.",
     impersonal_passive: "It was [VN] [that he had left].",
     content_noun_claim: "She [VD] [the claim that he left].",  // the fact-card with only the noun changed
     derived_nominal:  "her [NOM] that he left",
@@ -1194,6 +1221,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She was [VN] that he had left \u2192 He had left.",
     infer_neg:        "She wasn\u2019t [VN] that he had left \u2192 He had left.",
     slifting:         "He had left, she was [VN].",
+    main_point:       "Why wasn\u2019t he at dinner? \u2014 She was [VN] that he had left.",
+    infer_question:   "Was she [VN] that he had left? \u2192 He had left.",
     impersonal_passive: null,  // the passive promotes the experiencer (§16)
     content_noun_claim: "[The claim that he left] [VD] her.",
     derived_nominal:  "her [NOM] that he had left",
@@ -1241,6 +1270,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] him that the meeting was cancelled \u2192 The meeting was cancelled.",
     infer_neg:        "She didn\u2019t [V] him that the meeting was cancelled \u2192 The meeting was cancelled.",
     slifting:         "The meeting was cancelled, she [VD] him.",
+    main_point:       "Why was the room empty? \u2014 She [VD] him that the meeting was cancelled.",
+    infer_question:   "Did she [V] him that the meeting was cancelled? \u2192 The meeting was cancelled.",
     impersonal_passive: null,  // the passive promotes the recipient (§16)
     content_noun_claim: "She [VD] him [the claim that he left].",
     // modals in the complement (§§28–35); in scope: data/modal_scope.csv
@@ -1271,6 +1302,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] that he would come \u2192 He came.",
     infer_neg:        "She didn\u2019t [V] that he would come \u2192 He came.",
     slifting:         "He would come, she [VD].",
+    main_point:       "Was he coming to dinner? \u2014 She [VD] that he would come.",
+    infer_question:   "Did she [V] that he would come? \u2192 He came.",
     impersonal_passive: "It was [VN] [that he would come].",
     ecm:              "He was [VN] [to leave].",  // want-type verbs take expletive objects too; the passive tells them apart
   },
@@ -1278,6 +1311,7 @@ window.DACE_FRAMES = {
   // directive — agent + addressee, mandative / object-control
   dir: {
     comp_that:        "She [VD] [that he should leave].",
+    main_point:       null,  // the clause says what should happen, so it cannot inform
     that_omission:    "She [VD] (that) he leave at once.",
     comp_inf:         "She [VD] him [to leave].",
     subjunctive_comp: "She [VD] [that he leave].",
@@ -1315,6 +1349,8 @@ window.DACE_FRAMES = {
     infer_pos:        "It [VD] that he was ill \u2192 He was ill.",
     infer_neg:        "It didn\u2019t [V] that he was ill \u2192 He was ill.",
     slifting:         "He was ill, it [VD].",
+    main_point:       "Why wasn\u2019t he at work? \u2014 It [VD] that he was ill.",
+    infer_question:   "Did it [V] that he was ill? \u2192 He was ill.",
     impersonal_passive: null,
     content_noun_claim: "[The claim that he is ill] [VD].",
     weak_island:      "How did it [V] [that he fixed it ___]?",
@@ -1356,6 +1392,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] that he was nervous \u2192 He was nervous.",
     infer_neg:        "She didn\u2019t [V] that he was nervous \u2192 He was nervous.",
     slifting:         "He was nervous, she [VD].",
+    main_point:       "Why was he pacing up and down? \u2014 She [VD] that he was nervous.",
+    infer_question:   "Did she [V] that he was nervous? \u2192 He was nervous.",
     impersonal_passive: "It was [VN] [that he was nervous].",
     direct_speech:    "\u201cHe was nervous,\u201d she [VD].",
     extraposition:    "It [VD] her [that he was nervous].",
@@ -1377,6 +1415,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] to escape \u2192 She escaped.",
     infer_neg:        "She didn\u2019t [V] to escape \u2192 She escaped.",
     slifting:         "She had escaped, she [VD].",
+    main_point:       null,  // the clause is an infinitive
+    infer_question:   "Did she [V] to escape? \u2192 She escaped.",
     impersonal_passive: null,
     veridicality:     "She [VD] to escape \u2014 entails she escaped (implicative).",
     derived_nominal:  "her [NOM] to escape",
@@ -1417,6 +1457,8 @@ window.DACE_FRAMES = {
     infer_pos:        "It was [ADJ] that he had left \u2192 He had left.",
     infer_neg:        "It wasn\u2019t [ADJ] that he had left \u2192 He had left.",
     slifting:         "He had left, it was [ADJ].",
+    main_point:       "Why wasn\u2019t he at dinner? \u2014 It was [ADJ] that he had left.",
+    infer_question:   "Was it [ADJ] that he had left? \u2192 He had left.",
     impersonal_passive: null,
     content_noun_claim: "[The claim that he left] was [ADJ].",
     derived_nominal:  "the [NOM] that he left",
@@ -1466,6 +1508,8 @@ window.DACE_FRAMES.copular = {
   infer_pos:        "She was [ADJ] that he had left \u2192 He had left.",
   infer_neg:        "She wasn\u2019t [ADJ] that he had left \u2192 He had left.",
   slifting:         "He had left, she was [ADJ].",
+  main_point:       "Why wasn\u2019t he at dinner? \u2014 She was [ADJ] that he had left.",
+  infer_question:   "Was she [ADJ] that he had left? \u2192 He had left.",
   impersonal_passive: null,
 };
 // Directive verbs that take a person and an infinitive and nothing else (She exhorted him to
@@ -1549,6 +1593,8 @@ function daceFrameSourceOf(fk, levinClass, display) {
     const t = DACE_FRAMES.dir[fk] !== undefined ? "dir" : "base";
     return { item: fk + ":" + t, tmpl: DACE_FRAMES[t][fk] };
   }
+  // the directive verbs that keep their person: as in the directive table
+  if (fk === "main_point" && DACE_DIRECTIVE_OBJECT.has(display.replace(/ /g, "_"))) return { item: "main_point:dir", tmpl: null };
   const from = (DACE_FRAME_FROM[levinClass] || {})[fk];
   if (from) return { item: fk + ":" + from, tmpl: DACE_FRAMES[from][fk] };
   if (fk === "raising" && DACE_PASSIVE_RAISING_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_ACTIVE_RAISING.has(display.replace(/ /g, "_"))) {
@@ -1695,15 +1741,18 @@ window.daceDefaultExample = function (verb, display, levinClass) {
 //   meaning  neg_raising — can the first sentence mean the second? (≈ in the frame)
 //   same     harm_* — does the first sentence say the same as the second? (≈ in the frame)
 //   infer    infer_pos, infer_neg — if the first sentence is true, is the second? (→ in the frame)
+//   ask      infer_question — does somebody who asks the first take the second to be true?
+//   answer   main_point — how well does the reply answer the question? (one line, — between them)
 //   nominal  derived_nominal — a plain Yes / No, logged as acceptable / unacceptable,
 //            then the noun(s)
 window.DACE_QUESTION_TYPE = {
   derived_nominal: "nominal", neg_raising: "meaning",
   harm_poss: "same", harm_nec: "same", harm_deon_must: "same", harm_deon_should: "same",
-  infer_pos: "infer", infer_neg: "infer",
+  infer_pos: "infer", infer_neg: "infer", infer_question: "ask",
+  main_point: "answer",
 };
 // The cards with two sentences, and what joins them in the frame.
-window.DACE_TWO_SENTENCES = new Set(["meaning", "same", "infer"]);
+window.DACE_TWO_SENTENCES = new Set(["meaning", "same", "infer", "ask"]);
 window.DACE_JOIN = / [\u2248\u2192] /;
 window.daceQuestionType = function (fk) { return window.DACE_QUESTION_TYPE[fk] || "accept"; };
 window.daceIsRated = function (fk) { return window.daceQuestionType(fk) !== "nominal"; };
@@ -1714,6 +1763,8 @@ window.DACE_SCALE = {
   meaning: { lo: "it cannot mean that", hi: "it clearly can" },
   same:    { lo: "says something clearly different", hi: "says the same thing" },
   infer:   { lo: "the second sentence is certainly false", hi: "the second sentence is certainly true" },
+  ask:     { lo: "the speaker is certain that it is false", hi: "the speaker is certain that it is true" },
+  answer:  { lo: "it does not answer the question", hi: "it answers the question directly" },
 };
 window.daceCardScale = function (fk) { return window.DACE_SCALE[window.daceQuestionType(fk)] || null; };
 
@@ -1750,6 +1801,8 @@ window.DACE_CARD_LABEL = {
   harm_deon_must: "Meaning with and without must", harm_deon_should: "Meaning with and without should",
   // the same for what follows from a sentence: no card says "factive" or "entails"
   infer_pos: "What the sentence tells you", infer_neg: "What the negated sentence tells you",
+  infer_question: "What the question tells you about the speaker",
+  main_point: "Answering a question",
 };
 // The whether card keeps the heading it was first rated under, though the Explorer now
 // calls the feature Whether-question (comp_wh is the who-question beside it).
@@ -1761,6 +1814,12 @@ window.daceCardHead = function (fk) {
   if (window.DACE_CARD_HEAD[fk]) return window.DACE_CARD_HEAD[fk];
   const f = window.DACE_FEATURES[fk] || {}, own = window.DACE_CARD_LABEL[fk];
   return own ? { label: own, sec: null, def: "" } : { label: f.label || fk, sec: f.sec || null, def: f.def || "" };
+};
+
+// The two cards about a small piece of talk: the same words for people and for the models.
+const DACE_TALK_QUESTION = {
+  ask: "Somebody asks the first sentence in earnest, as a question. How certain do they seem to be that the second sentence is true? Answer <b>4</b> if they could just as well think that it is false. Read the question with no special stress.",
+  answer: "How well does the reply answer the question? Take the people mentioned to be known to both speakers. The reply need not settle the matter: <i>He might have left</i> would be an answer too.",
 };
 
 // The question, as HTML (the Judge renders it; the LLM prompt strips the tags).
@@ -1775,6 +1834,7 @@ window.daceCardQuestion = function (fk, display) {
   if (type === "same") return "How close is the first sentence, as it would normally be used, to saying what the second says?" + daceReadModal(fk);
   if (type === "infer") return "Suppose that someone who knows the facts says the first sentence, and that it is true. How sure can you then be about the second? Answer <b>4</b> if it could just as well be true as false. This is not about whether the two sentences mean the same." +
     (fk === "infer_neg" ? " Read the negation as ordinary and unstressed." : "");
+  if (type === "ask" || type === "answer") return DACE_TALK_QUESTION[type];
   const q = "How natural is the sentence?";
   if (fk === "weak_island") return q + " Read <i>how</i> as asking about the fixing (the gap is inside the bracket), not about the matrix predicate. (High = bridge verb, low = weak island.)";
   if (fk === "stative") return q + " It puts " + v + " in the progressive. (High = eventive, low = stative.)";
@@ -1808,6 +1868,7 @@ window.dacePlainQuestion = function (fk, display) {
   if (type === "same") return "How close is the first sentence, as people would normally use it, to saying what the second says?" + (hint || daceReadModal(fk));
   if (type === "infer") return "Suppose that someone who knows the facts says the first sentence, and that it is true. How sure can you then be about the second? Answer <b>4</b> if it could just as well be true as false." +
     (fk === "infer_neg" ? " Read the <i>not</i> with no special stress." : "");
+  if (type === "ask" || type === "answer") return DACE_TALK_QUESTION[type];
   const q = "How natural is the sentence?";
   if (fk === "slifting") return q + " Read the part before the comma as what " + v + " is about, as in <i>He had left, I think</i>, not as a quotation.";
   if (fk === "content_noun_claim") return q + " Read <i>the claim that he left</i> as what " + v + " is about, not as the act of making the claim.";

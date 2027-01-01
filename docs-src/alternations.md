@@ -403,14 +403,76 @@ left; she was upset*), or as a report of someone's words, it does not count.
 
 **What it shows.** In slifting the clause carries the main point of the sentence, and the
 predicate says on what authority it is put forward. Hooper (1975) used this to separate
-assertive predicates (*think*, *say*, *suppose*) from the rest. Predicates which take the
-clause for granted (*regret*) or reject it (*deny*, *doubt*) should fail. It is not the
-same test as quotation: *think* and *seem* take slifting (*He was ill, it seemed*),
-although *seem* reports nobody's words.
+assertive predicates (*think*, *say*, *suppose*) from the rest. It is not the same test as
+quotation: *think* and *seem* take slifting (*He was ill, it seemed*), although *seem*
+reports nobody's words. Nor is it a test for factivity. Emotive factives fail it
+(*regret*), but predicates of discovery and disclosure, whose clause is also true, can
+pass it (*He had left, she noticed*; *He had left, she revealed*).
+
+A low rating does not show that the clause can never be the main point, because slifting
+has conditions of its own. Koev (2019) argues that the parenthetical has to be upward
+entailing, which excludes *deny* and *doubt* but not *don't doubt*; he leaves open why
+*regret* is out. Simons (2007) observes that *email* can report a clause which is the main
+point (*She emailed me that he had left*) and still does not slift (\**He had left, she
+emailed*). The main point therefore has a test to itself, which follows.
 
 **Literature.** Ross (1973, "Slifting", in Gross, Halle & Schützenberger, eds., *The Formal
 Analysis of Natural Languages*, Mouton); Hooper (1975, "On Assertive Predicates", in
-*Syntax and Semantics* 4).
+*Syntax and Semantics* 4); Simons (2007, "Observations on embedding verbs, evidentiality,
+and presupposition", *Lingua* 117:6, 1034–1056); Koev (2019, "Parentheticality, assertion
+strength, and polarity", *Linguistics and Philosophy* 44:1, 113–140, in print 2021).
+
+### Can the clause be the main point?
+
+A sentence with an embedded clause can be used to put forward the clause:
+
+> Why wasn't he at dinner? — She heard that he had left.
+
+The reply answers the question with *he had left*, and *she heard* gives the source. The
+`main_point` column records how well each predicate allows this.
+
+**Tests.** A question and a reply, in which the reply is the predicate with its plain
+*that*-clause and the clause is what the question asks for. The rating says how well the
+reply answers the question, from 1 (it does not) to 7 (directly). The question changes
+with the clause that a class takes: *Was he coming to dinner? — She hoped that he would
+come*; *Why was the room empty? — She told him that the meeting was cancelled*. The card is
+asked only if the plain clause was rated 3 or more. It is not asked of the directive verbs,
+whose clause says what should happen, or of the implicatives, whose clause is an infinitive.
+
+**What it shows.** The test is Simons's (2007): the main point of a reply is the proposition
+that answers the question. The same sentence can have a different main point after another
+question (*What was bothering her? — She thought that he had left*), so being at issue
+belongs to a use of a sentence. What the column records about the predicate is that it
+permits such a use. Simons finds that factives permit it as well as non-factives
+(*discover*, *learn*, *find out*, *realize*), that *know* is a poor reply unless something
+is added (*I know from Henry that …*), and that *hope*, *wish* and *dream* are doubtful.
+She concludes that whether the clause is presupposed depends on how the sentence is used.
+
+Djärv, Heycock & Rohde (2018) asked 47 speakers how directly such replies answered a
+question. Replies with emotive factives (*be happy*, *be relieved*) were not rated
+differently from the bare clause, and were rated higher than replies hedged with *it seemed
+to me*. Emotive factives may therefore do well here although they do not slift. In their
+second experiment, on Swedish, the choice of predicate affected how acceptable verb-second
+order was in the embedded clause, and whether the clause was the main point did not.
+
+**How to read it.** Beside slifting, the column gives these patterns. The examples are what
+the literature leads one to expect, not ratings.
+
+| Main point | Slifting | Pattern |
+|---|---|---|
+| high | high | the clause can be put forward either way: *say*, *think* |
+| high | low | slifting is excluded for a reason of its own: *email*, perhaps *regret* |
+| low | low | the clause is not put forward: *deny* |
+
+Some replies inform because of the main clause: *She ensured that he had left* explains his
+absence by what she did. A high rating there says nothing about the clause.
+
+**Literature.** Simons (2007); Djärv, Heycock & Rohde (2018, "Assertion and factivity:
+Towards explaining restrictions on embedded V2 in Scandinavian", in Bailey & Sheehan, eds.,
+*Order and Structure in Syntax I*, Language Science Press, 3–28). On the discourse moves
+that embedded main-clause syntax can make, see Djärv (2022, "On the interpretation and
+distribution of embedded main clause syntax: new perspectives on complex discourse moves",
+*Glossa* 7:1).
 
 ---
 
@@ -950,13 +1012,14 @@ found gradient.
 *(c) Relative clause test.* Form a relative clause: *the beans that she said /
 \*regretted he liked.*
 
-**What it shows.** Bridge effects are a reliable diagnostic for the at-issue
-status of the complement. The complement of a bridge verb is asserted: its
-internal constituents are accessible to focus-sensitive operations. The
-complement of a weak-island predicate is backgrounded, presupposed, or
-irrealis, and its internal constituents are not accessible. Factivity is a
-strong predictor of weak island status — a presupposed complement is a
-frozen domain for extraction — but the two properties dissociate: some
+**What it shows.** Extraction goes with the discourse status of the complement.
+The complement of a bridge verb can be asserted, and its internal constituents
+are accessible to focus-sensitive operations. The complement of a weak-island
+predicate is typically backgrounded, presupposed, or irrealis, and its internal
+constituents are not accessible. This is a tendency and does not make extraction
+a test for at-issue status, which depends on how a sentence is used and has a
+test of its own (*Can the clause be the main point?*, §7). Factivity is a strong
+predictor of weak island status, but the two properties dissociate: some
 non-factive predicates are also islands (*wonder*, *doubt*).
 
 **Literature.** Erteschik-Shir (1973, *On the Nature of Island Constraints*,
@@ -1140,11 +1203,13 @@ paraphrase with *the fact that*:
 >       c.  ??She believes **the fact that** he is here.  
 >       d.  ??She said **the fact that** the train was late.
 
-*(c) Conditional preservation.* The embedded clause of a factive retains its
-presuppositional truth even inside *if*:
+*(c) Conditional preservation.* The clause of an emotive factive keeps its truth
+inside *if*. The clause of a predicate of discovery need not, and a question can
+lose the inference in the same way (Karttunen 1971):
 
-> (57)  a.  If she discovers that he lied, she will be upset. → He lied (presupposed).  
->       b.  If she believes that he lied, she will be upset. → He may or may not have lied.
+> (57)  a.  If she regrets that he lied, she hides it well. → He lied.  
+>       b.  If she discovers that he lied, she will be upset. → He may or may not have lied.  
+>       c.  If she believes that he lied, she will be upset. → He may or may not have lied.
 
 ### Does it survive negation?
 
@@ -1168,18 +1233,78 @@ series of experiments that the predicates usually called factive differ a good d
 one another, with no clear gap between them and the rest. The coded value and the ratings
 are therefore kept apart, so that they can be compared.
 
+### Does it survive a question?
+
+Negation does not separate *discover* from *regret*, since the clause survives under both.
+Questions are said to separate them (Karttunen 1971). The `infer_question` column measures
+this:
+
+> Did she regret that he had left? → He had left.  
+> Did she discover that he had left? → *(less certain)*
+
+**Tests.** *Did she [VERB] that he had left?* Suppose that somebody asks this in earnest.
+How certain do they seem to be that he had left? 1 means that they are certain he had not, 4
+that it could be either, and 7 that they are certain he had. The rating is about the
+speaker, because a question is not itself true or false.
+
+The card is asked of 53 predicates: nineteen of the twenty in Degen & Tonhauser (2022, 2025),
+who used questions of this form, so that the ratings can be set beside theirs (the
+twentieth, *be right*, is not in DACE); the predicates of discovery and perception; and
+emotive, doxastic and reportative predicates for comparison. For the rest the column does
+not apply.
+
+**How to read it.** *Regret* should be high here and under negation, *discover* high under
+negation and lower here, and *believe* near the middle in both. These are expectations from
+the literature, which the ratings may not bear out.
+
+### Projection and at-issueness
+
+Simons, Tonhauser, Beaver & Roberts (2010) equated the content that projects with the
+content that is not at issue. The clause of *discover* would then project when the question under
+discussion concerns her discovery, and fail to project when it concerns whether he left.
+Later work keeps the connection and loosens it:
+
+- **Degrees.** Tonhauser, Beaver & Degen (2018) put the principle in gradient terms: the
+  less a content is at issue, the more strongly it projects.
+- **Preconditions.** For Roberts & Simons (2024) the truth of the clause is a precondition
+  of the kind of event that a factive describes. Somebody who raises the event is taken by
+  default to assume that its preconditions hold, and this is why the clause projects. The
+  default gives way when the clause is evidently false or controversial, when the speaker is
+  evidently not committed to it, or when it is at issue. They need no class of
+  semi-factives. *Know* is a state and has to hold at the time of speech, so that *if I know
+  that …* is odd for a speaker who is unsure; *discover* is an event which can lie ahead.
+- **Differences between predicates.** Degen & Tonhauser (2025) tested twenty predicates in
+  two experiments. For fourteen of them the clause projected more the less it was at issue.
+  For *suggest* the effect went the other way, and for *think*, *pretend*, *establish*,
+  *say* and *prove* there was no consistent effect. They know of no analysis that predicts
+  the whole pattern.
+
+**In DACE.** The cards give a sentence without a context, so `infer_neg` and
+`infer_question` measure projection with the question under discussion left open.
+`slifting` and `main_point` (§7) measure whether a predicate lets its clause be put
+forward. The four are kept apart and no value for at-issueness is derived from them, since
+that is a property of uses. A predicate can be high on both sides: the clause of *reveal*
+survives negation (*She didn't reveal that he had left*), and *reveal* slifts (*He had left,
+she revealed*).
+
 **Values.** The database codes factivity as: *factive*, *semi-factive*,
-*non-factive*. Semi-factive predicates (*discover*, *realize*, *notice*)
-presuppose the truth of the complement only in the present-tense stative
-reading; in the achievement reading the presupposition is at-issue.
+*non-factive*, *counter-factive*. Semi-factive is Karttunen's (1971) term for predicates
+(*discover*, *realize*, *notice*) whose clause is true if the sentence is and survives
+negation, but is easily lost in questions and conditionals, most clearly in the first person
+(*If I realize later that I was wrong, I will say so*).
 
 **Literature.** Kiparsky & Kiparsky (1970, in *Progress in Linguistics*, Mouton)
 is the foundational paper and motivates the *the-fact-that* test. Karttunen
-(1971, *Linguistic Inquiry*) refines the classification. Simons, Tonhauser,
-Beaver & Roberts (2010, SALT 20) develop *at-issueness* to explain projection
-variability. Tonhauser et al. (2018, *Language* 94:2) provide a large-scale
-empirical investigation. Degen & Tonhauser (2022, *Language* 98:3) ask whether factive
-predicates form a class at all.
+(1971, "Some observations on factivity", *Papers in Linguistics* 4:1, 55–69) refines
+the classification. Simons, Tonhauser, Beaver & Roberts (2010, "What projects and why",
+SALT 20) develop *at-issueness* to explain projection variability. Tonhauser, Beaver &
+Degen (2018, "How projective is projective content?", *Journal of Semantics* 35:3, 495–542)
+test it on a large scale. Degen & Tonhauser (2022, *Language* 98:3) ask whether factive
+predicates form a class at all, and Degen & Tonhauser (2025, "Projection inferences",
+*Glossa Psycholinguistics* 4:1, article 19) how prior beliefs, at-issueness and lexical
+meaning combine. Roberts & Simons (2024, "Preconditions and projection: Explaining
+non-anaphoric presupposition", *Linguistics and Philosophy* 47:4, 703–748) derive the
+projection of factives from preconditions.
 
 ---
 

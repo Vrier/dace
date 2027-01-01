@@ -287,6 +287,8 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 - [x] Thomas, 24 Dec 2026: four new tests and two derived features. `infer_pos` and `infer_neg` (is the clause true if the sentence, or its negation, is?), `slifting`, `impersonal_passive`, `content_noun_claim`: 4,455 cards (29,041 → 33,496; 32,523 for people), all blank until judged. No existing card or prompt changed. The Explorer has a label for the clauses a predicate takes, with a filter, and the most similar predicates.
 - [ ] Run 4 of the LLM judge: every card afresh (`LLM41`–`LLM43`; set up 24 Dec 2026 at Thomas's request). When it is done: store it, compare it with run 3 card by card, then the cut-offs.
 - [ ] After the next run: compare `infer_pos` and `infer_neg` with the coded factivity and veridicality, first for the 63 predicates in `notes/class-pass-2026-12.csv`.
+- [ ] Two cards on at-issueness (Jan 2027): `main_point` and `infer_question`, 990 cards (33,496 → 34,486; 33,513 for people), with the papers in §§7, 18 and 22. Run 4 was set up before them, so the LLM page has to be rebuilt and republished before it asks them.
+- [ ] The semi-factive predicates want a check: of the 68, many are neither discovery nor perception predicates (*fax, praise, educate, cringe, consent*).
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.
 
 ## Two kinds of judge (December 2026)
@@ -294,7 +296,7 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 Thomas, 28 Dec 2026: paid judges rate every card; others get a lighter login and cards at random, with their answers kept apart but usable in statistics; volunteers can be anonymous. How it works is in `CLAUDE.md`, *Volunteers*.
 
 - **One log, two sets of files.** A tier on the account (`users.dace_tier`) decides which download, register and list a judge is in. A second collection would have doubled the validation.
-- **Random, but the least answered first, from a pool.** Three ratings of all 32,523 cards would take about 5,700 rounds; of the pool's 1,761 about 310, and more for the cards that wait for another.
+- **Random, but the least answered first, from a pool.** Three ratings of all 32,523 cards (33,513 since Jan 2027) would take about 5,700 rounds; of the pool's 1,761 about 310, and more for the cards that wait for another.
 - **Shared anchors** link people who have no other card in common.
 - **The reward is a sentence that gains a clause** at milestones, and a bar for everyone together. Right / wrong marks, other people's ratings and rankings are left out: each would change the ratings.
 - [x] DACE: rounds, plain cards, consolidation, pool, invites by QR code (28 Dec 2026).

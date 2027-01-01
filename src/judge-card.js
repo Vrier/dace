@@ -12,15 +12,18 @@
 //   meaning  neg_raising — can the first sentence mean the second? (≈ in the frame)
 //   same     harm_* — does the first sentence say the same as the second? (≈ in the frame)
 //   infer    infer_pos, infer_neg — if the first sentence is true, is the second? (→ in the frame)
+//   ask      infer_question — does somebody who asks the first take the second to be true?
+//   answer   main_point — how well does the reply answer the question? (one line, — between them)
 //   nominal  derived_nominal — a plain Yes / No, logged as acceptable / unacceptable,
 //            then the noun(s)
 window.DACE_QUESTION_TYPE = {
   derived_nominal: "nominal", neg_raising: "meaning",
   harm_poss: "same", harm_nec: "same", harm_deon_must: "same", harm_deon_should: "same",
-  infer_pos: "infer", infer_neg: "infer",
+  infer_pos: "infer", infer_neg: "infer", infer_question: "ask",
+  main_point: "answer",
 };
 // The cards with two sentences, and what joins them in the frame.
-window.DACE_TWO_SENTENCES = new Set(["meaning", "same", "infer"]);
+window.DACE_TWO_SENTENCES = new Set(["meaning", "same", "infer", "ask"]);
 window.DACE_JOIN = / [\u2248\u2192] /;
 window.daceQuestionType = function (fk) { return window.DACE_QUESTION_TYPE[fk] || "accept"; };
 window.daceIsRated = function (fk) { return window.daceQuestionType(fk) !== "nominal"; };
@@ -31,6 +34,8 @@ window.DACE_SCALE = {
   meaning: { lo: "it cannot mean that", hi: "it clearly can" },
   same:    { lo: "says something clearly different", hi: "says the same thing" },
   infer:   { lo: "the second sentence is certainly false", hi: "the second sentence is certainly true" },
+  ask:     { lo: "the speaker is certain that it is false", hi: "the speaker is certain that it is true" },
+  answer:  { lo: "it does not answer the question", hi: "it answers the question directly" },
 };
 window.daceCardScale = function (fk) { return window.DACE_SCALE[window.daceQuestionType(fk)] || null; };
 
@@ -67,6 +72,8 @@ window.DACE_CARD_LABEL = {
   harm_deon_must: "Meaning with and without must", harm_deon_should: "Meaning with and without should",
   // the same for what follows from a sentence: no card says "factive" or "entails"
   infer_pos: "What the sentence tells you", infer_neg: "What the negated sentence tells you",
+  infer_question: "What the question tells you about the speaker",
+  main_point: "Answering a question",
 };
 // The whether card keeps the heading it was first rated under, though the Explorer now
 // calls the feature Whether-question (comp_wh is the who-question beside it).
@@ -78,6 +85,12 @@ window.daceCardHead = function (fk) {
   if (window.DACE_CARD_HEAD[fk]) return window.DACE_CARD_HEAD[fk];
   const f = window.DACE_FEATURES[fk] || {}, own = window.DACE_CARD_LABEL[fk];
   return own ? { label: own, sec: null, def: "" } : { label: f.label || fk, sec: f.sec || null, def: f.def || "" };
+};
+
+// The two cards about a small piece of talk: the same words for people and for the models.
+const DACE_TALK_QUESTION = {
+  ask: "Somebody asks the first sentence in earnest, as a question. How certain do they seem to be that the second sentence is true? Answer <b>4</b> if they could just as well think that it is false. Read the question with no special stress.",
+  answer: "How well does the reply answer the question? Take the people mentioned to be known to both speakers. The reply need not settle the matter: <i>He might have left</i> would be an answer too.",
 };
 
 // The question, as HTML (the Judge renders it; the LLM prompt strips the tags).
@@ -92,6 +105,7 @@ window.daceCardQuestion = function (fk, display) {
   if (type === "same") return "How close is the first sentence, as it would normally be used, to saying what the second says?" + daceReadModal(fk);
   if (type === "infer") return "Suppose that someone who knows the facts says the first sentence, and that it is true. How sure can you then be about the second? Answer <b>4</b> if it could just as well be true as false. This is not about whether the two sentences mean the same." +
     (fk === "infer_neg" ? " Read the negation as ordinary and unstressed." : "");
+  if (type === "ask" || type === "answer") return DACE_TALK_QUESTION[type];
   const q = "How natural is the sentence?";
   if (fk === "weak_island") return q + " Read <i>how</i> as asking about the fixing (the gap is inside the bracket), not about the matrix predicate. (High = bridge verb, low = weak island.)";
   if (fk === "stative") return q + " It puts " + v + " in the progressive. (High = eventive, low = stative.)";
@@ -125,6 +139,7 @@ window.dacePlainQuestion = function (fk, display) {
   if (type === "same") return "How close is the first sentence, as people would normally use it, to saying what the second says?" + (hint || daceReadModal(fk));
   if (type === "infer") return "Suppose that someone who knows the facts says the first sentence, and that it is true. How sure can you then be about the second? Answer <b>4</b> if it could just as well be true as false." +
     (fk === "infer_neg" ? " Read the <i>not</i> with no special stress." : "");
+  if (type === "ask" || type === "answer") return DACE_TALK_QUESTION[type];
   const q = "How natural is the sentence?";
   if (fk === "slifting") return q + " Read the part before the comma as what " + v + " is about, as in <i>He had left, I think</i>, not as a quotation.";
   if (fk === "content_noun_claim") return q + " Read <i>the claim that he left</i> as what " + v + " is about, not as the act of making the claim.";

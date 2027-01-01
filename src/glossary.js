@@ -55,6 +55,9 @@ window.DACE_FEATURES = {
   slifting:         { label: "Slifting",             group: "A", sec: 7,  url: ALT + "#slifting", blank: true,
     def: "The clause may come first, without <i>that</i>, and the predicate follow as a parenthetical. No quotation is involved.", eg: "He had left, she thought." ,
     test: "<em>He had left, she [VERB]-ed.</em> — the clause fronted, the predicate as a comment on it." },
+  main_point:       { label: "Clause as main point", group: "A", sec: 7,  url: ALT + "#can-the-clause-be-the-main-point", blank: true,
+    def: "The predicate with its clause can answer a question that only the clause answers.", eg: "Why wasn\u2019t he at dinner? \u2014 She heard that he had left." ,
+    test: "<em>Why wasn\u2019t he at dinner? \u2014 She [VERB]-ed that he had left.</em> — how well does the reply answer the question?" },
   subjunctive_comp: { label: "Mandative subj.",      group: "A", sec: 8,  url: ALT + "#8-the-mandative-subjunctive-complement",
     def: "Selects a mandative subjunctive complement (bare base verb).", eg: "She insisted that he be present." ,
     test: "<em>She [VERB3] [that he <b>leave</b>].</em> — bare base form (not inflected) in embedded clause." },
@@ -115,6 +118,9 @@ window.DACE_FEATURES = {
   infer_neg:        { label: "Truth survives negation", group: "D", sec: 22, url: ALT + "#does-it-survive-negation", blank: true,
     def: "If the negated sentence is true, the clause is still true. This is measured, unlike the coded value of factivity.", eg: "She didn\u2019t know that he had left \u2192 He had left." ,
     test: "<em>She didn\u2019t [VERB] that he had left \u2192 He had left.</em> — 1 = certainly false, 4 = open, 7 = certainly true." },
+  infer_question:   { label: "Truth survives a question", group: "D", sec: 22, url: ALT + "#does-it-survive-a-question", blank: true,
+    def: "Somebody who asks the question takes the clause to be true. This is measured, for 53 predicates only.", eg: "Did she know that he had left? \u2192 He had left." ,
+    test: "<em>Did she [VERB] that he had left? \u2192 He had left.</em> — 1 = the speaker is certain that it is false, 4 = open, 7 = certain that it is true." },
   content_noun_fact:{ label: "Content noun: fact",   group: "D", sec: 24, url: ALT + "#24-content-noun-compatibility",
     def: "Takes a noun phrase headed by the content noun <i>fact</i>.", eg: "She regretted the fact that he left." ,
     test: "<em>She [VERB]-ed [the fact that he left].</em> — the content noun <i>fact</i> before the clause." },
@@ -174,7 +180,7 @@ window.DACE_CATS = {
     label: "Factivity",
     values: {
       "factive":        { label: "factive",        def: "Presupposes the complement is true (survives negation)." },
-      "semi-factive":   { label: "semi-factive",   def: "Factive in unembedded assertions; presupposition is suspendable." },
+      "semi-factive":   { label: "semi-factive",   def: "Veridical, and the clause survives negation; in questions and conditionals the inference is easily lost." },
       "non-factive":    { label: "non-factive",    def: "No truth presupposition; complement merely asserted." },
       "counter-factive":{ label: "counter-factive", def: "Presupposes the complement is false." },
     }
@@ -312,6 +318,7 @@ window.DACE_FEATURE_PAIRS = {
   np_comp_alt:      { good: "She announced the decision.",              bad: "*She thought the decision." },
   direct_speech:    { good: "\u201cI quit,\u201d she said.",             bad: "*\u201cI quit,\u201d she believed." },
   slifting:         { good: "He had left, rumour had it.",             bad: "*He had left, she begrudged." },  // predicates that DACE does not have
+  main_point:       { good: "Why wasn\u2019t he at dinner? \u2014 Rumour had it that he had left.", bad: "Why wasn\u2019t he at dinner? \u2014 It was a myth that he had left." },  // not about any predicate that is judged
   subjunctive_comp: { good: "She insisted that he be present.",         bad: "*She knew that he be present." },
   comp_for_to:      { good: "She preferred for him to leave.",          bad: "*She thought for him to leave." },
   comp_bare_inf:    { good: "She saw him leave.",                       bad: "*She knew him leave." },
@@ -332,6 +339,7 @@ window.DACE_FEATURE_PAIRS = {
   // the infer_* examples are not about any predicate that is judged
   infer_pos:        { good: "It was common knowledge that he had left. \u2192 He had left.", bad: "It was a myth that he had left. \u2192 He had left." },
   infer_neg:        { good: "It wasn\u2019t common knowledge that he had left. \u2192 He had left.", bad: "It wasn\u2019t the case that he had left. \u2192 He had left." },
+  infer_question:   { good: "Did she talk about the fact that he had left? \u2192 He had left.", bad: "Did she have the false impression that he had left? \u2192 He had left." },
   derived_nominal:  { good: "believe \u2192 her belief that he had left", bad: "find out \u2192 *her find-out that he had left" },
   // modals (§§28–35): the examples use frames of their own, never a predicate that is judged
   epi_base:         { good: "It was common knowledge that he was left-handed.", bad: "*She tended that he was left-handed." },

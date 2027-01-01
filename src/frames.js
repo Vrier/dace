@@ -56,8 +56,20 @@ window.DACE_GATE_MIN = 3;
 // template without "that" (the implicatives' progressive).
 window.DACE_THAT_GATED = ["that_omission", "npi_licenser", "weak_island", "stative", "neg_raising", "ditransitive", "factive_passive"];
 // Does the clause's truth follow from the sentence (infer_pos) and from its negation
-// (infer_neg)? Both wait for the card that has the same sentence without the question.
-window.DACE_INFER = ["infer_pos", "infer_neg"];
+// (infer_neg), and does somebody who asks the question take the clause to be true
+// (infer_question)? All wait for the card that has the same sentence without the question,
+// and so does main_point (is the clause an answer to a question?).
+window.DACE_INFER = ["infer_pos", "infer_neg", "infer_question"];
+// infer_question is asked of these predicates only: the twenty of Degen & Tonhauser (2022,
+// 2025) less be right, which DACE does not have, so that the ratings can be set beside
+// theirs; the other predicates of discovery and perception, where negation and questions
+// are said to come apart; and emotive, doxastic and reportative predicates to compare.
+window.DACE_QUESTION_SCOPE = new Set([
+  "be_annoyed", "discover", "know", "reveal", "see", "think", "say", "suggest", "pretend", "announce", "demonstrate", "confirm", "establish", "prove", "acknowledge", "admit", "confess", "inform", "hear",
+  "realize", "notice", "learn", "find_out", "figure_out", "work_out", "recognize", "observe", "spot", "detect", "remember", "forget", "be_aware", "be_conscious", "understand", "deduce", "conclude", "point_out", "mention", "disclose",
+  "regret", "resent", "hate", "appreciate", "be_glad", "be_surprised", "be_happy", "be_sorry",
+  "believe", "guess", "suppose", "claim", "deny", "hope",
+]);
 // The card with the predicate and its plain that-clause: comp_that, except where that one
 // has the clause as subject (psych: She was surprised that…; stimulus adjectives: It was
 // odd that…) and except for the implicatives, whose clause is an infinitive.
@@ -68,14 +80,14 @@ window.daceClauseCard = function (levinClass, display) {
 // The card a cell waits for: a feature key, or null. Arguments as for daceInapplicable.
 window.daceGate = function (verb, fk, levinClass, display) {
   if (DACE_GATE[fk]) return DACE_GATE[fk];
-  if (!DACE_THAT_GATED.includes(fk) && !DACE_INFER.includes(fk) && fk !== "content_noun_claim") return null;
+  if (!DACE_THAT_GATED.includes(fk) && !DACE_INFER.includes(fk) && fk !== "main_point" && fk !== "content_noun_claim") return null;
   if (levinClass === undefined && window.DACE_PREDICATES) {
     daceByVerb = daceByVerb || new Map(window.DACE_PREDICATES.map((x) => [x.verb, x]));
     const p = daceByVerb.get(verb);
     if (p) { levinClass = p.levin_class; display = p.display; }
   }
   const disp = display || verb.replace(/_/g, " ");
-  if (DACE_INFER.includes(fk)) return window.daceClauseCard(levinClass, disp);
+  if (DACE_INFER.includes(fk) || fk === "main_point") return window.daceClauseCard(levinClass, disp);
   // the claim-card needs a noun phrase in that position at all (n/a in the raising table: no gate)
   if (fk === "content_noun_claim") { const np = window.daceFrameSource("np_comp_alt", levinClass || "", disp); return np && np.tmpl !== null ? "np_comp_alt" : null; }
   const base = window.daceFrameSource("comp_that", levinClass || "", disp), own = window.daceFrameSource(fk, levinClass || "", disp);
@@ -98,6 +110,7 @@ window.daceInapplicable = function (verb, fk, levinClass, display, modal) {
   }
   if (DACE_MODAL_EPI.includes(fk)) return !(modal || "").includes("e");
   if (DACE_MODAL_DEON.includes(fk)) return !(modal || "").includes("d");
+  if (fk === "infer_question" && !DACE_QUESTION_SCOPE.has(verb)) return true;
   const disp = display || verb.replace(/_/g, " ");
   if (verb.startsWith("be_") && window.DACE_COPULAR_NA.includes(fk) && window.daceFrameType(levinClass || "", disp) !== "stim") return true;
   if (levinClass === undefined) return false;
@@ -156,6 +169,9 @@ const DACE_FUTURE_RULES = [
   [/\u2192 He had left\./, "\u2192 He left."],
   [/^He had left, /, "He would leave, "],
   [/^The meeting was cancelled, /, "The meeting would be cancelled, "],
+  // the question on the main-point card, so that the clause is still what it asks for
+  [/^Why wasn\u2019t he at dinner\?/, "Was he staying for dinner?"],
+  [/^Why was the room empty\?/, "Would the room be free?"],
 ];
 // The directive table has the same gap: its own frames have the mandative clause (that he
 // should leave), but the frames it takes from the base table had a past one (?She demanded
@@ -328,6 +344,9 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] that he had left \u2192 He had left.",
     infer_neg:        "She didn\u2019t [V] that he had left \u2192 He had left.",
     slifting:         "He had left, she [VD].",
+    // a question and a reply: is the clause an answer? (Jan 2027)
+    main_point:       "Why wasn\u2019t he at dinner? \u2014 She [VD] that he had left.",
+    infer_question:   "Did she [V] that he had left? \u2192 He had left.",
     impersonal_passive: "It was [VN] [that he had left].",
     content_noun_claim: "She [VD] [the claim that he left].",  // the fact-card with only the noun changed
     derived_nominal:  "her [NOM] that he left",
@@ -393,6 +412,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She was [VN] that he had left \u2192 He had left.",
     infer_neg:        "She wasn\u2019t [VN] that he had left \u2192 He had left.",
     slifting:         "He had left, she was [VN].",
+    main_point:       "Why wasn\u2019t he at dinner? \u2014 She was [VN] that he had left.",
+    infer_question:   "Was she [VN] that he had left? \u2192 He had left.",
     impersonal_passive: null,  // the passive promotes the experiencer (§16)
     content_noun_claim: "[The claim that he left] [VD] her.",
     derived_nominal:  "her [NOM] that he had left",
@@ -440,6 +461,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] him that the meeting was cancelled \u2192 The meeting was cancelled.",
     infer_neg:        "She didn\u2019t [V] him that the meeting was cancelled \u2192 The meeting was cancelled.",
     slifting:         "The meeting was cancelled, she [VD] him.",
+    main_point:       "Why was the room empty? \u2014 She [VD] him that the meeting was cancelled.",
+    infer_question:   "Did she [V] him that the meeting was cancelled? \u2192 The meeting was cancelled.",
     impersonal_passive: null,  // the passive promotes the recipient (§16)
     content_noun_claim: "She [VD] him [the claim that he left].",
     // modals in the complement (§§28–35); in scope: data/modal_scope.csv
@@ -470,6 +493,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] that he would come \u2192 He came.",
     infer_neg:        "She didn\u2019t [V] that he would come \u2192 He came.",
     slifting:         "He would come, she [VD].",
+    main_point:       "Was he coming to dinner? \u2014 She [VD] that he would come.",
+    infer_question:   "Did she [V] that he would come? \u2192 He came.",
     impersonal_passive: "It was [VN] [that he would come].",
     ecm:              "He was [VN] [to leave].",  // want-type verbs take expletive objects too; the passive tells them apart
   },
@@ -477,6 +502,7 @@ window.DACE_FRAMES = {
   // directive — agent + addressee, mandative / object-control
   dir: {
     comp_that:        "She [VD] [that he should leave].",
+    main_point:       null,  // the clause says what should happen, so it cannot inform
     that_omission:    "She [VD] (that) he leave at once.",
     comp_inf:         "She [VD] him [to leave].",
     subjunctive_comp: "She [VD] [that he leave].",
@@ -514,6 +540,8 @@ window.DACE_FRAMES = {
     infer_pos:        "It [VD] that he was ill \u2192 He was ill.",
     infer_neg:        "It didn\u2019t [V] that he was ill \u2192 He was ill.",
     slifting:         "He was ill, it [VD].",
+    main_point:       "Why wasn\u2019t he at work? \u2014 It [VD] that he was ill.",
+    infer_question:   "Did it [V] that he was ill? \u2192 He was ill.",
     impersonal_passive: null,
     content_noun_claim: "[The claim that he is ill] [VD].",
     weak_island:      "How did it [V] [that he fixed it ___]?",
@@ -555,6 +583,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] that he was nervous \u2192 He was nervous.",
     infer_neg:        "She didn\u2019t [V] that he was nervous \u2192 He was nervous.",
     slifting:         "He was nervous, she [VD].",
+    main_point:       "Why was he pacing up and down? \u2014 She [VD] that he was nervous.",
+    infer_question:   "Did she [V] that he was nervous? \u2192 He was nervous.",
     impersonal_passive: "It was [VN] [that he was nervous].",
     direct_speech:    "\u201cHe was nervous,\u201d she [VD].",
     extraposition:    "It [VD] her [that he was nervous].",
@@ -576,6 +606,8 @@ window.DACE_FRAMES = {
     infer_pos:        "She [VD] to escape \u2192 She escaped.",
     infer_neg:        "She didn\u2019t [V] to escape \u2192 She escaped.",
     slifting:         "She had escaped, she [VD].",
+    main_point:       null,  // the clause is an infinitive
+    infer_question:   "Did she [V] to escape? \u2192 She escaped.",
     impersonal_passive: null,
     veridicality:     "She [VD] to escape \u2014 entails she escaped (implicative).",
     derived_nominal:  "her [NOM] to escape",
@@ -616,6 +648,8 @@ window.DACE_FRAMES = {
     infer_pos:        "It was [ADJ] that he had left \u2192 He had left.",
     infer_neg:        "It wasn\u2019t [ADJ] that he had left \u2192 He had left.",
     slifting:         "He had left, it was [ADJ].",
+    main_point:       "Why wasn\u2019t he at dinner? \u2014 It was [ADJ] that he had left.",
+    infer_question:   "Was it [ADJ] that he had left? \u2192 He had left.",
     impersonal_passive: null,
     content_noun_claim: "[The claim that he left] was [ADJ].",
     derived_nominal:  "the [NOM] that he left",
@@ -665,6 +699,8 @@ window.DACE_FRAMES.copular = {
   infer_pos:        "She was [ADJ] that he had left \u2192 He had left.",
   infer_neg:        "She wasn\u2019t [ADJ] that he had left \u2192 He had left.",
   slifting:         "He had left, she was [ADJ].",
+  main_point:       "Why wasn\u2019t he at dinner? \u2014 She was [ADJ] that he had left.",
+  infer_question:   "Was she [ADJ] that he had left? \u2192 He had left.",
   impersonal_passive: null,
 };
 // Directive verbs that take a person and an infinitive and nothing else (She exhorted him to
@@ -748,6 +784,8 @@ function daceFrameSourceOf(fk, levinClass, display) {
     const t = DACE_FRAMES.dir[fk] !== undefined ? "dir" : "base";
     return { item: fk + ":" + t, tmpl: DACE_FRAMES[t][fk] };
   }
+  // the directive verbs that keep their person: as in the directive table
+  if (fk === "main_point" && DACE_DIRECTIVE_OBJECT.has(display.replace(/ /g, "_"))) return { item: "main_point:dir", tmpl: null };
   const from = (DACE_FRAME_FROM[levinClass] || {})[fk];
   if (from) return { item: fk + ":" + from, tmpl: DACE_FRAMES[from][fk] };
   if (fk === "raising" && DACE_PASSIVE_RAISING_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_ACTIVE_RAISING.has(display.replace(/ /g, "_"))) {

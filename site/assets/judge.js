@@ -927,7 +927,7 @@ function CardFace({ item }) {
   const fk = item.check ? CHECK_AS : item.feature, type = window.daceQuestionType(fk);
   let html = item.check ? item.check.html : window.dacePlainSentence(window.daceTestSentence(fk, 1, item.levin, item.display, null, { judge: true }));
   const two = window.DACE_TWO_SENTENCES.has(type);
-  if (two) html = html.replace(window.DACE_JOIN, `.</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?" }[type]}</div><div class="test-line">`);
+  if (two) html = html.replace(window.DACE_JOIN, (m, at, all) => `${all[at - 1] === "?" ? "" : "."}</div><div class="test-mean">${{ same: "Compared with", meaning: "Can it mean", infer: "Is this then true?", ask: "Does the speaker take this to be true?" }[type]}</div><div class="test-line">`);
   const q = window.dacePlainQuestion(fk, item.display).replace(/[^.?]*\?/, (m) => "<strong>" + m + "</strong>");
   return /* @__PURE__ */ React.createElement("div", { className: "face" }, /* @__PURE__ */ React.createElement("div", { className: "face-q" }, /* @__PURE__ */ React.createElement("div", { dangerouslySetInnerHTML: { __html: q } })), /* @__PURE__ */ React.createElement("div", { className: "said" + (two ? " two" : "") }, /* @__PURE__ */ React.createElement("div", { dangerouslySetInnerHTML: { __html: html } }), item.p.gloss && /* @__PURE__ */ React.createElement("div", { className: "said-gloss" }, /* @__PURE__ */ React.createElement("b", null, item.display), " here: ", item.p.gloss)));
 }

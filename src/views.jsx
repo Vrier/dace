@@ -1,11 +1,11 @@
 // views.jsx — Table, List+Detail, Classes (AHG / Levin toggle)
 const FCODES = {
   comp_that: "that-S", that_omission: "(that)", comp_inf: "inf", ecm: "ecm", comp_interrog: "whe", comp_wh: "who", comp_wh_inf: "who-to",
-  comp_gerund: "ger", comp_small_clause: "SC", np_comp_alt: "NP", direct_speech: "quot", slifting: "slift",
+  comp_gerund: "ger", comp_small_clause: "SC", np_comp_alt: "NP", direct_speech: "quot", slifting: "slift", main_point: "main",
   subjunctive_comp: "subj", comp_for_to: "for-to", comp_bare_inf: "bare", comp_exclamative: "excl",
   comp_poss_ing: "poss", extraposition: "extr", raising: "rais", ditransitive: "ditr",
   factive_passive: "Fpas", impersonal_passive: "Ipas", neg_raising: "NR", weak_island: "brdg", pro_complement: "so/not",
-  npi_licenser: "NPI", stative: "stat", content_noun_fact: "fact", content_noun_claim: "claim", infer_pos: "true+", infer_neg: "true\u2212", derived_nominal: "nom",
+  npi_licenser: "NPI", stative: "stat", content_noun_fact: "fact", content_noun_claim: "claim", infer_pos: "true+", infer_neg: "true\u2212", infer_question: "true?", derived_nominal: "nom",
   phrasal: "phr", be_copula: "cop",
   epi_poss: "might", harm_poss: "might\u2248", epi_nec: "had to", harm_nec: "had to\u2248",
   deon_must: "must", harm_deon_must: "must\u2248", deon_should: "should", harm_deon_should: "should\u2248",
