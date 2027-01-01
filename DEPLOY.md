@@ -1,12 +1,12 @@
 # DEPLOY.md — how dace.tstephen.com is served and updated
 
-Caddy on the VPS (`167.233.233.109`, the server that also runs COMPOSE and www/slides) serves **only `site/`** from a clone of this repo at `/srv/dace`. The site is static and `site/` is committed, so the server never builds anything and never needs a GitHub credential.
+Caddy on the VPS (`167.233.233.109`, the server that also runs COMPOSE and www/slides) serves **only `site/`** from a clone of this repo at `/srv/dace`. The site is static and `site/` is committed, so the server never builds anything. It reads the repo with a read-only key of its own (*The server's key*), so the repo can be private.
 
 ## How a push reaches the site
 
 1. You push to `main`.
 2. GitHub Actions (`.github/workflows/deploy.yml`) runs `npm ci` and `npm test` (the same checks as locally, including "site/ matches the sources").
-3. If green, the workflow force-moves branch **`live`** to that commit. Nothing else happens on GitHub's side; there is no SSH key or secret.
+3. If green, the workflow force-moves branch **`live`** to that commit. Nothing else happens on GitHub's side, and the workflow needs no secret.
 4. A cron job on the VPS (`/etc/cron.d/dace`, installed by `deploy/setup-server.sh`) runs every 2 minutes as the `compose` user: `git fetch origin live && git reset --hard FETCH_HEAD` in `/srv/dace`.
 5. About 3 minutes after the push, the change is live. Check by fetching a changed file from `https://dace.tstephen.com/…` and comparing it with `site/`.
 
@@ -14,16 +14,31 @@ Caddy on the VPS (`167.233.233.109`, the server that also runs COMPOSE and www/s
 
 ## One-time server setup (done)
 
-`deploy/setup-server.sh` does everything the server needs: clone to `/srv/dace`, add the `dace.tstephen.com` block to `/etc/caddy/Caddyfile` (with a safe rollback if Caddy refuses the reload), install the cron job, and wait for the certificate. It is safe to re-run. Run it as root from the Hetzner web console — the two lines at the top of the script use no capitals or shifted symbols, because the console drops those:
+`deploy/setup-server.sh` does everything the server needs: check the clone at `/srv/dace`, add the `dace.tstephen.com` block to `/etc/caddy/Caddyfile` (with a safe rollback if Caddy refuses the reload), install the cron job, and wait for the certificate. It is safe to re-run. Run it as root from the Hetzner web console:
 
 ```
-curl -f --location -o /root/dace-setup.sh raw.githubusercontent.com/vrier/dace/main/deploy/setup-server.sh
-bash /root/dace-setup.sh
+bash /srv/dace/deploy/setup-server.sh
 ```
 
-Anything else that ever has to run on the server goes the same way: a script under `deploy/` fetched with `curl`.
+Anything else that ever has to run on the server goes the same way: a script under `deploy/`, which the cron job brings to `/srv/dace/deploy/` a few minutes after the push. Keep its name to lower-case letters, hyphens and full stops, because the web console drops capitals and shifted symbols.
 
 DNS (Porkbun): A record `dace` → `167.233.233.109`, in place before Caddy first serves the host, or certificate issuance fails.
+
+## The server's key
+
+The server reads the repo over SSH with a **deploy key**: a key pair made on the server, whose public half is listed under the repo's *Settings → Deploy keys* as `dace server`, without write access. The private half is `/etc/dace-deploy/id_ed25519`, readable by `compose` alone. It never leaves the server, and never goes into the repo or a chat. The clone at `/srv/dace` names it in its own git settings (`core.sshCommand`), with GitHub's host key pinned beside it, so the cron job needs no change.
+
+`deploy/deploy-key.sh` sets it up, and is safe to run again:
+
+```
+bash /srv/dace/deploy/deploy-key.sh
+```
+
+It shows the public key at `https://dace.tstephen.com/server-key.txt` for as long as it waits, because text can't be copied reliably out of the web console. Nothing changes until GitHub accepts the key and a fetch with it has worked; if that fetch fails, the old address is put back.
+
+**Making the repo private.** Only after that script has printed DONE: *Settings → General → Danger Zone → Change visibility*. Then push something, or run the workflow by hand from the Actions tab, and check that the server still follows. Once the repo is private, a broken key shows only as a site that stops updating: the cron job doesn't report it.
+
+**A new server.** Copy `deploy/deploy-key.sh` and `deploy/setup-server.sh` to it, run the first (it makes the key, waits for it to be added on GitHub, and clones), then the second. Delete the old server's key on GitHub.
 
 ## Pushing from a Claude session
 
@@ -77,5 +92,5 @@ curl -s https://compose.tstephen.com/api/dace/judges                         # {
 ## Troubleshooting
 
 - **Red run at "Checks"** — read the ✗ lines. *"site/ … out of date"* means the sources changed without a rebuild: `npm run build`, commit `site/`, push.
-- **Green run but the site is stale after 5 minutes** — hard-refresh first (assets are cache-busted, the page itself may be cached briefly). If it's still stale, the cron job isn't running: re-run `deploy/setup-server.sh` from the console.
+- **Green run but the site is stale after 5 minutes** — hard-refresh first (assets are cache-busted, the page itself may be cached briefly). If it's still stale, run `bash /srv/dace/deploy/deploy-key.sh` from the console: it says whether GitHub still accepts the server's key, and fetches once. If that works, the cron job isn't running: re-run `deploy/setup-server.sh`.
 - **Judge can't sign in** — check `https://compose.tstephen.com/api/health` and the COMPOSE Actions run; the Judge is only as up as PocketBase.

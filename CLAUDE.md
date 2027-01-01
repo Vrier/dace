@@ -2,7 +2,7 @@
 
 DACE (*Dictionary of Alternations in Clause Embedding*) is Thomas Stephen's online resource mapping the alternation patterns of English clause-embedding predicates. This repo builds a **static site**: the Explorer at https://dace.tstephen.com and the unlisted Judge (annotation tool) at `/judge/`. It began as a Claude Design handoff (30 Sept 2026); `notes/handoff-migration.md` records what changed in the move to production.
 
-Pushing to `main` deploys: GitHub Actions runs `npm test` and, if green, moves branch `live` to that commit; a cron job on the VPS pulls `live` every two minutes into the clone Caddy serves (`/srv/dace/site`). Never push to `live` yourself. See `DEPLOY.md`.
+Pushing to `main` deploys: GitHub Actions runs `npm test` and, if green, moves branch `live` to that commit; a cron job on the VPS pulls `live` every two minutes into the clone Caddy serves (`/srv/dace/site`), reading the repo with the server's own read-only deploy key (`deploy/deploy-key.sh`), so the repo can be private. Never push to `live` yourself. See `DEPLOY.md`.
 
 ## Layout
 

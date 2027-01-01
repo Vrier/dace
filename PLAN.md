@@ -7,6 +7,7 @@ Production build of the Claude Design handoff (30 Sept 2026): Explorer + Judge, 
 ## Launch
 
 - [x] Public repo, DNS, clone on the VPS, Caddy block, `live`-branch cron (deploy/setup-server.sh).
+- [ ] Private repo: run `deploy/deploy-key.sh` on the server, then change the visibility on GitHub (DEPLOY.md, *The server's key*).
 - [ ] Link the DACE card on www.tstephen.com.
 - [ ] Server housekeeping: hide `.git` on www/slides; complete `compose/deploy/Caddyfile` (DEPLOY.md).
 - [ ] Read through `docs-src/about.md` (drafted, including the suggested citation).
