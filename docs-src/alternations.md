@@ -45,10 +45,18 @@ registers or when the embedded proposition is contrastively focused:
 > (3)  a.  The court ruled that the evidence was inadmissible.  
 >      b.  ??The court ruled the evidence was inadmissible.
 
+**What omission shows.** Among the communicative verbs omission goes with slifting (§7): a verb
+that is fine without *that* is often one that can also follow the clause as a comment (*He had
+left, she said*). Over all predicates the connection is weak. Dor (2005) argues that *that* can be dropped under predicates whose meaning
+entails that somebody, usually the subject, has made a claim about whether the clause is
+true. The test shares its sentence with the that-clause, so it is asked only if that was
+rated 3 or more.
+
 The that-clause complement is presupposed to be true by factive predicates
-(*know*, *regret*, *discover*) but is asserted without presupposition by
-non-factive predicates (*believe*, *think*, *say*). This distinction in factivity
-is orthogonal to the syntactic alternations described in subsequent sections.
+(*know*, *regret*, *discover*). Non-factive predicates (*believe*, *think*, *say*) carry no
+such presupposition, which does not make their clause an assertion of the speaker's: in
+*She believed that he had left* the speaker puts forward her belief and may or may not put
+forward what she believed (§7). Factivity is treated in §22.
 
 **Participating classes:** all classes in this inventory — by definition. Since
 October 2026 the property is nevertheless judged rather than assumed: the
@@ -58,10 +66,23 @@ the stimulus, *[That he had left] [VERB]-ed her*; for stimulus adjectives,
 *[That he had left] was [ADJ]*). The LLM-judge pilot found that a number of the
 inventory's manner-of-speaking and action verbs (*yodel*, *envy*, *indict*,
 *videotape*) take no finite complement at all, so that every finite-complement
-test fails for the same reason. A predicate with `comp_that` = 0 should have its
+test fails for the same reason.
+
+For psych verbs and stimulus adjectives the clause is the subject, and that position asks
+something of the context. In a large corpus Miller (2001) found that a clause stays in
+subject position only if its content is already known or can be inferred; new content has to
+be extraposed. The test sentence has no context, so a low rating for *[That he had left]
+depressed her* can be due to this. Whether such a predicate takes a clause is better read
+from extraposition (§13) and, for psych verbs, from the personal passive (§16).
+
+A predicate with `comp_that` = 0 should have its
 finite-complement features — that-omission, mandative subjunctive, extraposition,
-factive passive, neg-raising, weak island, NPI licensing, the stative test and
+personal passive, neg-raising, weak island, NPI licensing, the stative test and
 the content noun — read as *not testable* rather than as negative evidence.
+
+**Literature.** Dor (2005, "Toward a semantic account of *that*-deletion in English",
+*Linguistics* 43:2, 345–382); Miller (2001, "Discourse constraints on (non)extraposition from
+subject in English", *Linguistics* 39:4, 683–701).
 
 ---
 
@@ -137,9 +158,29 @@ The responsive/anti-responsive distinction is strongly correlated with factivity
 and semantic class. Factive and semi-factive cognitive predicates (*know*,
 *discover*, *realise*, *notice*) are typically responsive. Non-factive doxastic
 predicates (*believe*, *think*, *suppose*, *reckon*) are uniformly anti-responsive.
-Among communicative predicates, responsiveness is restricted to informational
-predicates (*show*, *explain*, *tell*, *demonstrate*) as opposed to pure assertion
-predicates (*say*, *claim*, *assert*), which are anti-responsive.
+Among communicative predicates, informational ones (*show*, *explain*, *tell*,
+*demonstrate*) are responsive, and *claim* and *assert* are anti-responsive. *Say* is in
+between, for the reason that follows.
+
+**Polarity.** Some predicates take *whether* more easily under negation than in a positive
+sentence:
+
+> ??She was certain whether he had left.  
+> She wasn't certain whether he had left.
+
+> ??She said whether he had left.  
+> She didn't say whether he had left.
+
+Mayr (2017) derives this from the meaning of the predicates: with *be certain*, *say* and *be
+clear* the positive sentence comes out trivial and the negated one does not, while with
+neg-raising predicates such as *believe* (§17) both do, so that negation does not help. He
+compares the environments that allow *whether* with those that license negative polarity items
+(§20). Van Gessel, Cremers & Roelofsen (2018) confirmed in experiments that *be certain
+whether* is sensitive to polarity. Their participants' judgements did not correlate with
+judgements on polarity items, which suggests a different mechanism. DACE tests the positive
+sentence only. A low rating for a predicate of this kind therefore means that it does not
+take *whether* in a positive sentence, and *be certain* should not be put with *believe* on
+the strength of it.
 
 **Tests.** *She [VERB]-ed [whether he had left].* The question is always finite, and it is
 modelled on the that-clause used for the same class: *She asked [whether he should leave]*
@@ -224,8 +265,9 @@ still holds the older coding for many predicates.
 a psych-causative verb a question needs a preposition (\**She was surprised who had left*;
 *She was surprised at [who had left]*), so for adjectives and psych-causative predicates
 all three questions are tested with the predicate's own preposition (*glad about*,
-*aware of*; *by* for a participle that has none of its own). The stimulus adjectives
-need none (*It was surprising [who had left]*).
+*aware of*; *by* for a participle that has none of its own). *Certain*, *sure*, *uncertain*
+and *unsure* are tested without one (*She was unsure [who had left]*), and the stimulus
+adjectives need none (*It was surprising [who had left]*).
 
 **How the three are coded.** The *who* and infinitival columns are new and have no values
 yet: they stay blank, and are not shown in the Explorer, until they have been judged.
@@ -233,7 +275,11 @@ yet: they stay blank, and are not shown in the Explorer, until they have been ju
 **Literature.** Bhatt (1999, *Covert Modality in Non-finite Contexts*, PhD dissertation,
 University of Pennsylvania) on infinitival questions; Romero (2015, *SALT* 25) on *surprise*, *disappoint* and *annoy*; Cremers &
 Chemla (2017, *Natural Language Semantics* 25) for experiments on questions under emotive
-factives; Uegaki & Sudo (2019, *Natural Language Semantics* 27) on *hope* and *fear*.
+factives; Uegaki & Sudo (2019, *Natural Language Semantics* 27) on *hope* and *fear*. On
+polarity: Mayr (2017, "Predicting polar question embedding", *Sinn und Bedeutung* 21, 863–880;
+2019, "Triviality and interrogative embedding: Context sensitivity, factivity,
+and neg-raising", *Natural Language Semantics* 27:3, 227–278); van Gessel, Cremers & Roelofsen
+(2018, "Polarity sensitivity of question embedding: Experimental evidence", *SALT* 28, 217–232).
 
 **Participating classes (§3 as a whole):** comprehend (§1.1, responsive), discover
 (§1.2, responsive), perception (§8.1), communicative responsive subsets of report-to
@@ -256,9 +302,9 @@ that-clause and a gerund (V-*ing*) complement:
 > (12) a.  She suggested [that they should leave].  *(finite)*  
 >      b.  She suggested [leaving].  *(gerund)*
 
-The gerund complement is semantically similar to the finite complement but tends
-to presuppose the eventuality it describes, making it more natural with factive
-and semi-factive predicates. The finite complement allows embedded tense and
+The gerund does not itself say whether what it describes took place. That depends on the
+predicate: *She regretted lying* implies that she lied, and *She suggested leaving* leaves
+it open whether anybody left. The finite complement allows embedded tense and
 polarity marking, which the gerund does not freely permit:
 
 > (13) a.  She regretted [that she had **not** lied].  *(negation in finite)*  
@@ -280,6 +326,11 @@ complement. For psych-causative predicates (§3.1) the stimulus is the subject, 
 the gerund is tested there (*[Leaving early] depressed her*) and counts.
 Adjectives are tested with their own preposition (*She was glad about [having
 left]*), since no adjective takes a bare gerund or noun phrase.
+
+**Tests.** *She [VERB]-ed [having left].* The perfect places the event in the past, which
+does not suit a predicate that looks ahead. *Consider*, *contemplate*, *debate*, *envisage*,
+*envision* and *suggest*, the desideratives, the directives and the verbs of prediction and
+commitment are tested with *[leaving]*.
 
 ---
 
@@ -343,6 +394,23 @@ complement.
 partial), concessive (§4.1.1, partial), comprehend (§1.1, partial), conjecture
 (§1.3, partial).
 
+**Tests.** *She [VERB]-ed [the news]*, or *[the decision]* for the verbs of saying. The
+column records whether the predicate takes a noun phrase at all, so the noun has to be
+something that the predicate can apply to. *She proved the decision* is odd because a decision
+is not the kind of thing one proves, and *She proved the point* is fine. Where the usual noun
+does not suit, the predicate is tested with another:
+
+| Noun | Examples |
+|---|---|
+| the truth | *realize*, *suspect*, *ascertain*, *be convinced of* |
+| the error | *admit*, *detect*, *identify*, *be evident* |
+| the point | *prove*, *concede*, *assert*, *be insistent on* |
+| the outcome | *imagine*, *intend*, *be confident of*, *be likely* |
+| the story, the news | *corroborate*, *relate*; *impart*, *volunteer* |
+| the loss, the decision | *grieve*, *mind*; *respect*, *admire* |
+
+A predicate that takes no noun phrase whatever the noun (*say*, *think*) keeps the usual one.
+
 **Tested on:** the position of the clause, as for the gerund (§4): the subject for
 psych-causative predicates (*[The news] depressed her*), and after the
 adjective's own preposition for adjectives (*She was glad about [the news]*).
@@ -364,17 +432,18 @@ construction with a directly quoted string:
 > (35) a.  She admitted [that she had been wrong].  *(indirect)*  
 >      b.  She admitted ['I was wrong.'].  *(direct)*
 
-The quotative construction is restricted to predicates that can denote an act
-of speaking or vocalization. It is therefore absent from cognitive predicates
-(*believe*, *think*, *know*), emotive predicates (*regret*, *fear*, *love*),
+The quotative construction is at home with predicates that can denote an act
+of speaking or vocalization. A quotation can also give a thought in the words in which
+it was thought, and some cognitive predicates allow this (*"He's late," she thought*;
+also *conclude*, *decide* and *realize*). The construction is absent from other cognitive
+predicates (*believe*, *know*), emotive predicates (*regret*, *fear*, *love*),
 psych-causative predicates (*surprise*, *amuse*), desiderative predicates
 (*want*, *wish*), and raising-evidential predicates (*seem*, *appear*).
 
 Among communicative predicates, manner-of-speaking verbs (*whisper*, *mutter*,
 *shout*, *growl*, *bark*) take the quotative alternation freely, as do assertion
 verbs (*claim*, *assert*, *declare*, *state*) and response verbs (*reply*,
-*retort*, *answer*). Stative cognitive predicates such as *understand* or
-*realise* do not take the quotative alternation.
+*retort*, *answer*). Stative cognitive predicates such as *understand* do not take it.
 
 **Participating classes:** assertive report (§4.1), tell verbs (§4.2), concessive
 (§4.1.1, partial).
@@ -594,9 +663,9 @@ he turned back*)?
 separating it from cognitive evaluative predicates (NP/AP small clauses) and
 from purely indirect perception predicates (finite complements only).
 
-**Literature.** Higginbotham (1983, *Linguistic Inquiry* 14) provides an early
-formal analysis. Delfitto (2006) situates the contrast within an aspect-projection
-framework. Huddleston & Pullum (2002, *Cambridge Grammar of the English Language*,
+**Literature.** Higginbotham (1983, "The logic of perceptual reports: An extensional
+alternative to situation semantics", *Journal of Philosophy* 80) provides an early
+formal analysis. Huddleston & Pullum (2002, *Cambridge Grammar of the English Language*,
 Ch. 14) provide a thorough descriptive account of perception verb complementation.
 
 ---
@@ -612,43 +681,45 @@ degree — while the majority of predicates reject such complements.
 >       c.  I noticed [what a mess the room was in]. ✓  
 >       d.  \*I believe [what a linguist she is].  
 >       e.  \*I think [how talented he is].  
->       f.  \*She said [what a mess the room was in].  
->       g.  \*It surprised me [what a brilliant result she achieved].
+>       f.  She said [what a mess the room was in]. ✓  
+>       g.  It surprised me [what a brilliant result she achieved]. ✓
 
 The wh-exclamative complement is distinct from the wh-interrogative complement
 (§3). Interrogative complements include polar (*whether*) and constituent
 (*who*, *what*) questions and are admitted by both factive and some non-factive
 predicates. Exclamative complements involve a degree-evaluative reading (*what
-a great X*; *how Adj*) and are restricted to factive predicates:
+a great X*; *how Adj*). They are found mainly with predicates that take the degree as
+settled, factive ones above all:
 
 > (75)  a.  She knows [what he bought].  *(wh-interrogative: responsive)*  
 >       b.  She knows [what a brilliant thing he bought]! *(wh-exclamative: factive)*  
 >       c.  She wonders [what he bought].  *(wh-interrogative: wonder is non-factive)*  
 >       d.  \*She wonders [what a brilliant thing he bought].  *(exclamative: unavailable)*
 
-**Tests.** (a) Insert a degree exclamative (*what a N*, *how Adj*) as the
-complement; (b) verify the sentence has an expressive, degree-marking reading;
-(c) verify the predicate must be factive for grammaticality.
+**Tests.** *She [VERB]-ed [what a linguist he is]*, read as expressing a high degree. *What
+a* plus a noun cannot introduce a question or a free relative, so the clause has no other
+reading. After an emotive adjective or the participle of a psych-causative verb the
+exclamative needs a preposition, as a question does (§3): \**She was amazed what a linguist
+he is*, *She was amazed at [what a linguist he is]*. Until January 2027 these predicates were
+tested without one.
 
-**What it shows.** Wh-exclamative embedding is a strict diagnostic for factivity
-that goes beyond the standard presupposition tests: it requires both
-presupposition of the complement content and the availability of an evaluative,
-non-at-issue expressive reading. It therefore provides an additional test
-separating factive predicates from semi-factive and non-factive predicates,
-and is particularly useful for borderline cases.
+**What it shows.** Exclamative embedding is evidence that a predicate takes the content of its
+clause as settled. It is not a test for factivity, in either direction. *Say* and *tell*,
+which are not factive, allow it when the speaker of the whole sentence agrees: *She said what a
+mess the room was in* suggests that it was in a mess. Nor does it separate factives
+from semi-factives, since *realize* and *notice* take exclamatives as readily as *know*.
 
 **Participating classes.** Comprehend verbs (*know*, *understand*, *appreciate*),
-discover verbs (*realize*, *notice*), factive emotive predicates (*regret*,
-partially). Not available with non-factive cognitive, communicative,
-psych-causative, or raising predicates.
+discover verbs (*realize*, *notice*), psych-causative and emotive predicates (*be amazed
+at*), and some communicative verbs (*say*, *tell*). Not available with doxastic (*believe*,
+*think*) or raising predicates.
 
 **Literature.** Zanuttini & Portner (2003, *Language* 79:1) is the foundational
 formal analysis of exclamative clauses; they argue that exclamatives contain an
-abstract factive morpheme, explaining the restriction to factive predicates.
-Lahiri (2002, *Questions and Answers in Embedded Contexts*, Kluwer) discusses
-embedding restrictions on exclamative complements. d'Avis (2002, *On the
-Interpretation of Wh-Clauses in Exclamative Environments*) provides
-cross-linguistic comparison.
+abstract factive morpheme, and explain the preference for factive predicates by it.
+Lahiri (2002, *Questions and Answers in Embedded Contexts*, Oxford University Press) treats
+the semantics of embedded questions. On German, see d'Avis (2002, "On the interpretation of
+*wh*-clauses in exclamative environments", *Theoretical Linguistics* 28:1, 5–31).
 
 ---
 
@@ -747,11 +818,17 @@ stylistically determined:
 > (24) a.  She regretted [that she had left].  *(fine)*  
 >      b.  ??It regretted her [that she had left].  *(generally ungrammatical with experiencer subject)*
 
-Obligatory or strongly preferred extraposition thus serves as a diagnostic for
-psych-causative and raising-evidential predicates; the alternation is available
-more broadly but is not required.
+Obligatory extraposition serves as a diagnostic for raising-evidential predicates.
 
-**Participating classes:** psych causative (§3.1, obligatory in active),
+**Which form is chosen.** With a psych-causative verb or a stimulus adjective both forms are
+grammatical, and the context chooses between them. Miller (2001) found in a large corpus that
+the clause stays in subject position only if its content is already known to the hearer or can
+be inferred, and that new content is extraposed. This is why (22b) sounds marked when it is
+given without a context. The difference between the two ratings in DACE therefore reflects
+information structure, and the extraposed form is the better guide to whether the predicate
+takes a clause.
+
+**Participating classes:** psych causative (§3.1, preferred in the active),
 raising evidential (§7.1, obligatory); marginally available elsewhere.
 
 **Tested on:** the psych-causative, stimulus-adjective and raising frames, the
@@ -759,6 +836,9 @@ adjectives (*It was clear that…*), and a few verbs with an experiencer object
 (*worry*, *reassure*). Nine verbs coded for extraposition from object position
 are tested on that (*She admired it [that he had left]*; with *stand* and *bear*,
 *She couldn’t stand it [that he had left]*). Elsewhere the cell is not applicable.
+
+**Literature.** Miller (2001, "Discourse constraints on (non)extraposition from subject in
+English", *Linguistics* 39:4, 683–701).
 
 ---
 
@@ -831,6 +911,12 @@ For some predicates the recipient argument is obligatory:
 > (32) a.  \*She informed that the meeting was postponed.  *(recipient required)*  
 >      b.  She informed us that the meeting was postponed.
 
+The recipient here is a bare noun phrase. Many verbs of communication name the addressee with
+*to* (*She explained to him that the meeting was cancelled*; also *mention*, *admit*,
+*suggest*), and do not take a bare one (\**She explained him that the meeting was cancelled*).
+The column records the bare recipient only, so a 0 does not mean that the predicate has no
+addressee.
+
 The recipient argument is typically animate and denotes the addressee of the
 communicated information. The ditransitive frame creates an oriented
 communication: the matrix subject communicates the propositional content to the
@@ -850,13 +936,16 @@ fixed at 0 and are not judged.
 
 ---
 
-## 16. The Factive Passive
+## 16. The Personal Passive
 
 Several classes of clause-embedding predicates allow a passive construction in
-which the clausal complement is retained after the passivized verb:
+which a person becomes the subject and the clausal complement is retained after the
+passivized verb. The column is still called `factive_passive`, the name that this
+section had until January 2027. The construction has nothing to do with factivity. *He was told that the
+meeting was cancelled* does not presuppose that it was.
 
 > (40) a.  It surprised me [that she had left].  *(active, psych-causative)*  
->      b.  I was surprised [that she had left].  *(factive passive)*
+>      b.  I was surprised [that she had left].  *(personal passive)*
 >
 > (41) a.  She told him [that the meeting was cancelled].  *(active, ditransitive)*  
 >      b.  He was told [that the meeting was cancelled].  *(passive, recipient promoted)*
@@ -869,9 +958,9 @@ to subject. For ditransitive communicative predicates (41–42), the passive
 promotes the recipient object to subject. In both cases the complement clause is
 retained in postverbal position.
 
-The factive passive is not available to cognitive predicates (*know*, *believe*,
-*comprehend*), whose subjects are inherently stative experiencers and which do
-not form regular passives:
+The personal passive is not available to cognitive predicates (*know*, *believe*,
+*comprehend*), which have no object that denotes a person. Their passive is the impersonal
+one described below:
 
 > (43) a.  She knew that he was guilty.  
 >      b.  \*He was known that he was guilty.  *(ungrammatical as experiencer passive)*
@@ -891,9 +980,9 @@ to subject with the clause retained, as in (40b)–(42b). The impersonal passive
 (*It is known that he left*) is a different construction and has a column of its
 own, described below.
 
-The factive passive is not applicable to copular predicates (§27). An adjective
+The personal passive is not applicable to copular predicates (§27). An adjective
 does not passivize, and the participial ones — *be surprised*, *be amazed*,
-*be appalled* — already *are* the factive passive of the corresponding verb,
+*be appalled* — already *are* the personal passive of the corresponding verb,
 which is coded on that verb's row (*surprise*, *amaze*, *appal*). Their
 `factive_passive` cells are therefore fixed at 0 and are not judged.
 
@@ -954,32 +1043,39 @@ sentence is not acceptable at all, the answer is *Can't tell*, not *No*.
 
 **Tests.**
 
-*(a) The either...or diagnostic* (Horn 1978): *I don't think p or q* is ambiguous
-for NR predicates — it can mean *I think neither p nor q* — but unambiguous for
-non-NR predicates.
+*(a) No opinion.* If the negated sentence is understood as in (50b), it cannot be followed by
+a denial that there is any opinion: ??*I don't think he'll come; I have no view on it.* With a
+predicate that is not neg-raising the continuation is fine: *I'm not certain he'll come; I
+have no view on it.*
 
-*(b) Contradiction test:* *I don't think p, in fact I think p* is contradictory
-for NR predicates (the NR reading and the assertion conflict) but not for non-NR
-predicates.
+*(b) Strict polarity items.* An item such as *until Friday* (with *leave*) or *in weeks* needs
+a negation in its own clause. It is also allowed when the negation stands on a neg-raising
+predicate: *I don't think he'll leave until Friday*, but \**I don't claim he'll leave until
+Friday*, in the sense that he will leave on Friday and no earlier.
 
-**What it shows.** NR correlates with non-factivity and with the *excluded middle*
-inference pattern of doxastic predicates: negating the matrix attitude shifts
-the polarity of the embedded proposition rather than denying the attitude
-altogether. Horn (1978) argues that NR predicates are those whose complements
-have exactly two polar alternatives (*p* or *not-p*), so negating the attitude
-yields the attitude toward the opposite alternative.
+**What it shows.** NR goes with non-factivity. On one widespread account a neg-raising
+predicate comes with an *excluded middle* assumption (Bartsch 1973; Gajewski 2007): in the
+normal case the subject either thinks that *p* or thinks that not *p*. To deny the first is
+then to convey the second. Neg-raising predicates are also among those that reject
+*whether*-questions (§3).
 
-**Participating classes.** Doxastic/conjecture predicates (*think*, *believe*,
-*suppose*, *assume*, *expect*, *reckon*, *want*, *hope*); not available with
+**How to read it.** DACE tests the third person and the past tense (*She didn't think that
+he'd come*), and a few predicates are usually cited in the first person present. An & White
+(2020) collected ratings with first- and third-person subjects in both tenses, and conclude
+that the inference depends partly on the predicate and partly on the structure around it.
+
+**Participating classes.** Doxastic and conjecture predicates (*think*, *believe*,
+*suppose*, *expect*, *reckon*) and *want*; not available with
 factives (*know*, *realize*, *regret*), psych-causatives (*surprise*, *annoy*),
 or communicative predicates.
 
-**Literature.** Horn (1978, *A Logical Theory of Quantification in Natural
-Language*) is the foundational treatment. Collins & Postal (2014, *Classical
-NEG Raising*, MIT Press) argue for a syntactic movement analysis. Gajewski
-(2007) gives a scalar semantics account; Homer (2015, *Neg-Raising and Positive
-Polarity: The View from Modals*) connects NR to scalarity; White & Rawlins
-(2016) treat it as a graded property in the MegaAttitude dataset.
+**Literature.** Horn (1978, "Remarks on neg-raising", in Cole, ed., *Syntax and Semantics* 9)
+is the classic survey. Bartsch (1973) and Gajewski (2007, "Neg-raising and polarity",
+*Linguistics and Philosophy* 30:3) give the account from excluded middle. Collins & Postal
+(2014, *Classical NEG Raising*, MIT Press) argue for a syntactic movement analysis. Homer
+(2015, "Neg-raising and positive polarity: The view from modals", *Semantics & Pragmatics* 8:4)
+extends NR to modals. An & White (2020, "The lexical and grammatical sources of neg-raising
+inferences", *Proceedings of the Society for Computation in Linguistics* 3).
 
 ---
 
@@ -1004,7 +1100,8 @@ extracts an *adjunct* — *How did she [VERB] [that he fixed it ___]?*, with the
 gap marked inside the bracket so that *how* is read as asking about the fixing
 — since adjunct extraction is blocked more sharply by weak islands than argument
 extraction (*What did she [VERB] that he bought ___?*), which the pilot judges
-found gradient.
+found gradient. Huang, Almeida & Sprouse (2025) tested the extraction of arguments, so the
+ratings in DACE are not directly comparable with theirs.
 
 *(b) Topicalisation test.* Topicalise an element from the embedded clause:
 *Beans, she said / \*regretted that he likes.*
@@ -1023,12 +1120,14 @@ predictor of weak island status, but the two properties dissociate: some
 non-factive predicates are also islands (*wonder*, *doubt*).
 
 **Literature.** Erteschik-Shir (1973, *On the Nature of Island Constraints*,
-MIT dissertation) is the foundational observation. Ross (1984) provides
-systematic description. Karttunen (1977) connects bridge behaviour to
-informational properties. Huang, Sprouse & Hornstein (2022, *Language* 98:3)
-provide a large-scale experimental investigation establishing gradient rather
-than categorical judgements and a multivariate set of predictors including
-verb-frame frequency, information structure, and factivity.
+MIT dissertation) is the foundational observation. Ross (1984, "Inner islands", *BLS* 10) showed that
+negation creates an island of a similar kind. Huang, Almeida & Sprouse (2025, "A nearly
+exhaustive experimental investigation of bridge effects in English", *Language* 101:1, 72–108)
+tested a large part of the English verbs that take a finite clause. They find that verbs do
+differ in how well they allow extraction, and that the differences remain when frequency is
+taken into account. Of the single explanations they compare, information structure does best.
+None explains much by itself, and the best model adds a syntactic factor to it: whether the verb
+also takes a non-finite complement.
 
 ---
 
@@ -1050,24 +1149,24 @@ or the negated proform *not* to substitute for the finite complement clause:
 >      b.  I reckon [that she'll come].  →  I reckon so.
 
 The proform *so* picks up a propositional antecedent from the preceding discourse.
-The alternation is restricted to non-factive doxastic predicates (*believe*,
+The alternation is found above all with non-factive doxastic predicates (*believe*,
 *think*, *suppose*, *assume*, *reckon*, *guess*, *suspect*, *expect*), which
 express a degree of epistemic commitment without presupposing the truth of the
-complement:
+complement. It also occurs with *hope*, *fear* and *be afraid*, with *say* and *tell* (*She
+told me so*), and with the raising predicates *seem* and *appear*:
 
 > (47) a.  I think so / I believe so / I suppose so / I expect so / I guess so / I reckon so.  
 >      b.  \*I know so / \*I realise so.  *(factive: complement presupposed)*  
->      c.  ??I regret so / \*I hope so.  *(emotive: no pure propositional pro-form reference)*  
->      d.  \*It surprised me so.  *(psych causative: no pro-complement)*
+>      c.  I hope so / I'm afraid so / It seems so / She said so.  
+>      d.  \*I regret so.  *(emotive factive)*  
+>      e.  \*It surprised me so.  *(psych causative: no pro-complement)*
 
-The restriction follows from the doxastic predicates' status as pure propositional
-attitude verbs: the embedded proposition has the status of an epistemic object that
-can be replaced by an anaphoric proform, whereas factive predicates presuppose the
-complement and emotive predicates integrate the content into an affective attitude
-that resists simple proform substitution.
+What these predicates share is that none of them is factive. The proform stands for a
+proposition that is open in the context, usually because it has just been asked about, and a
+factive predicate would take its truth for granted.
 
-**Participating classes:** conjecture / doxastic (§1.3) exclusively; marginal with
-desiderative *hope*, *expect* (*I hope so*) in informal speech.
+**Participating classes:** conjecture / doxastic (§1.3); *hope*, *fear* and *be afraid* among
+the emotives and desideratives; *say* and *tell*; *seem* and *appear*.
 
 **Test frame.** *Had he left? — She [VERB]-ed so.* The lead-in question supplies
 the proposition *so* stands for; without it (*She fretted so*, *She was hurt so*)
@@ -1085,38 +1184,50 @@ their complement clauses, while others do not. Classic English NPIs include
 >       b.  She denied [that anyone was there]. ✓  *(deny: NPI licenser)*  
 >       c.  \*She believes [that anyone left].  *(believe: not a licenser)*  
 >       d.  \*She said [that anyone had left].  *(say: not a licenser)*  
->       e.  \*She knows [that anyone left].  *(know: not a licenser)*
+>       e.  \*She knows [that anyone left].  *(know: not a licenser)*  
+>       f.  She was surprised [that anyone left]. ✓  *(emotive factive)*
 
 Licensing follows from the downward-entailing (DE) semantics of the complement
 position: a predicate creates a DE environment for its complement if replacing
 the complement proposition with a stronger one preserves the truth of the matrix
 clause.
 
-**Tests.** Insert a strong NPI (*lift a finger*, *budge an inch*, *ever*) in the
-complement clause:
+Emotive factives such as *be surprised* and *be sorry* are not downward entailing in this
+sense, since *She was sorry that he left* does not entail *She was sorry that he left early*:
+he may not have left early. Von Fintel (1999) proposes that the inference be checked only where
+the presuppositions of the conclusion hold. If he did leave early, and she was sorry that he
+left at all, then she was sorry that he left early. On this weaker notion, *Strawson
+entailment*, emotive factives do license NPIs.
+
+**Weak and strong NPIs.** The weaker notion is enough for *any* and *ever*. Strong NPIs (*in
+weeks*, additive *either*, punctual *until*) are more demanding, and Gajewski (2011) shows that
+emotive factives do not license them: *She is sorry that she talked to anyone* is fine, and
+\**She is sorry that she has talked to him in weeks* is not. He attributes the difference to
+presuppositions, which strong NPIs are sensitive to and weak ones are not.
+
+**Tests.** *She [VERB]-ed [that anyone left].* Since *anyone* is a weak NPI, the column does not
+separate *doubt* from *be surprised*. The same can be tried with other items:
 
 > (62)  a.  She doubts that he has **ever** been there. ✓  
 >       b.  \*She thinks that he has **ever** been there.  
 >       c.  She denies having done **anything** wrong. ✓  
 >       d.  \*She claims to have done **anything** wrong.
 
-**What it shows.** NPI licensing in the complement indicates that the predicate
-creates a downward-entailing or non-veridical environment for the embedded
-proposition. This correlates with anti-veridical and denial/doubt predicates.
-Factive predicates (which presuppose their complements) and positive assertion
-predicates (which assert them) do not produce DE environments for the
-complement.
+**What it shows.** Two groups of predicates license *anyone*: those of denial and doubt, and
+emotive factives. Most of the predicates that the language models accept in this test belong
+to the second group. A high rating therefore does not show that a predicate is negative in
+meaning.
 
-**Participating classes.** Denial/doubt predicates (*doubt*, *deny*,
-*dispute*); certain predicates of disbelief; marginal in some desideratives.
-Not available with factive (*know*, *realize*), doxastic (*think*, *believe*),
+**Participating classes.** Denial and doubt predicates (*doubt*, *deny*,
+*dispute*); emotive factives and psych-causatives (*regret*, *be surprised*, *be sorry*).
+Not available with cognitive factives (*know*, *realize*), doxastic (*think*, *believe*),
 or positive communicative predicates (*say*, *claim*).
 
-**Literature.** Giannakidou (1998, *Polarity Sensitivity as (Non)veridicality*,
-Benjamins) is the foundational treatment. Zwarts (1995) provides the formal
-characterisation. Homer (2015) connects NPI licensing to neg-raising predicates.
-Xiang, Grove & Giannakidou (2021, *Journal of Semantics* 38:1) provide
-experimental evidence.
+**Literature.** Von Fintel (1999, "NPI licensing, Strawson entailment, and context
+dependency", *Journal of Semantics* 16:2, 97–148); Gajewski (2011, "Licensing strong NPIs",
+*Natural Language Semantics* 19:2, 109–148). Giannakidou (1998, *Polarity Sensitivity as
+(Non)veridicality*, Benjamins) explains licensing by non-veridicality. Zwarts (1995) provides
+the formal characterisation of that notion.
 
 ---
 
@@ -1133,12 +1244,10 @@ divides clause-embedding predicates into two groups with systematic syntactic an
 semantic consequences.
 
 *Stative* clause-embedding predicates denote a state holding over an interval.
-They are incompatible with the progressive and with telic frame adverbials of the
-form *in X time*:
+They are typically incompatible with the progressive:
 
 > (48) a.  \*She is knowing that he is guilty.  *(progressive ungrammatical)*  
->      b.  \*She is believing that he is guilty.  *(progressive ungrammatical)*  
->      c.  \*She came to know in ten minutes.  *(telic frame anomalous)*
+>      b.  \*She is believing that he is guilty.  *(progressive ungrammatical)*
 
 *Achievement* clause-embedding predicates denote a change of state with a telic
 endpoint. They are compatible with the progressive (on the verge of / coming to
@@ -1147,6 +1256,9 @@ read), with *in X time* frame adverbials, and with the punctual adverb *suddenly
 > (49) a.  She is realising that the plan won't work.  *(progressive: imminence reading)*  
 >      b.  She realised in an instant that she had been deceived.  *(telic frame)*  
 >      c.  She suddenly realised that he was lying.  *(punctual achievement)*
+
+The progressive does not exclude every state. It also describes a state as temporary, so that
+*She is hoping that he will come* is fine although *hope* is stative.
 
 The stative/achievement distinction corresponds primarily to the contrast between
 the comprehend class (§1.1, stative factive awareness) and the discover class
@@ -1157,11 +1269,18 @@ but may be eventive in active usage (*Her announcement surprised him* —
 achievement).
 
 **Stative classes:** comprehend (§1.1), conjecture/doxastic (§1.3), factive
-emotive (§2.1), non-factive emotive (§2.2), psych causative (§3.1), assertive
-report (§4.1), concessive (§4.1.1), report-to (§4.2), desiderative (§5.1),
+emotive (§2.1), non-factive emotive (§2.2), psych causative (§3.1), desiderative (§5.1),
 raising evidential (§7.1).  
 **Achievement classes:** discover (§1.2), perception (§8.1, partial),
-implicative (§9.1).
+implicative (§9.1).  
+**Neither:** the communicative classes (§§4.1, 4.1.1, 4.2). Saying, telling and admitting are
+events, and they take the progressive freely (*She is saying that he is there*). The coded
+value of the `stative` column follows an older classification and counts most of them as
+stative; the ratings do not.
+
+**Why it matters for projection.** Roberts & Simons (2024) use this distinction to explain why
+*know* and *discover* behave differently in conditionals and questions (§22): a state has to
+hold at the time in question, and an event can lie ahead.
 
 **Test frame.** *She is [VERB]-ing that he is there* (the progressive is out if
 the predicate is stative). Psych verbs are tested in the active, *It is
@@ -1175,11 +1294,13 @@ tested — an adjective is stative.
 ## 22. Factivity
 
 A predicate is factive if it presupposes the truth of its complement clause.
-Factivity is not a syntactic alternation but a semantic property that conditions
-a large number of the alternations documented here — including §3
-(responsive/anti-responsive), §16 (factive passive), §18 (bridge effects), and
-§11 (exclamative embedding) — and it is the primary classification axis in the
-database.
+Factivity is a semantic property and goes with several of the alternations documented here,
+among them §3 (questions), §11 (exclamatives), §18 (bridge effects) and §20 (polarity items).
+It does not determine any of them.
+
+The coded value is for the predicate with a finite clause. With another complement the same
+verb can behave differently: *She forgot that she had locked the door* presupposes that she
+locked it, and *She forgot to lock the door* entails that she did not.
 
 **Tests.**
 
@@ -1195,13 +1316,18 @@ For non-factive predicates the inference fails under negation:
 > (55)  a.  She believes that he left. → possibly he left.  
 >       b.  She doesn't believe that he left. → (no inference about whether he left)
 
-*(b) The "the fact that" substitution.* Factive predicates accept the
-paraphrase with *the fact that*:
+*(b) The "the fact that" substitution.* Kiparsky & Kiparsky (1970) observe that factive
+predicates accept the paraphrase with *the fact that*:
 
 > (56)  a.  She regrets **the fact that** she lied. ✓  
 >       b.  She knows **the fact that** he is here. ✓  
 >       c.  ??She believes **the fact that** he is here.  
 >       d.  ??She said **the fact that** the train was late.
+
+This is not a clean test. *Accept*, *mention* and *stress* take *the fact that* as easily as
+*regret* does, although what somebody accepts or stresses need not be true, and the language
+models rate *know the fact that* lower than these three. The noun presents the content as a fact whatever
+the verb, so the test shows whether the verb combines with a noun phrase of this kind (§24).
 
 *(c) Conditional preservation.* The clause of an emotive factive keeps its truth
 inside *if*. The clause of a predicate of discovery need not, and a question can
@@ -1221,9 +1347,12 @@ these tests, by asking about one sentence and its negation:
 **Tests.** *She didn't [VERB] that he had left.* Suppose that this is true, and that the
 person who says it knows the facts. Did he leave? 1 means certainly not, 4 means that it
 could be either, and 7 means certainly. The negation is read as ordinary and unstressed.
-The card is asked only if the plain clause was rated 3 or more.
+The card is asked only if the plain clause was rated 3 or more. It is not asked of the directive
+verbs: *that he should leave* says what ought to happen, so there is no fact for the sentence to
+take for granted.
 
-**How to read it.** A factive predicate should be rated high here and in the positive
+**How to read it.** The rating is for everything that one would conclude, including what is only
+likely, so it is wider than presupposition or entailment. A factive predicate should be rated high here and in the positive
 sentence (§23). A rating near 4 means that the negated sentence leaves the matter open. A
 low rating does not by itself show that a predicate is counter-factive: with a neg-raising
 predicate (§17), *She didn't think that he had left* suggests that he had not.
@@ -1311,19 +1440,25 @@ projection of factives from preconditions.
 ## 23. Veridicality
 
 A predicate is veridical if the truth of the matrix clause entails the truth of
-the embedded complement. Veridicality is stronger than factivity: factivity is a
-presuppositional property, veridicality an entailment property.
+the embedded complement. Factivity asks for more: the truth of the clause has to survive
+negation as well (§22). On the usual view the factive predicates are therefore a subset of the
+veridical ones, and the implicatives (*manage*) and *prove* are veridical without being factive.
 
 > (58)  a.  She knows that p. → p.  *(factive and veridical)*  
 >       b.  She doesn't know that p. → p.  *(presupposition persists under negation)*
 
 > (59)  a.  She managed to leave. → She left.  *(veridical under positive: implicative)*  
->       b.  She didn't manage to leave. → She didn't leave.  *(veridical under negative too)*
+>       b.  She didn't manage to leave. → She didn't leave.  *(under negation the opposite follows)*
 
-Anti-veridical predicates are associated with the falsity of the complement:
+Anti-veridical predicates present the complement as false. Most do so from the subject's point of
+view:
 
 > (60)  a.  She doubts that he will come.  *(positive commits to unlikelihood / falsity)*  
 >       b.  She denied that he had been there.  *(active non-acceptance of the complement)*
+
+Neither sentence entails that the clause is false: she may be wrong, and he may have been there.
+*Deny* and *doubt* are coded *anti-veridical* in this weaker sense. In the stronger sense, in
+which the falsity of the clause follows, the value fits *pretend* and the negated implicatives.
 
 Non-veridical predicates (*believe*, *think*, *suppose*) are compatible with
 both the truth and falsity of the complement.
@@ -1352,7 +1487,11 @@ that he would come → He came*), and for the implicative verbs it is the infini
 managed to escape → She escaped*). The card is asked only if the plain clause was rated 3
 or more.
 
-**How to read it.** With the negated sentence (§22) it gives four patterns:
+Like `infer_neg`, it is not asked of the directive verbs.
+
+**How to read it.** The rating covers likely conclusions as well as entailments: *She reported
+that he had left* may be rated above 4 because people who report things are usually right. With
+the negated sentence (§22) it gives four patterns:
 
 | Positive | Negated | Pattern |
 |---|---|---|
@@ -1371,10 +1510,8 @@ happened*.
 **Literature.** Zwarts (1995, *Nonveridical Contexts*, in *Linguistic Analysis*
 25) introduces the formal distinction. Giannakidou (1998, *Polarity Sensitivity
 as (Non)veridicality*, Benjamins; 1999, *Linguistics & Philosophy* 22:2)
-develops the comprehensive account. Egré (2008, *Journal of Semantics* 25:1)
-applies the distinction to question-embedding predicates. White & Rawlins (2016)
-use both factivity and veridicality as primary axes of the MegaAttitude
-classification. White & Rawlins (2018, "The role of veridicality and factivity in clause
+develops the comprehensive account. Egré (2008, "Question-embedding and factivity", *Grazer
+Philosophische Studien* 77:1, 85–125) connects veridicality with question embedding. White & Rawlins (2018, "The role of veridicality and factivity in clause
 selection", *NELS* 48) measure both.
 
 ---
@@ -1400,15 +1537,22 @@ content-noun compatibility. DACE tests two nouns, *fact* (`content_noun_fact`) a
 *claim* (`content_noun_claim`), in two sentences that differ only in the noun.
 
 **What it shows.** Content noun compatibility tracks two related properties.
-First, it is sensitive to factivity: *fact*-NPs require a presupposed true
-proposition, so *know / regret / discover the fact that p* are grammatical but
-*?believe / think the fact that p* are not (Kiparsky & Kiparsky 1970). Second,
+First, it is sensitive to factivity: *regret / discover the fact that p* are fine and
+*?believe / think the fact that p* are not (Kiparsky & Kiparsky 1970). The match is loose, since
+*accept*, *mention* and *stress* also take *the fact that* (§22). Second,
 it indicates that the predicate can construe its embedded content as a nominal
 propositional object as well as a bare clause — relevant for the NP complement
 alternation (§6).
 
-**Literature.** Kiparsky & Kiparsky (1970) use the *the-fact-that* test as a
-primary diagnostic for factivity. Vendler (1972, *Res Cogitans*, Cornell UP)
+A content noun can also change what the verb means. Djärv (2023) observes that *She believes the
+rumour that Lisa won* entails that she believes that Lisa won, whereas *She knows the rumour that
+Lisa won* only says that she is acquainted with the rumour. Many factive verbs go with
+*know* here.
+
+**Literature.** Djärv (2023, "Knowing and believing things: What DP-complementation can tell us
+about the meaning and composition of (factive) attitudes", *Journal of Semantics* 40:2–3,
+179–233). Kiparsky & Kiparsky (1970) use the *the-fact-that* test as a
+diagnostic for factivity. Vendler (1972, *Res Cogitans*, Cornell UP)
 investigates the range of content nouns and their semantic constraints. Asher
 (1993, *Reference to Abstract Objects in Discourse*, Kluwer) provides a formal
 treatment of fact-NPs.

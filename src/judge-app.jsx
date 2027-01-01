@@ -586,7 +586,7 @@ function Judge({ user, onSignOut, onProfile }) {
   // harmonic cards this judge won't be asked, because the sentence with the modal is out
   const skipped = useMemo(() => GATED.filter((it) => judgements[jkey(it.verb, it.feature)] === undefined && gateOf(it.verb, it.feature, judgements) === "out").length, [judgements]);
   const remaining = TOTAL - judgedCount - skipped;
-  // progress goes by the hundred: of 33,513 cards, a bar for the whole would stand still for days
+  // progress goes by the hundred: of 33,449 cards, a bar for the whole would stand still for days
   const goal = Math.min((Math.floor(judgedCount / 100) + 1) * 100, TOTAL - skipped);
   const intoHundred = remaining ? (judgedCount % 100) / (goal - Math.floor(judgedCount / 100) * 100) : 1;
 

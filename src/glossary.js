@@ -83,7 +83,7 @@ window.DACE_FEATURES = {
   ditransitive:     { label: "Ditransitive",         group: "B", sec: 15, url: ALT + "#15-the-recipient-ditransitive-alternation",
     def: "Takes an optional/obligatory recipient NP before the clause.", eg: "She told me that he left." ,
     test: "<em>She [VERB]-ed him [that he should leave].</em> — recipient NP between verb and clause." },
-  factive_passive:  { label: "Factive passive",      group: "B", sec: 16, url: ALT + "#16-the-factive-passive",
+  factive_passive:  { label: "Personal passive",     group: "B", sec: 16, url: ALT + "#16-the-personal-passive",
     def: "Allows the passive that promotes the experiencer or recipient object to subject and keeps the clause.", eg: "She was surprised that he left. / He was told that it was over." ,
     test: "<em>She was [VERB]-ed [that he had left].</em> — experiencer/recipient promoted to subject; clause retained." },
   impersonal_passive: { label: "Impersonal passive", group: "B", sec: 16, url: ALT + "#the-impersonal-passive", blank: true,
@@ -181,7 +181,7 @@ window.DACE_CATS = {
     values: {
       "factive":        { label: "factive",        def: "Presupposes the complement is true (survives negation)." },
       "semi-factive":   { label: "semi-factive",   def: "Veridical, and the clause survives negation; in questions and conditionals the inference is easily lost." },
-      "non-factive":    { label: "non-factive",    def: "No truth presupposition; complement merely asserted." },
+      "non-factive":    { label: "non-factive",    def: "No presupposition that the complement is true." },
       "counter-factive":{ label: "counter-factive", def: "Presupposes the complement is false." },
     }
   },
@@ -190,7 +190,7 @@ window.DACE_CATS = {
     values: {
       "veridical":      { label: "veridical",      def: "Matrix truth entails complement truth." },
       "non-veridical":  { label: "non-veridical",  def: "Matrix truth entails nothing about complement truth." },
-      "anti-veridical": { label: "anti-veridical", def: "Matrix truth entails complement falsity." },
+      "anti-veridical": { label: "anti-veridical", def: "The sentence presents the complement as false, at least for its subject (deny, doubt, pretend)." },
     }
   },
   // blank in the CSV = not coded yet, never "none" (alternations.md §37)

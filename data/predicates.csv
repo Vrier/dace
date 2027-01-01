@@ -70,17 +70,17 @@ pretend,imaginative,communicative,0,0,,say-means,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0
 imagine,imaginative,doxastic,0,0,,,1,1,1,0,0,,,1,0,0,0,,,0,0,0,0,1,0,0,0,0,,0,0,1,0,1,counter-factive,anti-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,non-factive in some uses (imagine what it would be like)
 dream,imaginative,doxastic,0,0,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,counter-factive,anti-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,
 fantasize,imaginative,doxastic,0,0,,,1,0,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,counter-factive,anti-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,takes about+gerund; no finite/inf complement
-order,directive,communicative,0,0,,say-means,1,0,1,0,0,,,0,0,1,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,1,0,0,,,,,,,,,,
-ask,directive,communicative,1,0,,,1,0,1,0,1,,,0,0,0,0,,0,1,1,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,
-request,directive,communicative,1,0,,,1,1,1,0,0,,,0,0,1,0,,0,1,1,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,1,0,0,,,,,,,,,,
-command,directive,communicative,1,0,,,1,0,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,1,0,0,,,,,,,,,,
-beg,directive,communicative,1,0,,,1,0,1,0,0,,,0,0,0,1,,0,1,1,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,
-urge,directive,communicative,1,0,,,1,0,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,1,0,,0,0,0,0,0,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,
-require,directive,,,,,,1,1,1,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,1,0,0,,,,,,,,,,
-demand,directive,communicative,1,0,,,1,1,1,0,0,,,0,0,1,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,preference,,,0,0,,1,0,0,,,,,,,,,,
-permit,directive,,,,,,0,0,1,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,
-allow,directive,,,,,,1,0,1,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,
-force,directive,,,,,,0,0,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,none,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,causative-directive
+order,directive,communicative,0,0,,say-means,1,0,1,0,0,,,0,0,1,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,1,0,0,,,,,,,,,,
+ask,directive,communicative,1,0,,,1,0,1,0,1,,,0,0,0,0,,0,1,1,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,
+request,directive,communicative,1,0,,,1,1,1,0,0,,,0,0,1,0,,0,1,1,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,1,0,0,,,,,,,,,,
+command,directive,communicative,1,0,,,1,0,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,1,0,0,,,,,,,,,,
+beg,directive,communicative,1,0,,,1,0,1,0,0,,,0,0,0,1,,0,1,1,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,
+urge,directive,communicative,1,0,,,1,0,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,1,0,,0,0,0,0,0,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,
+require,directive,,,,,,1,1,1,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,1,0,0,,,,,,,,,,
+demand,directive,communicative,1,0,,,1,1,1,0,0,,,0,0,1,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,preference,0,0,0,0,,1,0,0,,,,,,,,,,
+permit,directive,,,,,,0,0,1,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,
+allow,directive,,,,,,1,0,1,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,
+force,directive,,,,,,0,0,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,none,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,causative-directive
 accept,cognitive,doxastic,1,0,emotive,assume,1,1,0,0,0,,,0,0,1,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,0,semi-factive,non-veridical,,,,0,1,,1,0,0,,,,,,0,0,0,0,
 add,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 address,communicative,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -113,7 +113,7 @@ assure,communicative,communicative,1,0,inferential,,1,1,1,0,0,,,0,0,0,1,,,0,0,0,
 astonish,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 astound,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 attest,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
-authorize,directive,,,,,,0,1,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,,,,,
+authorize,directive,,,,,,0,1,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,0,0,0,0,0,,,,,
 babble,communicative,communicative,0,0,,say-means,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 baffle,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 bark,communicative,communicative,1,0,,,1,0,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
@@ -182,7 +182,7 @@ daze,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veri
 debate,communicative,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 deceive,communicative,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,anti-veridical,,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,
 declare,communicative,communicative,1,0,,,1,1,1,0,0,,,0,1,1,1,,,0,0,0,0,0,0,1,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,
-decree,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,
+decree,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,1,0,0,,,,,,,,,,
 delight,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 delude,communicative,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,counter-factive,anti-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 demonstrate,communicative,inferential,1,0,,,1,1,1,1,1,,,0,0,1,0,,,0,0,0,0,0,0,0,1,1,,0,0,0,0,1,non-factive,non-veridical,,,,,0,,0,0,0,,,,,,0,0,0,0,
@@ -200,7 +200,7 @@ determine,cognitive,doxastic,1,0,communicative,communicative-sense,1,1,1,0,1,,,0
 detest,emotive,emotive,0,1,,,1,0,1,0,0,,,1,0,0,0,,,0,0,0,0,1,0,0,0,0,,0,1,0,0,1,factive,veridical,preference,,,0,1,,0,0,0,,,,,,0,0,0,0,
 devastate,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 diagnose,cognitive,doxastic,1,0,,reason,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,0,non-factive,non-veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
-dictate,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
+dictate,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,
 disagree,communicative,communicative,1,0,doxastic,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 disappoint,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
 disapprove,communicative,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,factive,veridical,,,,0,1,,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -309,7 +309,7 @@ hurt,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veri
 hush_up,communicative,,,,,,1,0,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,semi-factive,non-veridical,,,,0,0,,0,1,0,,,,,,0,0,0,0,
 identify,cognitive,,,,,,1,1,1,0,1,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,0,non-factive,non-veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
 ignore,cognitive,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,0,semi-factive,non-veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
-implore,directive,,,,,,1,1,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,,,,,
+implore,directive,,,,,,1,1,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,0,0,0,0,0,,,,,
 imply,communicative,inferential,1,0,,,1,1,1,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,
 impress,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 incense,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
@@ -364,7 +364,7 @@ note,communicative,doxastic,0,0,,,1,1,1,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0
 notify,communicative,communicative,0,0,,say-means,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,1,1,0,0,1,0,0,1,factive,veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
 offend,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 omit,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,semi-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
-ordain,directive,,,,,,1,1,0,0,0,,,0,1,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
+ordain,directive,,,,,,1,1,0,0,0,,,0,1,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,
 outrage,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 overhear,perception,doxastic,0,0,,,1,1,1,1,1,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,0,non-factive,non-veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
 overlook,cognitive,,,,,,1,0,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,factive,veridical,none,,,0,1,,0,0,0,,,,,,0,0,0,0,
@@ -394,7 +394,7 @@ presuppose,cognitive,doxastic,1,0,,assume,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,
 proclaim,communicative,communicative,1,0,,,1,1,1,0,0,,,0,1,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,
 promise,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,
 prophesy,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
-propose,directive,communicative,1,0,,,1,1,1,0,0,,,1,0,0,0,,0,1,0,0,0,1,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,
+propose,directive,communicative,1,0,,,1,1,1,0,0,,,1,0,0,0,,0,1,0,0,0,1,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,0,0,0,0,,1,0,0,,,,,,,,,,
 publicize,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 publish,communicative,communicative,0,0,,non-say,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 puzzle,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
@@ -435,7 +435,7 @@ restate,communicative,,,,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,se
 retort,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 retract,communicative,,,,,,1,1,0,0,0,,,0,0,1,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,1,1,counter-factive,anti-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 revolt,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
-rule,directive,communicative,0,0,,say-means,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
+rule,directive,communicative,0,0,,say-means,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,
 ruminate,cognitive,doxastic,0,0,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,1,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 sadden,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 satisfy,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
@@ -468,7 +468,7 @@ stammer,communicative,communicative,0,0,,say-means,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0
 startle,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 state,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,1,,1,0,0,,,,,,,,,,
 stimulate,psych,,,,,,1,0,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,none,,,0,0,,0,0,0,,,,,,0,0,0,0,
-stipulate,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
+stipulate,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,
 stress,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,factive,veridical,,,,0,1,,0,0,0,,,,,,,,,,
 stun,psych,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
 stupefy,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
@@ -507,7 +507,7 @@ vex,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,verid
 visualize,imaginative,doxastic,0,0,,,1,1,0,0,0,,,1,0,0,0,,,0,0,0,0,1,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 voice,communicative,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 volunteer,communicative,,,,,,1,0,1,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
-vote,directive,,,,,,1,1,1,0,0,,,0,1,0,0,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
+vote,directive,,,,,,1,1,1,0,0,,,0,1,0,0,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,
 vow,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,
 wager,communicative,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 warrant,communicative,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
@@ -515,7 +515,7 @@ weep,communicative,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,facti
 whimper,communicative,communicative,0,0,,say-means,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,
 whine,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,factive,veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
 whisper,communicative,communicative,0,0,,say-means,1,1,0,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
-will,directive,,,,,,1,1,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,
+will,directive,,,,,,1,1,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,
 witness,perception,,,,,,1,1,1,0,1,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,0,non-factive,non-veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,
 worry,emotive,emotive,0,1,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,1,0,0,,,,,,0,0,0,0,
 wow,psych,,,,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,1,0,0,1,0,0,1,0,0,1,factive,veridical,preference,,,0,0,,0,0,0,,,,,,0,0,0,0,
@@ -565,18 +565,18 @@ venture,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,
 object,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,"""She objected that this was unfair"""
 grant,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,factive,veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,"concede; ""I grant that X is true"""
 own,communicative,,,,,,1,1,0,0,0,,,1,0,1,1,,,0,0,0,0,1,0,0,0,0,,0,1,0,0,1,factive,veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,admit (formal/archaic)
-plead,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,1,1,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,legal context
+plead,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,1,1,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,0,0,0,0,,1,0,0,,,,,,,,,,legal context
 represent,communicative,,,,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,formally assert; legal/formal
 threaten,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,"""She threatened that she would resign"""
 pledge,communicative,communicative,1,0,,,1,1,1,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,stronger than promise
 caution,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,1,0,0,0,0,0,0,1,1,0,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,distinct from warn
-recommend,directive,communicative,1,0,,,1,1,0,0,0,,,1,0,1,1,,0,1,0,0,0,1,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,typically subjunctive comp; flag for declarative use
+recommend,directive,communicative,1,0,,,1,1,0,0,0,,,1,0,1,1,,0,1,0,0,0,1,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,0,0,0,0,,1,0,0,,,,,,,,,,typically subjunctive comp; flag for declarative use
 chide,communicative,,,,,,1,1,0,0,0,,,0,0,0,1,,,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,MegaAcc=5.00
 admonish,communicative,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,MegaAcc=4.80
 declaim,communicative,,,,,,1,1,0,0,0,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,formal oratorical assertion
 adjudge,communicative,,,,,,1,1,0,0,0,,,0,1,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,veridical,,,,0,0,,1,0,0,,,,,,,,,,legal ruling
 recant,communicative,,,,,,1,1,0,0,0,,,1,0,1,1,,,0,0,0,0,1,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,withdraw prior claim
-petition,directive,,,,,,1,1,0,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,,,,,typically directive; MegaAcc=4.50
+petition,directive,,,,,,1,1,0,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,,0,0,0,0,,1,0,0,,,,,,,,,,typically directive; MegaAcc=4.50
 consider,cognitive,doxastic,0,0,,,1,1,0,1,0,,,1,1,0,0,,,0,0,0,0,1,0,1,0,0,,1,0,0,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,"""She considered that X was true"""
 deem,cognitive,doxastic,1,0,communicative,communicative-sense,1,1,0,1,0,,,0,1,0,0,,,0,0,0,0,0,0,1,0,0,,1,0,1,0,1,non-factive,non-veridical,,,,0,0,,1,0,0,,,,,,0,0,0,0,formal evaluate
 discern,cognitive,doxastic,1,1,,assume,1,1,0,0,1,,,0,0,0,0,,,0,0,0,1,0,0,0,0,0,,0,1,0,0,0,semi-factive,veridical,,,,0,1,,1,0,0,,,,,,0,0,0,0,"""She discerned that something was wrong"""
@@ -692,18 +692,18 @@ seethe,emotive,communicative,0,0,,say-means,1,0,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,
 rue,emotive,emotive,0,1,,,1,0,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,factive,veridical,preference,,,0,1,,0,0,0,,,,,,0,0,0,0,regret; literary/formal
 bristle,emotive,,,,,,1,0,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,1,0,0,1,semi-factive,veridical,preference,,,0,1,,0,0,0,,,,,,0,0,0,0,feel indignant
 fancy,cognitive,doxastic,0,0,,,1,1,0,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,1,0,1,0,1,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,BrE informal: believe/suppose
-direct,directive,,,,,,1,1,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,issue instructions; subjunctive comp
-enjoin,directive,,,,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,formal: order/instruct; subjunctive
-mandate,directive,,,,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,officially require; subjunctive comp
-prescribe,directive,,,,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,formally specify; subjunctive comp
-exhort,directive,,,,,,1,0,1,0,0,,,0,0,0,1,,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,non-factive,non-veridical,preference,,,0,0,,0,0,0,,,,,,,,,,urge earnestly; also exhort to V
+direct,directive,,,,,,1,1,1,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,1,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,issue instructions; subjunctive comp
+enjoin,directive,,,,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,formal: order/instruct; subjunctive
+mandate,directive,,,,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,officially require; subjunctive comp
+prescribe,directive,,,,,,1,1,0,0,0,,,0,0,0,0,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,formally specify; subjunctive comp
+exhort,directive,,,,,,1,0,1,0,0,,,0,0,0,1,,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,non-factive,non-veridical,preference,0,0,0,0,,0,0,0,,,,,,,,,,urge earnestly; also exhort to V
 be_abashed,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 absorb,cognitive,doxastic,0,1,,,1,1,0,0,1,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,1,factive,veridical,,,,0,1,,0,0,0,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_adamant,communicative,emotive,1,0,,preference,1,1,0,0,0,,,1,0,0,0,,,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,non-factive,non-veridical,none,,,0,0,,0,0,1,,,,,,,,,,added from AHG (2017) appendix; features estimated
 add_in,communicative,communicative,0,0,,non-say,1,1,0,0,1,,,0,0,0,1,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,1,0,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 admire,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,0,0,,,0,0,0,0,0,1,0,0,1,,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,0,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 adore,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,0,0,,,0,0,0,0,0,1,0,0,1,,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,0,0,0,0,0,0,0,0,0,0,added from AHG (2017) appendix; features estimated
-advocate,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,,,,,added from AHG (2017) appendix; features estimated
+advocate,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,1,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,0,0,0,0,,0,0,0,,,,,,,,,,added from AHG (2017) appendix; features estimated
 be_aggrieved,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_aghast,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_amazed,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
@@ -722,7 +722,7 @@ be_awed,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 bear,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,0,0,,,0,0,0,0,0,1,0,0,1,,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,0,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_befuddled,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_bemused,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
-beseech,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,,,,,added from AHG (2017) appendix; features estimated
+beseech,directive,communicative,1,0,,,1,1,0,0,0,,,0,0,0,1,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,0,0,0,0,,0,0,0,0,0,0,0,0,,,,,added from AHG (2017) appendix; features estimated
 betray,communicative,inferential,1,1,,,1,1,0,0,1,,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_bewildered,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
 be_bitter,emotive,emotive,0,1,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,factive,veridical,preference,,,0,1,,0,0,1,,,,,,0,0,0,0,added from AHG (2017) appendix; features estimated
@@ -932,7 +932,7 @@ fail,cognitive,,,,,,1,0,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,non-fac
 manage,cognitive,,,,,,1,0,1,0,0,,,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,non-factive,veridical,,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,added from verb_classes.md members list; features estimated
 try,cognitive,,,,,,1,0,1,0,0,,,1,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,added from verb_classes.md members list; features estimated
 intercept,communicative,,,,,,1,1,0,0,0,,,0,0,1,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,added from verb_classes.md members list; features estimated
-negotiate,directive,,,,,,1,0,0,0,0,,,0,0,1,1,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,,,,,added from verb_classes.md members list; features estimated
+negotiate,directive,,,,,,1,0,0,0,0,,,0,0,1,1,,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,0,0,0,0,,0,0,0,0,0,0,0,0,,,,,added from verb_classes.md members list; features estimated
 pester,communicative,,,,,,1,1,1,0,0,,,0,0,0,0,,,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,0,0,0,0,0,0,0,0,0,added from verb_classes.md members list; features estimated
 phone,communicative,,,,,,1,1,0,0,0,,,0,0,1,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,added from verb_classes.md members list; features estimated
 reject,communicative,,,,,,1,1,0,0,0,,,1,0,1,0,,,0,0,0,0,0,0,0,0,0,,0,0,0,0,0,non-factive,non-veridical,,,,0,0,,0,0,0,,,,,,0,0,0,0,added from verb_classes.md members list; features estimated

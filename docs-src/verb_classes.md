@@ -67,7 +67,7 @@ These verbs do not participate in the following alternations:
 - Gerund complement: \**She knew having been there.*
 - Recipient alternation: \**She knew him that he was guilty.*
 - Quotative alternation: \**She knew 'He was there.'*
-- Factive passive: \**He was known that he was guilty.*
+- Personal passive: \**He was known that he was guilty.*
 - Pro-complement alternation: \**She knew so.*
 
 ---
@@ -118,7 +118,7 @@ These verbs participate in the following alternations:
 
 These verbs do not participate in the following alternations:
 
-- Factive passive: \**He was discovered that he was lying.*
+- Personal passive: \**He was discovered that he was lying.*
 - Recipient alternation: \**She discovered him that the safe was empty.*
 - Quotative alternation: \**She realised 'The keys were gone.'*
 - Pro-complement alternation: \**She realised so.*
@@ -186,7 +186,7 @@ These verbs do not participate in the following alternations:
 
 - Interrogative complement: \**She believed whether he was there.*
 - Raising alternation in the active: \**He believed to be guilty.* Many members raise in the passive (*He was believed to be guilty*; §14).
-- Factive passive: \**He was believed that he was guilty.*
+- Personal passive: \**He was believed that he was guilty.*
 - Quotative alternation: \**She believed 'He was guilty.'*
 
 ---
@@ -265,7 +265,7 @@ case. These predicates are therefore factive.
 The experiencer is consistently the matrix subject, distinguishing these verbs
 from the psych-causative class (§3.1), in which the stimulus is the matrix subject
 and the experiencer is the object in active voice. Regret verbs do not form a
-factive passive (*\*She was regretted that she had left*), whereas psych-causative
+personal passive (*\*She was regretted that she had left*), whereas psych-causative
 verbs do (*She was surprised that he had left*).
 
 These verbs are stative in their primary reading: one may be glad, regret, love,
@@ -290,7 +290,7 @@ These verbs do not participate in the following alternations:
 - Raising alternation: \**She regretted to have lied (as raising).*
 - Recipient alternation: \**She regretted him that she had lied.*
 - Quotative alternation: generally \**She regretted 'I had lied.'*
-- Factive passive: \**She was regretted that she had lied.*
+- Personal passive: \**She was regretted that she had lied.*
 - Pro-complement alternation: \**She regretted so.*
 
 ---
@@ -326,7 +326,7 @@ Emotive adjectives predicate an emotional reaction of their subject to a fact:
 are factive and their experiencer is the subject. They are listed apart because
 their frames differ from a verb's. A noun phrase or gerund needs the adjective's
 own preposition (*glad about the news*, *shocked at his leaving*, never \**glad
-the news*), and the verbal constructions (the factive passive, the ditransitive)
+the news*), and the verbal constructions (the personal passive, the ditransitive)
 do not apply. The alternations test the noun phrase, the gerund, the possessive
 gerund and the content noun with that preposition.
 
@@ -373,7 +373,7 @@ These verbs do not participate in the following alternations:
 
 - Interrogative complement: \**She feared whether he would come.*
 - Quotative alternation: \**She feared 'He would not come.'*
-- Factive passive: \**She was feared that he would not come.*
+- Personal passive: \**She was feared that he would not come.*
 - Pro-complement alternation: marginal at best (*\*She feared so*).
 
 ---
@@ -434,11 +434,11 @@ object:
 
 Members differ in whether the participle takes the clause itself: *She was
 surprised [that he had left]* is natural, *She was bored [that he had left]* is
-not. The class is not divided on this. The factive passive column (§16 of
+not. The class is not divided on this. The personal passive column (§16 of
 `alternations.md`) records it for each verb.
 
 The clausal-subject variant (*That he had won surprised her*) is possible but
-stylistically marked. Amuse verbs also participate in the **factive passive**, in
+stylistically marked. Amuse verbs also participate in the **personal passive**, in
 which the experiencer object is promoted to subject and the that-clause is
 retained:
 
@@ -452,7 +452,7 @@ These verbs participate in the following alternations:
 - **Declarative complement** (§1): *It surprised her [that he had come].*
 - **Infinitival complement** (§2, majority): *It surprised her [to find him there].*
 - **Extraposition** (§7, obligatory in active voice): *It surprised her [that he had come].*
-- **Factive passive** (§12): *She was surprised [that he had come].*
+- **Personal passive** (§16): *She was surprised [that he had come].*
 - **Stative/achievement** (§14): stative in experiencer-passive reading; eventive in active.
 
 These verbs do not participate in the following alternations:
@@ -492,7 +492,7 @@ was surprising to be a problem*, expected out), neg-raising (§17), the weak-isl
 test (§18), NPI licensing (§20, *It was surprising that anyone left*) and the
 content noun (§24). The constructions that require a verb with an object or
 an experiencer subject — ECM, small clause, bare infinitive, direct speech, the
-ditransitive, the factive passive, the pro-complement and the progressive — do
+ditransitive, the personal passive, the pro-complement and the progressive — do
 not apply and are fixed at 0.
 
 Like the amuse verbs they are factive and veridical, and like them they are
@@ -580,7 +580,7 @@ These verbs do not participate in the following alternations:
 - Interrogative complement (majority): \**She said whether he was late.*
 - Recipient alternation (majority): \**She said him that he was late.*
 - Raising alternation in the active. Some members raise in the passive (*He was said to be ill*; §14).
-- Factive passive: \**He was said that he was late (as experiencer passive).*
+- Personal passive: \**He was said that he was late (as experiencer passive).*
 - Pro-complement alternation: \**She said so (as pro-complement substitution).*
 
 ---
@@ -637,7 +637,7 @@ These verbs do not participate in the following alternations:
 - Interrogative complement (majority): \**She admitted whether she had been wrong.*
 - Raising alternation in the active: \**She admitted to have been wrong (as raising).* Some members raise in the passive (*He was acknowledged to be wrong*; §14).
 - Pro-complement alternation: \**She admitted so.*
-- Factive passive (majority): \**She was admitted that she had been wrong.*
+- Personal passive (majority): \**She was admitted that she had been wrong.*
 
 ---
 
@@ -678,7 +678,7 @@ These verbs do not participate in the following alternations:
 - Raising alternation: \**She lied to have been there.*
 - Recipient alternation: generally absent.
 - Pro-complement alternation: \**She lied so.*
-- Factive passive: \**She was lied that he had been there.*
+- Personal passive: \**She was lied that he had been there.*
 
 ---
 
@@ -721,7 +721,7 @@ These verbs do not participate in the following alternations:
 
 - That-omission (majority): ?*She muttered he was late.*
 - Interrogative complement: \**She muttered whether he was late.*
-- Raising alternation, factive passive, pro-complement alternation: as for the say verbs.
+- Raising alternation, personal passive, pro-complement alternation: as for the say verbs.
 
 ---
 
@@ -754,7 +754,7 @@ The content argument may alternatively be expressed as an infinitival complement
 (*She told him to leave / She warned him to stay back*), creating an overlap with
 directive predicates (§6.1).
 
-The most diagnostic alternation is the **factive passive**, in which the recipient
+The most diagnostic alternation is the **personal passive**, in which the recipient
 object is promoted to matrix subject:
 
 > He was told [that the meeting was cancelled].  
@@ -768,7 +768,7 @@ These verbs participate in the following alternations:
 - **Declarative complement** (§1): *She told him [that the project had failed].*
 - **Recipient alternation** (§9, defining): *She told him [that the project had failed].*
 - **Infinitival complement** (§2, majority): *She told him [to leave].*
-- **Factive passive** (§12, majority): *He was told [that the project had failed].*
+- **Personal passive** (§16, majority): *He was told [that the project had failed].*
 - **Quotative alternation** (§10, partial): *She promised ['I will return.'].*
 - **Mandative subjunctive** (§11, partial): *She urged [that he leave].*
 - **Stative/achievement** (§14): stative.
@@ -818,7 +818,7 @@ These verbs do not participate in the following alternations:
 
 - Interrogative complement (majority): \**She wanted whether he would come.*
 - Raising alternation: \**He wanted to be late (as raising).*
-- Factive passive: \**She was wanted that she would leave.*
+- Personal passive: \**She was wanted that she would leave.*
 - Quotative alternation: \**She wanted 'He will come.'*
 - Pro-complement alternation: marginal (*I hope so*; \**I want so*).
 
@@ -884,7 +884,7 @@ These verbs do not participate in the following alternations:
 
 - Interrogative complement (majority): \**She ordered whether he would leave.*
 - Raising alternation: \**She ordered to leave.*
-- Factive passive: \**She was ordered that she would leave (as experiencer passive).*
+- Personal passive: \**She was ordered that she would leave (as experiencer passive).*
 - Pro-complement alternation: \**She demanded so.*
 
 ---
@@ -962,7 +962,7 @@ These verbs do not participate in the following alternations:
 - Interrogative complement: \**It seems whether he is ill.*
 - Recipient alternation: \**It seemed him that she was wrong.*
 - Quotative alternation: \**She seemed 'He is ill.'*
-- Factive passive: \**He was seemed that he was there.*
+- Personal passive: \**He was seemed that he was there.*
 - Pro-complement alternation: \**It seemed so.*
 
 ---
@@ -1045,7 +1045,7 @@ These verbs do not participate in the following alternations:
 - Raising alternation in the active: \**She noticed to be nervous.* Some members raise in the passive (*He was seen to be nervous*; §14).
 - Recipient alternation: \**She noticed him that he was nervous.*
 - Quotative alternation: \**She saw 'He was nervous.'*
-- Factive passive: \**He was seen that he was nervous (as experiencer passive).*
+- Personal passive: \**He was seen that he was nervous (as experiencer passive).*
 - Pro-complement alternation: \**She noticed so.*
 
 ---
@@ -1093,7 +1093,7 @@ These verbs do not participate in the following alternations:
 - Interrogative complement (majority): \**She managed whether she would escape.*
 - Recipient alternation: \**She managed him to escape.*
 - Quotative alternation: \**She managed 'I escaped.'*
-- Factive passive: \**She was managed to escape.*
+- Personal passive: \**She was managed to escape.*
 - Pro-complement alternation: \**She managed so.*
 
 ---

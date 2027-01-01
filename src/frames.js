@@ -396,7 +396,7 @@ window.DACE_FRAMES = {
     subjunctive_comp: "She was [VN] [that he leave].",
     comp_for_to:      "She was [VN] [for him to leave].",
     comp_bare_inf:    null,
-    comp_exclamative: "She was [VN] [what a linguist he is].",
+    comp_exclamative: "She was [VN] [P] [what a linguist he is].",  // the participle’s preposition, as for the questions
     comp_poss_ing:    "[His leaving] [VD] her.",
     extraposition:    "It [VD] her [that he had left].",
     raising:          null,
@@ -503,6 +503,9 @@ window.DACE_FRAMES = {
   dir: {
     comp_that:        "She [VD] [that he should leave].",
     main_point:       null,  // the clause says what should happen, so it cannot inform
+    infer_pos:        null,  // nor is it true or false that he left (Jan 2027)
+    infer_neg:        null,
+    infer_question:   null,
     that_omission:    "She [VD] (that) he leave at once.",
     comp_inf:         "She [VD] him [to leave].",
     subjunctive_comp: "She [VD] [that he leave].",
@@ -693,6 +696,8 @@ window.DACE_FRAMES.copular = {
   comp_interrog:    "She was [ADJ] [P] [whether he had left].",
   comp_wh:          "She was [ADJ] [P] [who had left].",
   comp_wh_inf:      "She was [ADJ] [P] [who to invite].",
+  // and the exclamative (Jan 2027): *She was amazed what a linguist he is; … amazed at what a linguist he is
+  comp_exclamative: "She was [ADJ] [P] [what a linguist he is].",
   content_noun_fact:"She was [ADJ] [P] [the fact that he left].",
   content_noun_claim: "She was [ADJ] [P] [the claim that he left].",
   // all three with the clause that comp_that has here, whatever the class
@@ -711,6 +716,9 @@ window.DACE_DIRECTIVE_OBJECT = new Set(["authorize", "exhort", "force", "permit"
 // (She permitted [his departure]; *She permitted him [the news]), so those three cards
 // stay on the directive table.
 window.DACE_DIRECTIVE_OBJECT_PLAIN = new Set(["np_comp_alt", "comp_gerund", "comp_poss_ing"]);
+// The cards that ask whether the clause is true or what it answers: the mandative clause
+// (that he should leave) is neither, so they are n/a in the directive table and here.
+const DACE_NOT_MANDATIVE = new Set(["main_point", "infer_pos", "infer_neg", "infer_question"]);
 // Predicates of the raising table that never have a personal subject (It sank in that…;
 // It followed that…): the infinitive card (He … to be ill) is n/a for them.
 window.DACE_NO_PERSONAL_SUBJECT = new Set(["sink_in", "get_around", "go_around", "get_out", "follow"]);
@@ -718,6 +726,42 @@ window.DACE_NO_PERSONAL_SUBJECT = new Set(["sink_in", "get_around", "go_around",
 // noun phrase (She whispered the news), which suits them better than the say table's
 // (the decision).
 window.DACE_FRAME_FROM = { "4.1.3": { np_comp_alt: "base" } };
+// Verbs whose gerund is about something still to come (She suggested leaving; ?She suggested
+// having left): their gerund card has no perfect. The item is the one the forward-looking
+// verbs and the desiderative table have.
+const DACE_PROSPECTIVE_GERUND = new Set(["consider", "contemplate", "debate", "envisage", "envision", "suggest"]);
+// Adjectives that take a question with no preposition (certain who had left). The three
+// question cards leave it out; their other cards keep it (certain of the news).
+const DACE_BARE_QUESTION = new Set(["be_certain", "be_sure", "be_uncertain", "be_unsure"]);
+const DACE_QUESTION_CARDS = ["comp_interrog", "comp_wh", "comp_wh_inf"];
+// The noun on the noun-phrase card, where the table's own (the news; the decision in the say
+// table) is not something the predicate can apply to (?She proved the decision; She proved
+// the point). The feature is whether the predicate takes a noun phrase, so the noun has to
+// suit it. Each noun is an item of its own ("np_comp_alt:base+point"), so correcting one asks
+// only its cards again. Chosen by hand in Jan 2027 among the predicates that the models rated
+// under 5 and whose reasons, or those of a near synonym, blamed the noun; a first pass.
+// A predicate that takes no noun phrase whatever the noun (say, think, claim) stays as it was.
+window.DACE_NP_NOUN = {
+  truth: "ascertain deduce determine discern divine figure_out find infer intuit preach realize recognize sense surmise suspect work_out",
+  error: "admit confess detect expose forgive identify observe perceive",
+  point: "argue assert concede demonstrate establish get_across grant prove",
+  story: "corroborate put_about relate",
+  news: "impart let_out volunteer",
+  loss: "grieve mind",
+  outcome: "envisage imagine intend visualize",
+  decision: "admire respect",
+};
+// The same for the adjectives: with their preposition, or as subject of a stimulus adjective.
+window.DACE_NP_NOUN_ADJ = {
+  truth: "be_convinced be_unconvinced",
+  error: "be_apparent be_evident",
+  point: "be_adamant be_insistent",
+  outcome: "be_confident be_likely be_possible be_probable",
+};
+const DACE_NOUN_OF = {};
+for (const list of [DACE_NP_NOUN, DACE_NP_NOUN_ADJ]) for (const [noun, verbs] of Object.entries(list)) for (const v of verbs.split(" ")) DACE_NOUN_OF[v] = noun;
+// The noun put into a noun-phrase template; the item's suffix is the noun.
+const daceWithNoun = (t, noun) => t.replace(/the news|the decision/, "the " + noun).replace("The news", "The " + noun);
 // Directive verbs that take no addressee as object (She proposed to leave; *She proposed
 // him to leave): their infinitive is tested without one. The other frames of the directive
 // table have no object, or test for one (the ditransitive).
@@ -747,6 +791,13 @@ window.DACE_FRAMES.objx_neg = { extraposition: "She couldn\u2019t [V] it [that h
 window.daceFrameSource = function (fk, levinClass, display) {
   const src = daceFrameSourceOf(fk, levinClass, display), key = display.replace(/ /g, "_");
   if (!src || src.tmpl === null) return src;
+  // a noun of the predicate's own on the noun-phrase card (DACE_NP_NOUN)
+  if (fk === "np_comp_alt" && DACE_NOUN_OF[key]) {
+    const prep = src.tmpl.includes("[P]") ? "+" + window.daceAdjPrep(display) : "";
+    return { item: src.item + prep + "+" + DACE_NOUN_OF[key], tmpl: daceWithNoun(src.tmpl, DACE_NOUN_OF[key]) };
+  }
+  // certain whether, sure who: the question cards without the adjective's preposition
+  if (DACE_BARE_QUESTION.has(key) && DACE_QUESTION_CARDS.includes(fk)) return { item: src.item + "+bare", tmpl: src.tmpl.replace("[P] ", "") };
   if (DACE_PLURAL_SUBJECT.has(key)) return { item: src.item + (src.tmpl.includes && src.tmpl.includes("[P]") ? "+" + window.daceAdjPrep(display) : "") + "+pl", tmpl: src.tmpl, plural: true };
   // an adjective's frame with its preposition is an item of its own, so that correcting
   // the preposition asks the card again
@@ -785,7 +836,12 @@ function daceFrameSourceOf(fk, levinClass, display) {
     return { item: fk + ":" + t, tmpl: DACE_FRAMES[t][fk] };
   }
   // the directive verbs that keep their person: as in the directive table
-  if (fk === "main_point" && DACE_DIRECTIVE_OBJECT.has(display.replace(/ /g, "_"))) return { item: "main_point:dir", tmpl: null };
+  if (DACE_NOT_MANDATIVE.has(fk) && DACE_DIRECTIVE_OBJECT.has(display.replace(/ /g, "_"))) return { item: fk + ":dir", tmpl: null };
+  // a gerund about something still to come, and a noun that suits the predicate
+  if (fk === "comp_gerund" && DACE_PROSPECTIVE_GERUND.has(display.replace(/ /g, "_"))) {
+    return { item: "comp_gerund:base+fut", tmpl: window.daceContent(DACE_FRAMES.base.comp_gerund, "fut") };
+  }
+  if (fk === "np_comp_alt" && DACE_NOUN_OF[display.replace(/ /g, "_")]) return { item: "np_comp_alt:base", tmpl: DACE_FRAMES.base.np_comp_alt };
   const from = (DACE_FRAME_FROM[levinClass] || {})[fk];
   if (from) return { item: fk + ":" + from, tmpl: DACE_FRAMES[from][fk] };
   if (fk === "raising" && DACE_PASSIVE_RAISING_TABLES.has(frameType) && !display.startsWith("be ") && !DACE_ACTIVE_RAISING.has(display.replace(/ /g, "_"))) {
@@ -820,6 +876,13 @@ window.daceFrameTemplates = function () {
       if (tmpl !== null && JSON.stringify(t) !== JSON.stringify(tmpl)) out[fk + ":" + table + "+" + mode] = t;
     }
   }
+  // the noun-phrase cards with a noun of the predicate's own, and the bare questions
+  for (const noun of Object.keys(DACE_NP_NOUN)) out["np_comp_alt:base+" + noun] = daceWithNoun(DACE_FRAMES.base.np_comp_alt, noun);
+  for (const [noun, adjs] of Object.entries(DACE_NP_NOUN_ADJ)) for (const adj of adjs.split(" ")) {
+    const prep = DACE_PREP_OF[adj.slice(3).replace(/_/g, " ")], table = prep ? "copular" : "stim";
+    out["np_comp_alt:" + table + (prep ? "+" + prep : "") + "+" + noun] = daceWithNoun(DACE_FRAMES[table].np_comp_alt, noun).replace("[P]", prep || "");
+  }
+  for (const fk of DACE_QUESTION_CARDS) out[fk + ":copular+bare"] = DACE_FRAMES.copular[fk].replace("[P] ", "");
   // the plural-subject items: be unanimous is a say-class adjective, so copular, say and base
   if (DACE_PLURAL_SUBJECT.size) for (const table of ["base", "copular", "say"]) {
     for (const [fk, tmpl] of Object.entries(DACE_FRAMES[table])) {

@@ -79,6 +79,8 @@ window.DACE_CARD_LABEL = {
 // calls the feature Whether-question (comp_wh is the who-question beside it).
 window.DACE_CARD_HEAD = {
   comp_interrog: { label: "Interrogative", sec: 3, def: "Responsive predicate — takes an embedded question alongside a declarative." },
+  // the Explorer calls it Personal passive since Jan 2027: it has nothing to do with factivity
+  factive_passive: { label: "Factive passive", sec: 16, def: "Allows the passive that promotes the experiencer or recipient object to subject and keeps the clause." },
   content_noun_fact: { label: "Content-noun", sec: 24, def: "Grammatical with a content noun (<i>the fact / idea that\u2026</i>)." },
 };
 window.daceCardHead = function (fk) {
