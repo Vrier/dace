@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { transform, build } from 'esbuild';
-import { buildData, renderDataJs } from './data.mjs';
+import { buildData, renderDataJs, publishesModels } from './data.mjs';
 import { buildDocs } from './docs.mjs';
 
 // plain-JS modules shared by both apps, in load order
@@ -34,6 +34,12 @@ async function compileJsx(root, files) {
     parts.push(`// ---- ${f}\n${code}`);
   }
   return parts.join('\n');
+}
+// cells.csv has no quoted fields, so a comma is always a separator (checked here)
+function withoutColumns(csv, names) {
+  if (csv.includes('"')) throw new Error('cells.csv: quoted field, withoutColumns() cannot split it');
+  const lines = csv.split('\n'), drop = names.map((n) => lines[0].split(',').indexOf(n));
+  return lines.map((l) => (l ? l.split(',').filter((_, i) => !drop.includes(i)).join(',') : l)).join('\n');
 }
 const concat = (root, files) => files.map((f) => `// ---- ${f}\n${read(root, f).trimEnd()}\n`).join('\n');
 
@@ -62,12 +68,17 @@ export async function buildSite(root) {
   });
   files['assets/qr.js'] = '// qrcode 1.5.4, MIT License, (c) 2012 Ryan Day. Bundled by `npm run build`.\n' + qr.outputFiles[0].text;
   files['assets/data.js'] = renderDataJs(data);
-  files['assets/lexicon.js'] = banner('lexicon modules', 'src/*.js') + concat(root, LEXICON);
+  // comments are for us: esbuild drops them (names stay as they are, the files share one scope)
+  files['assets/lexicon.js'] = banner('lexicon modules', 'src/*.js') + (await transform(concat(root, LEXICON), { loader: 'js', target: 'es2020', legalComments: 'none', charset: 'utf8' })).code;
   files['assets/explorer.js'] = banner('Explorer', 'src/*.jsx') + await compileJsx(root, EXPLORER);
   files['assets/judge.js'] = banner('Judge', JUDGE.join(' + ')) + await compileJsx(root, JUDGE);
   Object.assign(files, buildDocs(root, data.stats));
   files['data/predicates.csv'] = read(root, 'data/predicates.csv');
-  if (fs.existsSync(path.join(root, 'data/cells.csv'))) files['data/cells.csv'] = read(root, 'data/cells.csv');
+  if (fs.existsSync(path.join(root, 'data/cells.csv'))) {
+    // the published copy leaves the models' columns out unless consolidation.json says otherwise
+    const csv = read(root, 'data/cells.csv');
+    files['data/cells.csv'] = publishesModels(root) ? csv : withoutColumns(csv, ['llm_n', 'llm_median']);
+  }
   files['favicon.svg'] = read(root, 'src/favicon.svg');
   files['robots.txt'] = 'User-agent: *\nDisallow: /judge/\n';
 

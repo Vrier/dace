@@ -31,9 +31,9 @@ function WiktionarySenses({ lemma, display }) {
   return (
     <div className="wikt">
       <div className="sec-head">
-        <h4>Wiktionary
+        <h3>Wiktionary
           {lemma !== display && <span className="wikt-lemma"> · queried as <i>{lemma}</i></span>}
-        </h4>
+        </h3>
         <a className="wikt-out" href={pageUrl} target="_blank" rel="noopener">Open entry ↗</a>
       </div>
       {state.loading && <div className="wikt-status">Loading senses…</div>}
@@ -69,8 +69,7 @@ function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatur
   const t = useTip();
   const na = window.daceInapplicable(verb, fk);
   const nomInfo = (fk === 'derived_nominal' && window.daceNominal) ? window.daceNominal(verb, display) : null;
-  const nominal = nomInfo ? nomInfo.nom : null;
-  const nomCandidate = nomInfo ? nomInfo.candidate : false;
+  const nominal = on && nomInfo ? nomInfo.nom : null;
   const testHtml = window.daceTestSentence ? window.daceTestSentence(fk, on, levinClass, display, nominal) : null;
   const tipContent = (
     <div className="ftip">
@@ -81,7 +80,7 @@ function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatur
       <div className="ftip-def" dangerouslySetInnerHTML={{ __html: f.def }} />
       {testHtml && <div className="ftip-test" dangerouslySetInnerHTML={{ __html: testHtml }} />}
       {!na && <div className={"ftip-st st-" + cellStatus(p, fk)}>{cellTitle(p, fk, value)}</div>}
-      <div className="ftip-link">↗ open §{f.sec} in alternations · click ▸ to filter</div>
+      <div className="ftip-link">↗ open §{f.sec} in Alternations · click ▸ to filter</div>
     </div>
   );
   return (
@@ -92,7 +91,7 @@ function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatur
         <Dot on={on} value={value} status={cellStatus(p, fk)} accent={accent} na={na} />
         <span className="flag-label">
           {f.label}
-          {nominal && <em className="flag-nominal"> → {nomCandidate ? <span className="nom-candidate" title="candidate form — not an established nominal">?{nominal}</span> : nominal}</em>}
+          {nominal && <em className="flag-nominal"> → {nominal}</em>}
         </span>
         <span className="flag-sec">§{f.sec}</span>
       </a>
@@ -127,7 +126,7 @@ function SimilarPredicates({ p, onOpen }) {
   if (!list.length) return null;
   return (
     <div className="similar">
-      <div className="sec-head"><h4>Most similar predicates</h4></div>
+      <div className="sec-head"><h3>Most similar predicates</h3></div>
       <div className="similar-list">
         {list.map(({ p: q, d }) => (
           <button key={q.verb} className="similar-item" onClick={() => onOpen(q)} title={`Ratings differ by ${d.toFixed(1)} points of 7 on average`}>
@@ -137,7 +136,7 @@ function SimilarPredicates({ p, onOpen }) {
           </button>
         ))}
       </div>
-      <p className="similar-note">Closest in their ratings, whatever their class. The number is the average difference on the 1–7 scale, over the constructions that at least one of the two accepts to some degree. The ratings are a first pass by language models until people have judged the predicate.</p>
+      <p className="similar-note">Closest in their ratings, whatever their class. The number is the average difference on the 1–7 scale, over the constructions that at least one of the two accepts to some degree.</p>
     </div>
   );
 }
@@ -158,7 +157,7 @@ function DetailBody({ p, accent, onFeatureClick, onOpen }) {
           <h2>{p.display}</h2>
           {p.verb !== p.display && <code className="detail-key">{p.verb}</code>}
           {(p.gloss || p.sense) && <div className="detail-gloss">{p.gloss || window.DACE_SENSES[p.sense] || p.sense}</div>}
-          {isEstimated(p) && <span className="detail-est" title="This predicate was imported from a source inventory (AHG 2017 appendix or a verb_classes.md members list). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation.">imported · est. features</span>}
+          {isEstimated(p) && <span className="detail-est" title="This predicate was imported from a source inventory (AHG 2017 appendix or the Verb Classes lists). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation.">imported · est. features</span>}
         </div>
         <div className="detail-meta">
           {p.ahg_class && <React.Fragment><span className="class-label-tag ahg">AHG</span><AhgChip p={p} /></React.Fragment>}
@@ -202,7 +201,7 @@ function DetailBody({ p, accent, onFeatureClick, onOpen }) {
               )}
             </div>
             {g.key === "F" && p.ordering_basis && (
-              <p className="flag-basis"><b>Why {p.ordering === "none" ? "no ordering" : p.ordering}:</b> {p.ordering_basis}{!p.ordering_checked && <span> First-pass value, not yet checked by the editor.</span>}</p>
+              <p className="flag-basis"><b>Why {p.ordering === "none" ? "no ordering" : p.ordering}:</b> {p.ordering_basis}{!p.ordering_checked && <span> First value, not yet checked by the editor.</span>}</p>
             )}
           </div>
         ))}
@@ -211,7 +210,9 @@ function DetailBody({ p, accent, onFeatureClick, onOpen }) {
       {onOpen && <SimilarPredicates p={p} onOpen={onOpen} />}
 
       <div className="detail-foot">
+        <a href={dacePredicateUrl(p)} title="The address of this entry, to cite or share">Link to this entry</a>
         <a href={DACE_LINKS.csv} download>Download predicates.csv</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>
         <a href={DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].url : DACE_LINKS.vc} target="_blank" rel="noopener">Class in Verb Classes ↗</a>
       </div>
     </div>

@@ -77,6 +77,12 @@ function readBaked(root, type) {
   return Object.fromEntries(Object.keys(obj.data).sort().map((k) => [k, obj.data[k]]));
 }
 
+/** Whether the models' ratings may be published (data/consolidation.json, publish_models). */
+export function publishesModels(root) {
+  const f = path.join(root, 'data/consolidation.json');
+  return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).publish_models === true;
+}
+
 export function buildData(root) {
   const lex = loadLexicon(root);
   const { header, records } = parseCSV(read(root, 'data/predicates.csv'));
@@ -141,6 +147,8 @@ export function buildData(root) {
   };
   // per-cell provenance (data/cells.csv, from npm run consolidate)
   const cellRows = fs.existsSync(path.join(root, 'data/cells.csv')) ? parseCSV(read(root, 'data/cells.csv')).records : [];
+  // Until Thomas says so, nothing that is published mentions the models' ratings (consolidation.json)
+  const publishModels = publishesModels(root);
   const cellOf = new Map(cellRows.map((c) => [c.verb + '|' + c.feature, c]));
   const cellCount = {};
   for (const c of cellRows) cellCount[c.status] = (cellCount[c.status] || 0) + 1;
@@ -154,7 +162,7 @@ export function buildData(root) {
     for (const k of binaryCols) {
       const c = cellOf.get(p.verb + '|' + k);
       if (c && c.median) ratings[k] = [Number(c.median), Number(c.mean), Number(c.sd), Number(c.n)];
-      else if (c && c.llm_median) ratings[k] = [Number(c.llm_median), Number(c.llm_n)];
+      else if (publishModels && c && c.llm_median) ratings[k] = [Number(c.llm_median), Number(c.llm_n)];
     }
     if (Object.keys(ratings).length) p.rt = ratings;
   }

@@ -6,10 +6,10 @@ This document describes the semantic and syntactic classes of English
 clause-embedding predicates in `predicates.csv`. The organisation follows
 Levin (1993): each class is characterised by its semantic core, its membership,
 and the syntactic alternations its members participate in (cross-referenced to
-`alternations.md`). Class numbers follow Levin and VerbNet numbering where an
-established correspondence exists; new numbers are assigned for classes not
-represented in those frameworks.
-Cross-references are to `alternations.md`.
+the *Alternations* document, whose section numbers are given as §). The class numbers
+are DACE's own. Where Levin (1993) or VerbNet has a corresponding class, it is named
+under the heading. Levin's classes end at §57; the higher numbers are VerbNet's, which
+extends her classification.
 
 A predicate may belong to more than one class, as in Levin (1993). It is listed
 once among the members of its home class, whose frames its test sentences
@@ -35,7 +35,7 @@ be_conscious, be_ignorant, be_mindful, be_oblivious, be_self-aware, be_unaware,
 be_uninformed, be_well_aware, comprehend, forget, know, recall, recollect,
 remember, understand.
 
-*(Corresponds to Levin §87.1 / VerbNet comprehend-87.)*
+*(No Levin class; corresponds to VerbNet comprehend-87.2.)*
 
 Comprehend verbs express a stative, enduring cognitive relation between an agent
 and a propositional content. The subject knows, understands, or is aware of the
@@ -60,11 +60,13 @@ These verbs participate in the following alternations:
   guilty].*
 - **NP complement alternation** (§6, partial): *She knew [the answer] / She
   remembered [the fact].*
-- **Stative/achievement** (§14): stative — \**She is knowing that he is guilty.*
+- **Stative/achievement** (§21): stative — \**She is knowing that he is guilty.*
 
 These verbs do not participate in the following alternations:
 
-- Gerund complement: \**She knew having been there.*
+- Gerund complement, for the verbs of knowing: \**She knew having been there.* The verbs of
+  memory take one (*She remembered leaving*), and so do the adjectives, with their
+  preposition (*She was aware of having left*).
 - Recipient alternation: \**She knew him that he was guilty.*
 - Quotative alternation: \**She knew 'He was there.'*
 - Personal passive: \**He was known that he was guilty.*
@@ -83,7 +85,7 @@ register, rumble, sink_in, suss_out, take_in, twig, uncover, verify, work_out.
 
 **Also in this class:** *decide* (want verbs, §5.1), *establish* (confess verbs, §4.1.1), *guess* (conjecture verbs, §1.3), *note* (say verbs, §4.1), *see* (see verbs, §8.1), *spot* (see verbs, §8.1).
 
-*(Corresponds to Levin §87.2 / VerbNet discover-84.)*
+*(No Levin class; corresponds to VerbNet discover-84.)*
 
 Discover verbs describe an achievement event in which a cognitive agent comes to
 know or becomes aware of a fact. The complement clause denotes the content of
@@ -103,18 +105,18 @@ adverb *suddenly*:
 > She found out in an instant that the keys had gone.  
 > She is figuring out that the plan won't work.
 
-The majority of discover verbs are *responsive* predicates: they take both
+Many discover verbs are *responsive* predicates: they take both
 declarative and interrogative complements (*She discovered that the keys were
-missing / She discovered who had taken them*). A small subset takes only
-declarative complements.
+missing / She discovered who had taken them*). *Who* is more widely possible than
+*whether* (*She realized who had left*, ??*She realized whether he had left*; §3).
 
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *She discovered [that the safe was empty].*
-- **Interrogative complement** (§3, majority): *She found out [who had taken it] /
+- **Interrogative complement** (§3, many members): *She found out [who had taken it] /
   [whether the door was locked].*
 - **NP complement alternation** (§6, partial): *She discovered [the truth].*
-- **Stative/achievement** (§14): achievement — *She suddenly realised that he had lied.*
+- **Stative/achievement** (§21): achievement — *She suddenly realised that he had lied.*
 
 These verbs do not participate in the following alternations:
 
@@ -150,26 +152,27 @@ of epistemic confidence. These predicates are non-factive: neither *She believes
 that p* nor *She doubts that p* entails or presupposes *p*.
 
 The adjectives of certainty and doubt (*be sure*, *be certain*, *be doubtful*) are
-members. Until December 2026 *be sure*, *be certain* and *be convinced* were listed
-with the comprehend verbs; certainty is a belief, and *She was sure that p* does
-not presuppose *p*.
+members: certainty is a belief, and *She was sure that p* does not presuppose *p*.
 
 Conjecture verbs are stative. The progressive is generally unacceptable
 (\**She is believing that he is guilty*), and the predicates are not easily
 modified by telic or punctual adverbials.
 
-These verbs are *anti-responsive* predicates: they do not take interrogative
+The verbs of belief are *anti-responsive*: they do not take interrogative
 complements. One cannot say *\*She believed whether he was there* or *\*She
-supposed who was there*. This property distinguishes them sharply from the
-comprehend verbs (§1.1) and discover verbs (§1.2), which are responsive.
+supposed who was there*. This distinguishes them from the comprehend verbs (§1.1).
+Other members do take questions: the verbs of inquiry and assessment (*investigate*,
+*ponder*, *consider*, *assess*) and the predicates of doubt (*doubt*, *be doubtful*,
+*be uncertain*).
 
 The subclass of predicates encoding evaluation or judgment (*consider*, *deem*,
 *judge*, *find*, *assess*) also takes a small clause complement alternating with
 the finite clause (*She considered him a fool / She considered that he was a fool*).
 
-These verbs uniquely participate in the **pro-complement alternation** (§13):
-*I think so / I believe so / I suppose so / I reckon so.* This is the single most
-diagnostic property of this class.
+The verbs of belief participate in the **pro-complement alternation** (§19):
+*I think so / I believe so / I suppose so / I reckon so.* They share it with a few
+predicates of other classes (*hope*, *be afraid*, *say*, *seem*), and the rest of the
+class lacks it.
 
 These verbs participate in the following alternations:
 
@@ -177,14 +180,14 @@ These verbs participate in the following alternations:
 - **Infinitival complement** (§2, partial, ECM): *She believed [him to be innocent].*
 - **Small clause complement** (§5, evaluative subset): *She considered [him a fool].*
 - **NP complement alternation** (§6, partial): *She doubted [his story].*
-- **Pro-complement alternation** (§13): *She believed so / She didn't think so.*
+- **Pro-complement alternation** (§19, verbs of belief): *She believed so / She didn't think so.*
 - **Raising alternation** (§14, *be_certain*, *be_sure* only): *She is certain to
   win.*
-- **Stative/achievement** (§14): stative — \**She is believing that he is there.*
+- **Stative/achievement** (§21): stative — \**She is believing that he is there.*
 
 These verbs do not participate in the following alternations:
 
-- Interrogative complement: \**She believed whether he was there.*
+- Interrogative complement, for the verbs of belief: \**She believed whether he was there.*
 - Raising alternation in the active: \**He believed to be guilty.* Many members raise in the passive (*He was believed to be guilty*; §14).
 - Personal passive: \**He was believed that he was guilty.*
 - Quotative alternation: \**She believed 'He was guilty.'*
@@ -213,15 +216,15 @@ or fictive engagement.
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1, partial): *She imagined [that she was elsewhere].*
-- **Infinitival complement** (§2, partial): *She imagined [being elsewhere].*
-- **Stative/achievement** (§14): stative — \**She is imagining so / \*She imagined so.*
+- **Gerund complement** (§4, partial): *She imagined [being elsewhere].*
+- **Pro-complement alternation** (§19, *imagine* only): *I imagine so.*
+- **Stative/achievement** (§21): not stative — *She is imagining that she is elsewhere.*
 
 These verbs do not participate in the following alternations:
 
 - Interrogative complement: \**She imagined whether she was elsewhere.*
 - Recipient alternation: \**She imagined him that she was there.*
 - Quotative alternation: \**She imagined 'I was elsewhere.'*
-- Pro-complement alternation: \**She imagined so.*
 - Raising alternation: \**She dreamed to be elsewhere.*
 
 ---
@@ -237,7 +240,7 @@ it, as good, as bad, or against what was expected. Uegaki & Sudo (2019, *Natural
 Language Semantics* 27) call predicates of this kind *preferential*, and count
 *be glad*, *like* and *hate* among them as well as *hope* and *fear*. DACE follows
 them in coding emotive predicates as expressing an ordering of preference by default
-(§37 of `alternations.md`), with exceptions such as *overlook* and *be resolute*.
+(§37), with exceptions such as *overlook* and *be resolute*.
 
 ---
 
@@ -282,7 +285,7 @@ These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *She regretted [that she had lied].*
 - **Gerund complement** (§4, majority): *She regretted [lying].*
-- **Stative/achievement** (§14): stative — \**She is regretting that she went.*
+- **Stative/achievement** (§21): stative — \**She is regretting that she went.*
 
 These verbs do not participate in the following alternations:
 
@@ -330,9 +333,8 @@ the news*), and the verbal constructions (the personal passive, the ditransitive
 do not apply. The alternations test the noun phrase, the gerund, the possessive
 gerund and the content noun with that preposition.
 
-In the three-model run of December 2026 every member was rated natural with a
-that-clause, most without *that*, none with a *whether*-question, and about a
-third with an infinitive (*She was overjoyed [to see him]*).
+They take a that-clause, usually also without *that*, and reject *whether*-questions.
+Some also take an infinitive (*She was overjoyed [to see him]*).
 
 Adjectives of emotion that do not presuppose their complement (*be afraid*, *be
 worried*) are with the fear verbs, §2.2.
@@ -367,14 +369,16 @@ possible future (*dread*, *worry*, *fret*). The adjectives of fear and of hope
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *She feared [that he would not return].*
-- **Stative/achievement** (§14): stative — \**She is fearing that he will not come.*
+- **Interrogative complement** (§3, the predicates of worry): *She was worried about [whether
+  he would come].*
+- **Pro-complement alternation** (§19, *fear* and *be afraid*): *I fear so / I'm afraid so.*
+- **Stative/achievement** (§21): stative — \**She is fearing that he will not come.*
 
 These verbs do not participate in the following alternations:
 
-- Interrogative complement: \**She feared whether he would come.*
+- Interrogative complement, for *fear* itself: \**She feared whether he would come.*
 - Quotative alternation: \**She feared 'He would not come.'*
 - Personal passive: \**She was feared that he would not come.*
-- Pro-complement alternation: marginal at best (*\*She feared so*).
 
 ---
 
@@ -384,7 +388,7 @@ These predicates describe the same evaluations as the emotive predicates, with t
 stimulus as subject and the experiencer as object: *It annoyed her that he left*
 beside *She was annoyed that he left*. They are therefore also coded as expressing an
 ordering of preference by default, after Uegaki & Sudo (2019), whose list includes
-*be surprised* and *be annoyed* (§37 of `alternations.md`). Verbs that report only
+*be surprised* and *be annoyed* (§37). Verbs that report only
 that something held the experiencer's attention (*fascinate*, *intrigue*) or had a
 strong effect (*overwhelm*) are the exceptions.
 
@@ -430,19 +434,19 @@ subject. This yields the characteristic **extraposition** pattern, in which the
 that-clause subject is replaced by expletive *it* and the experiencer appears as
 object:
 
-> It surprised/*annoyed/*delighted her [that he had won].
+> It surprised / annoyed / delighted her [that he had won].
 
 Members differ in whether the participle takes the clause itself: *She was
 surprised [that he had left]* is natural, *She was bored [that he had left]* is
-not. The class is not divided on this. The personal passive column (§16 of
-`alternations.md`) records it for each verb.
+not. The class is not divided on this. The personal passive column (§16)
+records it for each verb.
 
 The clausal-subject variant (*That he had won surprised her*) is possible but
 stylistically marked. Amuse verbs also participate in the **personal passive**, in
 which the experiencer object is promoted to subject and the that-clause is
 retained:
 
-> She was surprised/*annoyed/*delighted [that he had won].
+> She was surprised / annoyed / delighted [that he had won].
 
 This passive is uniquely available to the amuse verbs among non-communicative
 clause-embedding predicates.
@@ -451,13 +455,17 @@ These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *It surprised her [that he had come].*
 - **Infinitival complement** (§2, majority): *It surprised her [to find him there].*
-- **Extraposition** (§7, obligatory in active voice): *It surprised her [that he had come].*
+- **Gerund** and **noun phrase** (§§4, 6), in subject position: *[Leaving early] annoyed her / [The
+  news] annoyed her.*
+- **Interrogative complement** (§3, with *who*, after the participle): *She was surprised at [who
+  had come].*
+- **Extraposition** (§13, preferred in the active voice): *It surprised her [that he had come].*
 - **Personal passive** (§16): *She was surprised [that he had come].*
-- **Stative/achievement** (§14): stative in experiencer-passive reading; eventive in active.
+- **Stative/achievement** (§21): stative in experiencer-passive reading; eventive in active.
 
 These verbs do not participate in the following alternations:
 
-- Interrogative complement: \**It surprised her whether he had come.*
+- Interrogative complement with *whether*: \**It surprised her whether he had come.*
 - Raising alternation: \**She surprised to have come.*
 - Recipient alternation: \**It surprised her him that he had come.*
 - Quotative alternation: \**She surprised 'He had come.'*
@@ -474,7 +482,7 @@ be_strange, be_surprising, be_upsetting.
 **Also in this class:** *be_fortunate* (emotive adjectives, §2.1.1), *be_lucky* (emotive adjectives, §2.1.1), *be_sad* (emotive adjectives, §2.1.1), *be_suspicious* (conjecture verbs, §1.3).
 
 *(No Levin class: the evaluative and participial adjectives corresponding to the
-amuse verbs of §3.1. Added October 2026 after the LLM-judge pilot.)*
+amuse verbs of §3.1.)*
 
 Stimulus adjectives take the clause that describes the stimulus as their
 *subject* — in the neutral form extraposed with expletive *it*, or, more
@@ -483,17 +491,14 @@ formally, as a clausal subject — and never have an experiencer subject:
 > It was surprising [that he had left]. / [That he had left] was surprising.  
 > \*She was surprising [that he had left].
 
-They are therefore judged on their own frame table (`stim` in `src/frames.js`),
-in which every frame has the clause, gerund, NP or *fact*-phrase in subject
-position or extraposed: the declarative (§1), that-omission (§1), the infinitival
+Their test sentences therefore have the clause, gerund, noun phrase or *fact*-phrase in
+subject position or extraposed: the declarative and that-omission (§1), the infinitive
 (§2: *It was surprising to find the room empty*), the for-to clause (§9), the
-wh-exclamative (§11), poss-ing (§12), extraposition (§13), raising (§14: *There
-was surprising to be a problem*, expected out), neg-raising (§17), the weak-island
-test (§18), NPI licensing (§20, *It was surprising that anyone left*) and the
-content noun (§24). The constructions that require a verb with an object or
-an experiencer subject — ECM, small clause, bare infinitive, direct speech, the
-ditransitive, the personal passive, the pro-complement and the progressive — do
-not apply and are fixed at 0.
+exclamative (§11), the possessive gerund (§12), extraposition (§13), raising (§14),
+neg-raising (§17), extraction (§18), polarity items (§20: *It was surprising that anyone
+left*) and the content nouns (§24). The constructions that need a verb with an object or
+an experiencer subject do not apply: ECM, the small clause, the bare infinitive, direct
+speech, the ditransitive, the personal passive, the pro-complement and the progressive.
 
 Like the amuse verbs they are factive and veridical, and like them they are
 weak islands and license NPIs in their complement.
@@ -570,10 +575,11 @@ A few take the mandative subjunctive complement as well as the indicative
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *She said [that he was late].*
-- **Quotative alternation** (§10, majority): *She said ['He is late.'].*
+- **Quotative alternation** (§7, majority): *She said ['He is late.'].*
 - **NP complement alternation** (§6, partial): *She announced [the results].*
-- **Mandative subjunctive** (§11, partial): *She insisted [that he leave].*
-- **Stative/achievement** (§14): stative — \**She is saying so in an ongoing state.*
+- **Mandative subjunctive** (§8, partial): *She insisted [that he leave].*
+- **Pro-complement alternation** (§19, *say* and *claim*): *She said so.*
+- **Stative/achievement** (§21): neither; saying is an event — *She is saying that he is late.*
 
 These verbs do not participate in the following alternations:
 
@@ -581,7 +587,7 @@ These verbs do not participate in the following alternations:
 - Recipient alternation (majority): \**She said him that he was late.*
 - Raising alternation in the active. Some members raise in the passive (*He was said to be ill*; §14).
 - Personal passive: \**He was said that he was late (as experiencer passive).*
-- Pro-complement alternation: \**She said so (as pro-complement substitution).*
+- Pro-complement alternation (majority): \**She announced so.*
 
 ---
 
@@ -597,7 +603,7 @@ give_away, grant, hush_up, illustrate, inform, insult, leak, let_on, let_out,
 let_slip, notify, own, own_up, point_out, prove, reveal, share, show, snitch,
 stress, unveil.
 
-*(Corresponds to Levin §37.10 / VerbNet confess-37.10.)*
+*(No Levin class of its own; corresponds to VerbNet confess-37.10.)*
 
 Confess verbs describe a communicative act in which the speaker acknowledges the
 truth of a proposition. Unlike the say verbs (§4.1), these predicates are factive:
@@ -613,11 +619,9 @@ inadvertent disclosure (*let_on*, *let_slip*, *give_away*) are included in this
 class because they also carry a factive presupposition and describe an act of
 (unintentional) communication.
 
-Confess verbs are a subclass, and no longer a class beside the say verbs (as they
-were until December 2026), because what sets them apart is factivity alone. In
-the alternations they pattern with the say verbs: a classifier trained on the
-three-model ratings of December 2026 placed 33 of the 45 members it then had with the say
-verbs and recognised 4% of them as a group.
+Confess verbs are a subclass of the say verbs and not a class beside them, because
+what sets them apart is factivity alone. In the alternations they pattern with the
+say verbs.
 
 Some verbs in the class also participate in the gerund complement alternation:
 
@@ -629,8 +633,8 @@ These verbs participate in the following alternations:
 - **Declarative complement** (§1): *She admitted [that she had been wrong].*
 - **Gerund complement** (§4, partial): *She admitted [being wrong].*
 - **NP complement alternation** (§6, partial): *She admitted [the error].*
-- **Quotative alternation** (§10, partial): *She admitted ['I was wrong.'].*
-- **Stative/achievement** (§14): stative.
+- **Quotative alternation** (§7, partial): *She admitted ['I was wrong.'].*
+- **Stative/achievement** (§21): neither; an event — *She is admitting that she was wrong.*
 
 These verbs do not participate in the following alternations:
 
@@ -670,7 +674,7 @@ not separate lie verbs from say verbs, so they are a subclass.
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1, partial): *She lied [that he had been there].*
-- **Stative/achievement** (§14): stative.
+- **Stative/achievement** (§21): neither; an event — *She is lying.*
 
 These verbs do not participate in the following alternations:
 
@@ -699,7 +703,7 @@ wheeze, whimper, whine, whisper, whistle, whoop, yammer, yap, yell, yelp, yodel.
 
 *(Corresponds to Levin §37.3 / VerbNet manner_speaking-37.3, with verbs of
 non-verbal expression that report speech in the same way: chuckle, giggle, sneer,
-snort, sob. Membership was drawn up in December 2026 and is still to be checked
+snort, sob. Membership is still to be checked
 against Levin's list.)*
 
 Manner-of-speaking verbs name the sound or manner of an utterance and say nothing
@@ -708,12 +712,12 @@ command. Zwicky (1971) first described them as a class. Their that-clause differ
 from that of *say*: *that* is hard to omit (?*She whispered he had left*; Stowell
 1981) and the clause resists extraction (Erteschik-Shir 1973).
 
-The three-model run of December 2026 agrees. Of the 80 members, 77 were rated natural in
-the quotative frame, 59 with a that-clause, and 4 without *that*.
+The quotative is the frame that nearly all of them share. Most also take a that-clause,
+and few allow *that* to be dropped.
 
 These verbs participate in the following alternations:
 
-- **Quotative alternation** (§10): *“He was late,” she muttered.*
+- **Quotative alternation** (§7): *“He was late,” she muttered.*
 - **Declarative complement** (§1, majority): *She muttered [that he was late].*
 - **NP complement alternation** (§6, partial): *She muttered [an apology].*
 
@@ -734,7 +738,7 @@ swear, teach, telegraph, tell, text, threaten, tip_off, update, vow, warn.
 
 **Also in this class:** *answer* (say verbs, §4.1), *guarantee* (say verbs, §4.1), *inform* (confess verbs, §4.1.1), *misinform* (lie verbs, §4.1.2), *notify* (confess verbs, §4.1.1), *satisfy* (amuse verbs, §3.1), *show* (confess verbs, §4.1.1), *tweet* (say verbs, §4.1), *write* (say verbs, §4.1).
 
-*(Corresponds to Levin §37.1.1 / VerbNet tell-37.2, advise-37.9.)*
+*(Corresponds to Levin §§37.2 and 37.9 / VerbNet tell-37.2, advise-37.9.)*
 
 Tell verbs describe the transfer of a message from a speaking agent to a
 recipient. They are syntactically distinguished from the say verbs (§4.1) by the
@@ -766,18 +770,18 @@ express no recipient and therefore cannot form a recipient-passive.
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *She told him [that the project had failed].*
-- **Recipient alternation** (§9, defining): *She told him [that the project had failed].*
+- **Recipient alternation** (§15, defining): *She told him [that the project had failed].*
 - **Infinitival complement** (§2, majority): *She told him [to leave].*
 - **Personal passive** (§16, majority): *He was told [that the project had failed].*
-- **Quotative alternation** (§10, partial): *She promised ['I will return.'].*
-- **Mandative subjunctive** (§11, partial): *She urged [that he leave].*
-- **Stative/achievement** (§14): stative.
+- **Quotative alternation** (§7, partial): *She promised ['I will return.'].*
+- **Mandative subjunctive** (§8, partial): *She advised [that he leave].*
+- **Stative/achievement** (§21): neither; an event — *She is telling him that the project has failed.*
 
 These verbs do not participate in the following alternations:
 
 - Interrogative complement (majority): \**She told him whether he was late.*
-- Raising alternation: \**She seemed to tell.*
-- Pro-complement alternation: \**She told so.*
+- Raising alternation: \**He told to be late (as raising).*
+- Pro-complement alternation (majority): \**She reminded him so.* *Tell* is the exception: *She told him so.*
 
 ---
 
@@ -801,18 +805,18 @@ desiderative predicates the embedded state of affairs is prospective and
 hypothetical at the time of embedding. These predicates are non-factive.
 
 The defining syntactic property of want verbs is the subject-control infinitive:
-the infinitival complement is obligatory (the verbs all take *comp_inf*), and in
+the verbs all take an infinitival complement, and in
 the canonical case the understood subject of the infinitive is controlled by the
 matrix subject (*She wanted to leave*). The finite that-clause complement is
-available for many members (*She wanted that she would leave*; *She hoped that he
-would come*) but is restricted or archaic for others (*\*She intends that she goes*
-in most varieties of English).
+available for some members (*She hoped that he would come*; *She decided that he
+should come*) but is restricted or archaic for others (??*She wanted that she would
+leave*; \**She intends that she goes*).
 
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1, majority): *She hoped [that he would come].*
 - **Infinitival complement** (§2, subject-control): *She wanted [to leave].*
-- **Stative/achievement** (§14): stative — \**She is wanting to leave (in most varieties).*
+- **Stative/achievement** (§21): stative — \**She is wanting to leave (in most varieties).*
 
 These verbs do not participate in the following alternations:
 
@@ -820,7 +824,7 @@ These verbs do not participate in the following alternations:
 - Raising alternation: \**He wanted to be late (as raising).*
 - Personal passive: \**She was wanted that she would leave.*
 - Quotative alternation: \**She wanted 'He will come.'*
-- Pro-complement alternation: marginal (*I hope so*; \**I want so*).
+- Pro-complement alternation: \**I want so.* *Hope* is the exception: *I hope so* (§19).
 
 ---
 
@@ -837,8 +841,8 @@ recommend, request, require, rouse, rule, stipulate, urge, vote, will.
 
 **Also in this class:** *admonish* (say verbs, §4.1), *advise* (tell verbs, §4.2), *be_adamant* (say verbs, §4.1), *be_emphatic* (say verbs, §4.1), *be_explicit* (say verbs, §4.1), *be_insistent* (say verbs, §4.1), *be_vehement* (say verbs, §4.1), *encourage* (amuse verbs, §3.1), *insist* (say verbs, §4.1), *instruct* (tell verbs, §4.2), *pester* (say verbs, §4.1), *pray* (want verbs, §5.1), *specify* (say verbs, §4.1), *suggest* (say verbs, §4.1), *tell* (tell verbs, §4.2).
 
-*(Corresponds to Levin §§58–67 / VerbNet order-60.1, ask-58.3, beg-58.2,
-force-59, allow-64, urge-58.1.)*
+*(No Levin class; corresponds to VerbNet order-60, beg-58.2, force-59, allow-64,
+urge-58.1.)*
 
 Order verbs describe a directive speech act or act of authority in which the
 matrix subject attempts to bring about an action by the complement-clause subject.
@@ -847,14 +851,11 @@ The directive predicates encode a range of illocutionary force from polite reque
 to permissive or prohibitive acts (*allow*, *permit*). They are non-factive: no
 directive predicate presupposes that the directed action occurs.
 
-Fourteen verbs joined the class in December 2026, thirteen of them from the say
-verbs: *advocate, authorize, decree, dictate, negotiate, ordain, petition, plead,
-propose, recommend, rule, stipulate, vote, will*. *authorize* is a verb of permission,
-with a person and an infinitive like *permit* (*She authorized him to leave*); the
-others below are verbs of proposing. They name acts of proposing or laying
-down what is to be done, with no addressee as object (*She recommended that he
-leave*, against *She ordered him to leave*). The three models rated eleven of
-them natural with the mandative clause and four with a past indicative one.
+Some members name an act of proposing or laying down what is to be done, with no
+addressee as object: *advocate, decree, dictate, negotiate, ordain, petition, plead,
+propose, recommend, rule, stipulate, vote* (*She recommended that he leave*, against
+*She ordered him to leave*). Others take a person and an infinitive and no that-clause:
+*authorize, exhort, force, permit* (*She authorized him to leave*).
 
 The defining syntactic diagnostic for this class is the **mandative subjunctive
 complement**: the embedded verb appears in the bare (non-finite) form rather than
@@ -875,10 +876,10 @@ about a factual matter) or in historical/legal registers.
 These verbs participate in the following alternations:
 
 - **Infinitival complement** (§2, majority): *She ordered him [to leave].*
-- **Mandative subjunctive** (§11, majority): *She required [that the form **be**
+- **Mandative subjunctive** (§8, majority): *She required [that the form **be**
   completed].*
 - **Declarative complement** (§1, partial): *She demanded [that he was present].*
-- **Stative/achievement** (§14): stative.
+- **Stative/achievement** (§21): neither; an event — *She is ordering him to leave.*
 
 These verbs do not participate in the following alternations:
 
@@ -894,7 +895,7 @@ These verbs do not participate in the following alternations:
 **Members of this class:** be_crucial, be_essential, be_imperative,
 be_important, be_necessary, be_vital.
 
-*(No Levin class. Added October 2026.)*
+*(No Levin class.)*
 
 The adjectival counterparts of the order verbs: non-factive evaluative adjectives
 whose clausal subject (extraposed with expletive *it*) describes a state of
@@ -903,11 +904,8 @@ affairs to be brought about, and which select the mandative subjunctive:
 > It was important [that he leave]. / It was essential [for him to leave].  
 > It was necessary [to lock the door].
 
-They are judged on the stimulus-adjective frame table (§3.2): the declarative,
-that-omission, infinitival, interrogative (*It was important whether…*), gerund,
-NP, mandative subjunctive, for-to, poss-ing, extraposition, raising (expected
-out), neg-raising, weak island, NPI and content-noun frames apply; the verbal
-constructions do not and are fixed at 0.
+Their test sentences are those of the surprising adjectives (§3.2), with the clause as
+subject or extraposed. The constructions that need a verb do not apply.
 
 
 ## Part VII: Raising-Evidential Predicates
@@ -921,7 +919,7 @@ turn_out.
 
 **Also in this class:** *happen* (manage verbs, §9.1), *prove* (confess verbs, §4.1.1).
 
-*(Corresponds to Levin §109 / VerbNet seem-109.)*
+*(No Levin class; corresponds to VerbNet seem-109.)*
 
 Seem verbs are raising predicates that express an evidential relation: the
 predicate conveys the speaker's or narrator's epistemic stance toward an embedded
@@ -939,7 +937,7 @@ In the active this alternation is available to these predicates and a few others
 (*prove*, *continue*). The impossibility of active raising with cognitive or emotive
 predicates (*\*He knew to be there / \*She regretted to have lied*) is a sharp
 diagnostic for the raising-evidential class. Verbs with a subject of their own may
-raise in the passive (*He was known to be there*; §14 of `alternations.md`), which
+raise in the passive (*He was known to be there*; §14), which
 the raising column also records.
 
 The matrix subject in the finite construction is invariably expletive *it*,
@@ -953,9 +951,10 @@ confirming the absence of a selectional restriction on the raised argument:
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1): *It seems [that he is ill].*
-- **Raising alternation** (§8, defining): *He seems [to be ill].*
-- **Extraposition** (§7, obligatory): *It seems / \*That he is ill seems.*
-- **Stative/achievement** (§14): stative.
+- **Raising alternation** (§14, defining): *He seems [to be ill].*
+- **Extraposition** (§13, obligatory): *It seems / \*That he is ill seems.*
+- **Pro-complement alternation** (§19, *seem* and *appear*): *It seemed so.*
+- **Stative/achievement** (§21): stative.
 
 These verbs do not participate in the following alternations:
 
@@ -963,7 +962,6 @@ These verbs do not participate in the following alternations:
 - Recipient alternation: \**It seemed him that she was wrong.*
 - Quotative alternation: \**She seemed 'He is ill.'*
 - Personal passive: \**He was seemed that he was there.*
-- Pro-complement alternation: \**It seemed so.*
 
 ---
 
@@ -975,8 +973,7 @@ be_true.
 
 **Also in this class:** *be_certain* (conjecture verbs, §1.3), *be_doubtful* (conjecture verbs, §1.3), *be_dubious* (conjecture verbs, §1.3).
 
-*(No Levin class; cf. VerbNet seem-109 for the raising members. Added October
-2026.)*
+*(No Levin class; cf. VerbNet seem-109 for the raising members.)*
 
 The adjectival counterparts of the seem verbs: epistemic and evidential
 adjectives whose clausal subject is extraposed with expletive *it* and which
@@ -992,7 +989,7 @@ he is*).
 > It was clear [that he had left]. / [That he had left] was clear.  
 > It was likely [that he had left]. / He was likely [to have left].
 
-They are judged on the stimulus-adjective frame table (§3.2).
+Their test sentences are those of the surprising adjectives (§3.2).
 
 
 ## Part VIII: Perception Predicates
@@ -1004,7 +1001,7 @@ They are judged on the stimulus-adjective frame table (§3.2).
 **Members of this class:** feel, glimpse, hear, notice, observe, overhear,
 perceive, see, sense, smell, spot, watch, witness.
 
-*(Corresponds to Levin §§30–30.4 / VerbNet see-30.1, hear-30.2.)*
+*(Corresponds to Levin §§30.1–30.2 / VerbNet see-30.1, sight-30.2.)*
 
 See verbs describe the direct perceptual awareness of a state of affairs by an
 experiencer. The subject argument is a perceiver and the embedded clause denotes
@@ -1013,19 +1010,21 @@ declarative-complement use: *She saw that he was injured* presupposes that he wa
 injured, as direct perception provides a veridical basis for the embedded
 proposition.
 
-Perception predicates are the only class in this inventory that takes both a
-that-clause and a small clause complement freely:
+Perception predicates are the only class in this inventory whose members take both a
+that-clause and a bare infinitive or participle (§10):
 
 > She saw [that he crossed the road].  *(finite — conscious awareness)*  
-> She saw [him cross the road].  *(small clause — direct perception event)*  
-> She saw [him crossing the road].  *(progressive small clause — ongoing event)*
+> She saw [him cross the road].  *(bare infinitive — direct perception of an event)*  
+> She saw [him crossing the road].  *(participle — ongoing event)*
 
-The small clause complement describes a directly perceived event, while the finite
-complement describes an interpreted fact. All members are *responsive* predicates,
-taking both declarative and interrogative complements:
+The bare infinitive and the participle describe a directly perceived event, while the finite
+complement describes an interpreted fact. Many members are *responsive* predicates,
+taking both declarative and interrogative complements. *Whether* is easier after a modal or
+negation than in a plain positive sentence (§3):
 
 > She noticed [that he was nervous].  
-> She noticed [how nervous he was] / [whether he was nervous].
+> She noticed [how nervous he was] / [who was nervous].  
+> She couldn't see [whether he was nervous].
 
 Some members (*notice*, *spot*, *overhear*, *witness*) have a clearly telic,
 achievement character; others (*watch*, *observe*) are more activity-like or
@@ -1034,10 +1033,10 @@ stative. The class is therefore aspectually heterogeneous.
 These verbs participate in the following alternations:
 
 - **Declarative complement** (§1, majority): *She noticed [that he was nervous].*
-- **Interrogative complement** (§3, all members): *She noticed [whether he was nervous].*
-- **Small clause complement** (§5): *She saw [him cross the road].*
+- **Interrogative complement** (§3, many members): *She noticed [who was nervous].*
+- **Bare infinitive and participle** (§10): *She saw [him cross the road] / [him crossing the road].*
 - **NP complement alternation** (§6, partial): *She heard [the news].*
-- **Stative/achievement** (§14): mixed — achievement for *notice*, *spot*,
+- **Stative/achievement** (§21): mixed — achievement for *notice*, *spot*,
   *overhear*, *witness*; stative for *watch*, *observe*, *sense*.
 
 These verbs do not participate in the following alternations:
@@ -1062,7 +1061,7 @@ These verbs do not participate in the following alternations:
 
 *bother.impl* is the implicative sense of *bother* (*She didn't bother to call*); its object-experiencer sense (*It bothered her that…*) is the amuse verb *bother* (§3.1). A key with a `.sense` suffix is a second row for a predicate whose senses take different frames.
 
-*(Corresponds to Levin §§95–96 / VerbNet succeed-74, try-61.)*
+*(No Levin class; corresponds to VerbNet succeed-74, try-61.)*
 
 Manage verbs are *implicative* predicates: the truth value of the embedded
 complement can be inferred from the truth or falsity of the matrix predication.
@@ -1079,14 +1078,13 @@ or absent for most members of the class:
 > She managed [to escape].  *(grammatical)*  
 > ??She managed [that she would escape].  *(marginal)*
 
-As aspect achievements or activities, implicatives are compatible with the
-progressive and with telic frame adverbials, distinguishing them from the stative
-predicates throughout the rest of this inventory.
+Implicatives are achievements or activities, and are compatible with the
+progressive and with telic frame adverbials.
 
 These verbs participate in the following alternations:
 
 - **Infinitival complement** (§2, defining): *She managed [to escape].*
-- **Stative/achievement** (§14): achievement — *She is trying to escape.*
+- **Stative/achievement** (§21): not stative — *She is trying to escape.*
 
 These verbs do not participate in the following alternations:
 
@@ -1100,25 +1098,25 @@ These verbs do not participate in the following alternations:
 
 ## Summary Table of Class Diagnostics
 
-| Class | Factive | Responsive | Gerund | Quotative | Raising | Extraposition | Factive Passive | Pro-Comp | Stative |
+| Class | Factive | Responsive | Gerund | Quotative | Raising | Extraposition | Personal passive | Pro-Comp | Stative |
 |---|---|---|---|---|---|---|---|---|---|
-| Comprehend (§1.1) | yes | yes | — | — | partial | — | — | — | yes |
-| Discover (§1.2) | semi | yes | — | — | passive, partial | — | — | — | no |
-| Conjecture (§1.3) | no | no | partial | — | passive, partial | — | — | **yes** | yes |
-| Imagine (§1.4) | counter | no | partial | — | — | — | — | — | yes |
+| Comprehend (§1.1) | yes | yes | partial | — | partial | — | — | — | yes |
+| Discover (§1.2) | semi | partial | — | — | passive, partial | — | — | — | no |
+| Conjecture (§1.3) | no | partial | partial | — | passive, partial | — | — | **partial** | yes |
+| Imagine (§1.4) | counter | no | partial | — | — | — | — | — | no |
 | Regret (§2.1) | yes | — | **yes** | — | — | — | — | — | yes |
 | – Emotive adjectives (§2.1.1) | yes | — | with a preposition | — | — | — | n/a | — | yes |
-| Fear (§2.2) | no | — | partial | — | — | — | — | — | yes |
-| Amuse (§3.1) | yes | — | — | — | — | **yes** | **yes** | — | yes |
-| Say (§4.1) | no | partial | partial | **yes** | passive, partial | — | — | — | yes |
-| – Confess (§4.1.1) | yes | — | partial | partial | — | — | — | — | yes |
-| – Lie (§4.1.2) | counter | — | — | — | — | — | — | — | yes |
+| Fear (§2.2) | no | partial | partial | — | — | — | — | partial | yes |
+| Amuse (§3.1) | yes | with *who* | as subject | — | — | **yes** | **yes** | — | yes |
+| Say (§4.1) | no | partial | partial | **yes** | passive, partial | — | — | — | no |
+| – Confess (§4.1.1) | yes | partial | partial | partial | passive, partial | — | — | — | no |
+| – Lie (§4.1.2) | counter | — | — | — | — | — | — | — | no |
 | – Manner of speaking (§4.1.3) | no | — | — | **yes** | — | — | — | — | no |
-| Tell (§4.2) | no | partial | — | partial | — | — | **yes** | — | yes |
+| Tell (§4.2) | no | partial | — | partial | — | — | **yes** | — | no |
 | Want (§5.1) | no | — | — | — | — | — | — | — | yes |
-| Order (§6.1) | no | — | — | partial | — | — | — | — | yes |
-| Seem (§7.1) | no | — | — | — | **yes** | **yes** | — | — | yes |
-| See (§8.1) | semi | **yes** | — | — | passive, partial | — | — | — | mixed |
+| Order (§6.1) | no | — | — | partial | — | — | — | — | no |
+| Seem (§7.1) | no | — | — | — | **yes** | **yes** | — | partial | yes |
+| See (§8.1) | semi | partial | — | — | passive, partial | — | — | — | mixed |
 | Manage (§9.1) | impl. | — | — | — | — | — | — | — | no |
 
 *Boldface indicates a defining or uniquely diagnostic property for the class.*

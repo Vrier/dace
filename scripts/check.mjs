@@ -468,6 +468,17 @@ check('volunteers — rounds (src/judge-rounds.js) and plain cards (src/judge-ca
   return P;
 });
 
+check('the published site says nothing about the language models (data/consolidation.json, publish_models)', () => {
+  if (JSON.parse(read('data/consolidation.json')).publish_models === true) return [];
+  const P = [];
+  for (const [rel, text] of Object.entries(built.files)) {
+    if (/assets\/(react|pocketbase|qr)\.js$/.test(rel)) continue;
+    const m = text.match(/\bLLMs?\b|llm_|language models?|three models|three-model|\bOpus\b|\bSonnet\b|\bHaiku\b/);
+    if (m) P.push(`site/${rel}: "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}"`);
+  }
+  return P;
+});
+
 check('data/cells.csv — one row per cell, agreeing with predicates.csv (if not: npm run consolidate)', () => {
   if (!cellsRows) return ['data/cells.csv is missing — run npm run consolidate'];
   const P = [];

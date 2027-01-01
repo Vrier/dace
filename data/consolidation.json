@@ -14,5 +14,6 @@
   "exclude_author": false,
   "exclude": [],
   "llm_first_pass": false,
-  "min_models": 2
+  "min_models": 2,
+  "publish_models": false
 }

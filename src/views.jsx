@@ -4,7 +4,7 @@ const FCODES = {
   comp_gerund: "ger", comp_small_clause: "SC", np_comp_alt: "NP", direct_speech: "quot", slifting: "slift", main_point: "main",
   subjunctive_comp: "subj", comp_for_to: "for-to", comp_bare_inf: "bare", comp_exclamative: "excl",
   comp_poss_ing: "poss", extraposition: "extr", raising: "rais", ditransitive: "ditr",
-  factive_passive: "Fpas", impersonal_passive: "Ipas", neg_raising: "NR", weak_island: "brdg", pro_complement: "so/not",
+  factive_passive: "Ppas", impersonal_passive: "Ipas", neg_raising: "NR", weak_island: "brdg", pro_complement: "so/not",
   npi_licenser: "NPI", stative: "stat", content_noun_fact: "fact", content_noun_claim: "claim", infer_pos: "true+", infer_neg: "true\u2212", infer_question: "true?", derived_nominal: "nom",
   phrasal: "phr", be_copula: "cop",
   epi_poss: "might", harm_poss: "might\u2248", epi_nec: "had to", harm_nec: "had to\u2248",
@@ -14,8 +14,8 @@ const FCODES = {
 function SortHead({ label, k, sort, onSort, className, title }) {
   const active = sort.key === k;
   return (
-    <th className={(className || "") + (active ? " sorted" : "")} onClick={() => onSort(k)} title={title}>
-      <span className="th-in">{label}{active && <span className="th-arrow">{sort.dir === "asc" ? "▲" : "▼"}</span>}</span>
+    <th className={(className || "") + (active ? " sorted" : "")} title={title} aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}>
+      <button className="th-btn th-in" onClick={() => onSort(k)}>{label}{active && <span className="th-arrow">{sort.dir === "asc" ? "▲" : "▼"}</span>}</button>
     </th>
   );
 }
@@ -24,7 +24,7 @@ function SortHead({ label, k, sort, onSort, className, title }) {
 const TableRow = React.memo(function TableRow({ p, accent, onOpen }) {
   return (
     <tr onClick={() => onOpen(p)}>
-      <td className="col-verb"><span className="tbl-verb">{p.display}</span></td>
+      <td className="col-verb"><button className="tbl-verb th-btn" onClick={(e) => { e.stopPropagation(); onOpen(p); }}>{p.display}</button></td>
       <td className="col-cls"><AhgChip p={p} /></td>
       <td className="col-cls">
         <span className="tbl-cls">
@@ -82,17 +82,17 @@ function TableView({ rows, accent, sort, onSort, onOpen }) {
           <tr>
             <SortHead label="Predicate" k="verb" sort={sort} onSort={onSort} className="col-verb" />
             <SortHead label="AHG class" k="ahg_class" sort={sort} onSort={onSort} className="col-cls" title="Anand, Grimshaw & Hacquard (2017) classification" />
-            <SortHead label="Semantic" k="semantic_class" sort={sort} onSort={onSort} className="col-cls" title="DACE 9-way semantic class (verb_classes.md)" />
+            <SortHead label="Semantic" k="semantic_class" sort={sort} onSort={onSort} className="col-cls" title="DACE’s nine semantic classes" />
             <SortHead label="Levin class" k="levin_class" sort={sort} onSort={onSort} className="col-cls" />
             <SortHead label="Factivity" k="factivity" sort={sort} onSort={onSort} className="col-cat" />
             <SortHead label="Veridicality" k="veridicality" sort={sort} onSort={onSort} className="col-cat" />
             {window.DACE_SHOWN_COLS.map((k) => {
               const active = sort.key === k;
               return (
-                <th key={k} className={"col-feat" + (active ? " sorted" : "")} onClick={() => onSort(k)}
+                <th key={k} className={"col-feat" + (active ? " sorted" : "")} aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
                     onMouseEnter={(e) => t && t.show(e, <FeatureTipCard fk={k} />)}
                     onMouseLeave={() => t && t.hide()}>
-                  <span className="th-feat">{FCODES[k]}{active && <span className="th-arrow">{sort.dir === "asc" ? "▲" : "▼"}</span>}</span>
+                  <button className="th-btn th-feat" aria-label={"Sort by " + DACE_FEATURES[k].label} onClick={() => onSort(k)}>{FCODES[k]}{active && <span className="th-arrow">{sort.dir === "asc" ? "▲" : "▼"}</span>}</button>
                 </th>
               );
             })}
@@ -110,12 +110,12 @@ function TableView({ rows, accent, sort, onSort, onOpen }) {
 }
 
 // ---------- LIST ----------
-function ListItem({ p, active, onSelect }) {
+function ListItem({ p, active, onSelect, inTab }) {
   // chosen from another predicate's card: bring it into view (nothing moves if it is there already)
   const ref = React.useRef(null);
   React.useEffect(() => { if (active && ref.current && ref.current.parentNode.scrollHeight > ref.current.parentNode.clientHeight) ref.current.scrollIntoView({ block: "nearest" }); }, [active]);
   return (
-    <button ref={ref} className={"list-item" + (active ? " active" : "")} onClick={() => onSelect(p)}>
+    <button ref={ref} data-verb={p.verb} tabIndex={inTab ? 0 : -1} aria-current={active ? "true" : undefined} className={"list-item" + (active ? " active" : "")} onClick={() => onSelect(p)}>
       <span className="li-dot" style={{ background: CLASS_COLORS[p.semantic_class] }} />
       <span className="li-name">{p.display}</span>
     </button>
@@ -125,13 +125,23 @@ function ListItem({ p, active, onSelect }) {
 function ListView({ rows, accent, selected, onSelect, onFeatureClick, onOpen }) {
   const sel = selected && rows.find((r) => r.verb === selected.verb) ? selected : rows[0];
   const detailRef = React.useRef(null);
+  // the list is one stop for the Tab key, and the arrows move inside it
+  const listRef = React.useRef(null);
+  const onKeyDown = (e) => {
+    const i = rows.findIndex((r) => sel && r.verb === sel.verb);
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: rows.length - 1 }[e.key];
+    if (to === undefined || !rows[to]) return;
+    e.preventDefault(); onSelect(rows[to], true);
+    const el = listRef.current.querySelector(`[data-verb="${CSS.escape(rows[to].verb)}"]`);
+    if (el) el.focus();
+  };
   React.useEffect(() => { if (detailRef.current) detailRef.current.scrollTop = 0; }, [sel && sel.verb]);
   return (
     <div className="list-split">
       <div className="list-col">
         <div className="list-count">{rows.length} predicate{rows.length !== 1 ? "s" : ""}</div>
-        <div className="list-scroll">
-          {rows.map((p) => <ListItem key={p.verb} p={p} active={sel && sel.verb === p.verb} onSelect={onSelect} />)}
+        <div className="list-scroll" ref={listRef} onKeyDown={onKeyDown}>
+          {rows.map((p) => <ListItem key={p.verb} p={p} active={sel && sel.verb === p.verb} inTab={sel && sel.verb === p.verb} onSelect={onSelect} />)}
           {rows.length === 0 && <div className="empty">No predicates match these filters.</div>}
         </div>
       </div>

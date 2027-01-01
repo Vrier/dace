@@ -919,7 +919,6 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
   // judge mode leaves the nominal blank: showing a candidate would give the answer away
   const nomInfo = !o.judge && window.daceNominal ? window.daceNominal(verbKey, display) : null;
   const nominal = nomInfo ? nomInfo.nom : null;
-  const nomCandidate = nomInfo ? nomInfo.candidate : false;
 
   const b = (s, attrs) => o.plain ? s : `<strong${attrs || ""}>${s}</strong>`;
   function fill(s) {
@@ -930,7 +929,7 @@ window.daceTestSentence = function (fk, on, levinClass, display, _nominalIgnored
       .replace(/\[VG\]/g, b(forms.ving))
       .replace(/\[ADJ\]/g, b(forms.adj || forms.v))
       .replace(/\[P\]/g, window.daceAdjPrep(display) || "")
-      .replace(/\[NOM\]/g, nominal ? b(nominal, nomCandidate ? ' class="nom-candidate" title="candidate form"' : "") : o.judge ? "___" : "[nominal]")
+      .replace(/\[NOM\]/g, nominal ? b(nominal) : o.judge ? "___" : "[nominal]")
       .replace(/\[V\]/g, b(forms.v)));
   }
   const bad = !o.judge && (DACE_INVERTED.includes(fk) ? !!on : !on);

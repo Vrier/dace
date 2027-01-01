@@ -69,7 +69,7 @@ window.DACE_FEATURES = {
     test: "<em>She [VERB3] [him leave / him leaving].</em> — complete event vs. ongoing; aspectual contrast." },
   comp_exclamative: { label: "Wh-exclamative",       group: "A", sec: 11, url: ALT + "#11-the-embedded-wh-exclamative-complement",
     def: "Admits an embedded wh-exclamative complement.", eg: "You won't believe how tall he is." ,
-    test: "<em>She [VERB]-ed [what a linguist he is].</em> — degree-evaluative wh-phrase; requires factive context." },
+    test: "<em>She [VERB]-ed [what a linguist he is].</em> — a degree reading; after an emotive adjective or participle, with its preposition (<em>amazed at what a linguist he is</em>)." },
   comp_poss_ing:    { label: "Poss-ing",             group: "A", sec: 12, url: ALT + "#12-the-possessive-vs-accusative-gerund-poss-ing-acc-ing",
     def: "Allows a possessive (vs. accusative) subject on the gerund.", eg: "I resented his leaving." ,
     test: "<em>She [VERB3] [<b>his</b> leaving].</em> — genitive/possessive subject on gerund; contrast accusative." },
@@ -101,7 +101,7 @@ window.DACE_FEATURES = {
     test: "<em>Had he left? \u2014 She [VERB]-ed so.</em> — the proform stands for the whole embedded clause (the lead-in question supplies it)." },
   npi_licenser:     { label: "NPI licenser",         group: "C", sec: 20, url: ALT + "#20-npi-licensing",
     def: "Licenses negative-polarity items in its complement.", eg: "I doubt he has any money." ,
-    test: "<em>She [VERB]s [that anyone left].</em> — strong NPI (<i>any</i>, <i>ever</i>) in complement." },
+    test: "<em>She [VERB]-ed [that anyone left].</em> — a weak polarity item (<i>any</i>, <i>ever</i>) in the clause." },
 
   stative:          { label: "Stative",              group: "D", sec: 21, url: ALT + "#21-the-stativeachievement-distinction",
     def: "Lexical aspect is stative rather than an achievement/event.", eg: "She knows the answer (state)." ,

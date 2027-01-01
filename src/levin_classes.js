@@ -9,7 +9,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "cognitive",
     url: VC_L + "#11-comprehend-verbs",
     def: "Stative factive verbs expressing an enduring cognitive relation. The subject knows, understands, or is aware of a presupposed fact.",
-    levin: "Levin §87.1 / VerbNet comprehend-87",
+    levin: "No Levin class; VerbNet comprehend-87.2",
     members: ["appreciate","be_aware","be_clueless","be_cognizant","be_conscious","be_ignorant","be_mindful","be_oblivious","be_self-aware","be_unaware","be_uninformed","be_well_aware","comprehend","forget","know","recall","recollect","remember","understand"] },
 
   "1.2": { label: "Discover", sec: "§1.2", short: "Discover (1.2)",
@@ -17,7 +17,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "cognitive",
     url: VC_L + "#12-discover-verbs",
     def: "Achievement verbs: the subject comes to know a fact. Semi-factive — the complement is presupposed true at the result state.",
-    levin: "Levin §87.2 / VerbNet discover-84",
+    levin: "No Levin class; VerbNet discover-84",
     also: ["decide", "establish", "guess", "note", "see", "spot"],
     members: ["absorb","accept","ascertain","catch","catch_on","check","conclude","cotton_on","deduce","detect","determine","diagnose","discern","discover","disregard","divine","face","fathom","figure_out","find","find_out","get","grasp","identify","ignore","infer","internalize","intuit","learn","make_out","miss","overlook","pick_up","piece_together","pinpoint","realize","reason_out","recognize","rediscover","register","rumble","sink_in","suss_out","take_in","twig","uncover","verify","work_out"] },
 
@@ -25,7 +25,7 @@ window.DACE_LEVIN_CLASSES = {
     fullName: "Conjecture Verbs",
     ahg: "cognitive",
     url: VC_L + "#13-conjecture-verbs",
-    def: "Stative non-factive doxastic verbs. The subject takes an epistemic stance without presupposing the complement's truth. Anti-responsive (no interrogative complement). Diagnostic: pro-complement alternation (think so, believe so).",
+    def: "Stative non-factive doxastic verbs. The subject takes an epistemic stance without presupposing the complement's truth. The verbs of belief take no question and allow so (think so, believe so); the verbs of inquiry and doubt take questions.",
     levin: "Levin §29.5 / VerbNet conjecture-29.5",
     also: ["adjudge", "feel", "find", "hold", "imagine"],
     members: ["anticipate","assess","assume","be_certain","be_cocksure","be_confident","be_convinced","be_doubtful","be_dubious","be_overconfident","be_positive","be_self-assured","be_skeptical","be_sure","be_suspicious","be_uncertain","be_unconvinced","be_unsure","believe","calculate","categorize","compute","conceive","conjecture","consider","contemplate","credit","deem","derive","disbelieve","dismiss","doubt","estimate","evaluate","expect","fancy","figure","foresee","gather","gauge","generalize","guess","hypothesize","investigate","judge","measure","muse","ponder","posit","postulate","prejudge","presume","presuppose","reason","reckon","reconsider","ruminate","speculate","suppose","surmise","suspect","theorize","think","trust","underestimate"] },
@@ -68,7 +68,7 @@ window.DACE_LEVIN_CLASSES = {
     fullName: "Amuse Verbs (Psych Causative)",
     ahg: "psych",
     url: VC_L + "#31-amuse-verbs-psych-causative",
-    def: "Factive object-experiencer psych-causative verbs. A stimulus subject causes a psychological state in an experiencer object. Obligatory extraposition in active voice; diagnostic personal passive (she was surprised that…).",
+    def: "Factive object-experiencer psych-causative verbs. A stimulus subject causes a psychological state in an experiencer object. Extraposition is the neutral form in the active; diagnostic personal passive (she was surprised that…).",
     levin: "Levin §31.1 / VerbNet amuse-31.1",
     also: ["gripe", "insult", "reassure"],
     members: ["abash","affront","aggravate","agitate","alarm","alienate","amaze","amuse","anger","anguish","annoy","antagonize","appall","appease","arouse","astonish","astound","awe","baffle","befuddle","bewilder","boggle","bore","bother","bug","calm","captivate","chagrin","charm","cheer","chill","comfort","concern","confound","confuse","console.oe","content","crush","daunt","daze","dazzle","deject","delight","demoralize","depress","devastate","disappoint","disarm","discomfit","disconcert","discourage","disgrace","disgruntle","disgust","dishearten","disillusion","dismay","dispirit","displease","disquiet","dissatisfy","distress","disturb","dumbfound","elate","electrify","embarrass","embitter","embolden","enchant","encourage","enrage","enrapture","entertain","enthrall","entrance","exasperate","excite","exhilarate","fascinate","faze","flabbergast","flatter","floor","fluster","freak_out.oe","frighten","frustrate","gall","galvanize","gladden","gratify","grieve.oe","haunt","hearten","horrify","humble","hurt","impress","incense","infuriate","inspire","interest","intimidate","intrigue","invigorate","irk","irritate","jade","jar","madden","mesmerize","miff","mortify","move","mystify","nauseate","nettle","nonplus","offend","outrage","overwhelm","pain","perplex","petrify","please","puzzle","rankle","relieve","repel","revolt","rile","sadden","satisfy","scare","shame","shock","sicken","soothe","spellbind","spook","startle","stimulate","stun","stupefy","surprise","tantalize","terrify","thrill","tire","torment","torture","traumatize","trouble","unnerve","unsettle","upset","vex","worry.oe","wow"] },
@@ -96,7 +96,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "communicative",
     url: VC_L + "#42-tell-verbs-report-to",
     def: "Non-factive communicative verbs with an obligatory or optional recipient. Information transfer from speaker to addressee. Diagnostic: recipient ditransitive + personal passive on recipient (he was told that…).",
-    levin: "Levin §37.1.1 / VerbNet tell-37.2, advise-37.9",
+    levin: "Levin §§37.2, 37.9 / VerbNet tell-37.2, advise-37.9",
     also: ["answer", "guarantee", "inform", "misinform", "notify", "satisfy", "show", "tweet", "write"],
     members: ["advise","alert","apprise","assure","caution","confide","contact","convince","educate","email","fax","forewarn","get_across","get_through","instruct","persuade","phone","pledge","promise","radio","reassure","remind","signal","swear","teach","telegraph","tell","text","threaten","tip_off","update","vow","warn"] },
 
@@ -105,7 +105,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "communicative",
     url: VC_L + "#411-confess-verbs-concessive",
     def: "A subclass of the say verbs: factive communicative verbs. The speaker acknowledges the truth of a proposition — a concession, disclosure, or confirmation. Intersection of communicative and factive.",
-    levin: "Levin §37.10 / VerbNet confess-37.10",
+    levin: "No Levin class of its own; VerbNet confess-37.10",
     members: ["acknowledge","admit","apologize","approve","bear_out","betray","blame","bless","bring_home","chastise","come_clean","conceal","concede","confess","confirm","congratulate","console","consult","demonstrate","disapprove","disclose","divulge","document","establish","expose","fess_up","flaunt","forgive","give_away","grant","hush_up","illustrate","inform","insult","leak","let_on","let_out","let_slip","notify","own","own_up","point_out","prove","reveal","share","show","snitch","stress","unveil"] },
 
   "4.1.2": { label: "Lie", sec: "§4.1.2", short: "Lie (4.1.2)", parent: "4.1",
@@ -140,7 +140,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "directive",
     url: VC_L + "#61-order-verbs-directive",
     def: "Non-factive directive verbs. The matrix subject attempts to bring about an action by the complement subject. Range: polite request to strong command to permission. Diagnostic: mandative subjunctive (ordered that he leave).",
-    levin: "Levin §§58–67 / VerbNet order-60.1, ask-58.3, force-59",
+    levin: "No Levin class; VerbNet order-60, beg-58.2, force-59",
     also: ["admonish", "advise", "be_adamant", "be_emphatic", "be_explicit", "be_insistent", "be_vehement", "encourage", "insist", "instruct", "pester", "pray", "specify", "suggest", "tell"],
     members: ["advocate","allow","ask","authorize","beg","beseech","command","decree","demand","dictate","direct","enjoin","exhort","force","implore","mandate","negotiate","ordain","order","permit","petition","plead","prescribe","propose","recommend","request","require","rouse","rule","stipulate","urge","vote","will"] },
 
@@ -157,7 +157,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "evidential",
     url: VC_L + "#71-seem-verbs-raising-evidential",
     def: "Non-factive raising-evidential verbs. The predicate expresses an epistemic stance without assigning a theta-role to the matrix subject. Diagnostic: subject-to-subject raising (he seems to be ill).",
-    levin: "Levin §109 / VerbNet seem-109",
+    levin: "No Levin class; VerbNet seem-109",
     also: ["happen", "prove"],
     members: ["appear","emerge","follow","mean","seem","transpire","turn_out"] },
 
@@ -174,8 +174,8 @@ window.DACE_LEVIN_CLASSES = {
     fullName: "See Verbs (Perception)",
     ahg: "perception",
     url: VC_L + "#81-see-verbs-perception",
-    def: "Semi-factive direct perception verbs. The subject perceives a state of affairs. Responsive (interrogative complement allowed). Diagnostic: bare infinitive / progressive small clause (saw him leave / leaving).",
-    levin: "Levin §§30–30.4 / VerbNet see-30.1, hear-30.2",
+    def: "Semi-factive direct perception verbs. The subject perceives a state of affairs. Many take questions. Diagnostic: bare infinitive / participle (saw him leave / leaving).",
+    levin: "Levin §§30.1–30.2 / VerbNet see-30.1, sight-30.2",
     members: ["feel","glimpse","hear","notice","observe","overhear","perceive","see","sense","smell","spot","watch","witness"] },
 
   "9.1": { label: "Manage", sec: "§9.1", short: "Manage (9.1)",
@@ -183,7 +183,7 @@ window.DACE_LEVIN_CLASSES = {
     ahg: "cognitive",
     url: VC_L + "#91-manage-verbs-implicative",
     def: "Implicative predicates: the complement's truth value is entailed by (or follows from the negation of) the matrix. Positive implicatives (manage, happen) entail complement truth; negative implicatives (fail) entail complement falsity.",
-    levin: "Levin §§95–96 / VerbNet succeed-74, try-61",
+    levin: "No Levin class; VerbNet succeed-74, try-61",
     also: ["disdain", "forget", "remember"],
     members: ["bother.impl","fail","happen","manage","try"] },
 };

@@ -8,10 +8,13 @@ const CLASS_COLORS = {
 };
 
 // ---------- filtering & sorting ----------
+// British and American spellings find each other (realise / realize, savour / savor):
+// both the query and the predicate are reduced to the same key.
+const searchKey = (s) => s.toLowerCase().trim().replace(/_/g, " ").replace(/is/g, "iz").replace(/our/g, "or").replace(/l+/g, "l");
 function predicateMatches(p, f) {
   if (f.query) {
-    const q = f.query.toLowerCase();
-    if (!(p.verb.toLowerCase().includes(q) || p.display.toLowerCase().includes(q) || p.lemma.toLowerCase().includes(q))) return false;
+    const q = searchKey(f.query);
+    if (!(searchKey(p.verb).includes(q) || searchKey(p.display).includes(q) || searchKey(p.lemma).includes(q))) return false;
   }
   if (f.classes.size && !f.classes.has(p.semantic_class)) return false;
   if (f.ahgClasses && f.ahgClasses.size) {
@@ -63,6 +66,8 @@ function TooltipLayer({ children }) {
     setTip({ x: r.left + r.width / 2, y: r.top, node });
   }, []);
   const hide = useCallback(() => setTip(null), []);
+  // a click can remove the thing the tip belongs to, which then never sends its mouseleave
+  useEffect(() => { window.addEventListener("click", hide, true); return () => window.removeEventListener("click", hide, true); }, [hide]);
   return (
     <TipCtx.Provider value={{ show, hide }}>
       {children}
@@ -103,7 +108,7 @@ function FeatureTipCard({ fk }) {
       <div className="ftip-def" dangerouslySetInnerHTML={{ __html: f.def }} />
       {f.test && <div className="ftip-test" dangerouslySetInnerHTML={{ __html: f.test }} />}
       {f.eg && <div className="ftip-eg">{f.eg}</div>}
-      <div className="ftip-link">↗ open §{f.sec} in alternations.md</div>
+      <div className="ftip-link">↗ open §{f.sec} in Alternations</div>
     </div>
   );
 }
@@ -111,7 +116,7 @@ function FeatureTipCard({ fk }) {
 // ---------- atoms ----------
 // where a cell's value came from: p.st holds one letter per binary column
 // (scripts/lib/data.mjs CELL_CODE, from data/cells.csv); p.jn[fk] = [judges, agreement]
-const CELL_STATUS = { a: "adjudicated", k: "consensus", p: "provisional", x: "contested", r: "rated", m: "llm", e: "estimated", c: "coded", u: "unjudged", l: "lexical", n: "na" };
+const CELL_STATUS = { a: "adjudicated", k: "consensus", p: "provisional", x: "contested", r: "rated", m: "first", e: "estimated", c: "coded", u: "unjudged", l: "lexical", n: "na" };
 function cellStatus(p, fk) {
   const i = window.DACE_BINARY_COLS.indexOf(fk);
   return (p && p.st && CELL_STATUS[p.st[i]]) || "coded";
@@ -120,7 +125,7 @@ const CELL_STATUS_TEXT = {
   consensus: "judged: judges agree", provisional: "judged: fewer judges than needed so far, all agreeing",
   contested: "judges disagree: awaiting a decision", adjudicated: "decided by the editor after judging",
   estimated: "estimate, not yet judged", coded: "editor's coding, not yet judged",
-  rated: "rated by judges, awaiting a cut-off", llm: "first pass by language models, not yet judged by people",
+  rated: "rated by judges, awaiting a cut-off", first: "first value, not yet judged",
   unjudged: "not judged yet",
 };
 function cellTitle(p, fk, value) {
@@ -150,7 +155,7 @@ function ClassChip({ cls, link = true, small = false }) {
   const t = useTip();
   const body = (
     <span className={"cls-chip" + (small ? " sm" : "")}
-      onMouseEnter={(e) => t && t.show(e, <div className="ftip"><div className="ftip-def">{c ? c.def : cls}</div><div className="ftip-link">↗ verb_classes.md</div></div>)}
+      onMouseEnter={(e) => t && t.show(e, <div className="ftip"><div className="ftip-def">{c ? c.def : cls}</div><div className="ftip-link">↗ Verb Classes</div></div>)}
       onMouseLeave={() => t && t.hide()}>
       <span className="cls-dot" style={{ background: color }} />
       {c ? c.label : cls}
@@ -222,7 +227,7 @@ function LevinChip({ code, small = false }) {
   if (!lc) return null;
   return (
     <a className={"levin-chip" + (small ? " sm" : "")} href={lc.url} target="_blank" rel="noopener"
-      onMouseEnter={(e) => t && t.show(e, <div className="ftip"><div className="ftip-head"><span className="ftip-name">{lc.fullName || lc.short}</span><span className="ftip-sec">{lc.levin}</span></div><div className="ftip-def">{lc.def}</div><div className="ftip-link">↗ verb_classes.html</div></div>)}
+      onMouseEnter={(e) => t && t.show(e, <div className="ftip"><div className="ftip-head"><span className="ftip-name">{lc.fullName || lc.short}</span><span className="ftip-sec">{lc.levin}</span></div><div className="ftip-def">{lc.def}</div><div className="ftip-link">↗ Verb Classes</div></div>)}
       onMouseLeave={() => t && t.hide()}>
       <span className="cls-dot" style={{ background: color }} />
       {lc.fullName || lc.label}

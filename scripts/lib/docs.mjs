@@ -51,7 +51,7 @@ export function renderMarkdown(md) {
       },
       table(token) {
         base.parser = this.parser;
-        return '<div class="table-wrap">' + base.table(token) + '</div>\n';
+        return '<div class="table-wrap" tabindex="0">' + base.table(token) + '</div>\n';
       },
       link({ href, title, tokens }) {
         const inner = this.parser.parseInline(tokens);

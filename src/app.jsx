@@ -14,9 +14,9 @@ function computeTheme(t) {
   const dir = t.direction;
   let pal;
   if (dark) {
-    pal = { bg: "#15171c", panel: "#1c1f26", panel2: "#222732", ink: "#eceae4", inkSoft: "#a7aeba", inkFaint: "#6b7480", line: "#2b313b", lineStrong: "#3a414d", shadow: "0 18px 40px -18px rgba(0,0,0,.7)" };
+    pal = { bg: "#15171c", panel: "#1c1f26", panel2: "#222732", ink: "#eceae4", inkSoft: "#a7aeba", inkFaint: "#8d97a5", line: "#2b313b", lineStrong: "#3a414d", shadow: "0 18px 40px -18px rgba(0,0,0,.7)" };
   } else if (dir === "reading") {
-    pal = { bg: "#f4efe3", panel: "#fffdf7", panel2: "#efe8d8", ink: "#2b2620", inkSoft: "#6d6453", inkFaint: "#9d9482", line: "#e3dac6", lineStrong: "#d4c8ad", shadow: "0 18px 44px -22px rgba(80,64,30,.35)" };
+    pal = { bg: "#f4efe3", panel: "#fffdf7", panel2: "#efe8d8", ink: "#2b2620", inkSoft: "#6d6453", inkFaint: "#756b5a", line: "#e3dac6", lineStrong: "#d4c8ad", shadow: "0 18px 44px -22px rgba(80,64,30,.35)" };
   } else if (dir === "desk") {
     pal = { bg: "#fafbfc", panel: "#ffffff", panel2: "#f4f6f8", ink: "#1a1e24", inkSoft: "#586170", inkFaint: "#99a1ad", line: "#e7eaef", lineStrong: "#d6dbe2", shadow: "0 16px 40px -22px rgba(20,30,50,.28)" };
   } else {
@@ -28,9 +28,9 @@ function computeTheme(t) {
     "--bg": pal.bg, "--panel": pal.panel, "--panel2": pal.panel2,
     "--ink": pal.ink, "--ink-soft": pal.inkSoft, "--ink-faint": pal.inkFaint,
     "--line": pal.line, "--line-strong": pal.lineStrong, "--shadow": pal.shadow,
-    "--accent": accent,
+    "--accent": dark && t.accent === "green" ? "#4cb394" : accent, "--accent-fill": accent,
     "--accent-tint": dark ? "color-mix(in srgb, " + accent + " 26%, transparent)" : "color-mix(in srgb, " + accent + " 13%, transparent)",
-    "--pos": dark ? "#5fb98f" : "#1f7a52", "--neg": dark ? "#d98a78" : "#b04a36", "--mid": dark ? "#cBa86a" : "#9a7320",
+    "--pos": dark ? "#5fb98f" : "#1a6645", "--neg": dark ? "#d98a78" : "#b04a36", "--mid": dark ? "#cBa86a" : "#7d5b12",
     "--base": base + "px", "--row-h": rowH + "px",
     "--name-font": DIRECTIONS[dir].nameFont,
     "--font-serif": "'Newsreader', Georgia, serif",
@@ -110,9 +110,9 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
           options={Object.keys(DACE_CATS.ordering.values).map((v) => ({ v, label: v }))}
           selected={f.ordering} onToggle={(v) => toggleSet("ordering", v)} />
 
-        <FacetChips title="Clauses it takes (by the ratings)"
+        {DACE_HAS_RATINGS && <FacetChips title="Clauses it takes (by the ratings)"
           options={Object.keys(DACE_CLAUSE_TYPES).map((v) => ({ v, label: DACE_CLAUSE_TYPES[v].label }))}
-          selected={f.clauseTypes} onToggle={(v) => toggleSet("clauseTypes", v)} />
+          selected={f.clauseTypes} onToggle={(v) => toggleSet("clauseTypes", v)} />}
 
         <div className="facet">
           <div className="facet-title feat-title">
@@ -144,6 +144,18 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
     </aside>
   );
 }
+
+// Every predicate has an address of its own: dace.tstephen.com/?p=surprise (the key, or the
+// name as displayed). Choosing one puts it in the address bar, so that it can be cited and
+// shared, and the back button returns to the one before.
+const dacePredicateUrl = (p) => window.location.pathname + "?p=" + encodeURIComponent(p.verb);
+function predicateFromUrl() {
+  const q = new URLSearchParams(window.location.search).get("p");
+  if (!q) return null;
+  const k = q.toLowerCase().replace(/ /g, "_");
+  return window.DACE_PREDICATES.find((p) => p.verb === k) || window.DACE_PREDICATES.find((p) => p.display.replace(/ /g, "_") === k) || null;
+}
+const DACE_TITLE = document.title;
 
 // Documents shown in the side panel. Each has a hash, so it can be linked to
 // directly (dace.tstephen.com/#about) and cross-linked from inside a document.
@@ -193,11 +205,14 @@ function DocViewer({ doc, onClose }) {
   );
 }
 
-Object.assign(window, { DocViewer });
+Object.assign(window, { DocViewer, dacePredicateUrl });
 
 // The "Reading Room" look from the design handoff, fixed for the live site.
 // Theme (auto/light/dark) and row density are reader settings — see settings.jsx.
 const TWEAK_DEFAULTS = { direction: "reading", accent: "green", density: "cozy", dark: false };
+
+// the displays worked out from ratings wait until there are ratings to publish
+const DACE_HAS_RATINGS = window.DACE_PREDICATES.some((p) => p.rt);
 
 const emptyFilters = () => ({
   query: "", classes: new Set(), ahgClasses: new Set(), ahgRofi: new Set(), levinClasses: new Set(), factivity: new Set(), veridicality: new Set(), ordering: new Set(), clauseTypes: new Set(),
@@ -213,7 +228,7 @@ function ClassBar({ f, setF }) {
   const toggleAHG = (c) => setF((s) => { const n = new Set(s.ahgClasses); n.has(c) ? n.delete(c) : n.add(c); return { ...s, ahgClasses: n }; });
   const toggleLevin = (c) => setF((s) => { const n = new Set(s.levinClasses); n.has(c) ? n.delete(c) : n.add(c); return { ...s, levinClasses: n }; });
   return (
-    <div className="classbar">
+    <nav className="classbar" aria-label="Filter by class">
       <span className="classbar-label ahg-label">AHG</span>
       <div className="classbar-pills">
         {DACE_AHG_ORDER.map((c) => {
@@ -255,7 +270,7 @@ function ClassBar({ f, setF }) {
         })}
         {f.levinClasses.size > 0 && <button className="classbar-clear" onClick={() => setF((s) => ({ ...s, levinClasses: new Set() }))}>all</button>}
       </div>
-    </div>
+    </nav>
   );
 }
 
@@ -268,7 +283,7 @@ function App() {
   const [annoVersion, setAnnoVersion] = uS(0);
   const annoFileRef = uR(null);
   const [showFilters, setShowFilters] = uS(false);
-  const [selected, setSelected] = uS(null);
+  const [selected, setSelected] = uS(predicateFromUrl);
 
   // the open document follows the URL hash (#about, #alternations, #verb-classes)
   uE(() => {
@@ -295,6 +310,23 @@ function App() {
 
   const [modal, setModal] = uS(null);
 
+  // the address follows the predicate that is open (replace: moving through the list by key)
+  const setAddress = (p, replace) => {
+    const url = (p ? dacePredicateUrl(p) : window.location.pathname) + window.location.hash;
+    if (url !== window.location.pathname + window.location.search + window.location.hash) history[replace ? "replaceState" : "pushState"](null, "", url);
+    document.title = p ? p.display + " · DACE" : DACE_TITLE;
+  };
+  const choose = (p, replace) => { setSelected(p); setAddress(p, replace); };
+  const openModal = (p) => { setModal(p); setAddress(p); };
+  const closeModal = () => { setModal(null); setAddress(layout === "list" ? selected : null); };
+  const changeLayout = (k) => { setLayout(k); setModal(null); setAddress(k === "list" ? selected : null, true); };
+  uE(() => {
+    if (selected) document.title = selected.display + " · DACE";
+    const onPop = () => { const p = predicateFromUrl(); setModal(null); if (p) { setLayout("list"); setF((s) => (predicateMatches(p, s) ? s : emptyFilters())); } setSelected(p); document.title = p ? p.display + " · DACE" : DACE_TITLE; };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
   const onFeatureClick = React.useCallback((fk, state) => {
     setF((s) => {
       const nf = { ...s.features };
@@ -307,7 +339,7 @@ function App() {
   }, []);
 
   // open a predicate from another one's card: in the Reader if it is in the list, else on top
-  const openPredicate = (p) => { if (layout === "list" && rows.some((r) => r.verb === p.verb)) { setModal(null); setSelected(p); } else setModal(p); };
+  const openPredicate = (p) => { if (layout === "list" && rows.some((r) => r.verb === p.verb)) { setModal(null); choose(p); } else openModal(p); };
 
   const activeCount =
     f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + f.ordering.size + f.clauseTypes.size + Object.keys(f.features).length;
@@ -325,20 +357,20 @@ function App() {
       <TooltipLayer>
         <header className="topbar">
           <div className="brand">
-            <span className="brand-mark">DACE</span>
+            <h1 className="brand-mark">DACE</h1>
             <span className="brand-sub">Clause-embedding predicates · <b>{window.DACE_PREDICATES.length}</b></span>
           </div>
           <div className="search">
             <span className="search-ico">⌕</span>
-            <input value={f.query} placeholder="Search predicate…" onChange={(e) => setF((s) => ({ ...s, query: e.target.value }))} />
-            {f.query && <button className="search-clear" onClick={() => setF((s) => ({ ...s, query: "" }))}>✕</button>}
+            <input value={f.query} placeholder="Search predicate…" aria-label="Search predicate" onChange={(e) => setF((s) => ({ ...s, query: e.target.value }))} />
+            {f.query && <button className="search-clear" aria-label="Clear search" onClick={() => setF((s) => ({ ...s, query: "" }))}>✕</button>}
           </div>
           <div className="bar-controls">
-            <Segmented value={layout} onChange={setLayout}
+            <Segmented value={layout} onChange={changeLayout}
               options={[{ k: "table", label: "Matrix" }, { k: "list", label: "Reader" }, { k: "classes", label: "Classes" }]} />
             <label className="sort-sel">
               <span>Sort</span>
-              <select value={sort.key + "|" + sort.dir} onChange={(e) => { const [k, d] = e.target.value.split("|"); setSort({ key: k, dir: d }); }}>
+              <select aria-label="Sort" value={sort.key + "|" + sort.dir} onChange={(e) => { const [k, d] = e.target.value.split("|"); setSort({ key: k, dir: d }); }}>
                 {sortOpts.map((o) => <option key={o.k} value={o.k}>{o.label}</option>)}
               </select>
             </label>
@@ -376,13 +408,13 @@ function App() {
         <div className="stage">
           {showFilters && <FilterPanel f={f} setF={setF} onClose={() => setShowFilters(false)} resultCount={rows.length} total={window.DACE_PREDICATES.length} />}
           <main className={"content layout-" + layout}>
-            {layout === "table" && <TableView rows={rows} accent={accent} sort={sort} onSort={onSort} onOpen={setModal} />}
-            {layout === "list" && <ListView rows={rows} accent={accent} selected={selected} onSelect={setSelected} onFeatureClick={onFeatureClick} onOpen={openPredicate} />}
-            {layout === "classes" && <ClassesView rows={rows} accent={accent} onOpen={setModal} />}
+            {layout === "table" && <TableView rows={rows} accent={accent} sort={sort} onSort={onSort} onOpen={openModal} />}
+            {layout === "list" && <ListView rows={rows} accent={accent} selected={selected} onSelect={choose} onFeatureClick={onFeatureClick} onOpen={openPredicate} />}
+            {layout === "classes" && <ClassesView rows={rows} accent={accent} onOpen={openModal} />}
           </main>
         </div>
 
-        {modal && <DetailModal p={modal} accent={accent} onClose={() => setModal(null)} onFeatureClick={onFeatureClick} onOpen={openPredicate} />}
+        {modal && <DetailModal p={modal} accent={accent} onClose={closeModal} onFeatureClick={onFeatureClick} onOpen={openPredicate} />}
         {openDoc && <DocViewer doc={openDoc} onClose={() => setOpenDoc(null)} />}
       </TooltipLayer>
     </div>

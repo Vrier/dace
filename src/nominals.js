@@ -65,24 +65,11 @@ window.DACE_NOMINALS = {
   feel: "feeling",
 };
 
-// Generate a nominal candidate for any verb.
-// Returns { nom: string, candidate: boolean }
-// candidate=true means it is an unattested/constructed form, shown with ?
-window.daceNominal = function(verb, display) {
-  if (window.DACE_CUSTOM_NOMINALS && window.DACE_CUSTOM_NOMINALS[verb]) return { nom: window.DACE_CUSTOM_NOMINALS[verb], candidate: false, custom: true };
-  const known = DACE_NOMINALS[verb];
-  if (known) return { nom: known, candidate: false };
-  if (known === null) {
-    // explicitly marked as having no nominal — generate candidate
-  }
-  const v = (display || verb).replace(/_/g, ' ').replace(/^be /, '');
-  // try common derivational patterns in order of productivity
-  let cand;
-  if (/ise$|ize$/.test(v))       cand = v.replace(/(ise|ize)$/, 'ization');
-  else if (/ify$/.test(v))       cand = v.replace(/ify$/, 'ification');
-  else if (/ate$/.test(v))       cand = v.replace(/ate$/, 'ation');
-  else if (/[^aeiou]e$/.test(v)) cand = v;          // e.g. "hope" → "hope"
-  else if (/[^aeiou]y$/.test(v)) cand = v.replace(/y$/, 'ying');  // e.g. "cry" → "crying"
-  else                            cand = v;          // e.g. "weep" → "weep", "sigh" → "sigh"
-  return { nom: cand, candidate: true };
+// The derived nominal of a predicate, { nom } or null. Only nouns in the list above or in
+// data/annotations/nominals.json: until Jan 2027 a form was made up for every other
+// predicate by rule (advise -> advization) and shown with a question mark.
+window.daceNominal = function (verb) {
+  const own = window.DACE_CUSTOM_NOMINALS && window.DACE_CUSTOM_NOMINALS[verb];
+  if (own) return { nom: own, custom: true };
+  return DACE_NOMINALS[verb] ? { nom: DACE_NOMINALS[verb] } : null;
 };

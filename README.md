@@ -19,6 +19,10 @@ npm run serve   # preview at http://localhost:8000
 
 `site/` is generated but committed: the server serves it straight from git. Change the sources, rebuild, and commit both. Pushing to `main` deploys (see [DEPLOY.md](DEPLOY.md)). [CLAUDE.md](CLAUDE.md) explains the layout and day-to-day workflows; [PLAN.md](PLAN.md) lists what's next.
 
+## Licence
+
+Data and text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE.md](LICENSE.md) for what that covers.
+
 ## Credits
 
 AHG classes follow Anand, Grimshaw & Hacquard (2017), *Sentence embedding predicates, factivity and subjects* (Lauri Karttunen Festschrift, CSLI). Definitions in the Explorer are loaded live from Wiktionary.

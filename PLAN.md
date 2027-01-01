@@ -28,7 +28,7 @@ Production build of the Claude Design handoff (30 Sept 2026): Explorer + Judge, 
 
 ## Licence
 
-Not chosen yet, and no longer urgent: DACE redistributes no third-party data since the MegaVeridicality scores were removed (6 Oct 2026; the join logic is in git history, commit before this one, if they ever come back under a licence decision). The `factivity`/`veridicality` columns are DACE's own coding.
+CC BY 4.0 for the data and the text (Thomas, 1 Jan 2027; `LICENSE.md`). Open: a licence for the software. DACE redistributes no third-party data since the MegaVeridicality scores were removed (6 Oct 2026; the join logic is in git history, commit before this one, if they ever come back under a licence decision). The `factivity`/`veridicality` columns are DACE's own coding.
 
 ## Judge accounts (October 2026)
 
@@ -289,6 +289,8 @@ Built on branch `round2-fixes` (23 Dec 2026). The lists are first passes for Tho
 - [ ] After the next run: compare `infer_pos` and `infer_neg` with the coded factivity and veridicality, first for the 63 predicates in `notes/class-pass-2026-12.csv`.
 - [ ] Two cards on at-issueness (Jan 2027): `main_point` and `infer_question`, 990 cards (33,496 → 34,486; 33,513 for people), with the papers in §§7, 18 and 22. Run 4 was set up before them, so the LLM page has to be rebuilt and republished before it asks them.
 - [x] Audit of all the tests for confounds (1 Jan 2027). Faulty sentences mended: exclamatives after emotives get their preposition (311 cards), 57 noun-phrase cards get a noun that suits the predicate, six gerunds lose the perfect, four adjectives take their questions bare (12 cards). The truth cards are n/a for the 32 directive verbs (34,486 → 34,422; 33,449 for people). The models' medians on the 386 changed cards were taken out of `data/cells.csv`, since they were for the old sentences. No prompt changed. Text corrected in §§1, 3, 4, 6, 7, 10, 11, 13, 15–24.
+- [x] Review of the whole site (1 Jan 2027; Project doc `dace-site-review.md`) and the fixes that needed no decision: `verb_classes.md` (section numbers, false stars, Levin's numbers, class claims that were too strong), what was left in `alternations.md` (examples renumbered 1–96), two tooltips, made-up nominals, British spellings in search, an address for every predicate, Matrix and the list from the keyboard, the phone layout, contrast, CC BY 4.0. Thomas: the dots stay categorical, and nothing public mentions the models yet.
+- [ ] From that review, for Thomas: factivity codings that contradict the definitions (33 semi-factives coded non-veridical; *be sure, be certain, be convinced, prove, turn out, emerge, transpire, follow* factive; *confess* non-factive); the consent text (still `draft-4`); a software licence; a page for mistyped addresses (needs the Caddyfile).
 - [ ] From the same audit, for Thomas: the list of nouns (`DACE_NP_NOUN` in `src/frames.js`); two possible cards (*whether* under negation, a strong polarity item); *stative* for the communicative verbs; *anti-veridical* for *deny* and *doubt*; the exclamatives have *is* after a past verb (changing it would ask about 950 cards again).
 - [ ] The semi-factive predicates want a check: of the 68, many are neither discovery nor perception predicates (*fax, praise, educate, cringe, consent*).
 - [ ] Derived nominals (a list for Thomas to check); cut-offs; first pass; `ordering` for the *might*-only predicates.

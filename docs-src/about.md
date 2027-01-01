@@ -26,8 +26,12 @@ Feature values are being checked against judgements collected with DACE's annota
 
 ## Citing DACE
 
-Stephen, Thomas. 2026. *DACE: Dictionary of Alternations in Clause Embedding*, version {{version}}. https://dace.tstephen.com
+Stephen, Thomas. 2027. *DACE: Dictionary of Alternations in Clause Embedding*, version {{version}}. https://dace.tstephen.com
 
-## Data
+Each entry has an address of its own, such as [dace.tstephen.com/?p=surprise](https://dace.tstephen.com/?p=surprise).
+
+## Data and licence
 
 The full table is available as [predicates.csv](/data/predicates.csv).
+
+The data and the text of DACE are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may share and adapt them for any purpose if you give credit, for instance with the citation above. The licence does not cover the AHG classification, which is the work of Anand, Grimshaw & Hacquard (2017) and should be cited as theirs, or the definitions from Wiktionary.

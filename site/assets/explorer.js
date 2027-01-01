@@ -127,10 +127,11 @@ const CLASS_COLORS = {
   perception: "#5878c0",
   imaginative: "#9a7b3f"
 };
+const searchKey = (s) => s.toLowerCase().trim().replace(/_/g, " ").replace(/is/g, "iz").replace(/our/g, "or").replace(/l+/g, "l");
 function predicateMatches(p, f) {
   if (f.query) {
-    const q = f.query.toLowerCase();
-    if (!(p.verb.toLowerCase().includes(q) || p.display.toLowerCase().includes(q) || p.lemma.toLowerCase().includes(q))) return false;
+    const q = searchKey(f.query);
+    if (!(searchKey(p.verb).includes(q) || searchKey(p.display).includes(q) || searchKey(p.lemma).includes(q))) return false;
   }
   if (f.classes.size && !f.classes.has(p.semantic_class)) return false;
   if (f.ahgClasses && f.ahgClasses.size) {
@@ -185,6 +186,10 @@ function TooltipLayer({ children }) {
     setTip({ x: r.left + r.width / 2, y: r.top, node });
   }, []);
   const hide = useCallback(() => setTip(null), []);
+  useEffect(() => {
+    window.addEventListener("click", hide, true);
+    return () => window.removeEventListener("click", hide, true);
+  }, [hide]);
   return /* @__PURE__ */ React.createElement(TipCtx.Provider, { value: { show, hide } }, children, tip && /* @__PURE__ */ React.createElement("div", { className: "dace-tip", style: { left: tip.x, top: tip.y } }, /* @__PURE__ */ React.createElement("div", { className: "dace-tip-inner" }, tip.node)));
 }
 function useTip() {
@@ -208,9 +213,9 @@ function Tip({ node, children, className, style, as = "span", ...rest }) {
 function FeatureTipCard({ fk }) {
   const f = DACE_FEATURES[fk];
   if (!f) return null;
-  return /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, f.label), /* @__PURE__ */ React.createElement("span", { className: "ftip-sec" }, "\xA7", f.sec)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def", dangerouslySetInnerHTML: { __html: f.def } }), f.test && /* @__PURE__ */ React.createElement("div", { className: "ftip-test", dangerouslySetInnerHTML: { __html: f.test } }), f.eg && /* @__PURE__ */ React.createElement("div", { className: "ftip-eg" }, f.eg), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 open \xA7", f.sec, " in alternations.md"));
+  return /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, f.label), /* @__PURE__ */ React.createElement("span", { className: "ftip-sec" }, "\xA7", f.sec)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def", dangerouslySetInnerHTML: { __html: f.def } }), f.test && /* @__PURE__ */ React.createElement("div", { className: "ftip-test", dangerouslySetInnerHTML: { __html: f.test } }), f.eg && /* @__PURE__ */ React.createElement("div", { className: "ftip-eg" }, f.eg), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 open \xA7", f.sec, " in Alternations"));
 }
-const CELL_STATUS = { a: "adjudicated", k: "consensus", p: "provisional", x: "contested", r: "rated", m: "llm", e: "estimated", c: "coded", u: "unjudged", l: "lexical", n: "na" };
+const CELL_STATUS = { a: "adjudicated", k: "consensus", p: "provisional", x: "contested", r: "rated", m: "first", e: "estimated", c: "coded", u: "unjudged", l: "lexical", n: "na" };
 function cellStatus(p, fk) {
   const i = window.DACE_BINARY_COLS.indexOf(fk);
   return p && p.st && CELL_STATUS[p.st[i]] || "coded";
@@ -223,7 +228,7 @@ const CELL_STATUS_TEXT = {
   estimated: "estimate, not yet judged",
   coded: "editor's coding, not yet judged",
   rated: "rated by judges, awaiting a cut-off",
-  llm: "first pass by language models, not yet judged by people",
+  first: "first value, not yet judged",
   unjudged: "not judged yet"
 };
 function cellTitle(p, fk, value) {
@@ -251,7 +256,7 @@ function ClassChip({ cls, link = true, small = false }) {
     "span",
     {
       className: "cls-chip" + (small ? " sm" : ""),
-      onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-def" }, c ? c.def : cls), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 verb_classes.md"))),
+      onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-def" }, c ? c.def : cls), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 Verb Classes"))),
       onMouseLeave: () => t && t.hide()
     },
     /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: color } }),
@@ -321,7 +326,7 @@ function LevinChip({ code, small = false }) {
       href: lc.url,
       target: "_blank",
       rel: "noopener",
-      onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, lc.fullName || lc.short), /* @__PURE__ */ React.createElement("span", { className: "ftip-sec" }, lc.levin)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def" }, lc.def), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 verb_classes.html"))),
+      onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, lc.fullName || lc.short), /* @__PURE__ */ React.createElement("span", { className: "ftip-sec" }, lc.levin)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def" }, lc.def), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 Verb Classes"))),
       onMouseLeave: () => t && t.hide()
     },
     /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: color } }),
@@ -377,17 +382,16 @@ function WiktionarySenses({ lemma, display }) {
   }, [lemma]);
   const pageUrl = "https://en.wiktionary.org/wiki/" + encodeURIComponent(lemma.replace(/ /g, "_")) + "#English";
   const verbEntries = (state.data || []).filter((pos) => /verb/i.test(pos.partOfSpeech));
-  return /* @__PURE__ */ React.createElement("div", { className: "wikt" }, /* @__PURE__ */ React.createElement("div", { className: "sec-head" }, /* @__PURE__ */ React.createElement("h4", null, "Wiktionary", lemma !== display && /* @__PURE__ */ React.createElement("span", { className: "wikt-lemma" }, " \xB7 queried as ", /* @__PURE__ */ React.createElement("i", null, lemma))), /* @__PURE__ */ React.createElement("a", { className: "wikt-out", href: pageUrl, target: "_blank", rel: "noopener" }, "Open entry \u2197")), state.loading && /* @__PURE__ */ React.createElement("div", { className: "wikt-status" }, "Loading senses\u2026"), state.error && /* @__PURE__ */ React.createElement("div", { className: "wikt-status err" }, "Couldn\u2019t load live definitions (", state.error, "). ", /* @__PURE__ */ React.createElement("a", { href: pageUrl, target: "_blank", rel: "noopener" }, "View on Wiktionary \u2197")), state.data && verbEntries.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "wikt-status" }, "No English ", /* @__PURE__ */ React.createElement("i", null, "verb"), " sense found. ", /* @__PURE__ */ React.createElement("a", { href: pageUrl, target: "_blank", rel: "noopener" }, "View full entry \u2197")), verbEntries.map((pos, i) => /* @__PURE__ */ React.createElement("div", { className: "wikt-pos", key: i }, /* @__PURE__ */ React.createElement("div", { className: "wikt-pos-label" }, pos.partOfSpeech), /* @__PURE__ */ React.createElement("ol", { className: "wikt-defs" }, pos.definitions.slice(0, 6).map((d, j) => /* @__PURE__ */ React.createElement("li", { key: j }, /* @__PURE__ */ React.createElement("span", { className: "wikt-def", dangerouslySetInnerHTML: { __html: d.definition } }), d.examples && d.examples.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "wikt-ex", dangerouslySetInnerHTML: { __html: "\u201C" + d.examples[0].replace(/<[^>]*>/g, "") + "\u201D" } })))))));
+  return /* @__PURE__ */ React.createElement("div", { className: "wikt" }, /* @__PURE__ */ React.createElement("div", { className: "sec-head" }, /* @__PURE__ */ React.createElement("h3", null, "Wiktionary", lemma !== display && /* @__PURE__ */ React.createElement("span", { className: "wikt-lemma" }, " \xB7 queried as ", /* @__PURE__ */ React.createElement("i", null, lemma))), /* @__PURE__ */ React.createElement("a", { className: "wikt-out", href: pageUrl, target: "_blank", rel: "noopener" }, "Open entry \u2197")), state.loading && /* @__PURE__ */ React.createElement("div", { className: "wikt-status" }, "Loading senses\u2026"), state.error && /* @__PURE__ */ React.createElement("div", { className: "wikt-status err" }, "Couldn\u2019t load live definitions (", state.error, "). ", /* @__PURE__ */ React.createElement("a", { href: pageUrl, target: "_blank", rel: "noopener" }, "View on Wiktionary \u2197")), state.data && verbEntries.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "wikt-status" }, "No English ", /* @__PURE__ */ React.createElement("i", null, "verb"), " sense found. ", /* @__PURE__ */ React.createElement("a", { href: pageUrl, target: "_blank", rel: "noopener" }, "View full entry \u2197")), verbEntries.map((pos, i) => /* @__PURE__ */ React.createElement("div", { className: "wikt-pos", key: i }, /* @__PURE__ */ React.createElement("div", { className: "wikt-pos-label" }, pos.partOfSpeech), /* @__PURE__ */ React.createElement("ol", { className: "wikt-defs" }, pos.definitions.slice(0, 6).map((d, j) => /* @__PURE__ */ React.createElement("li", { key: j }, /* @__PURE__ */ React.createElement("span", { className: "wikt-def", dangerouslySetInnerHTML: { __html: d.definition } }), d.examples && d.examples.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "wikt-ex", dangerouslySetInnerHTML: { __html: "\u201C" + d.examples[0].replace(/<[^>]*>/g, "") + "\u201D" } })))))));
 }
 function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatureClick }) {
   const f = DACE_FEATURES[fk];
   const t = useTip();
   const na = window.daceInapplicable(verb, fk);
   const nomInfo = fk === "derived_nominal" && window.daceNominal ? window.daceNominal(verb, display) : null;
-  const nominal = nomInfo ? nomInfo.nom : null;
-  const nomCandidate = nomInfo ? nomInfo.candidate : false;
+  const nominal = on && nomInfo ? nomInfo.nom : null;
   const testHtml = window.daceTestSentence ? window.daceTestSentence(fk, on, levinClass, display, nominal) : null;
-  const tipContent = /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, f.label), /* @__PURE__ */ React.createElement("span", { className: "ftip-sec" }, "\xA7", f.sec)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def", dangerouslySetInnerHTML: { __html: f.def } }), testHtml && /* @__PURE__ */ React.createElement("div", { className: "ftip-test", dangerouslySetInnerHTML: { __html: testHtml } }), !na && /* @__PURE__ */ React.createElement("div", { className: "ftip-st st-" + cellStatus(p, fk) }, cellTitle(p, fk, value)), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 open \xA7", f.sec, " in alternations \xB7 click \u25B8 to filter"));
+  const tipContent = /* @__PURE__ */ React.createElement("div", { className: "ftip" }, /* @__PURE__ */ React.createElement("div", { className: "ftip-head" }, /* @__PURE__ */ React.createElement("span", { className: "ftip-name" }, f.label), /* @__PURE__ */ React.createElement("span", { className: "ftip-sec" }, "\xA7", f.sec)), /* @__PURE__ */ React.createElement("div", { className: "ftip-def", dangerouslySetInnerHTML: { __html: f.def } }), testHtml && /* @__PURE__ */ React.createElement("div", { className: "ftip-test", dangerouslySetInnerHTML: { __html: testHtml } }), !na && /* @__PURE__ */ React.createElement("div", { className: "ftip-st st-" + cellStatus(p, fk) }, cellTitle(p, fk, value)), /* @__PURE__ */ React.createElement("div", { className: "ftip-link" }, "\u2197 open \xA7", f.sec, " in Alternations \xB7 click \u25B8 to filter"));
   return /* @__PURE__ */ React.createElement("div", { className: "flag" + (on ? " on" : " off") + (na ? " na" : "") }, /* @__PURE__ */ React.createElement(
     "a",
     {
@@ -399,7 +403,7 @@ function FlagRow({ fk, on, value, p, accent, verb, display, levinClass, onFeatur
       onMouseLeave: () => t && t.hide()
     },
     /* @__PURE__ */ React.createElement(Dot, { on, value, status: cellStatus(p, fk), accent, na }),
-    /* @__PURE__ */ React.createElement("span", { className: "flag-label" }, f.label, nominal && /* @__PURE__ */ React.createElement("em", { className: "flag-nominal" }, " \u2192 ", nomCandidate ? /* @__PURE__ */ React.createElement("span", { className: "nom-candidate", title: "candidate form \u2014 not an established nominal" }, "?", nominal) : nominal)),
+    /* @__PURE__ */ React.createElement("span", { className: "flag-label" }, f.label, nominal && /* @__PURE__ */ React.createElement("em", { className: "flag-nominal" }, " \u2192 ", nominal)),
     /* @__PURE__ */ React.createElement("span", { className: "flag-sec" }, "\xA7", f.sec)
   ), onFeatureClick && /* @__PURE__ */ React.createElement(
     "button",
@@ -430,7 +434,7 @@ function CatRow({ fk, children }) {
 function SimilarPredicates({ p, onOpen }) {
   const list = React.useMemo(() => window.daceSimilar(p, 8), [p]);
   if (!list.length) return null;
-  return /* @__PURE__ */ React.createElement("div", { className: "similar" }, /* @__PURE__ */ React.createElement("div", { className: "sec-head" }, /* @__PURE__ */ React.createElement("h4", null, "Most similar predicates")), /* @__PURE__ */ React.createElement("div", { className: "similar-list" }, list.map(({ p: q, d }) => /* @__PURE__ */ React.createElement("button", { key: q.verb, className: "similar-item", onClick: () => onOpen(q), title: `Ratings differ by ${d.toFixed(1)} points of 7 on average` }, /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: DACE_LEVIN_COLORS[q.levin_class] || CLASS_COLORS[q.semantic_class] } }), q.display, q.sense && /* @__PURE__ */ React.createElement("span", { className: "similar-d" }, q.sense), /* @__PURE__ */ React.createElement("span", { className: "similar-d" }, d.toFixed(1))))), /* @__PURE__ */ React.createElement("p", { className: "similar-note" }, "Closest in their ratings, whatever their class. The number is the average difference on the 1\u20137 scale, over the constructions that at least one of the two accepts to some degree. The ratings are a first pass by language models until people have judged the predicate."));
+  return /* @__PURE__ */ React.createElement("div", { className: "similar" }, /* @__PURE__ */ React.createElement("div", { className: "sec-head" }, /* @__PURE__ */ React.createElement("h3", null, "Most similar predicates")), /* @__PURE__ */ React.createElement("div", { className: "similar-list" }, list.map(({ p: q, d }) => /* @__PURE__ */ React.createElement("button", { key: q.verb, className: "similar-item", onClick: () => onOpen(q), title: `Ratings differ by ${d.toFixed(1)} points of 7 on average` }, /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: DACE_LEVIN_COLORS[q.levin_class] || CLASS_COLORS[q.semantic_class] } }), q.display, q.sense && /* @__PURE__ */ React.createElement("span", { className: "similar-d" }, q.sense), /* @__PURE__ */ React.createElement("span", { className: "similar-d" }, d.toFixed(1))))), /* @__PURE__ */ React.createElement("p", { className: "similar-note" }, "Closest in their ratings, whatever their class. The number is the average difference on the 1\u20137 scale, over the constructions that at least one of the two accepts to some degree."));
 }
 function DetailBody({ p, accent, onFeatureClick, onOpen }) {
   const groups = DACE_GROUPS.map((g) => ({
@@ -440,7 +444,7 @@ function DetailBody({ p, accent, onFeatureClick, onOpen }) {
   const profile = window.daceModalProfile(p), clauseType = window.daceClauseType(p);
   const customEx = window.DACE_CUSTOM_SENTENCES && window.DACE_CUSTOM_SENTENCES[p.verb];
   const example = customEx || (window.daceDefaultExample ? window.daceDefaultExample(p.verb, p.display, p.levin_class) : "");
-  return /* @__PURE__ */ React.createElement("div", { className: "detail" }, /* @__PURE__ */ React.createElement("div", { className: "detail-top" }, /* @__PURE__ */ React.createElement("div", { className: "detail-title" }, /* @__PURE__ */ React.createElement("h2", null, p.display), p.verb !== p.display && /* @__PURE__ */ React.createElement("code", { className: "detail-key" }, p.verb), (p.gloss || p.sense) && /* @__PURE__ */ React.createElement("div", { className: "detail-gloss" }, p.gloss || window.DACE_SENSES[p.sense] || p.sense), isEstimated(p) && /* @__PURE__ */ React.createElement("span", { className: "detail-est", title: "This predicate was imported from a source inventory (AHG 2017 appendix or a verb_classes.md members list). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation." }, "imported \xB7 est. features")), /* @__PURE__ */ React.createElement("div", { className: "detail-meta" }, p.ahg_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag ahg" }, "AHG"), /* @__PURE__ */ React.createElement(AhgChip, { p })), /* @__PURE__ */ React.createElement("span", { className: "class-label-tag sem" }, "Sem"), /* @__PURE__ */ React.createElement(ClassChip, { cls: p.semantic_class }), p.levin_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag levin" }, "Levin"), daceLevinOf(p.verb).map((c) => /* @__PURE__ */ React.createElement(LevinChip, { key: c, code: c }))), /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity }), /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality }))), /* @__PURE__ */ React.createElement(WiktionarySenses, { lemma: p.lemma, display: p.display }), example && /* @__PURE__ */ React.createElement("div", { className: "detail-example" }, /* @__PURE__ */ React.createElement("span", { className: "ex-tag" + (customEx ? " custom" : "") }, customEx ? "custom example" : "example"), /* @__PURE__ */ React.createElement("span", { className: "ex-text" }, example)), p.notesClean && /* @__PURE__ */ React.createElement("div", { className: "detail-notes" }, /* @__PURE__ */ React.createElement("span", { className: "notes-tag" }, "note"), p.notesClean), /* @__PURE__ */ React.createElement("div", { className: "flags-wrap" }, groups.map(({ g, keys }) => /* @__PURE__ */ React.createElement("div", { className: "flag-group", key: g.key }, /* @__PURE__ */ React.createElement("div", { className: "flag-group-head" }, /* @__PURE__ */ React.createElement("span", { className: "fgh-key" }, g.key), /* @__PURE__ */ React.createElement("span", { className: "fgh-label" }, g.label)), /* @__PURE__ */ React.createElement("div", { className: "flag-grid" }, keys.map((k) => /* @__PURE__ */ React.createElement(FlagRow, { key: k, fk: k, on: p[k] === 1, value: p[k], p, accent, verb: p.verb, display: p.display, levinClass: p.levin_class, onFeatureClick })), g.key === "A" && clauseType && /* @__PURE__ */ React.createElement(CatRow, { fk: "clause_type" }, /* @__PURE__ */ React.createElement("span", { className: "cat-tag neu", title: DACE_CLAUSE_TYPES[clauseType].def }, DACE_CLAUSE_TYPES[clauseType].label)), g.key === "F" && profile && /* @__PURE__ */ React.createElement(CatRow, { fk: "modal_profile" }, /* @__PURE__ */ React.createElement("span", { className: "cat-tag neu", title: DACE_MODAL_PROFILES[profile].def }, DACE_MODAL_PROFILES[profile].label)), g.key === "F" && p.ordering && /* @__PURE__ */ React.createElement(CatRow, { fk: "ordering" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "ordering", value: p.ordering })), g.key === "D" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(CatRow, { fk: "factivity" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity })), /* @__PURE__ */ React.createElement(CatRow, { fk: "veridicality" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality })))), g.key === "F" && p.ordering_basis && /* @__PURE__ */ React.createElement("p", { className: "flag-basis" }, /* @__PURE__ */ React.createElement("b", null, "Why ", p.ordering === "none" ? "no ordering" : p.ordering, ":"), " ", p.ordering_basis, !p.ordering_checked && /* @__PURE__ */ React.createElement("span", null, " First-pass value, not yet checked by the editor."))))), onOpen && /* @__PURE__ */ React.createElement(SimilarPredicates, { p, onOpen }), /* @__PURE__ */ React.createElement("div", { className: "detail-foot" }, /* @__PURE__ */ React.createElement("a", { href: DACE_LINKS.csv, download: true }, "Download predicates.csv"), /* @__PURE__ */ React.createElement("a", { href: DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].url : DACE_LINKS.vc, target: "_blank", rel: "noopener" }, "Class in Verb Classes \u2197")));
+  return /* @__PURE__ */ React.createElement("div", { className: "detail" }, /* @__PURE__ */ React.createElement("div", { className: "detail-top" }, /* @__PURE__ */ React.createElement("div", { className: "detail-title" }, /* @__PURE__ */ React.createElement("h2", null, p.display), p.verb !== p.display && /* @__PURE__ */ React.createElement("code", { className: "detail-key" }, p.verb), (p.gloss || p.sense) && /* @__PURE__ */ React.createElement("div", { className: "detail-gloss" }, p.gloss || window.DACE_SENSES[p.sense] || p.sense), isEstimated(p) && /* @__PURE__ */ React.createElement("span", { className: "detail-est", title: "This predicate was imported from a source inventory (AHG 2017 appendix or the Verb Classes lists). Its class follows the source; the syntactic feature values are best-guess estimates pending annotation." }, "imported \xB7 est. features")), /* @__PURE__ */ React.createElement("div", { className: "detail-meta" }, p.ahg_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag ahg" }, "AHG"), /* @__PURE__ */ React.createElement(AhgChip, { p })), /* @__PURE__ */ React.createElement("span", { className: "class-label-tag sem" }, "Sem"), /* @__PURE__ */ React.createElement(ClassChip, { cls: p.semantic_class }), p.levin_class && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "class-label-tag levin" }, "Levin"), daceLevinOf(p.verb).map((c) => /* @__PURE__ */ React.createElement(LevinChip, { key: c, code: c }))), /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity }), /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality }))), /* @__PURE__ */ React.createElement(WiktionarySenses, { lemma: p.lemma, display: p.display }), example && /* @__PURE__ */ React.createElement("div", { className: "detail-example" }, /* @__PURE__ */ React.createElement("span", { className: "ex-tag" + (customEx ? " custom" : "") }, customEx ? "custom example" : "example"), /* @__PURE__ */ React.createElement("span", { className: "ex-text" }, example)), p.notesClean && /* @__PURE__ */ React.createElement("div", { className: "detail-notes" }, /* @__PURE__ */ React.createElement("span", { className: "notes-tag" }, "note"), p.notesClean), /* @__PURE__ */ React.createElement("div", { className: "flags-wrap" }, groups.map(({ g, keys }) => /* @__PURE__ */ React.createElement("div", { className: "flag-group", key: g.key }, /* @__PURE__ */ React.createElement("div", { className: "flag-group-head" }, /* @__PURE__ */ React.createElement("span", { className: "fgh-key" }, g.key), /* @__PURE__ */ React.createElement("span", { className: "fgh-label" }, g.label)), /* @__PURE__ */ React.createElement("div", { className: "flag-grid" }, keys.map((k) => /* @__PURE__ */ React.createElement(FlagRow, { key: k, fk: k, on: p[k] === 1, value: p[k], p, accent, verb: p.verb, display: p.display, levinClass: p.levin_class, onFeatureClick })), g.key === "A" && clauseType && /* @__PURE__ */ React.createElement(CatRow, { fk: "clause_type" }, /* @__PURE__ */ React.createElement("span", { className: "cat-tag neu", title: DACE_CLAUSE_TYPES[clauseType].def }, DACE_CLAUSE_TYPES[clauseType].label)), g.key === "F" && profile && /* @__PURE__ */ React.createElement(CatRow, { fk: "modal_profile" }, /* @__PURE__ */ React.createElement("span", { className: "cat-tag neu", title: DACE_MODAL_PROFILES[profile].def }, DACE_MODAL_PROFILES[profile].label)), g.key === "F" && p.ordering && /* @__PURE__ */ React.createElement(CatRow, { fk: "ordering" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "ordering", value: p.ordering })), g.key === "D" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(CatRow, { fk: "factivity" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity })), /* @__PURE__ */ React.createElement(CatRow, { fk: "veridicality" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality })))), g.key === "F" && p.ordering_basis && /* @__PURE__ */ React.createElement("p", { className: "flag-basis" }, /* @__PURE__ */ React.createElement("b", null, "Why ", p.ordering === "none" ? "no ordering" : p.ordering, ":"), " ", p.ordering_basis, !p.ordering_checked && /* @__PURE__ */ React.createElement("span", null, " First value, not yet checked by the editor."))))), onOpen && /* @__PURE__ */ React.createElement(SimilarPredicates, { p, onOpen }), /* @__PURE__ */ React.createElement("div", { className: "detail-foot" }, /* @__PURE__ */ React.createElement("a", { href: dacePredicateUrl(p), title: "The address of this entry, to cite or share" }, "Link to this entry"), /* @__PURE__ */ React.createElement("a", { href: DACE_LINKS.csv, download: true }, "Download predicates.csv"), /* @__PURE__ */ React.createElement("a", { href: "https://creativecommons.org/licenses/by/4.0/", target: "_blank", rel: "noopener license" }, "CC BY 4.0"), /* @__PURE__ */ React.createElement("a", { href: DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].url : DACE_LINKS.vc, target: "_blank", rel: "noopener" }, "Class in Verb Classes \u2197")));
 }
 function DetailModal({ p, accent, onClose, onFeatureClick, onOpen }) {
   const cardRef = useRefD(null);
@@ -482,7 +486,7 @@ const FCODES = {
   extraposition: "extr",
   raising: "rais",
   ditransitive: "ditr",
-  factive_passive: "Fpas",
+  factive_passive: "Ppas",
   impersonal_passive: "Ipas",
   neg_raising: "NR",
   weak_island: "brdg",
@@ -508,10 +512,13 @@ const FCODES = {
 };
 function SortHead({ label, k, sort, onSort, className, title }) {
   const active = sort.key === k;
-  return /* @__PURE__ */ React.createElement("th", { className: (className || "") + (active ? " sorted" : ""), onClick: () => onSort(k), title }, /* @__PURE__ */ React.createElement("span", { className: "th-in" }, label, active && /* @__PURE__ */ React.createElement("span", { className: "th-arrow" }, sort.dir === "asc" ? "\u25B2" : "\u25BC")));
+  return /* @__PURE__ */ React.createElement("th", { className: (className || "") + (active ? " sorted" : ""), title, "aria-sort": active ? sort.dir === "asc" ? "ascending" : "descending" : void 0 }, /* @__PURE__ */ React.createElement("button", { className: "th-btn th-in", onClick: () => onSort(k) }, label, active && /* @__PURE__ */ React.createElement("span", { className: "th-arrow" }, sort.dir === "asc" ? "\u25B2" : "\u25BC")));
 }
 const TableRow = React.memo(function TableRow2({ p, accent, onOpen }) {
-  return /* @__PURE__ */ React.createElement("tr", { onClick: () => onOpen(p) }, /* @__PURE__ */ React.createElement("td", { className: "col-verb" }, /* @__PURE__ */ React.createElement("span", { className: "tbl-verb" }, p.display)), /* @__PURE__ */ React.createElement("td", { className: "col-cls" }, /* @__PURE__ */ React.createElement(AhgChip, { p })), /* @__PURE__ */ React.createElement("td", { className: "col-cls" }, /* @__PURE__ */ React.createElement("span", { className: "tbl-cls" }, /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: CLASS_COLORS[p.semantic_class] } }), DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].label : p.semantic_class)), /* @__PURE__ */ React.createElement("td", { className: "col-cls" }, p.levin_class && /* @__PURE__ */ React.createElement("span", { className: "tbl-cls" }, /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: DACE_LEVIN_COLORS[p.levin_class] } }), DACE_LEVIN_CLASSES[p.levin_class] ? DACE_LEVIN_CLASSES[p.levin_class].short : p.levin_class, daceLevinOf(p.verb).length > 1 && /* @__PURE__ */ React.createElement("span", { className: "cls-also", title: "Also: " + daceLevinOf(p.verb).slice(1).map((c) => DACE_LEVIN_CLASSES[c].short).join(", ") }, " +", daceLevinOf(p.verb).length - 1))), /* @__PURE__ */ React.createElement("td", { className: "col-cat" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity })), /* @__PURE__ */ React.createElement("td", { className: "col-cat" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality })), window.DACE_SHOWN_COLS.map((k) => /* @__PURE__ */ React.createElement("td", { key: k, className: "col-feat" + (p[k] ? " y" : "") }, /* @__PURE__ */ React.createElement(Dot, { on: p[k] === 1, value: p[k], status: cellStatus(p, k), title: cellTitle(p, k, p[k]), accent, na: window.daceInapplicable(p.verb, k) }))));
+  return /* @__PURE__ */ React.createElement("tr", { onClick: () => onOpen(p) }, /* @__PURE__ */ React.createElement("td", { className: "col-verb" }, /* @__PURE__ */ React.createElement("button", { className: "tbl-verb th-btn", onClick: (e) => {
+    e.stopPropagation();
+    onOpen(p);
+  } }, p.display)), /* @__PURE__ */ React.createElement("td", { className: "col-cls" }, /* @__PURE__ */ React.createElement(AhgChip, { p })), /* @__PURE__ */ React.createElement("td", { className: "col-cls" }, /* @__PURE__ */ React.createElement("span", { className: "tbl-cls" }, /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: CLASS_COLORS[p.semantic_class] } }), DACE_CLASSES[p.semantic_class] ? DACE_CLASSES[p.semantic_class].label : p.semantic_class)), /* @__PURE__ */ React.createElement("td", { className: "col-cls" }, p.levin_class && /* @__PURE__ */ React.createElement("span", { className: "tbl-cls" }, /* @__PURE__ */ React.createElement("span", { className: "cls-dot", style: { background: DACE_LEVIN_COLORS[p.levin_class] } }), DACE_LEVIN_CLASSES[p.levin_class] ? DACE_LEVIN_CLASSES[p.levin_class].short : p.levin_class, daceLevinOf(p.verb).length > 1 && /* @__PURE__ */ React.createElement("span", { className: "cls-also", title: "Also: " + daceLevinOf(p.verb).slice(1).map((c) => DACE_LEVIN_CLASSES[c].short).join(", ") }, " +", daceLevinOf(p.verb).length - 1))), /* @__PURE__ */ React.createElement("td", { className: "col-cat" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "factivity", value: p.factivity })), /* @__PURE__ */ React.createElement("td", { className: "col-cat" }, /* @__PURE__ */ React.createElement(CatTag, { kind: "veridicality", value: p.veridicality })), window.DACE_SHOWN_COLS.map((k) => /* @__PURE__ */ React.createElement("td", { key: k, className: "col-feat" + (p[k] ? " y" : "") }, /* @__PURE__ */ React.createElement(Dot, { on: p[k] === 1, value: p[k], status: cellStatus(p, k), title: cellTitle(p, k, p[k]), accent, na: window.daceInapplicable(p.verb, k) }))));
 });
 const V_OVERSCAN = 12;
 function TableView({ rows, accent, sort, onSort, onOpen }) {
@@ -547,35 +554,45 @@ function TableView({ rows, accent, sort, onSort, onOpen }) {
   const slice = rows.slice(start, end);
   const nCols = 7 + window.DACE_SHOWN_COLS.length;
   const Spacer = ({ h }) => /* @__PURE__ */ React.createElement("tr", { "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("td", { colSpan: nCols, style: { height: h, padding: 0, border: "none" } }));
-  return /* @__PURE__ */ React.createElement("div", { className: "tbl-wrap", ref: wrapRef, onScroll }, /* @__PURE__ */ React.createElement("table", { className: "tbl" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement(SortHead, { label: "Predicate", k: "verb", sort, onSort, className: "col-verb" }), /* @__PURE__ */ React.createElement(SortHead, { label: "AHG class", k: "ahg_class", sort, onSort, className: "col-cls", title: "Anand, Grimshaw & Hacquard (2017) classification" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Semantic", k: "semantic_class", sort, onSort, className: "col-cls", title: "DACE 9-way semantic class (verb_classes.md)" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Levin class", k: "levin_class", sort, onSort, className: "col-cls" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Factivity", k: "factivity", sort, onSort, className: "col-cat" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Veridicality", k: "veridicality", sort, onSort, className: "col-cat" }), window.DACE_SHOWN_COLS.map((k) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "tbl-wrap", ref: wrapRef, onScroll }, /* @__PURE__ */ React.createElement("table", { className: "tbl" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement(SortHead, { label: "Predicate", k: "verb", sort, onSort, className: "col-verb" }), /* @__PURE__ */ React.createElement(SortHead, { label: "AHG class", k: "ahg_class", sort, onSort, className: "col-cls", title: "Anand, Grimshaw & Hacquard (2017) classification" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Semantic", k: "semantic_class", sort, onSort, className: "col-cls", title: "DACE\u2019s nine semantic classes" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Levin class", k: "levin_class", sort, onSort, className: "col-cls" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Factivity", k: "factivity", sort, onSort, className: "col-cat" }), /* @__PURE__ */ React.createElement(SortHead, { label: "Veridicality", k: "veridicality", sort, onSort, className: "col-cat" }), window.DACE_SHOWN_COLS.map((k) => {
     const active = sort.key === k;
     return /* @__PURE__ */ React.createElement(
       "th",
       {
         key: k,
         className: "col-feat" + (active ? " sorted" : ""),
-        onClick: () => onSort(k),
+        "aria-sort": active ? sort.dir === "asc" ? "ascending" : "descending" : void 0,
         onMouseEnter: (e) => t && t.show(e, /* @__PURE__ */ React.createElement(FeatureTipCard, { fk: k })),
         onMouseLeave: () => t && t.hide()
       },
-      /* @__PURE__ */ React.createElement("span", { className: "th-feat" }, FCODES[k], active && /* @__PURE__ */ React.createElement("span", { className: "th-arrow" }, sort.dir === "asc" ? "\u25B2" : "\u25BC"))
+      /* @__PURE__ */ React.createElement("button", { className: "th-btn th-feat", "aria-label": "Sort by " + DACE_FEATURES[k].label, onClick: () => onSort(k) }, FCODES[k], active && /* @__PURE__ */ React.createElement("span", { className: "th-arrow" }, sort.dir === "asc" ? "\u25B2" : "\u25BC"))
     );
   }))), /* @__PURE__ */ React.createElement("tbody", null, start > 0 && /* @__PURE__ */ React.createElement(Spacer, { h: start * rh }), slice.map((p) => /* @__PURE__ */ React.createElement(TableRow, { key: p.verb, p, accent, onOpen })), end < rows.length && /* @__PURE__ */ React.createElement(Spacer, { h: (rows.length - end) * rh }))), rows.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "empty" }, "No predicates match these filters."));
 }
-function ListItem({ p, active, onSelect }) {
+function ListItem({ p, active, onSelect, inTab }) {
   const ref = React.useRef(null);
   React.useEffect(() => {
     if (active && ref.current && ref.current.parentNode.scrollHeight > ref.current.parentNode.clientHeight) ref.current.scrollIntoView({ block: "nearest" });
   }, [active]);
-  return /* @__PURE__ */ React.createElement("button", { ref, className: "list-item" + (active ? " active" : ""), onClick: () => onSelect(p) }, /* @__PURE__ */ React.createElement("span", { className: "li-dot", style: { background: CLASS_COLORS[p.semantic_class] } }), /* @__PURE__ */ React.createElement("span", { className: "li-name" }, p.display));
+  return /* @__PURE__ */ React.createElement("button", { ref, "data-verb": p.verb, tabIndex: inTab ? 0 : -1, "aria-current": active ? "true" : void 0, className: "list-item" + (active ? " active" : ""), onClick: () => onSelect(p) }, /* @__PURE__ */ React.createElement("span", { className: "li-dot", style: { background: CLASS_COLORS[p.semantic_class] } }), /* @__PURE__ */ React.createElement("span", { className: "li-name" }, p.display));
 }
 function ListView({ rows, accent, selected, onSelect, onFeatureClick, onOpen }) {
   const sel = selected && rows.find((r) => r.verb === selected.verb) ? selected : rows[0];
   const detailRef = React.useRef(null);
+  const listRef = React.useRef(null);
+  const onKeyDown = (e) => {
+    const i = rows.findIndex((r) => sel && r.verb === sel.verb);
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: rows.length - 1 }[e.key];
+    if (to === void 0 || !rows[to]) return;
+    e.preventDefault();
+    onSelect(rows[to], true);
+    const el = listRef.current.querySelector(`[data-verb="${CSS.escape(rows[to].verb)}"]`);
+    if (el) el.focus();
+  };
   React.useEffect(() => {
     if (detailRef.current) detailRef.current.scrollTop = 0;
   }, [sel && sel.verb]);
-  return /* @__PURE__ */ React.createElement("div", { className: "list-split" }, /* @__PURE__ */ React.createElement("div", { className: "list-col" }, /* @__PURE__ */ React.createElement("div", { className: "list-count" }, rows.length, " predicate", rows.length !== 1 ? "s" : ""), /* @__PURE__ */ React.createElement("div", { className: "list-scroll" }, rows.map((p) => /* @__PURE__ */ React.createElement(ListItem, { key: p.verb, p, active: sel && sel.verb === p.verb, onSelect })), rows.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "empty" }, "No predicates match these filters."))), /* @__PURE__ */ React.createElement("div", { className: "list-detail", ref: detailRef }, sel ? /* @__PURE__ */ React.createElement(DetailBody, { p: sel, accent, onFeatureClick, onOpen }) : /* @__PURE__ */ React.createElement("div", { className: "empty" }, "Select a predicate.")));
+  return /* @__PURE__ */ React.createElement("div", { className: "list-split" }, /* @__PURE__ */ React.createElement("div", { className: "list-col" }, /* @__PURE__ */ React.createElement("div", { className: "list-count" }, rows.length, " predicate", rows.length !== 1 ? "s" : ""), /* @__PURE__ */ React.createElement("div", { className: "list-scroll", ref: listRef, onKeyDown }, rows.map((p) => /* @__PURE__ */ React.createElement(ListItem, { key: p.verb, p, active: sel && sel.verb === p.verb, inTab: sel && sel.verb === p.verb, onSelect })), rows.length === 0 && /* @__PURE__ */ React.createElement("div", { className: "empty" }, "No predicates match these filters."))), /* @__PURE__ */ React.createElement("div", { className: "list-detail", ref: detailRef }, sel ? /* @__PURE__ */ React.createElement(DetailBody, { p: sel, accent, onFeatureClick, onOpen }) : /* @__PURE__ */ React.createElement("div", { className: "empty" }, "Select a predicate.")));
 }
 function ClassPredRow({ p, onOpen, ahgCls }) {
   const mem = ahgCls ? window.daceAhgMembership(p, ahgCls) : null;
@@ -718,9 +735,9 @@ function computeTheme(t) {
   const dir = t.direction;
   let pal;
   if (dark) {
-    pal = { bg: "#15171c", panel: "#1c1f26", panel2: "#222732", ink: "#eceae4", inkSoft: "#a7aeba", inkFaint: "#6b7480", line: "#2b313b", lineStrong: "#3a414d", shadow: "0 18px 40px -18px rgba(0,0,0,.7)" };
+    pal = { bg: "#15171c", panel: "#1c1f26", panel2: "#222732", ink: "#eceae4", inkSoft: "#a7aeba", inkFaint: "#8d97a5", line: "#2b313b", lineStrong: "#3a414d", shadow: "0 18px 40px -18px rgba(0,0,0,.7)" };
   } else if (dir === "reading") {
-    pal = { bg: "#f4efe3", panel: "#fffdf7", panel2: "#efe8d8", ink: "#2b2620", inkSoft: "#6d6453", inkFaint: "#9d9482", line: "#e3dac6", lineStrong: "#d4c8ad", shadow: "0 18px 44px -22px rgba(80,64,30,.35)" };
+    pal = { bg: "#f4efe3", panel: "#fffdf7", panel2: "#efe8d8", ink: "#2b2620", inkSoft: "#6d6453", inkFaint: "#756b5a", line: "#e3dac6", lineStrong: "#d4c8ad", shadow: "0 18px 44px -22px rgba(80,64,30,.35)" };
   } else if (dir === "desk") {
     pal = { bg: "#fafbfc", panel: "#ffffff", panel2: "#f4f6f8", ink: "#1a1e24", inkSoft: "#586170", inkFaint: "#99a1ad", line: "#e7eaef", lineStrong: "#d6dbe2", shadow: "0 16px 40px -22px rgba(20,30,50,.28)" };
   } else {
@@ -738,11 +755,12 @@ function computeTheme(t) {
     "--line": pal.line,
     "--line-strong": pal.lineStrong,
     "--shadow": pal.shadow,
-    "--accent": accent,
+    "--accent": dark && t.accent === "green" ? "#4cb394" : accent,
+    "--accent-fill": accent,
     "--accent-tint": dark ? "color-mix(in srgb, " + accent + " 26%, transparent)" : "color-mix(in srgb, " + accent + " 13%, transparent)",
-    "--pos": dark ? "#5fb98f" : "#1f7a52",
+    "--pos": dark ? "#5fb98f" : "#1a6645",
     "--neg": dark ? "#d98a78" : "#b04a36",
-    "--mid": dark ? "#cBa86a" : "#9a7320",
+    "--mid": dark ? "#cBa86a" : "#7d5b12",
     "--base": base + "px",
     "--row-h": rowH + "px",
     "--name-font": DIRECTIONS[dir].nameFont,
@@ -834,7 +852,7 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
       selected: f.ordering,
       onToggle: (v) => toggleSet("ordering", v)
     }
-  ), /* @__PURE__ */ React.createElement(
+  ), DACE_HAS_RATINGS && /* @__PURE__ */ React.createElement(
     FacetChips,
     {
       title: "Clauses it takes (by the ratings)",
@@ -858,6 +876,14 @@ function FilterPanel({ f, setF, onClose, resultCount, total }) {
     );
   })))))));
 }
+const dacePredicateUrl = (p) => window.location.pathname + "?p=" + encodeURIComponent(p.verb);
+function predicateFromUrl() {
+  const q = new URLSearchParams(window.location.search).get("p");
+  if (!q) return null;
+  const k = q.toLowerCase().replace(/ /g, "_");
+  return window.DACE_PREDICATES.find((p) => p.verb === k) || window.DACE_PREDICATES.find((p) => p.display.replace(/ /g, "_") === k) || null;
+}
+const DACE_TITLE = document.title;
 const DACE_DOCS = {
   about: { file: "docs/about-body.html", title: "About", color: "#1f7a63", hash: "about" },
   alternations: { file: "docs/alt-body.html", title: "Complement-Embedding Alternations", color: "#1f7a63", hash: "alternations" },
@@ -896,8 +922,9 @@ function DocViewer({ doc, onClose }) {
   }, [onClose]);
   return /* @__PURE__ */ React.createElement("div", { className: "modal-scrim", onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "doc-panel", role: "dialog", "aria-label": "DACE \u2014 " + d.title, onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("div", { className: "doc-panel-head", style: { borderBottomColor: d.color } }, /* @__PURE__ */ React.createElement("span", { className: "doc-panel-title", style: { color: d.color } }, "DACE \u2014 ", d.title), /* @__PURE__ */ React.createElement("button", { className: "modal-close", style: { position: "static" }, onClick: onClose, "aria-label": "Close" }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "doc-panel-body", ref: bodyRef }, state.loading && /* @__PURE__ */ React.createElement("div", { className: "doc-status" }, "Loading\u2026"), state.error && /* @__PURE__ */ React.createElement("div", { className: "doc-status" }, "This document didn\u2019t load. Check your connection and open it again."), state.html && /* @__PURE__ */ React.createElement("div", { dangerouslySetInnerHTML: { __html: state.html } }))));
 }
-Object.assign(window, { DocViewer });
+Object.assign(window, { DocViewer, dacePredicateUrl });
 const TWEAK_DEFAULTS = { direction: "reading", accent: "green", density: "cozy", dark: false };
+const DACE_HAS_RATINGS = window.DACE_PREDICATES.some((p) => p.rt);
 const emptyFilters = () => ({
   query: "",
   classes: /* @__PURE__ */ new Set(),
@@ -939,7 +966,7 @@ function ClassBar({ f, setF }) {
     n.has(c) ? n.delete(c) : n.add(c);
     return { ...s, levinClasses: n };
   });
-  return /* @__PURE__ */ React.createElement("div", { className: "classbar" }, /* @__PURE__ */ React.createElement("span", { className: "classbar-label ahg-label" }, "AHG"), /* @__PURE__ */ React.createElement("div", { className: "classbar-pills" }, DACE_AHG_ORDER.map((c) => {
+  return /* @__PURE__ */ React.createElement("nav", { className: "classbar", "aria-label": "Filter by class" }, /* @__PURE__ */ React.createElement("span", { className: "classbar-label ahg-label" }, "AHG"), /* @__PURE__ */ React.createElement("div", { className: "classbar-pills" }, DACE_AHG_ORDER.map((c) => {
     const on = f.ahgClasses.has(c);
     const col = DACE_AHG_COLORS[c];
     const ac = DACE_AHG_CLASSES[c];
@@ -986,7 +1013,7 @@ function App() {
   const [annoVersion, setAnnoVersion] = uS(0);
   const annoFileRef = uR(null);
   const [showFilters, setShowFilters] = uS(false);
-  const [selected, setSelected] = uS(null);
+  const [selected, setSelected] = uS(predicateFromUrl);
   uE(() => {
     const onHash = () => setOpenDoc(docFromHash());
     window.addEventListener("hashchange", onHash);
@@ -1006,6 +1033,43 @@ function App() {
   }, [f, sort]);
   const onSort = (k) => setSort((s) => s.key === k ? { key: k, dir: s.dir === "asc" ? "desc" : "asc" } : { key: k, dir: "asc" });
   const [modal, setModal] = uS(null);
+  const setAddress = (p, replace) => {
+    const url = (p ? dacePredicateUrl(p) : window.location.pathname) + window.location.hash;
+    if (url !== window.location.pathname + window.location.search + window.location.hash) history[replace ? "replaceState" : "pushState"](null, "", url);
+    document.title = p ? p.display + " \xB7 DACE" : DACE_TITLE;
+  };
+  const choose = (p, replace) => {
+    setSelected(p);
+    setAddress(p, replace);
+  };
+  const openModal = (p) => {
+    setModal(p);
+    setAddress(p);
+  };
+  const closeModal = () => {
+    setModal(null);
+    setAddress(layout === "list" ? selected : null);
+  };
+  const changeLayout = (k) => {
+    setLayout(k);
+    setModal(null);
+    setAddress(k === "list" ? selected : null, true);
+  };
+  uE(() => {
+    if (selected) document.title = selected.display + " \xB7 DACE";
+    const onPop = () => {
+      const p = predicateFromUrl();
+      setModal(null);
+      if (p) {
+        setLayout("list");
+        setF((s) => predicateMatches(p, s) ? s : emptyFilters());
+      }
+      setSelected(p);
+      document.title = p ? p.display + " \xB7 DACE" : DACE_TITLE;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const onFeatureClick = React.useCallback((fk, state) => {
     setF((s) => {
       const nf = { ...s.features };
@@ -1019,8 +1083,8 @@ function App() {
   const openPredicate = (p) => {
     if (layout === "list" && rows.some((r) => r.verb === p.verb)) {
       setModal(null);
-      setSelected(p);
-    } else setModal(p);
+      choose(p);
+    } else openModal(p);
   };
   const activeCount = f.classes.size + f.ahgClasses.size + f.ahgRofi.size + f.levinClasses.size + f.factivity.size + f.veridicality.size + f.ordering.size + f.clauseTypes.size + Object.keys(f.features).length;
   const sortOpts = [
@@ -1032,14 +1096,14 @@ function App() {
     { k: "factivity|asc", label: "Factivity" },
     { k: "veridicality|asc", label: "Veridicality" }
   ];
-  return /* @__PURE__ */ React.createElement("div", { className: "root", style: theme, "data-dir": t.direction, "data-dark": t.dark ? "1" : "0" }, /* @__PURE__ */ React.createElement(TooltipLayer, null, /* @__PURE__ */ React.createElement("header", { className: "topbar" }, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("span", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Clause-embedding predicates \xB7 ", /* @__PURE__ */ React.createElement("b", null, window.DACE_PREDICATES.length))), /* @__PURE__ */ React.createElement("div", { className: "search" }, /* @__PURE__ */ React.createElement("span", { className: "search-ico" }, "\u2315"), /* @__PURE__ */ React.createElement("input", { value: f.query, placeholder: "Search predicate\u2026", onChange: (e) => setF((s) => ({ ...s, query: e.target.value })) }), f.query && /* @__PURE__ */ React.createElement("button", { className: "search-clear", onClick: () => setF((s) => ({ ...s, query: "" })) }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "bar-controls" }, /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { className: "root", style: theme, "data-dir": t.direction, "data-dark": t.dark ? "1" : "0" }, /* @__PURE__ */ React.createElement(TooltipLayer, null, /* @__PURE__ */ React.createElement("header", { className: "topbar" }, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("h1", { className: "brand-mark" }, "DACE"), /* @__PURE__ */ React.createElement("span", { className: "brand-sub" }, "Clause-embedding predicates \xB7 ", /* @__PURE__ */ React.createElement("b", null, window.DACE_PREDICATES.length))), /* @__PURE__ */ React.createElement("div", { className: "search" }, /* @__PURE__ */ React.createElement("span", { className: "search-ico" }, "\u2315"), /* @__PURE__ */ React.createElement("input", { value: f.query, placeholder: "Search predicate\u2026", "aria-label": "Search predicate", onChange: (e) => setF((s) => ({ ...s, query: e.target.value })) }), f.query && /* @__PURE__ */ React.createElement("button", { className: "search-clear", "aria-label": "Clear search", onClick: () => setF((s) => ({ ...s, query: "" })) }, "\u2715")), /* @__PURE__ */ React.createElement("div", { className: "bar-controls" }, /* @__PURE__ */ React.createElement(
     Segmented,
     {
       value: layout,
-      onChange: setLayout,
+      onChange: changeLayout,
       options: [{ k: "table", label: "Matrix" }, { k: "list", label: "Reader" }, { k: "classes", label: "Classes" }]
     }
-  ), /* @__PURE__ */ React.createElement("label", { className: "sort-sel" }, /* @__PURE__ */ React.createElement("span", null, "Sort"), /* @__PURE__ */ React.createElement("select", { value: sort.key + "|" + sort.dir, onChange: (e) => {
+  ), /* @__PURE__ */ React.createElement("label", { className: "sort-sel" }, /* @__PURE__ */ React.createElement("span", null, "Sort"), /* @__PURE__ */ React.createElement("select", { "aria-label": "Sort", value: sort.key + "|" + sort.dir, onChange: (e) => {
     const [k, d] = e.target.value.split("|");
     setSort({ key: k, dir: d });
   } }, sortOpts.map((o) => /* @__PURE__ */ React.createElement("option", { key: o.k, value: o.k }, o.label)))), /* @__PURE__ */ React.createElement("button", { className: "filter-btn" + (showFilters ? " on" : ""), onClick: () => setShowFilters((v) => !v) }, "Filters", activeCount > 0 && /* @__PURE__ */ React.createElement("span", { className: "fbadge" }, activeCount)), activeCount > 0 && /* @__PURE__ */ React.createElement("button", { className: "clear-btn", onClick: () => setF(emptyFilters()) }, "Clear"), /* @__PURE__ */ React.createElement("div", { className: "bar-sep" }), /* @__PURE__ */ React.createElement("div", { className: "docs-links" }, /* @__PURE__ */ React.createElement("button", { className: "doc-btn", onClick: () => setOpenDoc("about") }, "About"), /* @__PURE__ */ React.createElement("button", { className: "doc-btn", onClick: () => setOpenDoc("alternations") }, "Alternations"), /* @__PURE__ */ React.createElement("button", { className: "doc-btn", onClick: () => setOpenDoc("verb_classes") }, "Verb Classes")), /* @__PURE__ */ React.createElement(SettingsMenu, { t, setTweak, onLoadAnnotations: () => annoFileRef.current && annoFileRef.current.click() }), /* @__PURE__ */ React.createElement(
@@ -1069,6 +1133,6 @@ function App() {
         e.target.value = "";
       }
     }
-  ))), /* @__PURE__ */ React.createElement(ClassBar, { f, setF }), /* @__PURE__ */ React.createElement("div", { className: "stage" }, showFilters && /* @__PURE__ */ React.createElement(FilterPanel, { f, setF, onClose: () => setShowFilters(false), resultCount: rows.length, total: window.DACE_PREDICATES.length }), /* @__PURE__ */ React.createElement("main", { className: "content layout-" + layout }, layout === "table" && /* @__PURE__ */ React.createElement(TableView, { rows, accent, sort, onSort, onOpen: setModal }), layout === "list" && /* @__PURE__ */ React.createElement(ListView, { rows, accent, selected, onSelect: setSelected, onFeatureClick, onOpen: openPredicate }), layout === "classes" && /* @__PURE__ */ React.createElement(ClassesView, { rows, accent, onOpen: setModal }))), modal && /* @__PURE__ */ React.createElement(DetailModal, { p: modal, accent, onClose: () => setModal(null), onFeatureClick, onOpen: openPredicate }), openDoc && /* @__PURE__ */ React.createElement(DocViewer, { doc: openDoc, onClose: () => setOpenDoc(null) })));
+  ))), /* @__PURE__ */ React.createElement(ClassBar, { f, setF }), /* @__PURE__ */ React.createElement("div", { className: "stage" }, showFilters && /* @__PURE__ */ React.createElement(FilterPanel, { f, setF, onClose: () => setShowFilters(false), resultCount: rows.length, total: window.DACE_PREDICATES.length }), /* @__PURE__ */ React.createElement("main", { className: "content layout-" + layout }, layout === "table" && /* @__PURE__ */ React.createElement(TableView, { rows, accent, sort, onSort, onOpen: openModal }), layout === "list" && /* @__PURE__ */ React.createElement(ListView, { rows, accent, selected, onSelect: choose, onFeatureClick, onOpen: openPredicate }), layout === "classes" && /* @__PURE__ */ React.createElement(ClassesView, { rows, accent, onOpen: openModal }))), modal && /* @__PURE__ */ React.createElement(DetailModal, { p: modal, accent, onClose: closeModal, onFeatureClick, onOpen: openPredicate }), openDoc && /* @__PURE__ */ React.createElement(DocViewer, { doc: openDoc, onClose: () => setOpenDoc(null) })));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
